@@ -20,6 +20,7 @@ Redis 连接管理 — 连接池 + 心跳检测 + 自动降级
 """
 
 import logging
+import secrets
 import time
 
 from app.core.config import settings
@@ -61,10 +62,11 @@ class RedisManager:
 
     async def _connect(self):
         """连接 Redis（懒加载）；失败后进入冷却期"""
+        client = None
         try:
             import redis.asyncio as aioredis
 
-            self._client = aioredis.from_url(
+            client = aioredis.from_url(
                 settings.REDIS_URL,
                 encoding="utf-8",
                 decode_responses=True,
@@ -77,7 +79,8 @@ class RedisManager:
             )
 
             # 测试连接是否可用
-            await self._client.ping()
+            await client.ping()
+            self._client = client
             self._available = True
             logger.info(
                 f"Redis 连接成功: {settings.REDIS_HOST}:{settings.REDIS_PORT}"
@@ -93,13 +96,19 @@ class RedisManager:
             self._next_retry_at = (
                 time.monotonic() + settings.REDIS_RETRY_COOLDOWN_SECONDS
             )
+        finally:
+            # ping 失败或任务被取消，也必须关闭刚创建的连接池。
+            if client is not None and self._client is not client:
+                await client.aclose()
 
     async def close(self):
         """关闭 Redis 连接池（应用关闭时调用）"""
-        if self._client:
-            await self._client.close()
-            self._client = None
-            self._available = False
+        client = self._client
+        self._client = None
+        self._available = False
+        self._next_retry_at = 0.0
+        if client is not None:
+            await client.aclose()
             logger.info("Redis 连接已关闭")
 
     @property
@@ -193,6 +202,27 @@ class RedisManager:
             logger.warning(f"Redis expire 失败 (key={key}): {e}")
             return False
 
+    async def acquire_lock(self, key: str, ttl: int = 120) -> str | None:
+        client = await self.get_client()
+        if not client:
+            return None
+        token = secrets.token_urlsafe(24)
+        try:
+            acquired = await client.set(key, token, ex=ttl, nx=True)
+            return token if acquired else None
+        except Exception as e:
+            logger.warning("Redis lock acquire failed key=%s", key)
+            raise ConnectionError("Redis lock unavailable") from e
 
+    async def release_lock(self, key: str, token: str) -> bool:
+        client = await self.get_client()
+        if not client:
+            return False
+        try:
+            script = "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end"
+            return bool(await client.eval(script, 1, key, token))
+        except Exception as e:
+            logger.warning("Redis lock release 失败 (key=%s): %s", key, e)
+            return False
 # 全局单例
 redis_manager = RedisManager()

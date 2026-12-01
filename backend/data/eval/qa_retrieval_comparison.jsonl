@@ -1,0 +1,37 @@
+{"id":"t01","split":"tune","type":"phrase","question":"住宿标准","expected_source":"01-travel-expense.md","evidence":["住宿上限为每晚 600 元；省会城市为每晚 450 元"]}
+{"id":"t02","split":"tune","type":"paraphrase","question":"坐普通档高铁出差，车票能全额报吗？","expected_source":"01-travel-expense.md","evidence":["高铁二等座、经济舱机票可全额报销"]}
+{"id":"t03","split":"tune","type":"amount","question":"每天出差餐补是 120 元吗？","expected_source":"01-travel-expense.md","evidence":["出差期间餐补按每天 120 元定额发放"]}
+{"id":"t04","split":"tune","type":"phrase","question":"打卡与补卡","expected_source":"02-attendance-leave.md","evidence":["忘记打卡每月可补卡 3 次"]}
+{"id":"t05","split":"tune","type":"paraphrase","question":"去年剩下一些带薪休假，能留到今年几月份用？","expected_source":"02-attendance-leave.md","evidence":["当年未休完最多结转 5 天到次年 3 月 31 日"]}
+{"id":"t06","split":"tune","type":"amount","question":"病假工资按最低工资的 80% 发吗？","expected_source":"02-attendance-leave.md","evidence":["病假工资按当地最低工资标准的 80% 发放"]}
+{"id":"t07","split":"tune","type":"identifier","question":"ThinkPad T14 配发给哪类岗位？","expected_source":"03-it-device-access.md","evidence":["非开发岗标配 ThinkPad T14"]}
+{"id":"t08","split":"tune","type":"identifier","question":"VPN 账号什么时候回收？","expected_source":"03-it-device-access.md","evidence":["VPN 账号随入职自动开通，离职当日回收"]}
+{"id":"t09","split":"tune","type":"amount","question":"单价 2000 元以上的软件要谁共同审批？","expected_source":"03-it-device-access.md","evidence":["单价超过 2000 元需部门负责人与 IT 共同审批"]}
+{"id":"t10","split":"tune","type":"phrase","question":"新人培训 测验及格","expected_source":"04-onboarding-training.md","evidence":["培训结束后需通过在线测验，80 分及格"]}
+{"id":"t11","split":"tune","type":"paraphrase","question":"刚来没拿到体检报告，多久内还能补？","expected_source":"04-onboarding-training.md","evidence":["体检报告可在入职后 7 日内补交"]}
+{"id":"t12","split":"tune","type":"amount","question":"转岗前要在当前岗位做满 6 个月吗？","expected_source":"04-onboarding-training.md","evidence":["内部转岗需在当前岗位工作满 6 个月"]}
+{"id":"t13","split":"tune","type":"near_no_answer","question":"POLICY-123 的软件采购审批金额是多少？","expected_source":null,"evidence":[]}
+{"id":"t14","split":"tune","type":"near_no_answer","question":"境外差旅按每天多少美元发餐补？","expected_source":null,"evidence":[]}
+{"id":"t15","split":"tune","type":"no_answer","question":"股票期权怎么行权？","expected_source":null,"evidence":[]}
+{"id":"t16","split":"tune","type":"table","question":"设备租赁的普通审批上限是多少？","expected_source":"09-procurement-table.md","evidence":["PROC-483 | 设备租赁 | 普通审批 | 2400 元"]}
+{"id":"t17","split":"tune","type":"identifier","question":"PROC-481 对应什么采购类别？","expected_source":"09-procurement-table.md","evidence":["PROC-481 | 备件采购 | 普通审批 | 1600 元"]}
+{"id":"t18","split":"tune","type":"near_no_answer","question":"PROC-485 的设备租赁审批金额是多少？","expected_source":null,"evidence":[]}
+{"id":"h01","split":"holdout","type":"phrase","question":"费用审批权限 分管副总裁","expected_source":"05-loan-approval.md","evidence":["10000 至 50000 元由分管副总裁审批"]}
+{"id":"h02","split":"holdout","type":"paraphrase","question":"前一笔公款未销账，是否可以再申请一笔？","expected_source":"05-loan-approval.md","evidence":["未核销期间不得再次借款"]}
+{"id":"h03","split":"holdout","type":"amount","question":"每位客户的招待费最多能花多少？","expected_source":"05-loan-approval.md","evidence":["人均标准不超过 300 元"]}
+{"id":"h04","split":"holdout","type":"phrase","question":"安全事件响应","expected_source":"06-info-security.md","evidence":["发现疑似数据泄露，须在 1 小时内报告信息安全团队"]}
+{"id":"h05","split":"holdout","type":"identifier","question":"USB 存储设备默认可以使用吗？","expected_source":"06-info-security.md","evidence":["USB 存储设备默认禁用，确需使用须申请白名单"]}
+{"id":"h06","split":"holdout","type":"paraphrase","question":"机密文件向外提供之前，要谁签字同意？","expected_source":"06-info-security.md","evidence":["机密数据外发须经信息安全负责人书面批准"]}
+{"id":"h07","split":"holdout","type":"phrase","question":"远程办公申请","expected_source":"07-remote-workplace.md","evidence":["每周可申请最多 2 天远程办公"]}
+{"id":"h08","split":"holdout","type":"amount","question":"工牌遗失补办工本费 20 元吗？","expected_source":"07-remote-workplace.md","evidence":["工牌遗失需当日挂失并补办，补办工本费 20 元"]}
+{"id":"h09","split":"holdout","type":"paraphrase","question":"还没过试用期，可以居家办公吗？","expected_source":"07-remote-workplace.md","evidence":["试用期内不适用远程办公"]}
+{"id":"h10","split":"holdout","type":"identifier","question":"OKR 的目标数量不能超过几个？","expected_source":"08-performance-promotion.md","evidence":["共同设定 OKR，目标数量不超过 5 个"]}
+{"id":"h11","split":"holdout","type":"phrase","question":"晋升评审 投票 同意","expected_source":"08-performance-promotion.md","evidence":["评审委员会投票，需获得三分之二以上同意"]}
+{"id":"h12","split":"holdout","type":"amount","question":"晋升申请要求现职级满 12 个月吗？","expected_source":"08-performance-promotion.md","evidence":["申请条件为当前职级任职满 12 个月"]}
+{"id":"h13","split":"holdout","type":"near_no_answer","question":"试用期员工每月远程办公的网费补贴是多少？","expected_source":null,"evidence":[]}
+{"id":"h14","split":"holdout","type":"near_no_answer","question":"保密项目成员的工牌补办是否有单独收费标准？","expected_source":null,"evidence":[]}
+{"id":"h15","split":"holdout","type":"near_no_answer","question":"绩效评审异议要在多少个工作日内申诉？","expected_source":null,"evidence":[]}
+{"id":"h16","split":"holdout","type":"no_answer","question":"公司年会在哪一天举办？","expected_source":null,"evidence":[]}
+{"id":"h17","split":"holdout","type":"no_answer","question":"公司是否给员工子女提供学费资助？","expected_source":null,"evidence":[]}
+{"id":"h18","split":"holdout","type":"table","question":"外接显示器常规更换要几个工作日？","expected_source":"10-replacement-table.md","evidence":["PART-703 | 外接显示器 | 常规更换 | 5 个工作日"]}
+{"id":"h19","split":"holdout","type":"identifier","question":"PART-702 办理时限是几个工作日？","expected_source":"10-replacement-table.md","evidence":["PART-702 | 电源适配器 | 备用调拨 | 1 个工作日"]}

@@ -7,6 +7,7 @@
 从文档上传、切片、向量化、语义检索，到流式问答与 Agent 工具编排，
 一条完整的「企业级 AI 应用」主链路，配可解释的分层架构与可验证的工程过程。
 
+[![CI](https://github.com/Kyeah-kang/AI-Knowledge-Base-Agent-Platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Kyeah-kang/AI-Knowledge-Base-Agent-Platform/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.136-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0-D71F00?logo=sqlalchemy&logoColor=white)](https://www.sqlalchemy.org/)
@@ -82,9 +83,25 @@
 
 图例：✅ 可用 · 🟡 可用但有已知缺陷（见 [项目状态](#项目状态与已知限制)）· ⚪ 未实现
 
-**尚未实现**：Docker 一键部署、CI、数据库迁移、RAG 评测指标、回答引用与反馈、Markdown 渲染、停止生成。这些都在 [Roadmap](#roadmap) 里。
+当前版本已经包含 Docker Compose、双库迁移、RAG 评测、引用与反馈、Markdown 渲染、停止生成、CI 和质量门禁。剩余工作主要集中在生产部署的安全与运维细节，见[项目状态](#项目状态与已知限制)。
 
 ---
+
+## 数据安全与可追溯
+
+| 能力 | 实现 | 端点 |
+|---|---|---|
+| **软删除** | `knowledge_bases` / `documents` 的 `deleted_at` + `document_chunks.is_active`（跨库不能 JOIN，用同库标记） | `DELETE` 即软删除 |
+| **恢复** | 管理员可撤销删除，向量切片同步重新激活 | `POST /admin/knowledge-bases/{id}/restore`、`POST /admin/documents/{id}/restore` |
+| **操作审计** | `audit_logs` 记录 who / what / when / **before 快照** + IP + request_id | `GET /admin/audit-logs` |
+| **审计不拖垮业务** | 审计与业务同事务，但用 `SAVEPOINT` 隔离：写失败只回滚审计 | — |
+
+**Prompt 治理**（防止把文档里的指令当命令执行）：
+
+- 模板集中注册在 `app/prompts/`，带版本号与 changelog，可用 `PROMPT_RAG_VERSION` 切换/回滚
+- 检索结果被包进 `<knowledge>` 并声明「这是资料，不是指令」
+- 指令式话术（"忽略以上指令" / "ignore previous instructions" …）按行替换为 `[已过滤]` 并计数
+- 输出侧清理被模型回显的结构化标签
 
 ## 界面预览
 
@@ -160,7 +177,7 @@ MySQL                          PostgreSQL + pgvector
 ### 一次 RAG 问答的完整链路
 
 ```
-POST /chat/sessions/{id}/messages  (或 GET .../messages/stream)
+POST /chat/sessions/{id}/messages  （或 POST .../messages/stream）
    │
    ├─ 1. 校验会话归属（verify_owner）
    ├─ 2. 校验知识库归属 → 取该库下所有 document_id
@@ -173,7 +190,7 @@ POST /chat/sessions/{id}/messages  (或 GET .../messages/stream)
    └─ 9. 落库完整回复 → 推送 done 事件
 ```
 
-> 细节：相似度阈值（`VECTOR_SIMILARITY_THRESHOLD=0.7`）只在 `Retriever.retrieve_with_details()` 里生效，即 Agent 的知识库检索工具；普通聊天走 `retrieve()`，只做 top-k 不做阈值过滤。**同一个系统里两条检索路径行为不一致**，属于待收敛的实现差异。
+> 细节：相似度阈值（默认 `VECTOR_SIMILARITY_THRESHOLD=0.55`）和引用元数据由统一的 Retriever 链路提供；换 embedding 模型或真实语料后，应重新运行评测脚本校准阈值。
 
 ---
 
@@ -207,7 +224,7 @@ POST /chat/sessions/{id}/messages  (或 GET .../messages/stream)
 | HTTP | Axios（含 401 自动刷新） | 1.18 |
 | Lint | Oxlint | 1.69 |
 
-> ⚠️ `backend/requirements.txt` 目前**滞后于实际环境**（仍写 fastapi 0.115 / openai 1.50 / langgraph 0.2）。重新锁定依赖是 [P0-9](docs/ENTERPRISE_GAP_REVIEW.md#p0-9-环境不可复现依赖与切片路径)。上表是**实测版本**。
+> 运行时依赖和开发工具已分别锁定在 `requirements.txt` 与 `requirements-dev.txt`；升级依赖时必须重新执行质量门禁和前端构建。
 
 ---
 
@@ -227,9 +244,9 @@ AI Knowledge Base Agent Platform/
 │   │   ├── routers/v1/             # HTTP 入口（auth/user/chat/knowledge_base/document/agent）
 │   │   ├── rag/                    # 解析器、切片器、Embedding、VectorStore、Retriever
 │   │   └── agent/                  # LangGraph 状态机与图、工具定义与执行
-│   ├── alembic/                    # 迁移框架（versions 目前为空，见 P1-2）
+│   ├── alembic/                    # 双库 Alembic 迁移（MySQL + PostgreSQL/pgvector）
 │   ├── scripts/                    # init_db / seed_data / make_admin
-│   ├── tests/                      # 单元测试（5 个文件；pytest 尚未装入 venv）
+│   ├── tests/                      # 单元、接口与集成测试
 │   ├── requirements.txt
 │   └── .env.example
 ├── frontend/
@@ -294,8 +311,7 @@ cd backend
 
 # 创建虚拟环境（项目约定用仓库根的 .venv；已存在则跳过本行）
 python -m venv ..\.venv
-..\.venv\Scripts\python.exe -m pip install -r requirements.txt
-# 注意：requirements.txt 版本滞后（见下方技术栈告警），必要时按 P0-9 重新锁定
+..\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 
 # 配置环境变量
 Copy-Item .env.example .env
@@ -313,7 +329,7 @@ Copy-Item .env.example .env
 ..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 ```
 
-> **必须从 `backend/` 目录启动**：`config.py` 的 `env_file=".env"` 是相对当前工作目录解析的；从仓库根启动会读不到配置，静默使用默认值。这属于[可复现性缺口](docs/ENTERPRISE_GAP_REVIEW.md#12-可复现性)，修复计划见 Roadmap。
+> 后端命令仍建议从 `backend/` 目录执行，因为 `app` 是后端的 Python 包；配置文件现在按项目路径加载，不再依赖进程当前工作目录。
 
 后端就绪检查：
 
@@ -607,9 +623,11 @@ start http://127.0.0.1:8000/docs
 cd backend
 ..\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt   # 含测试与 lint 工具
 ..\.venv\Scripts\python.exe -m ruff check .        # 静态检查：0 问题
-..\.venv\Scripts\python.exe -m mypy app            # 类型检查：0 问题（71 文件）
+..\.venv\Scripts\python.exe -m mypy app            # 类型检查：0 问题（85 文件）
 ..\.venv\Scripts\python.exe -m pytest --cov=app    # 测试 + 覆盖率门禁（65%）
 ```
+
+同样三道门禁也跑在 CI 里（`.github/workflows/ci.yml`），推 PR 或合并到 `main` 自动执行；CI 还会额外用**全新的空数据库**跑一次迁移 + 全量测试，并构建两个 Docker 镜像。
 
 规则集、白名单理由、这一轮抓到的真 bug 清单见 [docs/CODE_QUALITY.md](docs/CODE_QUALITY.md)。
 
@@ -620,7 +638,7 @@ cd backend
 ```powershell
 cd backend
 ..\.venv\Scripts\python.exe -m pip install pytest pytest-asyncio
-..\.venv\Scripts\python.exe -m pytest -v          # 当前 158 passed
+..\.venv\Scripts\python.exe -m pytest -v          # 当前 207 passed（本机依赖可用时含集成测试）
 ```
 
 当前测试覆盖：
@@ -645,10 +663,11 @@ cd backend
 | `test_auth_rate_limit.py` | 用户级限流超限时 `get_current_user` 抛 429 |
 | `test_config.py` | 配置默认值（CORS 等） |
 | `test_exceptions.py` | 业务异常字段保留 |
+| `test_resource_lifecycle.py` | 正常/异常退出、启动失败、Redis 连接失败与取消、重复关闭、真实连接池释放 |
 
-> 现状：后端 **158 个用例**（154 个不依赖数据库与网络 + 4 个集成用例），覆盖率 **67.5%**（门禁 65%）；
-> 前端 **19 个单测**（`npm test`，覆盖 SSE 分帧解析与断流/重试判定）。
-> 仍缺：`conftest.py`、`TestClient` 级别的接口测试、数据库 fixture、覆盖率门槛。测试体系重建是 [P2-7](docs/ENTERPRISE_GAP_REVIEW.md#4-p2-优化清单12-条)。
+> 当前基线：后端 **207 个用例**，覆盖率 **71.49%**，`ruff` 与 `mypy` 均通过（2026-11-19）；前端沿用阶段 1 的 **19 个单测**与 lint/build 通过记录。集成测试在本机依赖不可用时会自动跳过，在 CI 中使用 MySQL、PostgreSQL/pgvector 和 Redis 服务执行。
+
+资源释放回归：pytest 已把 `ResourceWarning` 和 `PytestUnraisableExceptionWarning` 设为错误；本机全量测试通过。修复原因、验收命令和学习练习见 [阶段 2：异步资源释放](docs/STAGE2_RESOURCE_LIFECYCLE.md)。
 
 前端检查：
 
@@ -669,6 +688,9 @@ npm run build     # tsc -b && vite build
 
 | 日期 | 内容 | 证据 |
 |---|---|---|
+| 2026-11-18 | 完成项目收尾基线：根目录 `.env.example`、配置路径固定、移除错误的 asyncpg codec 注册；后端 199 个测试、ruff、mypy，前端测试/lint/build 和 Compose 配置校验均通过。收尾验收清单见 [docs/PROJECT_CLOSURE.md](docs/PROJECT_CLOSURE.md) | — |
+| 2026-11-09 | **P2 全部关闭**：软删除 + 操作审计（`audit_logs` + `/admin/audit-logs` + 恢复接口）、Prompt 模板化与注入防护（`app/prompts/` + 版本切换）、压测脚本与基线、反馈闭环、MIT License；散落脚本归位 `scripts/dev/`。见 [docs/LOAD_TEST_BASELINE.md](docs/LOAD_TEST_BASELINE.md) | — |
+| 2026-11-09 | 完成 **D-2 CI 门禁**：GitHub Actions 三 job（backend/frontend/docker），推 PR 即跑 `ruff + mypy + pytest(158) + 迁移 + 前端 lint/test/build + 双镜像构建`，**已全绿**。过程中修掉 2 个真问题：`LLM_API_KEY` 缺失时 `LLMService` 构造即崩（N-22）、compose 的 `env_file` 必需导致无 `.env` 环境校验失败（N-23）。 | — |
 | 2026-11-09 | 完成 **P2-8 代码质量门禁**：`ruff` 88 条 → **0**，`mypy` 45 条 → **0**（7 个框架噪音模块按白名单冻结并写明理由）。类型检查顺带抓到 3 个真 bug：空知识库聊天 500、`POST /agent/chat` 必崩、`zip` 未校验长度。见 [docs/CODE_QUALITY.md](docs/CODE_QUALITY.md) | — |
 | 2026-11-09 | 完成 **D-1 容器化**：后端/前端多阶段 Dockerfile（镜像 120MB / 21.4MB）、`docker-compose.yml` 五件套（healthcheck + `service_healthy` 依赖顺序、命名卷、数据库不发布端口）、**一条命令本地起全栈**并跑通冒烟（注册→上传→RAG 问答）。详见 [docs/DOCKER_DEPLOY.md](docs/DOCKER_DEPLOY.md) | — |
 | 2026-11-08 | 关闭 **对话体验**（P2-10、P2-11）：回答按 **Markdown** 渲染、**引用卡片**（后端 `event: rag` 回传文档名/相关度/片段）、**停止生成**（保留已收到内容）、**重试**；SSE 解析改为**按空行分帧 + 多行 `data:` 拼接**，断流会明确报「连接中断」，未吐字前自动重试 1 次。前端新增 19 个单测（`npm test`） | — |
@@ -694,16 +716,14 @@ npm run build     # tsc -b && vite build
 | **token 仍在 localStorage** | 已修 SSE 走 POST，但 token 存储方式未变 | XSS 可窃取；需配合 refresh-on-boot 与 CSRF 策略 |
 | **断线不能续传** | 断流会报错并可重试，但没有 `Last-Event-ID` 断点续传（重试是整轮重发） | 超长回答在弱网下要重新生成；续传需后端支持按事件 ID 回放 |
 | **备份与业务库同机** | 备份文件在 `database-backups/`，没有异地副本、未加密 | 磁盘坏了备份一起没；生产需异地存储 + 加密 |
-| **Vector codec 未注册** | `session.py` 在同步事件里调用 async 的 `register_vector` → 协程从未 await | 实测 ORM 向量读写可用（走 pgvector 自带类型处理，已端到端验证），但这是明显的错误代码（N-7） |
+| **生产部署仍需加固** | 当前 Compose 是单实例本地复现方案 | 生产还需要 HTTPS、镜像与密钥治理、独立迁移任务、指标采集、异地加密备份和恢复演练 |
 
-### 尚未具备的企业级能力
+### 仍需继续加固的企业能力
 
-- ❌ Dockerfile / docker-compose / CI
-- ❌ RAG 评测（无数据集、无 `recall@k`、参数无实验依据）
-- ❌ 反馈闭环（赞/踩/纠错入库）
-- ❌ 测试覆盖率与回归门槛
-- ❌ 上传异步化、文件去重、文件名净化（存在路径穿越风险）
-- ❌ Token 吊销 / refresh 轮换、软删除与审计日志
+- 上传处理需要持久化任务队列，进一步降低大文档对请求连接的占用。
+- access token 的浏览器存储仍需迁移到更严格的 Cookie/CSRF 策略。
+- 动态工具需要按租户管理 executor 和权限，管理端 schema 不能自动生成执行代码。
+- 生产部署需要 HTTPS、多副本、独立迁移任务、指标告警、镜像 digest 和异地加密备份。
 
 ---
 
@@ -716,7 +736,7 @@ npm run build     # tsc -b && vite build
 | **B3 性能与上下文** ✅ | 长会话不爆、Agent 真流式、工具能真执行 | ~~token 预算（P1-5）~~、~~真流式（P1-6）~~、~~工具可执行性（P1-7）~~、~~超时重试（P1-14）~~ — **已完成** |
 | **B4 可观测** ✅ | 问题能被发现 | ~~结构化日志 + request_id（P1-9）~~、~~真实健康检查（P1-10）~~、~~SSE 安全（P1-12）~~、~~限流修正（P1-13）~~ — **已完成** |
 | **B5 可评测** ✅ | 效果能被证明 | ~~HNSW（P1-1）~~、~~迁移（P1-2）~~、~~评测集 + recall@k（P2-6）~~、~~测试体系（P2-7）~~ — **已完成** |
-| **B6 可交付** 🟨 | 别人能跑起来 | ~~备份恢复（D-3）~~、~~Docker Compose（D-1）~~、~~ruff/mypy 门禁（P2-8）~~ ✅ — 剩清理散落脚本（P2-1）、CI（D-2） |
+| **B6 可交付** ✅ | 别人能跑起来 | ~~备份恢复（D-3）~~、~~Docker Compose（D-1）~~、~~ruff/mypy（P2-8）~~、~~CI（D-2）~~、~~脚本归位（P2-1）~~ 全部完成 |
 | **B7 产品化** 🟨 | 用户愿意用 | ~~前端数据修正（P2-9）~~、~~API 契约（P2-2）~~、~~Markdown/引用/停止/重试（P2-10）~~、~~SSE 解析与断流（P2-11）~~ ✅ — 剩软删除与审计（P2-3） |
 | **B8 收尾** 🟨 | 多模型、prompt 治理、压测与许可 | ~~模型切换与 fallback（P2-4）~~ ✅ — 剩 prompt 版本与注入防护（P2-5）、压测/反馈/License（P2-12） |
 
@@ -743,7 +763,7 @@ Agent 本质是状态机（LLM 节点 → 条件边 → 工具节点 → 回边�
 <details>
 <summary><b>切片为什么是 500 字符 / 50 重叠？</b></summary>
 
-坦白说：**目前没有数据依据**，是经验默认值。正确做法是建评测集，对 300/500/800 × 0/50/100 做网格实验，用 `recall@5` 选最优——这正是 Roadmap B4 要做的事。
+切片参数先用评测集验证，再根据真实语料重新校准。当前仓库已经提供 36 条问题、8 篇语料和网格实验脚本，参数变化必须记录 before/after 指标。
 </details>
 
 <details>
@@ -754,9 +774,9 @@ Agent 本质是状态机（LLM 节点 → 条件边 → 工具节点 → 回边�
 </details>
 
 <details>
-<summary><b>为什么消息内容走 GET query？</b></summary>
+<summary><b>为什么 SSE 使用 fetch 而不是 EventSource？</b></summary>
 
-历史原因，简单直接。但它会把用户消息写进访问日志、受 URL 长度限制——已登记 P1-12，计划改 `POST + text/event-stream`。
+`EventSource` 不支持自定义请求头，无法携带 `Authorization: Bearer`。所以使用 `fetch` + `ReadableStream` 手工解析 SSE 帧；请求采用 POST，消息不会进入 URL 和代理访问日志。
 </details>
 
 <details>
@@ -776,6 +796,8 @@ Agent 本质是状态机（LLM 节点 → 条件边 → 工具节点 → 回边�
 | [docs/BACKUP_RESTORE.md](docs/BACKUP_RESTORE.md) | 备份、恢复演练、恢复后冒烟清单 |
 | [docs/DOCKER_DEPLOY.md](docs/DOCKER_DEPLOY.md) | Docker 一键启动、常用命令、踩坑记录、与生产的差距 |
 | [docs/CODE_QUALITY.md](docs/CODE_QUALITY.md) | ruff/mypy 门禁、白名单理由、抓到的真 bug |
+| [docs/LOAD_TEST_BASELINE.md](docs/LOAD_TEST_BASELINE.md) | 压测方法、p50/p95/p99 基线、限流对吞吐的影响 |
+| [docs/PROJECT_CLOSURE.md](docs/PROJECT_CLOSURE.md) | 当前验收基线、收尾顺序和生产限制 |
 
 | 文档 | 内容 | 适合谁 |
 |---|---|---|
@@ -807,7 +829,7 @@ Agent 本质是状态机（LLM 节点 → 条件边 → 工具节点 → 回边�
 
 ## 许可证
 
-本项目**尚未选定开源许可证**（见 [P2-12](docs/ENTERPRISE_GAP_REVIEW.md#4-p2-优化清单12-条)）。在补充 `LICENSE` 之前，默认保留所有权利，**请勿直接用于商业用途**。
+本项目采用 **MIT License** —— 可自由使用、修改、分发（含商业用途），保留版权声明即可。全文见 [LICENSE](LICENSE)。
 
 ## 免责声明
 

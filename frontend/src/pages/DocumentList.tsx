@@ -42,6 +42,16 @@ export default function DocumentList() {
 
   useEffect(() => { fetchData(); }, [kbId]);
 
+  // 上传后由后台 Worker 处理：列表里若还有 pending/processing，每 3s 刷新直到全部完成
+  useEffect(() => {
+    const hasProcessing = data.some(
+      (d) => d.status === "pending" || d.status === "processing"
+    );
+    if (!hasProcessing) return;
+    const timer = setInterval(() => fetchData(page), 3000);
+    return () => clearInterval(timer);
+  }, [data, page]);
+
   const handleUpload = async (file: File) => {
     setUploading(true);
     try {

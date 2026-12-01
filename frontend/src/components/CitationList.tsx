@@ -49,10 +49,10 @@ export default function CitationList({ citations }: { citations: Citation[] }) {
                       }}
                     >
                       <Text strong style={{ fontSize: 13 }}>
-                        {citation.document_name}
+                        {citation.citation_id ? `[${citation.citation_id}] ` : ""}{citation.document_name}
                         <Text type="secondary" style={{ fontSize: 12 }}>
                           {" "}
-                          第 {(citation.chunk_index ?? 0) + 1} 段
+                          {citation.page_no ? ` 第 ${citation.page_no} 页` : ` 第 ${(citation.chunk_index ?? 0) + 1} 段`}
                         </Text>
                       </Text>
                       <Tag color={citation.similarity >= 0.7 ? "green" : "default"}>
@@ -60,7 +60,7 @@ export default function CitationList({ citations }: { citations: Citation[] }) {
                       </Tag>
                     </div>
                     <Text type="secondary" style={{ fontSize: 12 }}>
-                      {citation.snippet}
+                      {citation.section_path ? `${citation.section_path} · ` : ""}{citation.snippet}
                       {citation.snippet.length >= 160 ? "…" : ""}
                     </Text>
                   </div>

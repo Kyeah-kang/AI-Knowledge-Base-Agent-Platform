@@ -1,0 +1,21 @@
+{
+  "endpoint": "health",
+  "method": "GET",
+  "path": "/health",
+  "concurrency": 20,
+  "duration_s": 10.1,
+  "requests": 3644,
+  "rps": 360.7,
+  "error_rate": 0.0,
+  "latency_ms": {
+    "min": 5.9,
+    "p50": 31.8,
+    "p95": 185.6,
+    "p99": 305.6,
+    "max": 707.5,
+    "mean": 55.2
+  },
+  "status_codes": {
+    "200": 3644
+  }
+}

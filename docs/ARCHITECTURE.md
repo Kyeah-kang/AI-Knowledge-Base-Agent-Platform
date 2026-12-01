@@ -1,7 +1,7 @@
 # 架构设计文档 — 企业级 AI 知识库 Agent 平台
 
 > 配套文档：[差距审计](GAP_ANALYSIS.md) · [企业级复核](ENTERPRISE_GAP_REVIEW.md) · [根 README](../README.md) · [学习课程](CURRICULUM.md) · [面试题库](INTERVIEW.md)
-> 本文描述**当前代码的真实架构**（含已知偏差），不是理想态。理想态的改造项统一链到差距审计。
+> **⚠️ 状态声明（2026-12-01，以 `backend/app/` 代码为准核验）**：本文是 2026-10-28 前的架构快照。此后经 B1–B6 批次 + Agent P0/P1/P2 三轮专项，原 35 个 GAP 已全部关闭，并新增租户与 ACL、操作审计、HITL 审批、LangGraph 检查点加密持久化、后台任务 Worker、混合检索（RRF + CrossEncoder 重排 + 父子切片）、引用编号与校验、软删除恢复、结构化日志/指标/真实探活、双库 Alembic 迁移等能力。**阅读当前实现状态请以 [README.md](../README.md) 与 [PROJECT_CLOSURE.md](PROJECT_CLOSURE.md) 为准**；本文 §4/§5/§6/§7/§10/§12/§14 中"已知偏差/问题/GAP/API 数量"等表述多数已过时，相关条目已在下方就地标注【已修复】或改写为当前状态。
 
 ---
 
@@ -50,26 +50,28 @@
 
 **边界说明**
 
-- 浏览器只访问后端 `:8000`；没有 BFF/网关。
-- 后端同时连两个数据库：MySQL 存业务，PG 存切片与向量；Redis 做缓存/限流。
-- LLM 与 Embedding 都是 OpenAI 兼容 HTTP API，通过 `AsyncOpenAI` 调用。
-- 当前无消息队列、无对象存储、无独立向量库、无反向代理（W7 加）。
+- 浏览器只访问前端（nginx）；本地开发走 Vite `:3000`。生产由 `frontend`(nginx) 作为唯一对外端口 `:80`，同源反代 `/api` → backend，因此**生产不需要 CORS**。
+- 后端同时连两个数据库：MySQL 存业务，PG 存切片与向量；Redis 做缓存/限流/refresh 令牌/登录锁定。
+- LLM 与 Embedding 都是 OpenAI 兼容 HTTP API，通过 `AsyncOpenAI` 调用；**reranker 为本地 CrossEncoder**（sentence-transformers），不走外部 API。
+- 后台任务用**进程内租约 Worker**（`services/agent_task_worker.py`，随应用 lifespan 启动），无独立消息队列；无对象存储；向量库用 pgvector，不引独立向量服务。
 
 ---
 
 ## 3. 运行时拓扑（当前真实形态）
 
-| 组件 | 位置 | 端口 | 说明 |
-|---|---|---|---|
-| 前端 | Windows 本机 | 3000 / 5173 | `npm run dev`；Vite 默认 5173，CORS 默认只放行 3000 |
-| 后端 | Windows 本机 | 8000 | `uvicorn app.main:app`，从 `backend/` 启动 |
-| MySQL | Windows 服务 `MySQL82` | 3306 | 业务库 `ai_kb_platform` |
-| PostgreSQL | Docker 容器 `kb-postgres-published` | 5432 | 镜像 `ai-kb-postgres-pgvector:16-0.8.3`，库 `ai_kb_vector`，数据 bind `D:/PostgreSQL` |
-| Redis | Docker 容器 `kb-redis` | 6379 | `redis:7-alpine` |
-| LLM | 公网 | 443 | `https://api.deepseek.com/v1`，`deepseek-chat` |
-| Embedding | 公网 | 443 | `https://api.siliconflow.cn/v1`，`BAAI/bge-m3`，1024 维 |
+两种形态，行为一致：
 
-> 状态更新（2026-10-28 复核）：`pgvector` Python 客户端已安装（0.4.2），ORM 中 `embedding` 已是 `VECTOR(1024)`，DB 列也已完成 `vector(1536) → vector(1024)` 迁移，GAP-001/002 已关闭。存量切片仍未补向量。详见 [企业级复核](ENTERPRISE_GAP_REVIEW.md#02-与-2026-10-23-审计相比的变化本次实测确认)。
+| 组件 | 本地开发 | docker-compose（一键起全栈） |
+|---|---|---|
+| 前端 | Vite `:5173`（`npm run dev`） | `frontend`(nginx) 对外 `:80`，同源反代 `/api` |
+| 后端 | `uvicorn app.main:app` `:8000` | `backend` 容器（uvicorn），仅内网 |
+| MySQL | 本机服务 `:3306` | `mysql:8.2` 容器 |
+| PostgreSQL | 本机/容器 `:5432`（pgvector 0.8.3） | `pgvector/pgvector:pg16` 容器 |
+| Redis | 本机/容器 `:6379` | `redis:7-alpine` 容器 |
+| LLM | 公网 DeepSeek（`deepseek-chat`） | 同左，或私有化端点 |
+| Embedding | 公网 SiliconFlow（`bge-m3`，1024 维） | 同左，或私有化端点 |
+
+> 向量链路现状（2026-12-01）：ORM `embedding` 为 `Vector(1024)`，启动探测 DB 列维度；存量切片可用 `scripts/backfill_embeddings.py` 回填。GAP-001/002 已关闭。
 
 ---
 
@@ -105,10 +107,11 @@ utils/       时间等小工具
 6. `core` 可被任意层依赖，但不能反向依赖 `services`。
 7. `rag`/`agent` 是领域组件，可被 service 组合，不直接依赖 router。
 
-**已知偏差**
+**当前已知偏差（2026-12-01 以代码核验，非历史 GAP）**
 
 - `agent/tools.py` 直接 `import settings` 和 `Retriever`，属于领域组件跨层引用（可接受但需注意循环依赖）。
-- `services/agent_service.py` 内联了一段手写 Agent 循环，与 `agent/graph.py` 重复（见 GAP-013）。
+- `agent/graph.py:44` 反向 `from app.services.llm_service import LLMService`，违反本规则第 7 条（rag/agent 不直接依赖上层 service）。属可接受的技术债，但需记录。
+- `agent_service.py` 非流式路径已改调 `run_agent()`；**流式路径保留一份手写循环**（SSE 需逐 token `yield`，与 LangGraph 内部循环无法直接共用），`_run_manual_loop` 留作 LangGraph 不可用兜底。三者职责不同，属有意保留而非重复实现。
 
 ---
 
@@ -118,60 +121,86 @@ utils/       时间等小工具
 
 | 文件 | 职责 |
 |---|---|
-| `backend/app/main.py` | FastAPI 实例、lifespan、CORS、限流中间件、异常注册、路由注册、健康检查 |
-| `backend/app/core/config.py` | `pydantic-settings` 配置单例；MySQL/PG/Redis URL、JWT、LLM、Embedding、切片、检索、限流、连接池 |
-| `backend/app/core/exceptions.py` | `AppException` + 4 类全局异常处理器 |
-| `backend/app/core/security.py` | bcrypt 哈希、JWT 签发/校验（access/refresh、`type` 防混用） |
-| `backend/app/core/deps.py` | `get_db` / `get_vector_db` 统一出口；PG 不可用降级为 `None` |
-| `backend/app/core/rate_limiter.py` | Redis 计数器限流 + 中间件（全局/IP）+ 用户级检查 |
+| `backend/app/main.py` | FastAPI 实例、lifespan（启动 Worker + 审批清扫）、CORS、限流中间件、请求上下文中间件、异常注册、路由注册、`/health` 真实探活、`/metrics` |
+| `backend/app/core/config.py` | `pydantic-settings` 单例，绝对路径 `backend/.env`；DB/JWT/LLM/Embedding/检索/限流/成本/Agent/连接池 |
+| `backend/app/core/exceptions.py` | `AppException` + 4 类全局处理器 + `RetrievalError` |
+| `backend/app/core/security.py` | bcrypt 哈希、JWT 签发/校验（access/refresh、`type` 防混用、refresh 带 `jti`） |
+| `backend/app/core/token_store.py` | refresh `jti` 轮换与登出吊销（Redis，fail-open + 计数） |
+| `backend/app/core/deps.py` | `get_db` / `get_vector_db` 统一出口；PG 不可用时下游显式报错而非静默 |
+| `backend/app/core/rate_limiter.py` | Redis **双窗口加权滑窗** + 中间件（全局/IP）+ 用户级检查 |
 | `backend/app/core/cache.py` | LLM 响应缓存、文档切片缓存、通用 `@cached` |
-| `backend/app/core/redis_client.py` | 懒加载连接、心跳、常用操作、不可用降级 |
+| `backend/app/core/redis_client.py` | 懒加载连接、心跳、常用操作、不可用降级 + 重连冷却 |
+| `backend/app/core/retry.py` | LLM/Embedding/Rerank/Tool 统一超时重试（仅超时/429/5xx） |
+| `backend/app/core/logging.py` | 结构化日志（Text/JSON）、request_id 注入、轮转、SQL 脱敏 |
+| `backend/app/core/metrics.py` | 进程内计数/耗时 + 派生失败率 + `prometheus_text()` |
+| `backend/app/core/health.py` | MySQL/PG/Redis 并行探活，硬/软依赖分级 |
+| `backend/app/core/middleware.py` | 纯 ASGI：`X-Request-ID` 透传/回写、访问日志 |
+| `backend/app/core/request_context.py` | `ContextVar` 存 request_id / client_ip |
 | `backend/app/database/base.py` | `MySQLBase` / `PostgreSQLBase` 两个 DeclarativeBase |
-| `backend/app/database/session.py` | 两个 async engine + sessionmaker + 依赖生成器 + pgvector 注册 |
+| `backend/app/database/session.py` | 两个 async engine + sessionmaker + 依赖生成器；pgvector 依赖检查（不注册 asyncpg codec） |
 
 ### 5.2 数据模型
 
 | 模型 | 库 | 关键字段/关系 |
 |---|---|---|
-| `User` | MySQL | `username` 唯一、`hashed_password`、`is_active`、`is_admin`；1-N KB、1-N 会话 |
-| `KnowledgeBase` | MySQL | `name`、`description`、`category`、`owner_id`；1-N 文档，ORM cascade |
-| `Document` | MySQL | `knowledge_base_id` FK、`filename`、`file_type`、`file_size`、`file_path`、`status`、`chunk_count` |
-| `DocumentChunk` | PostgreSQL | `document_id`（无 FK）、`chunk_index`、`content`、`embedding`、`extra_meta` |
+| `User` | MySQL | `username` 唯一、`hashed_password`、`is_active`、`is_admin`；1-N KB/会话/租户成员 |
+| `Tenant` / `TenantMembership` | MySQL | 租户与成员关系；`role`、`is_active`；唯一约束 (tenant_id, user_id) |
+| `KnowledgeBase` | MySQL | `name`、`description`、`category`、`owner_id`、`tenant_id`、`access_scope`、`deleted_at`（软删除） |
+| `Document` | MySQL | `knowledge_base_id` FK、`filename`、`file_type`、`file_size`、`file_path`、`status`、`chunk_count`、`file_hash`、`error_message`、`parse_error_code`、`parse_warnings`、`parser_version`、`tenant_id`、`access_scope`、`document_version`、`deleted_at` |
+| `DocumentChunk` | PostgreSQL | `document_id`（无 FK）、`chunk_index`、`content`、`embedding(Vector 1024)`、`content_tsv`、`extra_meta`、`parent_id`、`chunk_level`、`token_count`、`tenant_id`、`knowledge_base_id`、`page_no`、`section_path`、`chunk_type`、`access_scope`、`document_version`、`is_active`；HNSW + GIN(tsv) + GIN(trgm) 索引 |
 | `ChatSession` | MySQL | `user_id` FK、`title`、`model_name`、`updated_at`；1-N 消息，cascade |
-| `ChatMessage` | MySQL | `session_id` FK cascade、`role`、`content`、`extra_meta` |
-| `AgentTool` | MySQL | `name` 唯一、`display_name`、`description`、`params_schema`（JSON Schema）、`enabled` |
+| `ChatMessage` | MySQL | `session_id` FK cascade、`role`、`content`、`extra_meta`（含 citations） |
+| `AgentTool` | MySQL | `name` 唯一、`display_name`、`description`、`params_schema`、`enabled`、`version`、`executor_name`、`risk_level`、`timeout_ms`、`max_output_chars`、`requires_confirmation`、`allowed_roles`、`allowed_scopes`、`idempotent`、`retry_policy`、`schema_history`、`schema_version`、`disabled_at` |
+| `AgentRun` | MySQL | `run_id`、`tenant_id`、`user_id`、`session_id`、`request_id`、`status`、`task_type`、`task_payload`（加密）、`resume_payload`（加密）、`lease_owner`、`lease_version`、`lease_expires_at`、`cancel_requested_at`、`prompt_tokens`、`completion_tokens`、`tool_result_chars`、`estimated_cost`、`failure_type`、`metadata_json`、`expires_at` |
+| `AgentCheckpoint` / `AgentCheckpointWrite` | MySQL | LangGraph 检查点与 pending writes（Fernet 加密） |
+| `AgentToolCall` / `AgentApproval` | MySQL | 工具调用审计轨迹；审批（`status`/`expires_at`/`continuation` 加密/`arguments_hash`/`approver_id`） |
+| `AuditLog` | MySQL | `action`、`user_id`、`resource_type`、`resource_id`、`detail`、`ip`、`request_id` |
+| `Feedback` | MySQL | 用户对回答的赞/踩/纠错，关联消息 |
 
-**双库边界**：`Document` 在 MySQL，`DocumentChunk` 在 PG；跨库无法建 FK，一致性靠应用层（删除时手动清 PG）。这是当前最大的一致性风险，见 GAP-015。
+**双库边界**：`Document` 在 MySQL，`DocumentChunk` 在 PG；跨库无法建 FK，一致性靠应用层（删除时**先软删 PG 再软删 MySQL**，PG 不可用则拒绝删除；孤儿由 `scripts/cleanup_orphan_chunks.py` 清扫）。GAP-015 已关闭。
 
 ### 5.3 业务服务
 
 | 文件 | 职责 | 关键方法 |
 |---|---|---|
-| `services/auth_service.py` | 注册/登录/刷新；密码哈希；签发 token | `register`、`login`、`refresh_token` |
+| `services/auth_service.py` | 注册/登录/刷新/登出；密码哈希；签发 token；登录锁定 | `register`、`login`、`refresh_token`、`logout` |
 | `services/user_service.py` | 个人资料、用户列表、启用/禁用 | `get_profile`、`update_profile`、`get_user_list`、`toggle_user_status` |
-| `services/knowledge_base_service.py` | KB CRUD + 文档数 | `create`、`list_by_user`、`get_detail`、`update`、`delete` |
-| `services/document_service.py` | 上传→解析→切片→PG→embedding→状态机 | `upload`、`list_by_knowledge_base`、`get_detail`、`delete` |
-| `services/chat_service.py` | 会话 CRUD、消息、RAG 注入、非流式/SSE | `send_message`、`send_message_stream`、`_retrieve_rag_context` |
-| `services/agent_service.py` | 工具同步、Agent 非流式/流式、RAG 融合 | `chat`、`chat_stream`、`list_tools`、`toggle_tool` |
-| `services/llm_service.py` | OpenAI 兼容调用、消息组装、token 估算 | `chat`、`chat_with_tools`、`chat_stream`、`build_messages` |
+| `services/knowledge_base_service.py` | KB CRUD + 文档数（批量统计） | `create`、`list_by_user`、`get_detail`、`update`、`delete` |
+| `services/document_service.py` | 上传→解析→切片→PG→embedding→状态机；去重；软删除 | `upload`、`list_by_knowledge_base`、`get_detail`、`delete` |
+| `services/chat_service.py` | 会话 CRUD、消息、RAG 注入、引用、非流式/SSE | `send_message`、`send_message_stream`、`_retrieve_rag_context` |
+| `services/agent_service.py` | 工具同步、Agent 非流式/流式、RAG 融合、审批续跑、任务取消 | `chat`、`chat_stream`、`list_tools`、`toggle_tool`、`resume_run` |
+| `services/agent_run_service.py` | run 生命周期、审批（TTL/续跑）、脱敏、工具调用审计、成本统计 | `start_run`、`require_approval`、`decide_approval`、`finish_run` |
+| `services/agent_task_worker.py` | 进程内租约 Worker：领取/续约/超时/并发 | `run`、`claim`、`renew` |
+| `services/document_task_worker.py` | 文档异步处理 Worker：领取 pending/回收过期/调 `_process_document` | `run`、`_worker`、`_execute` |
+| `services/agent_lock_service.py` | 同会话并发 Agent 锁（冲突返回 409） | `acquire`、`release` |
+| `services/audit_service.py` | 审计日志写入（SAVEPOINT，失败不拖垮业务） | `record` |
+| `services/feedback_service.py` | 反馈提交/查询/汇总 | `create`、`list_mine`、`summary` |
+| `services/stats_service.py` | Dashboard 聚合统计 | `overview` |
+| `services/message_context.py` | chat/agent 共用上下文装配 + token 预算裁剪 | `load_history` |
+| `services/llm_service.py` | OpenAI 兼容调用、主备切换、token 估算、真流式工具调用 | `chat`、`chat_with_tools`、`chat_with_tools_stream`、`build_messages` |
 
 ### 5.4 RAG 组件
 
-| 文件 | 职责 | 关键点 |
+| 文件 | 职责 | 关键点（2026-12-01 代码状态） |
 |---|---|---|
-| `rag/document_parser.py` | PDF/DOCX/MD/TXT/HTML → 纯文本 | 注册表模式；PDF 页标记混入正文；HTML 未去标签 |
-| `rag/text_splitter.py` | 递归/简易切片 | 旧 `langchain.text_splitter` import 已失效 → 降级；见 GAP-010 |
-| `rag/embeddings.py` | 单条/批量 embedding | 未配置 key 时不可用；批量一次全发；无维度校验 |
-| `rag/vector_store.py` | 向量写入/相似度搜索封装 | 透传 `DocumentChunkRepository` |
-| `rag/retriever.py` | embed→search→format | 主链路 `retrieve()` 未用阈值；异常静默返回 `""` |
+| `rag/document_parser.py` | PDF/DOCX/MD/TXT/HTML → 结构化块 | 注册表模式；PDF 页码/章节写入 metadata 不再混入正文；支持 OCR 与表格转 Markdown；**HTML 仍按纯文本读、未去标签**（`document_parser.py:328`，已知小缺陷） |
+| `rag/text_splitter.py` | 递归/父子切片 | 优先 `from langchain_text_splitters import RecursiveCharacterTextSplitter`，旧路径仅兜底；新增 token 预算切片与 `split_parent_child_blocks()` 父子切片 |
+| `rag/embeddings.py` | 单条/批量 embedding | 未配置 key 时不可用；按 `EMBEDDING_BATCH_SIZE`(默认 32) 分批+逐批重试+原位回填；**写库前 `_check_dimension()` 校验维度** |
+| `rag/vector_store.py` | 向量写入/相似度/关键词/父块封装 | 除 `similarity_search`/`store_embeddings` 外，新增 `keyword_search`、`score_candidates`、`get_chunks_by_ids`（父块回溯） |
+| `rag/retriever.py` | embed→检索→融合→重排→裁决 | `retrieve_contract()` 支持 dense/keyword/**hybrid** 三模式；阈值 0.55 + 最小证据/分数间隔裁决；失败抛 `RetrievalError`，只有"成功但无证据"才返回 `""` |
+| `rag/rrf.py` | RRF 融合 | dense 与 keyword 排名融合（`RRF_K=60`） |
+| `rag/reranker.py` | CrossEncoder 重排 | 本地 `BAAI/bge-reranker-v2-m3`（sentence-transformers），懒加载 + **进程级单例**（`get_reranker()`，避免每请求重载 2.2GB 权重）；不依赖外部 API；加载失败进入 300s 冷却并降级 RRF |
+| `rag/citations.py` | 引用编号与校验 | `number_citations` / `validate_citations` / `citations_for_prompt`，配合 `CITATION_MAX_RETRIES` |
+| `rag/contracts.py` | 检索结果契约 | `RetrievalResult`（has_evidence / rejection_reason / phase_ms 等） |
 
 ### 5.5 Agent 组件
 
-| 文件 | 职责 | 关键点 |
+| 文件 | 职责 | 关键点（2026-12-01 代码状态） |
 |---|---|---|
-| `agent/state.py` | `AgentState` TypedDict | `messages/tool_results` 用 `operator.add` reducer |
-| `agent/graph.py` | LangGraph 节点/条件边/编译/降级循环 | 每请求 `compile()`；降级循环 `dict.update` 覆盖消息 |
-| `agent/tools.py` | 3 个内建工具定义 + 执行 | `web_search`（未配置则 mock）、`calculator`（AST 白名单）、`knowledge_retrieval`（RAG） |
+| `agent/state.py` | `AgentState` TypedDict | 自定义 reducer `merge_messages`/`merge_tool_results`（支持审批续跑替换同 tool_call_id）；新增 tenant_id/document_ids/budget/tool_policies/citations 等字段 |
+| `agent/graph.py` | LangGraph 图节点/条件边/编译/兜底 | 默认图（无 runtime/checkpointer）**缓存复用**，不再每请求 compile；带 runtime 的持久任务图仍每次构建（频率低）；降级丢消息已修（`_merge_state` 追加语义 + `_close_pending_tool_calls` 补齐悬空调用） |
+| `agent/tools.py` | 内建工具 + 工具治理 | 3 个内建工具；另有执行器白名单、无 executor 的动态工具不暴露给 LLM、JSON Schema 自校验、风险/角色/scope/审批门控、超时+重试+输出截断、只读工具并行、`<untrusted_tool_result>` 防注入、调用指纹去重、web_search SSRF 防护（域名/内网地址拦截） |
+| `agent/checkpoint.py` | LangGraph 检查点持久化 | `MySQLCheckpointSaver`：Fernet/MultiFernet 加密、全量实现 `aget_tuple/aput/aput_writes/alist/adelete_thread`、每步校验租约 `_assert_lease`、工具步幂等缓存 `execute_step` |
 
 ### 5.6 前端
 
@@ -215,7 +244,7 @@ sequenceDiagram
 - 密码只存 bcrypt 哈希；登录失败统一提示“用户名或密码错误”。
 - Access 30 分钟、Refresh 7 天；payload 含 `sub` 与 `type`，校验时防混用。
 - 前端 `Authorization: Bearer <access>`；401 时用 refresh 换新 access。
-- 当前无登出吊销、无 refresh 旋转、无失败锁定（GAP-020/021）。
+- 已实现：refresh jti 轮换 + 登出吊销（`core/token_store.py`）、登录失败锁定（5 次/15 分钟）；access token 暂无黑名单（30 分钟短票，有意取舍）。
 
 ### 6.2 普通聊天（非流式 / SSE）
 
@@ -228,27 +257,27 @@ sequenceDiagram
     participant RAG as Retriever
     participant L as LLMService
     participant D as MySQL/PG
-    B->>R: POST /chat/sessions/{id}/messages/stream  (body: content, kb_ids)
+    B->>R: POST /chat/sessions/{id}/messages/stream (body: content, kb_ids)
     R->>S: send_message_stream(...)
     S->>Repo: verify_owner(session,user)
-    S->>RAG: _retrieve_rag_context(query, kb_ids)
-    RAG->>D: 查文档ID + pgvector 相似度
-    RAG-->>S: context 文本（失败时为空）
+    S->>RAG: retrieve_contract(query, kb_ids→document_ids)
+    RAG->>D: dense + keyword → RRF → parent → rerank → 阈值裁决
+    RAG-->>S: context + citations（无证据则拒答；链路故障抛 RetrievalError）
     S->>Repo: create(user message)
-    S->>Repo: get_recent_history(20)
+    S->>Repo: load_history(exclude_id, token 预算)
     S->>L: chat_stream(messages)
     L-->>S: token...
-    S-->>B: event: token / done
-    S->>Repo: create(assistant message)
+    S-->>B: event: rag(citations) / token / done
+    S->>Repo: create(assistant message, extra_meta.citations)
 ```
 
-**当前实现的问题**（详见 GAP）：
+**历史问题与当前状态**（2026-12-01 核验，5 项均已修复）：
 
-1. 保存当前消息后再读历史，`build_messages` 又 append 当前内容 → 重复（GAP-005）。
-2. 历史固定 20 条，无 token 预算（GAP-017）。
-3. 检索失败返回空串，与“没搜到”不可区分（GAP-003）。
-4. 主链路 `retrieve()` 未使用 `VECTOR_SIMILARITY_THRESHOLD`（GAP-012 相关）。
-5. SSE 用 GET query 传消息（GAP-020）。
+1. ~~重复注入（GAP-005）~~ → 已收敛为 `services/message_context.load_history(current_message_id=...)` 单一入口，SQL 层排除当前消息。
+2. ~~历史固定 20 条无 token 预算（GAP-017）~~ → 已加 `CONTEXT_MAX_TOKENS=3000`：从新到旧累加、超预算从最旧丢弃，至少保留一条。
+3. ~~检索失败返回空串（GAP-003）~~ → 链路故障抛 `RetrievalError`/503；只有"检索成功但无证据"返回明确拒答文案（`rejection_reason`）。
+4. ~~未使用阈值（GAP-012）~~ → 主链路走 `retrieve_contract()`，阈值 0.55 + 最小证据/分数间隔裁决已生效。
+5. ~~SSE 用 GET 传消息（GAP-020）~~ → 已改 **POST + JSON body**（`routers/v1/chat.py:181`）；新增 `event: rag`（带 citations）与 `event: refusal`。
 
 ### 6.3 上传 → 解析 → 切片 → 向量
 
@@ -257,38 +286,32 @@ sequenceDiagram
     participant B as Browser
     participant R as document router
     participant S as DocumentService
-    participant P as DocumentParser
-    participant T as TextSplitter
-    participant CR as ChunkRepository PG
-    participant E as EmbeddingService
-    participant V as VectorStore
     participant M as MySQL
-    B->>R: POST /knowledge-bases/{id}/documents (multipart)
+    participant W as DocumentTaskWorker
+    participant PG as PostgreSQL
+    B->>R: POST /knowledge-bases/{id}/documents (multipart) → 202
     R->>S: upload(kb_id,user_id,file)
-    S->>M: verify_owner(kb)
-    S->>S: 校验扩展名/大小
-    S->>S: 保存文件 uploads/{user}/{kb}/uuid_name
-    S->>M: create Document(status=pending)
-    S->>P: parse(path,type)
-    P-->>S: text
-    S->>M: status=processing
-    S->>T: split_text(text)
-    T-->>S: chunks[]
-    S->>CR: bulk_create(chunks)
-    S->>E: embed_batch(texts)
-    E-->>S: vectors[]
-    S->>V: store_embeddings(chunk_ids,vectors)
-    S->>M: status=completed, chunk_count
-    S-->>B: {document, chunk_count, message}
+    S->>M: verify_access(kb)
+    S->>S: 校验扩展名/大小 + 净化文件名
+    S->>S: 流式落盘 + 边写边算 sha256
+    S->>M: get_by_hash() 去重（命中则删文件返回 409）
+    S->>M: create Document(status=pending, queued_at=now) + commit
+    S-->>B: 202 {document(status=pending), message:"后台处理中"}
+    Note over S,M: 请求到此结束；以下由 DocumentTaskWorker 异步完成
+    W->>M: claim_pending_document(FOR UPDATE SKIP LOCKED) 加租约
+    W->>PG: 解析（线程池）→ 父子切片
+    W->>PG: 写切片 + embedding（分批 + 维度校验）
+    Note over W,PG: 失败 → status=failed + error_message；成功 → completed + chunk_count
+    W->>M: 提交（先 PG 后 MySQL）+ 释放租约
 ```
 
-**当前实现的问题**：
+**历史问题与当前状态**（2026-12-01 核验）：
 
-- 全部在请求内同步完成，大文件阻塞事件循环（GAP-014）。
-- embedding 失败只 warning，仍 completed（GAP-003）。
-- 维度/客户端缺失导致向量写入失败（GAP-001/002）。
-- 删除 KB 不清 PG（GAP-015）。
-- 无去重（GAP-014）。
+- ~~请求内同步阻塞事件循环（GAP-014）~~ → 阻塞 IO 已下线程池（`asyncio.to_thread`）；**仍整条流水线在请求内完成、无队列/进度**（剩余项，见 PROJECT_CLOSURE）。
+- ~~embedding 失败仍 completed（GAP-003）~~ → 失败落 `failed` 并写 `error_message`。
+- ~~维度/客户端缺失导致向量写入失败（GAP-001/002）~~ → ORM `Vector(1024)` + 写前维度校验 + 启动探测 DB 列维度；向量库缺失直接 503。
+- ~~删除 KB 不清 PG（GAP-015）~~ → 先 PG 置 `is_active=false` 再软删 MySQL，PG 不可用时拒绝删除。
+- ~~无去重（GAP-014）~~ → 内容 sha256 去重，命中返回 409。
 
 ### 6.4 RAG 检索
 
@@ -298,28 +321,31 @@ sequenceDiagram
     participant R as Retriever
     participant E as EmbeddingService
     participant VS as VectorStore
-    participant CR as ChunkRepository
     participant PG as PostgreSQL
-    S->>R: retrieve(query, top_k, document_ids)
+    participant RR as RRF / Reranker
+    S->>R: retrieve_contract(query, document_ids, tenant_id)
     R->>E: embed(query)
     E-->>R: vector[1024]
-    R->>VS: similarity_search(vector, top_k, document_ids)
-    VS->>CR: similarity_search(...)
-    CR->>PG: SELECT ... ORDER BY embedding <=> query LIMIT k
-    PG-->>CR: rows + similarity
-    CR-->>VS: [(chunk, sim)]
-    VS-->>R: [{chunk_id,content,similarity}]
-    R-->>S: 格式化上下文文本
+    R->>VS: similarity_search(dense)
+    R->>VS: keyword_search(tsvector/trgm)
+    VS->>PG: ORDER BY embedding <=> q / content_tsv @@ q
+    PG-->>VS: rows + similarity / keyword score
+    VS-->>R: dense[] + keyword[]
+    R->>RR: RRF 融合 → 父块扩展 → CrossEncoder 重排
+    RR-->>R: 排序后的上下文
+    R->>R: 阈值 0.55 + evidence/margin 裁决
+    R-->>S: RetrievalResult(has_evidence, context, citations, rejection_reason)
 ```
 
 **关键设计**：切片是检索单位；`document_ids` 用于限定知识库范围；相似度 = `1 - cosine_distance`。
 
-**当前实现的问题**：
+**历史问题与当前状态**（2026-12-01 核验）：
 
-- `embedding` 运行时是 `TEXT` → `cosine_distance` 不可用（GAP-001）。
-- 无 ANN 索引 → 全表扫描（GAP-004）。
-- 无阈值过滤（主链路）→ 低相关也注入（GAP-012 相关）。
-- 无引用编号/来源返回（GAP-034）。
+- ~~`embedding` 运行时是 `TEXT`（GAP-001）~~ → ORM `Vector(1024)`，`cosine_distance` 正常。
+- ~~无 ANN 索引（GAP-004）~~ → 已建 HNSW `ix_document_chunks_embedding_hnsw`，查询前 `SET LOCAL hnsw.ef_search`。
+- ~~无阈值过滤（GAP-012）~~ → `VECTOR_SIMILARITY_THRESHOLD=0.55`（实测 sweep 得出）+ evidence/margin 裁决。
+- ~~无引用编号（GAP-034）~~ → `rag/citations.py` 编号+校验，chat/agent 均生成引用卡片。
+- **当前检索已是 hybrid**：dense + tsvector/trigram 关键词 → RRF 融合 → 父块扩展 → CrossEncoder 重排（`RETRIEVAL_MODE="hybrid"`）。
 
 ### 6.5 Agent 工具循环
 
@@ -351,13 +377,15 @@ sequenceDiagram
     S-->>B: reply + tool_calls + iterations
 ```
 
-**当前实现的问题**：
+> 上图是同步对话主链路；持久任务（LangGraph checkpoint）与人工审批续跑见 §12.5 与 `services/agent_run_service.py`，不在图中展开。
 
-- 选中的 KB 未下推到 `knowledge_retrieval`（GAP-006）。
-- 达上限可能空回答（GAP-007）。
-- LangGraph 异常降级循环丢消息（GAP-013）。
-- 流式为伪流式（GAP-018）。
-- 工具结果截断 200 字符仅用于 SSE 展示，不影响模型（可接受）。
+**历史问题与当前状态**（2026-12-01 核验）：
+
+- ~~选中的 KB 未下推（GAP-006）~~ → KB 先展开为 `document_ids` 下推，缺范围时拒绝检索而非全库搜。
+- ~~达上限可能空回答（GAP-007）~~ → `summarize_without_tools()` 强制一次总结 + 非空兜底文案。
+- ~~LangGraph 降级循环丢消息（GAP-013）~~ → `_merge_state` 追加语义 + 自定义 reducer + `_close_pending_tool_calls` 补齐悬空调用。
+- ~~流式为伪流式（GAP-018）~~ → `LLMService.chat_with_tools_stream()` 一次调用同时产出 token 与 tool_calls 分片。
+- 工具结果截断 200 字符仅用于 SSE 展示、不影响模型（可接受，保留）。
 
 ---
 
@@ -367,29 +395,42 @@ sequenceDiagram
 erDiagram
     USERS ||--o{ KNOWLEDGE_BASES : owns
     USERS ||--o{ CHAT_SESSIONS : owns
+    USERS ||--o{ TENANT_MEMBERSHIPS : belongs
+    TENANTS ||--o{ TENANT_MEMBERSHIPS : has
+    TENANTS ||--o{ KNOWLEDGE_BASES : contains
     KNOWLEDGE_BASES ||--o{ DOCUMENTS : contains
     CHAT_SESSIONS ||--o{ CHAT_MESSAGES : contains
+    CHAT_MESSAGES ||--o{ FEEDBACKS : receives
+    USERS ||--o{ AGENT_RUNS : runs
+    AGENT_RUNS ||--o{ AGENT_CHECKPOINTS : checkpoints
+    AGENT_RUNS ||--o{ AGENT_TOOL_CALLS : traces
+    AGENT_RUNS ||--o{ AGENT_APPROVALS : approvals
     DOCUMENTS ||--o{ DOCUMENT_CHUNKS : "logical (cross-db, no FK)"
-
-    AGENT_TOOLS {
-      int id PK
-      string name UK
-      text description
-      bool enabled
-    }
 
     USERS {
       int id PK
       string username UK
-      string hashed_password
       bool is_active
       bool is_admin
+    }
+    TENANTS {
+      int id PK
+      string slug UK
+    }
+    TENANT_MEMBERSHIPS {
+      int id PK
+      int tenant_id FK
+      int user_id FK
+      string role
+      bool is_active
     }
     KNOWLEDGE_BASES {
       int id PK
       int owner_id FK
+      int tenant_id FK
       string name
-      string category
+      string access_scope
+      datetime deleted_at
     }
     DOCUMENTS {
       int id PK
@@ -397,13 +438,16 @@ erDiagram
       string filename
       string status
       int chunk_count
+      string file_hash
+      datetime deleted_at
     }
     DOCUMENT_CHUNKS {
       int id PK
       int document_id "no FK"
-      int chunk_index
+      int parent_id
       text content
       vector embedding
+      bool is_active
     }
     CHAT_SESSIONS {
       int id PK
@@ -416,21 +460,64 @@ erDiagram
       int session_id FK
       string role
       text content
+      json extra_meta
+    }
+    AGENT_TOOLS {
+      int id PK
+      string name UK
+      string risk_level
+      string executor_name
+      bool enabled
+    }
+    AGENT_RUNS {
+      string run_id PK
+      int user_id FK
+      int session_id FK
+      string status
+      float estimated_cost
+    }
+    AGENT_CHECKPOINTS {
+      int id PK
+      string thread_id
+      string checkpoint_id
+      bytes checkpoint_data
+    }
+    AGENT_TOOL_CALLS {
+      int id PK
+      string run_id FK
+      string tool_name
+      string status
+    }
+    AGENT_APPROVALS {
+      string approval_id PK
+      string run_id FK
+      string status
+      datetime expires_at
+    }
+    AUDIT_LOGS {
+      int id PK
+      string action
+      int user_id
+      string resource_type
+      string request_id
+    }
+    FEEDBACKS {
+      int id PK
+      int message_id FK
+      int user_id
+      string rating
     }
 ```
 
-**一致性策略（当前）**
+**一致性策略（当前，2026-12-01 核验）**
 
 - MySQL 内部：FK + ORM cascade（删会话删消息、删 KB 删文档）。
-- 跨库：无 FK；删除文档时应用层删 PG；删除 KB 时**没有**删 PG → 孤儿。
-- 上传：先写 MySQL 元信息，再写 PG 切片；失败标 `failed`（但 embedding 失败未标）。
+- 跨库：无 FK。删除 KB/文档时**先**把 PG 切片置 `is_active=false`（软删除、可恢复），**再**软删 MySQL；PG 会话不可用时**拒绝删除**而不是制造孤儿。
+- 上传：先写 PG（切片+向量）再提交 MySQL，避免假成功；embedding 失败落 `failed` + `error_message`。
+- 迁移：双库 Alembic（`alembic/versions_mysql/` 8 版 + `alembic/versions_pg/` 8 版），含 baseline/HNSW/tsvector/trgm/软删除/agent 治理等。
+- 孤儿清理：`scripts/cleanup_orphan_chunks.py`；软删除恢复接口在管理端 `/admin/.../restore`。
 
-**目标策略（W4）**
-
-1. 明确“MySQL 为准，PG 可重建”。
-2. 删除按“先标记 → 清 PG → 删 MySQL”或补偿任务。
-3. 定时孤儿清扫（PG 中 `document_id` 不在 MySQL 的切片）。
-4. 迁移统一走 Alembic（MySQL + PG 两套 metadata）。
+> 上一版"删除 KB 不清 PG→孤儿""上传先 MySQL 后 PG"等描述已被上列实现取代。
 
 ---
 
@@ -442,14 +529,14 @@ erDiagram
 stateDiagram-v2
     [*] --> pending: 上传落盘 + 建记录
     pending --> processing: 开始解析
-    processing --> completed: 切片完成（当前 embedding 失败也走这里）
+    processing --> completed: 切片完成且向量写入成功
     processing --> failed: 解析/切片异常
     pending --> failed: 校验/落盘异常
     completed --> [*]
     failed --> [*]
 ```
 
-目标：`embedding` 失败必须进 `failed` 或 `completed_with_warning`，不能假成功。
+现状：`embedding` 失败已进 `failed` 并写 `error_message`（`document_service.py`），不再假成功。
 
 ### 8.2 Agent 循环状态
 
@@ -459,8 +546,12 @@ stateDiagram-v2
     CallingLLM --> ExecutingTool: 返回 tool_calls 且未超上限
     ExecutingTool --> CallingLLM: 工具结果写回
     CallingLLM --> Done: 直接回答
-    CallingLLM --> Done: 达到 max_iterations（当前可能空回答）
+    CallingLLM --> Done: 达到 max_iterations（强制总结兜底，保证非空）
+    CallingLLM --> WaitingApproval: 工具需人工审批
+    WaitingApproval --> CallingLLM: 审批通过后续跑
+    CallingLLM --> Failed: 超预算/超时/上游错误
     Done --> [*]
+    Failed --> [*]
 ```
 
 ### 8.3 Token 生命周期
@@ -475,7 +566,7 @@ stateDiagram-v2
     AccessValid --> LoggedOut: 前端清除
 ```
 
-当前缺失：服务端吊销、refresh 旋转、失败锁定。
+已具备：服务端吊销、refresh 旋转、失败锁定；仍缺 access token 黑名单（有意取舍）。
 
 ---
 
@@ -504,43 +595,48 @@ stateDiagram-v2
 
 ### 9.3 SSE 协议
 
-普通聊天：
+普通聊天（POST body）：
 
 ```
-data: {"token":"你","done":false}
-data: {"token":"好","done":false}
-data: {"token":"","done":true}
+event: rag         data: {"citations":[{"citation_id":1,"document_name":"...","page_no":3}]}
+event: token       data: {"token":"你","done":false}
+event: token       data: {"token":"好","done":false}
+event: token       data: {"token":"","done":true}
+event: refusal     data: {"reason":"below_similarity_threshold"}
+event: error       data: {"message":"...","code":503}
 ```
 
-Agent：
+Agent（POST body）：
 
 ```
-event: session     data: {"session_id":1}
-event: rag         data: {"context_length":500}
+event: run         data: {"run_id":"...","session_id":1}
+event: rag         data: {"context_length":500,"citations":[...]}
 event: tool_call   data: {"name":"calculator","arguments":"..."}
-event: tool_result data: {"name":"calculator","result":"..."}
+event: tool_result data: {"name":"calculator","result":"...","status":"completed"}
+event: approval_required data: {"approval_id":"...","tool_name":"...","expires_at":"..."}
 event: token       data: {"token":"..."}
-event: done        data: {"iterations":2,"tool_calls_count":1}
+event: refusal     data: {"reason":"..."}
+event: done        data: {"iterations":2,"tool_calls_count":1,"model":"...","status":"completed","run_id":"..."}
 event: error       data: {"message":"..."}
 ```
 
-前端 `useSSE` 按行解析；当前不支持多行 `data:`、无事件 ID/断线重连。
+前端 `useSSE` 按行解析；当前不支持多行 `data:`、无事件 ID/断线重连。审批状态另有端点 `/agent/runs/{id}/approvals/{id}/events`。
 
 ---
 
 ## 10. 横切关注点
 
-| 关注点 | 实现 | 位置 | 已知问题 |
+| 关注点 | 实现 | 位置 | 状态（2026-12-01 核验） |
 |---|---|---|---|
-| 配置 | `pydantic-settings` 单例，`.env` | `core/config.py` | 依赖 CWD；默认值与 `.env` 不一致（GAP-002/024） |
-| 异常 | `AppException` + 4 类处理器 | `core/exceptions.py` | 流式响应中的异常无法被全局处理器捕获；`http_status_code` 默认 400，401/403/404 语义不一致（GAP-039） |
-| 响应 | `Response[T]` / `PaginationResponse[T]` | `schemas/common.py` | 无统一错误码表（GAP-031） |
-| 认证 | OAuth2PasswordBearer + JWT | `core/security.py`、`routers/v1/__init__.py` | 默认 secret、无吊销（GAP-009/020） |
-| 限流 | Redis `INCR` + 中间件 + 依赖 | `core/rate_limiter.py` | 固定窗口、fail-open、重复限流（GAP-021） |
-| 缓存 | LLM 响应、文档切片、通用装饰器 | `core/cache.py` | 键设计/失效策略需复核（GAP-022 相关） |
-| 数据库 | 双 engine + sessionmaker + yield commit/rollback | `database/session.py` | PG 不可用静默 None（GAP-003） |
-| 日志 | 仅 `print`/默认 logging | `main.py` 等 | 无结构化/request_id；启动日志 emoji 在 GBK 控制台被当成连接失败（GAP-023/040） |
-| 健康检查 | `/health` 常量 | `main.py` | 不探活依赖（GAP-023） |
+| 配置 | `pydantic-settings` 单例，绝对路径 `.env` | `core/config.py` | 已改为 `Path(__file__).resolve().parents[2]/".env"`，与 CWD 无关；维度默认 1024 |
+| 异常 | `AppException` + 全局处理器 | `core/exceptions.py` | 未显式传时 `http_status_code` 取 `code`；新增 `RetrievalError`；流式异常在 service 层翻译成 `event: error` |
+| 响应 | `Response[T]` / `PaginationResponse[T]` | `schemas/common.py` | 统一错误码表见 `docs/API_ERRORS.md`，`main.py` 挂到所有路由 |
+| 认证 | OAuth2PasswordBearer + JWT | `core/security.py`、`core/token_store.py` | 非 DEBUG 默认 secret 拒绝启动；refresh jti 轮换+登出吊销；登录失败锁定 |
+| 限流 | Redis 双窗口加权滑窗 + 中间件 + 依赖 | `core/rate_limiter.py` | 注释与实现一致（双窗口加权）；fail-open 保留；中间件做全局/IP，`get_current_user` 做用户级（分层非重复） |
+| 缓存 | LLM 响应、文档切片、通用装饰器 | `core/cache.py` | 键设计/失效策略仍需按业务复核 |
+| 数据库 | 双 engine + sessionmaker + yield commit/rollback | `database/session.py` | `get_vector_db` 拿不到会话仍 yield None，但下游统一显式报错（不再吞异常） |
+| 日志 | 结构化日志 + request_id + 轮转 | `core/logging.py`、`core/middleware.py` | Text/JSON 双格式、request_id 贯穿、10MB×5 轮转、SQL 日志脱敏；emoji 已清除 |
+| 健康检查 | `/health` 真实探活 | `core/health.py`、`main.py` | 并行探 MySQL/PG/Redis，硬依赖 down→503、Redis down→degraded |
 
 ---
 
@@ -552,7 +648,7 @@ event: error       data: {"message":"..."}
 | D2 | MySQL 业务 + PG 向量 | MySQL 生态成熟；pgvector 与业务同事务边界较近、少一个组件 | 双库一致性复杂、无跨库 FK | 加补偿/孤儿清扫；或统一 PG |
 | D3 | pgvector 而非 Milvus/Qdrant | 数据量中等、少运维、SQL 过滤方便 | 超大规模/高并发不如专用库 | 数据 > 千万级再评估 |
 | D4 | SSE 而非 WebSocket | 单向流、HTTP 友好、易穿透代理 | 不能双向、浏览器连接数限制 | 需要双向时换 WS |
-| D5 | LangGraph（而非纯 while） | 状态/节点/边/checkpoint 可扩展、可视化 | 版本演进快、学习成本 | 固定版本 + 单例编译 + checkpointer |
+| D5 | LangGraph（而非纯 while） | 状态/节点/边/checkpoint 可扩展、可视化 | 版本演进快、学习成本 | 固定版本 + checkpointer；默认图缓存复用 |
 | D6 | JWT 双 token | 无状态、跨端友好 | 吊销难、需 refresh 轮换 | 加 jti/黑名单/短 access |
 | D7 | Redis 降级 fail-open | 缓存/限流不是核心链路，宁可放行 | 故障时限流失效 | 核心检索 fail-fast，缓存 fail-open |
 | D8 | 同步上传（当前） | 实现简单、Demo 够用 | 大文件阻塞、无进度 | 后台任务 + 队列（W5） |
@@ -565,22 +661,52 @@ event: error       data: {"message":"..."}
 
 ---
 
-## 12. 已知偏差（文档 vs 实现）
+## 12. 历史偏差（全部已关闭，2026-12-01 核验）
 
-| 偏差 | 证据 | 处理 |
+> 下表是 2026-10-28 的问题清单，现已全部修复；旧行号已失配，仅供演进复盘。
+
+| 历史偏差 | 当时的证据 | 当前状态（代码） |
 |---|---|---|
-| README/架构文档缺失 | 根目录只有 `.gitignore` | 本文 + 根 README 补齐 |
-| 向量列与模型维度不一致 | DB `vector(1536)` vs `.env` 1024 | W1 迁移 |
-| 切片未用 LangChain 1.x | `text_splitter.py:23-28` 旧 import | W1-D3 换 `langchain-text-splitters` |
-| 限流注释称滑动窗口 | `rate_limiter.py:22-25` vs `:114-123` | W4 改实现或注释 |
-| 迁移目录为空 | `alembic/versions/` | W4 baseline 迁移 |
-| 动态工具无执行器 | `tools.py:153-161` | W3 过滤/实现 |
-| Agent 流式非真流式 | `agent_service.py:371-377` | W3 改 `chat_stream` |
-| 删除 KB 不清 PG | `knowledge_base_service.py:81-88` | W4 修 |
+| ~~README/架构文档缺失~~ | 根目录只有 `.gitignore` | 已有 README + docs 20+ 篇 |
+| ~~向量列与模型维度不一致~~ | `vector(1536)` vs 1024 | ORM `Vector(1024)`，启动探测 DB 列维度 |
+| ~~切片未用 LangChain 1.x~~ | 旧 `langchain.text_splitter` import | 已优先 `langchain_text_splitters`，旧路径仅兜底 |
+| ~~限流注释与实现不一致~~ | 注释称滑动、实现是固定窗口 | 已改为双窗口加权滑窗，注释与实现一致 |
+| ~~迁移目录为空~~ | `alembic/versions/` | 实际用 `versions_mysql/`(8) + `versions_pg/`(8) |
+| ~~动态工具无执行器~~ | `tools.py:153-161` | `_TOOL_EXECUTORS` 白名单，无 executor 不暴露给 LLM |
+| ~~Agent 流式非真流式~~ | `agent_service.py:371-377` | `chat_with_tools_stream()` 真流式 |
+| ~~删除 KB 不清 PG~~ | `knowledge_base_service.py:81-88` | 先 PG 软删再 MySQL 软删，PG 不可用拒绝删除 |
 
 完整清单见 [GAP_ANALYSIS.md](GAP_ANALYSIS.md)。
 
 ---
+
+## 12.5 企业级能力索引（代码已具备，2026-12-01 核验）
+
+> 以下能力均已落地，旧版本文档未记录；按此索引可直接定位代码。
+
+| 能力 | 核心实现 |
+|---|---|
+| 多租户与 ACL | `models/tenant.py`；`tenant_id/access_scope` 贯穿 KB/Document/Chunk/AgentRun；PG 检索强制带 tenant_id |
+| 操作审计 | `models/audit_log.py` + `services/audit_service.py`（SAVEPOINT，失败不拖垮业务）；`/admin/audit-logs` |
+| HITL 人工审批 | `services/agent_run_service.py`（TTL/continuation 加密/RBAC/arguments_hash/幂等）；`/agent/runs/*` 审批端点 |
+| LangGraph 检查点 | `agent/checkpoint.py`（Fernet 加密、租约校验、工具步幂等缓存） |
+| 后台任务 Worker | `services/agent_task_worker.py`（租约领取/续约/超时/并发）；`/agent/tasks*` |
+| 文档异步处理 Worker | `services/document_task_worker.py`（租约领取/回收/释放）；上传返回 202 + 前端轮询 |
+| 混合检索全链路 | dense + tsvector/trigram → RRF → 父块扩展 → CrossEncoder 重排 → 阈值/margin 裁决 |
+| 父子切片 | `rag/text_splitter.split_parent_child_blocks()`；child 命中回填 parent 正文 |
+| 引用编号与校验 | `rag/citations.py`；chat/agent 生成引用卡片 + 重试 |
+| 软删除与恢复 | `deleted_at`(KB/Doc) + `is_active`(Chunk)；`/admin/.../restore` |
+| refresh 轮换/吊销 + 登录锁定 | `core/token_store.py`、`auth_service.py` |
+| 结构化日志/指标/真实探活 | `core/logging.py`、`core/metrics.py`、`core/health.py`、`core/middleware.py` |
+| LLM 主备切换 + 重试 | `llm_service._call_with_model_fallback`、`core/retry.py`、`/chat/models` |
+| Prompt 注册表 + 注入防护 | `prompts/registry.py`、`prompts/guard.py`（scan/wrap_context/scrub_output） |
+| 工具治理与安全 | 执行器白名单、Schema 自校验、风险/scope/审批门控、SSRF 拦截、防注入包裹、指纹去重 |
+| 反馈闭环 | `models/feedback.py` + `/feedback*` + `/admin/feedbacks*` |
+| Dashboard 统计 | `/stats/overview` |
+| 评测体系 | `scripts/evaluate_rag.py`(--sweep) / `evaluate_generation.py` / `evaluate_agent.py` / `evaluate_retrieval_comparison.py` |
+| 双库迁移 | `alembic/versions_mysql/`(8) + `alembic/versions_pg/`(8) |
+| MCP（契约层） | `mcp/contracts.py` + `mcp/mock_adapter.py`（**仅测试使用，未接入生产链路**） |
+| 会话并发锁 | `services/agent_lock_service.py`（同会话并发 Agent 返回 409） |
 
 ## 13. 代码阅读路线（学习用）
 
@@ -603,7 +729,7 @@ event: error       data: {"message":"..."}
 
 ---
 
-## 14. 附录：API 一览（34 条）
+## 14. 附录：API 一览（52+ 条业务路由，2026-12-01 核验）
 
 | 模块 | 方法/路径 | 说明 |
 |---|---|---|
@@ -629,30 +755,30 @@ event: error       data: {"message":"..."}
 | | `PUT /chat/sessions/{id}` | 改标题 |
 | | `DELETE /chat/sessions/{id}` | 删会话 |
 | | `POST /chat/sessions/{id}/messages` | 非流式消息 |
-| | `GET /chat/sessions/{id}/messages/stream` | SSE 流式 |
+| | `POST /chat/sessions/{id}/messages/stream` | SSE 流式（POST body） |
 | Agent | `POST /agent/chat` | 非流式 Agent |
-| | `GET /agent/chat/stream` | SSE Agent |
+| | `POST /agent/chat/stream` | SSE Agent（POST body） |
 | | `GET /agent/tools` | 工具列表 |
 | | `POST /agent/tools` | 建工具（管理员） |
 | | `PUT /agent/tools/{id}/toggle` | 启停工具（管理员） |
 | 其他 | `GET /` | 根健康信息 |
 | | `GET /health` | 健康检查 |
 
-> 实际注册 34 条（含 FastAPI 默认 docs/openapi 路由）；上表为业务路由。
+> 完整端点以 `app/routers/v1/` 为准，共 52+ 条业务路由（auth 4 / user 4 / kb 5 / document 4 / chat 8 / agent 19 / feedback 2 / admin_feedback 2 / admin 3 / stats 1 + 根/健康）。未列出的包括 `/chat/models`、`/auth/logout`、`/agent/tasks*`、`/agent/runs/*`、`/agent/tools/{id}/schema`、`/feedback*`、`/admin/audit-logs`、两个 restore、`/stats/overview`。
 
 ---
 
-## 15. 演进路线（与总计划一致）
+## 15. 演进路线（W1–W8 已完成，2026-12-01 核验）
 
-| 阶段 | 架构变化 |
-|---|---|
-| W1 | 依赖锁定、pgvector 客户端、1024 维、切片现代化、prove_rag |
-| W2 | HNSW、阈值/引用、评测脚本、混合检索/rerank 评估 |
-| W3 | Agent 状态/工具执行/真流式、KB 范围下推 |
-| W4 | Alembic 双库、双库一致性、CORS/配置、前端修复 |
-| W5 | 日志/指标、超时重试、异步上传、测试体系 |
-| W6 | 安全/性能/质量门禁、API 契约 |
-| W7 | Docker Compose、Nginx、CI/CD、备份恢复 |
-| W8 | 文档定稿、面试叙事、证据链 |
+| 阶段 | 架构变化 | 状态 |
+|---|---|---|
+| W1 | 依赖锁定、pgvector 客户端、1024 维、切片现代化、prove_rag | 已完成 |
+| W2 | HNSW、阈值/引用、评测脚本、混合检索/rerank | 已完成 |
+| W3 | Agent 状态/工具执行/真流式、KB 范围下推 | 已完成 |
+| W4 | Alembic 双库、双库一致性、CORS/配置、前端修复 | 已完成 |
+| W5 | 日志/指标、超时重试、测试体系（异步上传仍在请求内，见 PROJECT_CLOSURE） | 基本完成 |
+| W6 | 安全/性能/质量门禁、API 契约 | 已完成 |
+| W7 | Docker Compose、Nginx、CI/CD、备份恢复 | 已完成 |
+| W8 | 文档定稿、面试叙事、证据链 | 已完成 |
 
-每一步的验收与面试题见 [CURRICULUM.md](CURRICULUM.md) 与 [INTERVIEW.md](INTERVIEW.md)。
+后续增量（本阶段已完成）：租户与 ACL、审计、HITL 审批、LangGraph 检查点、后台 Worker、MCP 契约层、`/metrics`、成本单价配置、知识库列表 N+1 修复。每一步的验收与面试题见 [CURRICULUM.md](CURRICULUM.md) 与 [INTERVIEW.md](INTERVIEW.md)。

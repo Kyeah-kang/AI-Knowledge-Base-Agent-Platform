@@ -13,6 +13,7 @@ from app.repositories.document_repo import (
     DocumentRepository,
 )
 from app.repositories.knowledge_base_repo import KnowledgeBaseRepository
+from app.repositories.tenant_repo import TenantRepository
 from app.schemas.knowledge_base import (
     CreateKnowledgeBaseRequest,
     KnowledgeBaseResponse,
@@ -45,6 +46,8 @@ class KnowledgeBaseService:
             description=request.description,
             category=request.category,
             owner_id=user_id,
+            tenant_id=(await TenantRepository(self.repo.db).ensure_for_user(user_id)).id,
+            access_scope="private",
         )
         return KnowledgeBaseResponse.model_validate(kb)
 
@@ -55,12 +58,13 @@ class KnowledgeBaseService:
         skip = (page - 1) * page_size
         items, total = await self.repo.get_by_owner_id(user_id, skip=skip, limit=page_size)
 
-        # 为每个知识库填充文档数量
+        # 一次 GROUP BY 批量取文档数，避免每个知识库各发一条 count（P1-4：消除 N+1）
+        counts = await self.doc_repo.count_by_knowledge_base_batch([kb.id for kb in items])
+
         result = []
         for kb in items:
-            doc_count = await self.doc_repo.count_by_knowledge_base(kb.id)
             kb_resp = KnowledgeBaseResponse.model_validate(kb)
-            kb_resp.doc_count = doc_count
+            kb_resp.doc_count = counts.get(kb.id, 0)
             result.append(kb_resp)
 
         return result, total
@@ -112,7 +116,8 @@ class KnowledgeBaseService:
         docs, _ = await self.doc_repo.get_by_knowledge_base(kb_id, 0, 100000)
         document_ids = [doc.id for doc in docs]
 
-        # 2. 清 PG 切片
+        # 2. 把 PG 切片移出检索（软删除：不物理删，恢复时能重新激活）
+        deactivated = 0
         if document_ids:
             if self.chunk_repo is None:
                 # 没有 PG 会话时删库只会留下孤儿切片；宁可失败，也不制造脏数据
@@ -126,13 +131,33 @@ class KnowledgeBaseService:
                     message="向量库不可用，暂时无法安全删除知识库（请稍后重试）",
                     http_status_code=503,
                 )
-            deleted = await self.chunk_repo.delete_by_document_ids(document_ids)
+            deactivated = await self.chunk_repo.deactivate_by_document_ids(
+                document_ids
+            )
             logger.info(
-                "删除知识库 #%s：清理 %s 个文档的 %s 条切片",
+                "软删除知识库 #%s：停用 %s 个文档的 %s 条切片",
                 kb_id,
                 len(document_ids),
-                deleted,
+                deactivated,
             )
 
-        # 3. 删 MySQL（ORM cascade 带走 documents）
-        await self.repo.delete(kb_id)
+        # 3. 软删除 MySQL 记录（P2-3：数据保留，管理员可恢复）
+        await self.doc_repo.soft_delete_by_kb(kb_id)
+        await self.repo.soft_delete(kb_id)
+
+        # 4. 审计（who/what/when/before）
+        db = getattr(self.repo, "db", None)
+        if db is not None:
+            from app.services.audit_service import AuditService
+
+            await AuditService(db).record(
+                "kb.delete",
+                user_id=user_id,
+                resource_type="knowledge_base",
+                resource_id=kb_id,
+                detail={
+                    "name": kb.name,
+                    "document_count": len(document_ids),
+                    "deactivated_chunks": deactivated,
+                },
+            )

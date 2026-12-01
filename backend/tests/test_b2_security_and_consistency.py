@@ -42,6 +42,11 @@ class FakeDocRepo:
     def __init__(self, owned: dict[int, list[int]]):
         self.owned = owned
         self.calls = []
+        self.db = None
+
+    async def soft_delete_by_kb(self, kb_id):
+        self.calls.append(f"soft_delete_docs:{kb_id}")
+        return len(self.owned.get(kb_id, []))
 
     async def get_by_knowledge_base(self, kb_id, skip=0, limit=20):
         self.calls.append(kb_id)
@@ -217,12 +222,13 @@ def test_embedding_dimension_matches_orm_column():
 class RecordingKbRepo:
     def __init__(self, calls):
         self.calls = calls
+        self.db = None
 
     async def verify_owner(self, kb_id, user_id):
         return SimpleNamespace(id=kb_id)
 
-    async def delete(self, kb_id):
-        self.calls.append("mysql_delete_kb")
+    async def soft_delete(self, kb_id):
+        self.calls.append("mysql_soft_delete_kb")
 
 
 class RecordingChunkRepo:
@@ -230,8 +236,8 @@ class RecordingChunkRepo:
         self.calls = calls
         self.deleted = deleted
 
-    async def delete_by_document_ids(self, document_ids):
-        self.calls.append(f"pg_delete_chunks:{sorted(document_ids)}")
+    async def deactivate_by_document_ids(self, document_ids):
+        self.calls.append(f"pg_deactivate_chunks:{sorted(document_ids)}")
         return self.deleted
 
 
@@ -244,14 +250,14 @@ def make_kb_service(calls, chunk_repo):
 
 
 @pytest.mark.asyncio
-async def test_kb_delete_clears_pg_before_mysql():
+async def test_kb_delete_deactivates_chunks_before_soft_delete():
     calls: list[str] = []
     svc = make_kb_service(calls, RecordingChunkRepo(calls))
 
     await svc.delete(1, user_id=1)
 
     # 顺序：先 PG，后 MySQL（反过来就再也拿不到 document_id 了）
-    assert calls == ["pg_delete_chunks:[10, 11]", "mysql_delete_kb"]
+    assert calls == ["pg_deactivate_chunks:[10, 11]", "mysql_soft_delete_kb"]
 
 
 @pytest.mark.asyncio

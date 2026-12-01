@@ -65,6 +65,7 @@ jobs:
       # 假 key：CI 不调用真实模型，但 OpenAI SDK 不接受空 api_key
       LLM_API_KEY: ci-dummy-key-not-used
       EMBEDDING_API_KEY: ci-dummy-key-not-used
+      RERANK_ENABLED: "false"
 
     steps:
       - uses: actions/checkout@v4
@@ -102,6 +103,12 @@ jobs:
 
       - name: 测试 + 覆盖率门禁
         run: pytest --cov=app
+
+      - name: PostgreSQL migration drift check
+        run: alembic -n postgres check
+
+      - name: RAG evaluation smoke gate
+        run: python scripts/evaluate_generation.py --output "$RUNNER_TEMP/judge-smoke.json"
 
   frontend:
     runs-on: ubuntu-latest

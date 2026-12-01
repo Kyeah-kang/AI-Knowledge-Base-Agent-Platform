@@ -49,26 +49,19 @@ PostgreSQLAsyncSessionLocal = async_sessionmaker(
 )
 
 
-# ─── pgvector 向量类型注册 ───
-# 在 asyncpg 连接上注册 Vector 类型，使 pgvector 的 Vector 类型在异步连接中可用
+# ─── pgvector 驱动检查 ───
+# 本项目通过 SQLAlchemy 的 ``pgvector.sqlalchemy.Vector`` 类型访问向量列。
+# 该类型自带 bind/result processor，已经负责把 Python list 编码成 pgvector
+# 的文本表示；如果再给 asyncpg 安装 binary codec，SQLAlchemy 传出的字符串
+# 会被 binary encoder 当成 list 解析，反而导致 DataError。因此这里仅检查
+# 依赖是否存在，不在 SQLAlchemy 的 connect 事件里注册 asyncpg codec。
 try:
-    from pgvector.asyncpg import register_vector
-    from sqlalchemy import event
-
-    @event.listens_for(pg_engine.sync_engine, "connect")
-    def _register_pgvector(dbapi_connection, connection_record):
-        """每次新建 PG 连接时注册 Vector 类型编解码器"""
-        try:
-            register_vector(dbapi_connection)
-        except Exception:
-            # 如果 vector 扩展未安装，跳过注册
-            pass
-
+    import pgvector.sqlalchemy  # noqa: F401
     _HAS_PGVECTOR_DRIVER = True
-    logger.info("pgvector 驱动已加载，将在 PG 连接时注册 Vector 类型")
+    logger.info("pgvector SQLAlchemy 类型已加载")
 except ImportError:
     _HAS_PGVECTOR_DRIVER = False
-    logger.warning("pgvector.asyncpg 未安装，Vector 类型不会被注册")
+    logger.warning("pgvector 未安装，Vector 类型不可用")
 
 
 

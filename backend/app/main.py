@@ -8,7 +8,7 @@
 
 import asyncio
 import logging
-from contextlib import asynccontextmanager
+from contextlib import AsyncExitStack, asynccontextmanager
 from typing import Any
 
 from fastapi import FastAPI, Response
@@ -38,6 +38,16 @@ def _validate_runtime_config() -> None:
         logger.error(message)
     elif len(settings.JWT_SECRET_KEY) < 32 and not settings.DEBUG:
         raise RuntimeError("JWT_SECRET_KEY 过短（至少 32 字符），请使用随机密钥")
+
+    # 成本观测：单价全为 0 时 estimated_cost 恒为 0，等于成本治理只剩框架没有数据（P1-1）
+    if (
+        settings.AGENT_INPUT_COST_PER_1K_TOKENS <= 0
+        and settings.AGENT_OUTPUT_COST_PER_1K_TOKENS <= 0
+    ):
+        logger.warning(
+            "AGENT_INPUT/OUTPUT_COST_PER_1K_TOKENS 均为 0：agent_runs.estimated_cost 将恒为 0，"
+            "成本观测失效。请在 .env 配置单价（参考 .env.example 注释）。"
+        )
 
 
 def _check_vector_stack() -> None:
@@ -117,6 +127,37 @@ async def _probe_embedding_column_dim() -> None:
 # shutdown：应用关闭时执行（释放连接池等）
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    from app.core.redis_client import redis_manager
+    from app.database.session import mysql_engine, pg_engine
+    from app.services.agent_run_service import expire_agent_approvals
+    from app.services.agent_task_worker import AgentTaskWorker
+    from app.services.document_task_worker import DocumentTaskWorker
+
+    # 先登记清理：正常退出、运行异常、启动中途失败都在原事件循环内释放资源。
+    # 某一个清理失败时，ExitStack 仍会执行其余清理，并向上报告错误。
+    async with AsyncExitStack() as resources:
+        resources.push_async_callback(mysql_engine.dispose)
+        resources.push_async_callback(pg_engine.dispose)
+        resources.push_async_callback(redis_manager.close)
+        await _startup()
+        task_worker = AgentTaskWorker()
+        task_worker_task = asyncio.create_task(task_worker.run())
+        doc_worker = DocumentTaskWorker()
+        doc_worker_task = asyncio.create_task(doc_worker.run())
+        approvals_task = asyncio.create_task(expire_agent_approvals())
+        try:
+            yield
+        finally:
+            await task_worker.stop()
+            await task_worker_task
+            await doc_worker.stop()
+            await doc_worker_task
+            approvals_task.cancel()
+            await asyncio.gather(approvals_task, return_exceptions=True)
+    logger.info("%s 已关闭", settings.APP_NAME)
+
+
+async def _startup() -> None:
     # ─── 启动时执行 ───
     _validate_runtime_config()
     logger.info(
@@ -142,15 +183,6 @@ async def lifespan(app: FastAPI):
         "已连接" if redis else "未连接（缓存/限流/登录锁定降级）",
         extra={"redis": f"{settings.REDIS_HOST}:{settings.REDIS_PORT}"},
     )
-
-    yield
-    # ─── 关闭时执行 ───
-    try:
-        from app.core.redis_client import redis_manager
-        await redis_manager.close()
-    except Exception:
-        pass
-    logger.info("%s 已关闭", settings.APP_NAME)
 
 
 # API 是否暴露文档（P2-2）：None 时跟随 DEBUG，生产默认关闭
@@ -217,7 +249,7 @@ if settings.RATE_LIMIT_ENABLED:
         ip_limit=settings.RATE_LIMIT_IP_PER_MINUTE,
         global_limit=settings.RATE_LIMIT_GLOBAL_PER_MINUTE,
         window=60,
-        exclude_paths=["/", "/health", "/docs", "/redoc", "/openapi.json"],
+        exclude_paths=["/", "/health", "/metrics", "/docs", "/redoc", "/openapi.json"],
     )
 
 
@@ -232,22 +264,28 @@ register_exception_handlers(app)
 # prefix: /api/v1 是所有 v1 接口的统一前缀
 # 路由模块会反向 import app.core.*，放在这里是刻意的（避免循环依赖）
 from app.routers.v1 import (  # noqa: E402
+    admin,
+    admin_feedback,
     agent,
     auth,
     chat,
     document,
+    feedback,
     knowledge_base,
     stats,
     user,
 )
 
 for _router in (
+    admin.router,
+    admin_feedback.router,
     auth.router,
     user.router,
     chat.router,
     knowledge_base.router,
     document.router,
     agent.router,
+    feedback.router,
     stats.router,
 ):
     app.include_router(
@@ -293,3 +331,16 @@ async def health_check(response: Response):
     if status_code != 200:
         logger.error("健康检查失败", extra={"dependencies": result["dependencies"]})
     return payload
+
+
+@app.get("/metrics", tags=["系统"], summary="Prometheus 文本格式指标（供采集器 scrape）")
+async def prometheus_metrics():
+    """导出进程内指标为 Prometheus 文本格式（零依赖，不引入 prometheus_client）。
+
+    生产接入：Prometheus 定期 scrape 本端点 → Grafana 展示；
+    告警在 Alertmanager 侧基于这些指标设阈值（如 *_failure_rate 超阈值）。
+    """
+    return Response(
+        content=metrics.prometheus_text(),
+        media_type="text/plain; version=0.0.4",
+    )

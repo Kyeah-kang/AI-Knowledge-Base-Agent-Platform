@@ -17,9 +17,16 @@ backend/.pytest_cache/
 # 运行时产物
 backend/uploads/
 backend/logs/
+logs/
 database-backups/
 *.dump
 *.sql
+
+# Agent 工作区（含临时截图/录屏等大文件，不入库）
+.workbuddy/
+
+# 本地模型缓存（reranker 权重约 2.2GB，绝不入库；按 docs/RERANKER_SETUP.md 自行下载）
+backend/rerank-cache/
 
 # 前端
 frontend/node_modules/

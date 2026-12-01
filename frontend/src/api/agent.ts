@@ -1,6 +1,7 @@
 // Agent API
 
 import client from "./client";
+import type { Citation } from "./chat";
 
 export interface AgentTool {
   id: number;
@@ -20,7 +21,7 @@ export const agentChat = (data: {
 }) =>
   client.post<{
     code: number;
-    data: { reply: string; tool_calls: any[]; iterations: number };
+    data: { reply: string; tool_calls: any[]; iterations: number; citations?: Citation[] };
   }>("/agent/chat", data);
 
 export const getAgentTools = (enabledOnly = true) =>

@@ -23,7 +23,10 @@ import os
 # 必须在导入 app.* 之前设置：Settings 在 import 时就读环境变量。
 # 集成测试会在几十秒内发出上百次请求，开着 IP 限流（60/min）必然自己把自己 429 掉。
 os.environ.setdefault("RATE_LIMIT_ENABLED", "false")
+# A1：测试默认走同步上传（不在测试里起后台 Worker），异步分支由 test_document_async_worker 覆盖
+os.environ.setdefault("DOCUMENT_TASK_WORKER_ENABLED", "false")
 
+from contextlib import AsyncExitStack
 from types import SimpleNamespace
 
 import httpx
@@ -33,6 +36,24 @@ import pytest_asyncio
 from app.core.deps import get_db, get_vector_db
 from app.main import app as fastapi_app
 from app.routers.v1 import get_current_user
+
+
+@pytest_asyncio.fixture(autouse=True)
+async def release_runtime_resources():
+    """每个用例在自己的事件循环结束前，统一关闭全局连接池。
+
+    ASGITransport 不会自动执行应用 lifespan；直接调用仓储的真库测试
+    也不经过应用。用公共夹具同时覆盖两种入口，避免新增测试漏掉清理。
+    """
+    from app.core.redis_client import redis_manager
+    from app.database.session import mysql_engine, pg_engine
+
+    async with AsyncExitStack() as resources:
+        resources.push_async_callback(mysql_engine.dispose)
+        resources.push_async_callback(pg_engine.dispose)
+        resources.push_async_callback(redis_manager.close)
+        yield
+
 
 # ─────────────────── 假对象 ───────────────────
 
@@ -114,15 +135,19 @@ def _fake_user(user_id: int = 1, is_admin: bool = False) -> SimpleNamespace:
 # ─────────────────── 接口级夹具 ───────────────────
 
 
-@pytest.fixture
-def anon_client():
+@pytest_asyncio.fixture
+async def anon_client():
     """未登录客户端：真实走到鉴权与异常处理链路"""
     transport = httpx.ASGITransport(app=fastapi_app)
-    return httpx.AsyncClient(transport=transport, base_url="http://test")  # noqa: RUF006
+    client = httpx.AsyncClient(transport=transport, base_url="http://test")
+    try:
+        yield client
+    finally:
+        await client.aclose()
 
 
-@pytest.fixture
-def auth_client():
+@pytest_asyncio.fixture
+async def auth_client():
     """
     已登录客户端：把 `get_current_user` 换成假用户，其余链路（限流、路由、序列化）保持真实。
 
@@ -138,6 +163,7 @@ def auth_client():
     try:
         yield client
     finally:
+        await client.aclose()
         fastapi_app.dependency_overrides.clear()
 
 
@@ -175,22 +201,15 @@ async def real_client(db_available):
     """
     真实数据库客户端；数据库不可达时跳过。
 
-    每个测试前后都 dispose 引擎：pytest-asyncio 每个测试一个事件循环，
-    池里残留的上一个循环的连接在新循环里用会炸。
+    引擎和 Redis 的清理由公共 release_runtime_resources 夹具负责。
     """
     if not db_available:
         pytest.skip("MySQL/PG 端口不可达，跳过集成测试")
-
-    from app.database.session import mysql_engine, pg_engine
-
-    await mysql_engine.dispose()
-    await pg_engine.dispose()
 
     transport = httpx.ASGITransport(app=fastapi_app)
     client = httpx.AsyncClient(transport=transport, base_url="http://test", timeout=30)
     try:
         yield client
     finally:
+        await client.aclose()
         fastapi_app.dependency_overrides.clear()
-        await mysql_engine.dispose()
-        await pg_engine.dispose()

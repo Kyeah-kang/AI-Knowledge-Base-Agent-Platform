@@ -1,0 +1,10 @@
+{"id":"cn01","type":"lookup","question":"一线城市住宿标准是多少？","expected_source":"01-travel-expense.md","expected_keywords":["600"]}
+{"id":"cn02","type":"paraphrase","question":"出差住酒店每晚最多报多少？","expected_source":"01-travel-expense.md","expected_keywords":["600","450","350"]}
+{"id":"cn03","type":"no_answer","question":"POLICY-123 的审批金额是多少？","expected_source":null,"expected_keywords":[]}
+{"id":"cn04","type":"lookup","question":"密码输错几次会被锁定？","expected_source":"03-it-device-access.md","expected_keywords":["5 次"]}
+{"id":"cn05","type":"lookup","question":"员工年假可以结转到什么时候？","expected_source":"02-attendance-leave.md","expected_keywords":["3 月 31"]}
+{"id":"cn06","type":"lookup","question":"远程办公一周可以申请几天？","expected_source":"07-remote-workplace.md","expected_keywords":["2 天"]}
+{"id":"cn07","type":"lookup","question":"机密数据外发需要什么处理？","expected_source":"06-info-security.md","expected_keywords":["脱敏","批准","水印"]}
+{"id":"cn08","type":"paraphrase","question":"新人入职第一天需要准备哪些资料？","expected_source":"04-onboarding-training.md","expected_keywords":["身份证","学历"]}
+{"id":"cn09","type":"lookup","question":"公司年会具体在哪天举办？","expected_source":null,"expected_keywords":[]}
+{"id":"cn10","type":"lookup","question":"股票期权怎么行权？","expected_source":null,"expected_keywords":[]}

@@ -104,6 +104,87 @@ class TextSplitter:
 
         return chunks
 
+    def split_blocks(self, blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Split independent parsed blocks while preserving source metadata.
+
+        Blocks are intentionally split separately so a chunk never crosses a PDF
+        page, table, or OCR boundary.
+        """
+        result: list[dict[str, Any]] = []
+        for block in blocks:
+            content = str(block.get("content", ""))
+            metadata = dict(block.get("metadata") or {})
+            for chunk in self.split_text(content):
+                result.append({"content": chunk["content"], "metadata": {**metadata, **chunk.get("metadata", {})}})
+        return [{"content": item["content"], "index": index, "metadata": item["metadata"]} for index, item in enumerate(result)]
+
+    @staticmethod
+    def _token_count(text: str) -> int:
+        from app.services.llm_service import LLMService
+
+        return LLMService.count_tokens(text)
+
+    def _split_with_token_budget(
+        self, text: str, chunk_size: int, chunk_overlap: int
+    ) -> list[str]:
+        if _HAS_LANGCHAIN:
+            splitter = LangChainSplitter(
+                chunk_size=chunk_size,
+                chunk_overlap=chunk_overlap,
+                separators=self.separators,
+                length_function=self._token_count,
+            )
+            return [doc.page_content for doc in splitter.create_documents([text])]
+
+        # The fallback keeps the same contract when the optional splitter is absent.
+        char_size = max(chunk_size * 2, 1)
+        char_overlap = min(max(chunk_overlap * 2, 0), char_size - 1)
+        original_size, original_overlap = self.chunk_size, self.chunk_overlap
+        try:
+            self.chunk_size, self.chunk_overlap = char_size, char_overlap
+            return [item["content"] for item in self._split_simple(text)]
+        finally:
+            self.chunk_size, self.chunk_overlap = original_size, original_overlap
+
+    def split_parent_child_blocks(
+        self,
+        blocks: list[dict[str, Any]],
+        parent_size: int,
+        parent_overlap: int,
+        child_size: int,
+        child_overlap: int,
+    ) -> list[dict[str, Any]]:
+        """Create independent parent contexts and child retrieval chunks."""
+        result: list[dict[str, Any]] = []
+        parent_index = 0
+        for block in blocks:
+            content = str(block.get("content", "")).strip()
+            if not content:
+                continue
+            metadata = dict(block.get("metadata") or {})
+            parent_texts = [content] if metadata.get("chunk_type") == "table" else self._split_with_token_budget(content, parent_size, parent_overlap)
+            for parent_text in parent_texts:
+                child_texts = [parent_text] if metadata.get("chunk_type") == "table" else self._split_with_token_budget(parent_text, child_size, child_overlap)
+                result.append(
+                    {
+                        "parent_index": parent_index,
+                        "parent_content": parent_text,
+                        "parent_metadata": metadata,
+                        "parent_token_count": self._token_count(parent_text),
+                        "children": [
+                            {
+                                "content": child_text,
+                                "metadata": dict(metadata),
+                                "token_count": self._token_count(child_text),
+                            }
+                            for child_text in child_texts
+                            if child_text.strip()
+                        ],
+                    }
+                )
+                parent_index += 1
+        return result
+
     # ─── 内部实现 ───
 
     def _split_with_langchain(self, text: str) -> list[dict[str, Any]]:

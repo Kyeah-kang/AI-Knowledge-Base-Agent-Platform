@@ -23,6 +23,9 @@ class DocumentResponse(BaseModel):
     chunk_count: int = 0
     # 失败原因：让前端/运维不用翻日志就知道为什么失败（成功时为 null）
     error_message: Optional[str] = None
+    parse_error_code: Optional[str] = None
+    parse_warnings: Optional[dict] = None
+    parser_version: Optional[str] = None
     created_at: datetime
     updated_at: datetime
 
@@ -36,6 +39,9 @@ class DocumentChunkResponse(BaseModel):
     chunk_index: int
     content: str                          # 切片文本内容
     extra_meta: Optional[dict] = None     # 额外元数据
+    page_no: Optional[int] = None
+    section_path: Optional[str] = None
+    chunk_type: str = "text"
     created_at: datetime
 
     model_config = {"from_attributes": True}

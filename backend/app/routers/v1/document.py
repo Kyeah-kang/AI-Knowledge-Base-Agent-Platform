@@ -33,7 +33,8 @@ def get_service(
 
 @router.post(
     "/knowledge-bases/{kb_id}/documents",
-    summary="上传文档（流式落盘 + 内容去重）",
+    summary="上传文档（落盘即返回，后台解析与向量化）",
+    status_code=202,
     response_model=Response[DocumentUploadResponse],
 )
 async def upload_document(

@@ -1,5 +1,13 @@
 """Agent 系统 — LangGraph 工具链 + 思考-行动-观察循环"""
 
+from app.agent.contracts import (
+    AgentRunResult,
+    AgentRunStatus,
+    BudgetState,
+    ToolCallTrace,
+    ToolErrorType,
+    ToolExecutionResult,
+)
 from app.agent.graph import create_agent_graph, run_agent
 from app.agent.state import AgentState, get_default_state
 from app.agent.tools import (
@@ -20,4 +28,10 @@ __all__ = [
     "register_dynamic_tools",
     "create_agent_graph",
     "run_agent",
+    "AgentRunResult",
+    "AgentRunStatus",
+    "BudgetState",
+    "ToolCallTrace",
+    "ToolErrorType",
+    "ToolExecutionResult",
 ]

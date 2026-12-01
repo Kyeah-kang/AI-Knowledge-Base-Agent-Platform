@@ -1,3 +1,4 @@
+# 手动脚本：需自行运行，不参与 pytest / CI（P2-1 归位）
 """检查 pgvector 扩展是否安装在 PostgreSQL 中"""
 import asyncio
 import os

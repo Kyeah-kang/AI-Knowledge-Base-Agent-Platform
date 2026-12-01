@@ -26,12 +26,23 @@ LangGraph Agent 图 — 思考-行动-观察循环
     # result = {"result": str, "tool_calls": int, "iterations": int}
 """
 
+import json
 import logging
+import time
+from typing import Any
 
-from app.agent.state import AgentState, get_default_state
-from app.agent.tools import execute_tool, get_tool_definitions
+from app.agent.state import AgentState, get_default_state, merge_messages
+from app.agent.tools import (
+    can_parallelize,
+    execute_tool,
+    execute_tools_parallel,
+    get_tool_definitions,
+    tool_call_fingerprint,
+    wrap_tool_result,
+)
 from app.core.config import settings
 from app.services.llm_service import LLMService
+from app.utils.datetime_utils import utc_now
 
 logger = logging.getLogger(__name__)
 
@@ -92,11 +103,16 @@ def _close_pending_tool_calls(messages: list[dict]) -> list[dict]:
     if not messages:
         return list(messages)
 
-    last = messages[-1]
+    last_index = len(messages) - 1
+    while last_index >= 0 and messages[last_index].get("role") == "tool":
+        last_index -= 1
+    if last_index < 0:
+        return list(messages)
+    last = messages[last_index]
     if last.get("role") != "assistant" or not last.get("tool_calls"):
         return list(messages)
-
-    pending = [tc.get("id") for tc in last["tool_calls"] if tc.get("id")]
+    answered = {message.get("tool_call_id") for message in messages[last_index + 1:]}
+    pending = [tc["id"] for tc in last["tool_calls"] if tc.get("id") and tc["id"] not in answered]
     if not pending:
         return list(messages)
 
@@ -122,8 +138,8 @@ def _merge_state(state: dict, delta: dict | None) -> None:
     于是 tool 消息丢了前置的 assistant tool_calls，上游 LLM 直接 400（P1-8）。
     """
     for key, value in (delta or {}).items():
-        if key == "messages":
-            state["messages"] = list(state.get("messages") or []) + list(value or [])
+        if key in {"messages", "tool_results"}:
+            state[key] = list(state.get(key) or []) + list(value or [])
         else:
             state[key] = value
 
@@ -133,6 +149,9 @@ async def _ensure_final_answer(state: dict, max_iterations: int) -> dict:
     保证返回值里一定有非空回答：为空则补一次总结调用（P0-4）。
     """
     result = _extract_result(state)
+    if state.get("status") in {"waiting_approval", "failed"}:
+        result["result"] = "工具调用等待审批" if state["status"] == "waiting_approval" else "Agent 执行已结束"
+        return result
     if result["result"]:
         return result
 
@@ -149,6 +168,18 @@ async def _ensure_final_answer(state: dict, max_iterations: int) -> dict:
 # ─── 图节点：调用 LLM ───
 
 
+def budget_exceeded(budget: dict) -> bool:
+    budget["estimated_cost"] = (
+        budget.get("prompt_tokens", 0) * settings.AGENT_INPUT_COST_PER_1K_TOKENS
+        + budget.get("completion_tokens", 0) * settings.AGENT_OUTPUT_COST_PER_1K_TOKENS
+    ) / 1000
+    return (
+        budget.get("prompt_tokens", 0) + budget.get("completion_tokens", 0) > settings.AGENT_MAX_TOKENS
+        or budget["estimated_cost"] > settings.AGENT_MAX_ESTIMATED_COST
+        or budget.get("tool_result_chars", 0) > settings.AGENT_MAX_RESULT_CHARS
+    )
+
+
 async def call_llm_node(state: AgentState) -> dict:
     """
     调用 LLM，传入当前消息列表和工具定义。
@@ -157,9 +188,69 @@ async def call_llm_node(state: AgentState) -> dict:
       1. 直接回答（content）→ 流程结束
       2. 工具调用（tool_calls）→ 继续执行工具
     """
+    approved_call = state.get("approved_call")
+    resumed_messages: list[dict] = []
+    resumed_tool_results: list[dict] = []
+    budget = dict(state.get("budget", {}))
+    if state.get("status") == "waiting_approval" and not approved_call:
+        return {"status": state["status"]}
+    if state.get("status") == "failed":
+        return {"status": "failed", "budget": budget}
+    messages = list(state["messages"])
+    if approved_call:
+        call = approved_call["call"]
+        context = await _build_tool_context(state)
+        context["approved_call"] = tuple(approved_call["approval_grant"])
+        context["execution_id"] = f"approval:{approved_call.get('approval_id', '')}"
+        result_text = await _execute_with_checkpoint(state, call, context, context["execution_id"])
+        error_type = _error_type(result_text)
+        call_id = call.get("id", "")
+        previous_result = next((item for item in state.get("tool_results", [])
+                                if item.get("tool_call_id") == call_id), {})
+        budget["tool_result_chars"] = max(
+            0, budget.get("tool_result_chars", 0) - len(previous_result.get("result", ""))
+        ) + len(result_text)
+        replacement = {
+            "role": "tool", "tool_call_id": call_id,
+            "content": wrap_tool_result(result_text),
+        }
+        resumed_messages.append(replacement)
+        resumed_tool_results.append({
+            "tool_call_id": call_id,
+            "result": result_text,
+            "error_type": error_type,
+        })
+        if callback := state.get("trace_callback"):
+            await callback(
+                "tool_call", result_text, call=call, started_at=utc_now(),
+                execution_id=f"approval:{approved_call.get('approval_id', '')}",
+            )
+        if error_type:
+            return {
+                "messages": resumed_messages,
+                "tool_results": resumed_tool_results,
+                "approved_call": None,
+                "status": "failed",
+                "budget": budget,
+            }
+        messages = _close_pending_tool_calls(merge_messages(messages, [replacement]))
+    if state.get("started_at"):
+        if time.monotonic() - state["started_at"] >= settings.AGENT_MAX_TOTAL_SECONDS:
+            return {"status": "failed", "budget": budget, "error_type": "budget_exceeded"}
+    else:
+        state["started_at"] = time.monotonic()
+    state["status"] = "running"
+    budget["elapsed_ms"] = (time.monotonic() - state["started_at"]) * 1000
     llm = LLMService()
-    messages = state["messages"]
-    tools = get_tool_definitions()
+    budget["llm_calls"] = budget.get("llm_calls", 0) + 1
+    if budget["llm_calls"] > settings.AGENT_MAX_ITERATIONS:
+        return {"status": "failed", "budget": budget, "error_type": "budget_exceeded"}
+    prompt_text = json.dumps(messages, ensure_ascii=False)
+    prompt_tokens = LLMService.count_tokens(prompt_text)
+    budget["prompt_tokens"] = budget.get("prompt_tokens", 0) + prompt_tokens
+    if budget_exceeded(budget):
+        return {"status": "failed", "budget": budget}
+    tools = get_tool_definitions(state)
 
     # 转成 OpenAI/DeepSeek 的工具调用格式
     openai_tools = [t for t in tools if t.get("type") == "function"]
@@ -169,6 +260,14 @@ async def call_llm_node(state: AgentState) -> dict:
 
     # 调用 LLM（带工具定义）
     response = await llm.chat_with_tools(messages, openai_tools)
+    if callback := state.get("trace_callback"):
+        await callback("llm_turn", response, tools=openai_tools)
+    response_text = str(response.get("content") or response.get("tool_calls") or "")
+    budget["completion_tokens"] = budget.get("completion_tokens", 0) + LLMService.count_tokens(
+        response_text
+    )
+    if budget_exceeded(budget):
+        return {"status": "failed", "budget": budget, "iteration": iteration}
 
     # ── 情况 1：LLM 返回了工具调用 ──
     if response.get("type") == "tool_calls":
@@ -191,18 +290,14 @@ async def call_llm_node(state: AgentState) -> dict:
             )
         assistant_msg["tool_calls"] = openai_tool_calls
 
-        # 记录每个工具调用的信息到日志
-        for tc in tool_calls:
-            func = tc.get("function", {})
-            logger.info(
-                f"  → LLM 决定调用工具: {func.get('name', '?')}"
-                f"({func.get('arguments', '{}')})"
-            )
-
         return {
-            "messages": [assistant_msg],
-            "tool_calls": tool_calls,
+            "messages": resumed_messages + [assistant_msg],
+            "tool_results": resumed_tool_results,
+            "tool_calls": openai_tool_calls,
+            "budget": budget,
             "iteration": iteration,
+            "approved_call": None,
+            "status": "running",
         }
 
     # ── 情况 2：LLM 直接回答了 ──
@@ -211,10 +306,59 @@ async def call_llm_node(state: AgentState) -> dict:
     logger.info(f"Agent 第 {iteration} 轮结束，LLM 直接回答（长度: {len(content)}）")
 
     return {
-        "messages": [assistant_msg],
+        "messages": resumed_messages + [assistant_msg],
+        "tool_results": resumed_tool_results,
         "tool_calls": [],
         "iteration": iteration,
+        "budget": budget,
+        "approved_call": None,
+        "status": "running",
     }
+
+
+def _error_type(result: str) -> str | None:
+    try:
+        value = json.loads(result)
+    except (TypeError, json.JSONDecodeError):
+        return None
+    return value.get("error_type") if isinstance(value, dict) else None
+
+
+async def _execute_with_checkpoint(state, call, context, step_id) -> str:
+    saver = state.get("checkpoint_saver")
+    if saver is None or not hasattr(saver, "execute_step"):
+        return await execute_tool(call, context)
+    return await saver.execute_step(step_id, call, context, execute_tool)
+
+
+async def _build_tool_context(state: AgentState) -> dict:
+    context = {
+        "tool_policies": state.get("tool_policies", {}),
+        "registry_loaded": state.get("registry_loaded", False),
+        "user_id": state.get("user_id"),
+        "tenant_id": state.get("tenant_id"),
+        "session_id": state.get("session_id"),
+        "user_role": state.get("user_role", "user"),
+        "user_scopes": state.get("user_scopes", []),
+        "approval_callback": state.get("approval_callback"),
+        "request_id": state.get("request_id"),
+        "remaining_seconds": max(
+            0.001,
+            settings.AGENT_MAX_TOTAL_SECONDS - (
+                time.monotonic() - state.get("started_at", time.monotonic())
+            ),
+        ),
+    }
+    document_ids = state.get("document_ids") or []
+    if state.get("pg_db") is not None and document_ids:
+        from app.rag.embeddings import EmbeddingService
+        from app.rag.retriever import Retriever
+        from app.rag.vector_store import VectorStore
+
+        embedder = EmbeddingService()
+        context["retriever"] = Retriever(embedder, VectorStore(state["pg_db"]))
+        context["document_ids"] = document_ids
+    return context
 
 
 # ─── 图节点：执行工具 ───
@@ -234,7 +378,24 @@ async def execute_tool_node(state: AgentState) -> dict:
     # P0-3：检索范围必须来自"已解析的 document_ids"。
     # 拿不到范围时宁可不提供 retriever（工具会回答"不可用"），
     # 也绝不能让它去全库检索 —— 那等于跨用户数据泄露。
-    context: dict = {}
+    context: dict = await _build_tool_context(state)
+    if approval_callback := state.get("approval_callback"):
+        async def request_approval(call, arguments, policy):
+            continuation = {
+                "call": call, "messages": state["messages"] + tool_messages,
+                "knowledge_base_ids": state.get("knowledge_base_ids") or [],
+                "document_ids": state.get("document_ids") or [],
+                "citations": state.get("citations") or [],
+                "budget": budget, "fingerprints": fingerprints,
+                "iteration": state.get("iteration", 0),
+                "version": policy.get("version", 1),
+            }
+            return await approval_callback(call, arguments, policy, continuation)
+
+        context["approval_callback"] = request_approval
+    context["request_id"] = state.get("request_id")
+    context["registry_loaded"] = state.get("registry_loaded", False)
+    context["approved_call"] = state.get("approved_call")
     document_ids = state.get("document_ids") or []
     if state.get("pg_db") is not None and document_ids:
         from app.rag.embeddings import EmbeddingService
@@ -246,34 +407,87 @@ async def execute_tool_node(state: AgentState) -> dict:
         retriever = Retriever(embedder, vector_store)
         context["retriever"] = retriever
         context["document_ids"] = document_ids
+        context["tenant_id"] = state.get("tenant_id")
     elif state.get("pg_db") is not None:
         logger.info("Agent 没有文档范围（未选知识库），知识库检索工具不可用")
 
     # 逐一执行工具
     tool_messages = []
     results = []
+    started = time.perf_counter()
+    fingerprints = state.setdefault("tool_call_fingerprints", {})
+    budget = state.setdefault("budget", {})
+    prepared = []
     for tc in tool_calls:
         tool_call_id = tc.get("id", f"call_{id(tc)}")
-        result_text = await execute_tool(tc, context)
+        fingerprint = tool_call_fingerprint(
+            tc, tenant_id=state.get("tenant_id"), session_id=state.get("session_id")
+        )
+        rejection = None
+        if fingerprint in fingerprints:
+            state["duplicate_call_count"] = state.get("duplicate_call_count", 0) + 1
+            rejection = json.dumps({"error_type": "duplicate_call", "message": "工具调用重复"})
+            if state["duplicate_call_count"] >= settings.AGENT_MAX_DUPLICATE_CALLS:
+                state["status"] = "failed"
+        elif budget.get("tool_calls", 0) >= settings.AGENT_MAX_TOOL_CALLS:
+            state["status"] = "failed"
+            rejection = json.dumps({"error_type": "budget_exceeded", "message": "工具调用超出预算"})
+        else:
+            fingerprints[fingerprint] = tool_call_id
+            budget["tool_calls"] = budget.get("tool_calls", 0) + 1
+            state["duplicate_call_count"] = 0
+        prepared.append((tc, tool_call_id, rejection))
+        if state.get("status") == "failed":
+            break
+
+    candidates = [tc for tc, _, rejection in prepared if rejection is None]
+    parallel = (not state.get("checkpoint_saver") and state.get("status") != "failed" and len(candidates) > 1
+                and all(can_parallelize(tc, context) for tc in candidates))
+    batch_started = utc_now()
+    outputs = iter(await execute_tools_parallel(candidates, context)) if parallel else iter(())
+    for tc, tool_call_id, rejection in prepared:
+        started_at = batch_started if parallel else utc_now()
+        if rejection is not None:
+            result_text = rejection
+        elif parallel:
+            result_text = next(outputs)
+        elif state.get("status") in {"waiting_approval", "failed"}:
+            continue
+        else:
+            result_text = await _execute_with_checkpoint(state, tc, context, f'{state.get("iteration", 0)}:{tool_call_id}')
         results.append({"tool_call_id": tool_call_id, "result": result_text})
+        try:
+            result_error_type = json.loads(result_text).get("error_type")
+        except (TypeError, json.JSONDecodeError, AttributeError):
+            result_error_type = None
+        if result_error_type == "approval_required":
+            state["status"] = "waiting_approval"
+        results[-1]["error_type"] = result_error_type
+        budget["tool_result_chars"] = budget.get("tool_result_chars", 0) + len(result_text)
+        if budget["tool_result_chars"] > settings.AGENT_MAX_RESULT_CHARS:
+            state["status"] = "failed"
 
         # 以 "tool" 角色消息加入对话
         tool_messages.append(
             {
                 "role": "tool",
                 "tool_call_id": tool_call_id,
-                "content": result_text,
+                "content": wrap_tool_result(result_text),
             }
         )
-        logger.info(
-            f"  ✓ 工具执行完成: {tc.get('function', {}).get('name', '?')}"
-            f" → {result_text[:80]}..."
-        )
+        if callback := state.get("trace_callback"):
+            await callback("tool_call", result_text, call=tc, started_at=started_at)
 
+
+    budget["elapsed_ms"] = budget.get("elapsed_ms", 0.0) + (time.perf_counter() - started) * 1000
     return {
         "messages": tool_messages,
         "tool_calls": [],  # 清空待办
         "tool_results": results,
+        "status": state.get("status", "running"),
+        "budget": budget,
+        "duplicate_call_count": state.get("duplicate_call_count", 0),
+        "tool_call_fingerprints": fingerprints,
     }
 
 
@@ -292,6 +506,12 @@ def should_continue(state: AgentState) -> str:
     iteration = state.get("iteration", 0)
     max_iterations = state.get("max_iterations", settings.AGENT_MAX_ITERATIONS)
 
+    if state.get("status") in {"failed", "waiting_approval"}:
+        return "end"
+    started_at = state.get("started_at", 0.0)
+    if started_at and time.monotonic() - started_at >= settings.AGENT_MAX_TOTAL_SECONDS:
+        state["status"] = "failed"
+        return "end"
     if tool_calls and iteration < max_iterations:
         return "continue"
 
@@ -305,10 +525,7 @@ def should_continue(state: AgentState) -> str:
 
 # ─── 构建并编译图 ───
 
-_agent_app = None
-
-
-def create_agent_graph():
+def _build_agent_graph(checkpointer=None, runtime=None):
     """
     构建并编译 LangGraph StateGraph。
 
@@ -322,9 +539,14 @@ def create_agent_graph():
 
         workflow = StateGraph(AgentState)
 
-        # 注册节点
-        workflow.add_node("call_llm", call_llm_node)
-        workflow.add_node("execute_tool", execute_tool_node)
+        async def plan(state: AgentState) -> dict:
+            return await call_llm_node(state | runtime)
+
+        async def act(state: AgentState) -> dict:
+            return await execute_tool_node(state | runtime)
+
+        workflow.add_node("call_llm", plan if runtime else call_llm_node)
+        workflow.add_node("execute_tool", act if runtime else execute_tool_node)
 
         # 入口：从 call_llm 开始
         workflow.set_entry_point("call_llm")
@@ -342,7 +564,7 @@ def create_agent_graph():
         # 执行完工具后回到 call_llm
         workflow.add_edge("execute_tool", "call_llm")
 
-        return workflow.compile()
+        return workflow.compile(checkpointer=checkpointer)
 
     except ImportError as e:
         logger.warning(f"LangGraph 不可用（{e}），使用内置循环模式")
@@ -350,6 +572,22 @@ def create_agent_graph():
     except Exception as e:
         logger.warning(f"LangGraph 图构建失败（{e}），使用内置循环模式")
         return None
+
+
+# 无 runtime / 无 checkpointer 的图结构固定且无状态，可安全复用——
+# 避免每次同步对话都重新 compile（A3）。带 runtime 的图闭包绑定了 per-request 对象，
+# 不能缓存，仍每次构建（持久任务路径频率低，开销可接受）。
+_cached_default_graph = None
+
+
+def create_agent_graph(checkpointer=None, runtime=None):
+    """获取 Agent 图：默认图（无 runtime/checkpointer）缓存复用；其余每次构建。"""
+    global _cached_default_graph
+    if checkpointer is None and runtime is None:
+        if _cached_default_graph is None:
+            _cached_default_graph = _build_agent_graph()
+        return _cached_default_graph
+    return _build_agent_graph(checkpointer=checkpointer, runtime=runtime)
 
 
 # ─── 高层 API：运行 Agent ───
@@ -361,8 +599,20 @@ async def run_agent(
     pg_db=None,
     knowledge_base_ids: list[int] | None = None,
     document_ids: list[int] | None = None,
+    tenant_id: int | None = None,
     session_id: int | None = None,
     user_id: int | None = None,
+    tool_policies: dict | None = None,
+    user_role: str = "user",
+    user_scopes: list[str] | None = None,
+    approval_callback: Any | None = None,
+    request_id: str | None = None,
+    trace_callback: Any | None = None,
+    continuation: dict | None = None,
+    citations: list[dict] | None = None,
+    checkpointer=None,
+    run_id: str | None = None,
+    resume_input: dict | None = None,
 ) -> dict:
     """
     运行 Agent 循环，返回最终结果。
@@ -395,28 +645,89 @@ async def run_agent(
         max_iterations=settings.AGENT_MAX_ITERATIONS,
         session_id=session_id,
         user_id=user_id,
+        status="running",
+        started_at=time.monotonic(),
+        tool_policies=tool_policies or {},
+        registry_loaded=tool_policies is not None,
+        user_role=user_role,
+        user_scopes=user_scopes or [],
+        approval_callback=approval_callback,
+        request_id=request_id,
+        trace_callback=trace_callback,
+        citations=citations or [],
         knowledge_base_ids=knowledge_base_ids,
         document_ids=document_ids,
+        tenant_id=tenant_id,
         pg_db=pg_db,
     )
 
+    if continuation:
+        initial_state["budget"] = continuation["budget"]
+        initial_state["tool_call_fingerprints"] = continuation["fingerprints"]
+        initial_state["iteration"] = continuation["iteration"]
+
+
     try:
-        graph = create_agent_graph()
-        if graph is not None:
-            return await _run_langgraph(graph, initial_state)
+        if checkpointer is not None:
+            if not run_id:
+                raise ValueError("run_id is required for checkpointed Agent runs")
+            config = {"configurable": {"thread_id": run_id}}
+            runtime_keys = ("pg_db", "trace_callback", "approval_callback", "request_id", "started_at")
+            runtime = {key: initial_state.pop(key) for key in runtime_keys}
+            approved = (resume_input or {}).get("approved_call")
+            if resume_input:
+                runtime.update({key: resume_input[key] for key in runtime_keys if key in resume_input})
+            runtime["checkpoint_saver"] = checkpointer
+            graph = create_agent_graph(checkpointer=checkpointer, runtime=runtime)
+            if graph is None:
+                raise RuntimeError("LangGraph is required for durable Agent tasks")
+            saved = await graph.aget_state(config)
+            if not saved.values:
+                final = await graph.ainvoke(initial_state, config=config, durability="sync")
+            else:
+                for key in ("tenant_id", "user_id", "session_id", "document_ids",
+                            "user_role", "user_scopes", "tool_policies"):
+                    if key in saved.values and saved.values[key] != initial_state[key]:
+                        raise ValueError(f"Agent task context changed: {key}")
+                if saved.next:
+                    final = await graph.ainvoke(None, config=config, durability="sync")
+                elif approved and saved.values.get("status") == "waiting_approval":
+                    final = await graph.ainvoke(
+                        {"approved_call": approved}, config=config, durability="sync",
+                    )
+                else:
+                    final = saved.values
+            result = _extract_result(final)
         else:
-            return await _run_manual_loop(initial_state)
+            graph = create_agent_graph()
+            result = await _run_langgraph(graph, initial_state) if graph is not None else await _run_manual_loop(initial_state)
+        prior_status = result.get("status", "running")
+        if prior_status == "failed":
+            result.setdefault("error_type", "budget_exceeded")
+        final_status = prior_status if prior_status in {"failed", "waiting_approval", "cancelled", "stopped"} else (
+            "completed" if result.get("result") else "failed"
+        )
+        initial_state["status"] = final_status
+        result["status"] = initial_state["status"]
+        budget = result.get("budget", initial_state["budget"])
+        budget["elapsed_ms"] = (time.monotonic() - (runtime["started_at"] if checkpointer is not None else initial_state["started_at"])) * 1000
+        result["budget"] = budget
+        return result
     except Exception as e:
-        logger.exception("Agent 执行出错")
+        if checkpointer is not None:
+            raise
+        logger.warning("Agent 执行出错 error=%s", type(e).__name__)
         return {
-            "result": f"Agent 执行出错：{str(e)}",
+            "status": "failed",
+            "result": "Agent 执行出错",
+            "error_type": "upstream_error" if getattr(e, "code", 0) == 502 else "state_error",
             "tool_calls_count": 0,
             "iterations": 0,
             "intermediate_steps": [],
         }
 
 
-async def _run_langgraph(graph, state: AgentState) -> dict:
+async def _run_langgraph(graph, state: AgentState, *, config=None, graph_input=None) -> dict:
     """
     使用 LangGraph 编译图运行 Agent。
 
@@ -428,9 +739,11 @@ async def _run_langgraph(graph, state: AgentState) -> dict:
     """
     max_iterations = state.get("max_iterations", settings.AGENT_MAX_ITERATIONS)
     try:
-        final_state = await graph.ainvoke(state)
+        final_state = await graph.ainvoke(graph_input if graph_input is not None else state, config=config)
     except Exception:
-        logger.exception("LangGraph 执行失败，降级到内置循环")
+        if config is not None or state.get("registry_loaded") or state.get("trace_callback"):
+            raise
+        logger.warning("LangGraph failed. Using the manual loop.")
         return await _run_manual_loop(state)
 
     return await _ensure_final_answer(dict(final_state), max_iterations)
@@ -449,7 +762,7 @@ async def _run_manual_loop(state: AgentState) -> dict:
     current_state = dict(state)
     max_iterations = current_state.get("max_iterations", settings.AGENT_MAX_ITERATIONS)
 
-    for _ in range(1, max_iterations + 1):
+    for _ in range(current_state.get("iteration", 0), max_iterations):
         # 调用 LLM
         result = await call_llm_node(current_state)
         _merge_state(current_state, result)
@@ -462,6 +775,8 @@ async def _run_manual_loop(state: AgentState) -> dict:
         # 执行工具
         tool_result = await execute_tool_node(current_state)
         _merge_state(current_state, tool_result)
+        if current_state.get("status") in {"failed", "waiting_approval"}:
+            break
 
     return await _ensure_final_answer(current_state, max_iterations)
 
@@ -509,4 +824,6 @@ def _extract_result(state: AgentState) -> dict:
         "tool_calls_count": len(tool_results),
         "iterations": iteration,
         "intermediate_steps": intermediate_steps,
+        "status": state.get("status", "running"),
+        "budget": state.get("budget", {}),
     }

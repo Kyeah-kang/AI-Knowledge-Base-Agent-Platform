@@ -7,7 +7,7 @@ from datetime import datetime
 #   Mapped[T]       → 声明字段类型（Python 类型注解的方式）
 #   mapped_column() → 定义数据库列（替代旧版的 Column()）
 #   relationship()  → 定义表之间的关系（一对多、多对多）
-from sqlalchemy import Boolean, DateTime, Integer, String
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.base import MySQLBase
@@ -73,12 +73,23 @@ class User(MySQLBase):
         comment="更新时间（UTC）",
     )
 
+    # 当前登录上下文的默认租户。历史用户通过迁移回填，
+    # 新用户注册时由认证服务创建个人默认租户。
+    default_tenant_id: Mapped[int | None] = mapped_column(
+        Integer,
+        ForeignKey("tenants.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+        comment="用户默认租户",
+    )
+
     # ORM 关系
     # relationship 只是 ORM 层面的"虚拟关系"，不生成数据库约束
     # back_populates="owner" → 和 KnowledgeBase 模型的 owner 属性双向关联
     # 这样可以通过 user.knowledge_bases 获取该用户的所有知识库
     knowledge_bases = relationship("KnowledgeBase", back_populates="owner")
     chat_sessions = relationship("ChatSession", back_populates="user")
+    tenant_memberships = relationship("TenantMembership", back_populates="user")
 
     #  __repr__ → 打印对象时的显示格式，方便调试
     def __repr__(self) -> str:

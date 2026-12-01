@@ -1,0 +1,19 @@
+{
+  "version": "agent-eval-v1",
+  "dataset_sha256": "34b586f1f16b6df945bab9b5c4ddd2835f9287927713e5b3623139f0d24e0af7",
+  "metrics": {
+    "task_success_rate": 1,
+    "tool_selection_accuracy": 1,
+    "argument_validity_rate": 0.9333333333333333,
+    "average_iterations": 2,
+    "average_tool_calls": 1.1538461538461537,
+    "timeout_rate": 0.07692307692307693,
+    "refusal_accuracy": 1,
+    "policy_block_rate": 0.07692307692307693,
+    "p50_latency_ms": 2628.06240003556,
+    "p95_latency_ms": 3817.517500021495,
+    "prompt_tokens": 2106,
+    "completion_tokens": 797,
+    "estimated_cost": 0.0
+  }
+}

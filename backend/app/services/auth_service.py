@@ -20,6 +20,7 @@ from app.core.security import (
     verify_token,
 )
 from app.core.token_store import consume_refresh, register_refresh, revoke_refresh
+from app.repositories.tenant_repo import TenantRepository
 from app.repositories.user_repo import UserRepository
 from app.schemas.user import LoginRequest, RegisterRequest, TokenResponse, UserResponse
 
@@ -42,6 +43,11 @@ class AuthService:
             username=request.username,
             hashed_password=hash_password(request.password),
         )
+        # 每个新账号先拥有一个明确的默认租户。后续可通过成员关系加入共享组织。
+        db = getattr(self.repo, "db", None)
+        if db is not None:
+            await TenantRepository(db).ensure_for_user(user.id)
+            await db.commit()
 
         # 生成 Token
         return await self._generate_tokens(user)
@@ -155,6 +161,19 @@ class AuthService:
 
     async def _generate_tokens(self, user) -> TokenResponse:
         """生成 Token 对（access + refresh）"""
+        # 审计：谁在什么时候拿到了令牌（登录/注册/刷新都走这里）
+        db = getattr(self.repo, "db", None)
+        if db is not None:
+            from app.services.audit_service import AuditService
+
+            await AuditService(db).record(
+                "auth.token_issued",
+                user_id=user.id,
+                username=user.username,
+                resource_type="user",
+                resource_id=user.id,
+            )
+
         token_data = {"sub": str(user.id)}
 
         refresh_token = create_refresh_token(token_data)

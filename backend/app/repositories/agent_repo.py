@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.agent import AgentTool
 from app.repositories.base import BaseRepository
+from app.utils.datetime_utils import utc_now
 
 
 class AgentToolRepository(BaseRepository[AgentTool]):
@@ -29,7 +30,7 @@ class AgentToolRepository(BaseRepository[AgentTool]):
         """获取所有已启用的工具"""
         query = (
             select(self.model)
-            .where(self.model.enabled.is_(True))
+            .where(self.model.enabled.is_(True), self.model.disabled_at.is_(None))
             .order_by(self.model.id.asc())
         )
         result = await self.db.execute(query)
@@ -41,14 +42,31 @@ class AgentToolRepository(BaseRepository[AgentTool]):
         result = await self.db.execute(query)
         return list(result.scalars().all())
 
-    async def toggle_enabled(self, tool_id: int) -> AgentTool | None:
+    async def toggle_enabled(self, tool_id: int, actor_id: int | None = None) -> AgentTool | None:
         """切换工具的启用/禁用状态"""
         tool = await self.get(tool_id)
         if not tool:
             return None
         tool.enabled = not tool.enabled
+        tool.disabled_at = None if tool.enabled else utc_now()
+        tool.updated_by = actor_id
+        tool.version += 1
         await self.db.flush()
         await self.db.refresh(tool)
+        return tool
+
+    async def update_schema(self, tool_id: int, schema: dict, actor_id: int) -> AgentTool | None:
+        tool = await self.db.scalar(select(AgentTool).where(AgentTool.id == tool_id).with_for_update())
+        if tool is None or tool.params_schema == schema:
+            return tool
+        history = list(tool.schema_history or [])
+        history.append({"schema_version": tool.schema_version, "params_schema": tool.params_schema})
+        tool.schema_history = history
+        tool.params_schema = schema
+        tool.schema_version += 1
+        tool.version += 1
+        tool.updated_by = actor_id
+        await self.db.flush()
         return tool
 
     async def tool_to_definition(self, tool: AgentTool) -> dict:
@@ -85,6 +103,7 @@ class AgentToolRepository(BaseRepository[AgentTool]):
         display_name: str,
         description: str,
         params_schema: dict | None = None,
+        **metadata,
     ) -> AgentTool:
         """创建新工具"""
         return await self.create(
@@ -96,4 +115,5 @@ class AgentToolRepository(BaseRepository[AgentTool]):
                 "properties": {},
                 "required": [],
             },
+            **metadata,
         )

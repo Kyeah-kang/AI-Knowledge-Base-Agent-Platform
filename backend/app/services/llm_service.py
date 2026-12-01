@@ -121,6 +121,13 @@ class LLMService:
             kind="prompt",
             operation=operation,
         )
+        prompt_tokens = int(getattr(usage, "prompt_tokens", 0) or 0)
+        completion_tokens = int(getattr(usage, "completion_tokens", 0) or 0)
+        estimated_cost = (
+            prompt_tokens / 1000 * settings.LLM_INPUT_COST_PER_1K_TOKENS
+            + completion_tokens / 1000 * settings.LLM_OUTPUT_COST_PER_1K_TOKENS
+        )
+        metrics.incr("llm_cost_microunits_total", value=round(estimated_cost * 1_000_000), operation=operation)
         metrics.incr(
             "llm_tokens_total",
             value=int(getattr(usage, "completion_tokens", 0) or 0),

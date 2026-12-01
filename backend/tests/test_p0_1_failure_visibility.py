@@ -326,6 +326,32 @@ def make_document_service(**overrides) -> DocumentService:
 
 
 @pytest.mark.asyncio
+async def test_upload_returns_pending_when_worker_enabled(monkeypatch):
+    """A1：开启后台 Worker 时，上传只建 pending 记录就返回，不在请求内处理"""
+    from app.core.config import settings
+
+    monkeypatch.setattr(settings, "DOCUMENT_TASK_WORKER_ENABLED", True)
+    metrics.reset()
+    svc = make_document_service(embedder=OkEmbedder())
+
+    called = False
+
+    async def _sentinel(*args, **kwargs):
+        nonlocal called
+        called = True
+        raise AssertionError("异步模式下不应在请求内调用 _process_document")
+
+    monkeypatch.setattr(svc, "_process_document", _sentinel)
+
+    result = await svc.upload(1, 1, FakeUpload())
+
+    assert result.document.status == "pending"
+    assert result.chunk_count == 0
+    assert "后台" in result.message
+    assert called is False
+
+
+@pytest.mark.asyncio
 async def test_upload_marks_failed_when_embedding_fails():
     """核心用例：向量生成失败时，文档必须是 failed，且原因出现在响应里"""
     metrics.reset()

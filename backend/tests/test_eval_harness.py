@@ -22,6 +22,12 @@ from scripts.evaluate_rag import (
     load_qa,
     sweep_thresholds,
 )
+from scripts.evaluate_retrieval_comparison import (
+    COMPARISON_QA,
+    evidence_rank,
+    validate_questions,
+    visible_context,
+)
 
 # ─────────────────── 数据集完整性 ───────────────────
 
@@ -128,3 +134,16 @@ def test_percentile_bounds():
     assert _percentile([], 95) == 0.0
     assert _percentile(values, 50) in values
     assert _percentile(values, 95) <= max(values)
+
+
+def test_comparison_evidence_is_in_source_and_splits_are_disjoint():
+    validate_questions(load_qa(COMPARISON_QA), dict(load_corpus()))
+
+
+def test_comparison_counts_evidence_only_if_visible_in_correct_source():
+    question = {"expected_source": "policy", "evidence": ["上限 600 元"]}
+    text = "[文档片段 1]\n上限\n600 元"
+    chunks = [{"source": "policy"}]
+    assert evidence_rank(question, visible_context(text, chunks, len(text))) == 1
+    assert evidence_rank(question, visible_context(text, chunks, len(text) - 1)) is None
+    assert evidence_rank(question, [{"source": "other", "content": "上限 600 元"}]) is None

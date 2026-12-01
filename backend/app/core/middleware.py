@@ -14,7 +14,12 @@ from starlette.datastructures import MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.core import metrics
-from app.core.request_context import reset_request_id, set_request_id
+from app.core.request_context import (
+    reset_client_ip,
+    reset_request_id,
+    set_client_ip,
+    set_request_id,
+)
 
 logger = logging.getLogger("app.http")
 
@@ -35,6 +40,7 @@ class RequestContextMiddleware:
 
         request_id = self._extract_request_id(scope) or uuid.uuid4().hex[:16]
         token = set_request_id(request_id)
+        ip_token = set_client_ip(self._extract_client_ip(scope))
         started = time.perf_counter()
         status_code = 500
 
@@ -69,6 +75,18 @@ class RequestContextMiddleware:
                     },
                 )
             reset_request_id(token)
+            reset_client_ip(ip_token)
+
+    @staticmethod
+    def _extract_client_ip(scope: Scope) -> str | None:
+        """取来源 IP：优先 X-Forwarded-For 第一段（前面有 nginx/网关时）"""
+        for name, value in scope.get("headers") or []:
+            if name == b"x-forwarded-for":
+                return value.decode("latin-1").split(",")[0].strip()[:64]
+            if name == b"x-real-ip":
+                return value.decode("latin-1").strip()[:64]
+        client = scope.get("client")
+        return client[0][:64] if client else None
 
     @staticmethod
     def _extract_request_id(scope: Scope) -> str | None:

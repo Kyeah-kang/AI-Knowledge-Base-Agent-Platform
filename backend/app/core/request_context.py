@@ -28,3 +28,25 @@ def reset_request_id(token) -> None:
 def get_request_id() -> str:
     """读取当前 request_id；没有上下文时返回 '-'"""
     return _request_id.get()
+
+
+# 来源 IP（P2-3 审计用）：同样用 ContextVar，service 层不需要层层传参
+_client_ip: ContextVar[str | None] = ContextVar("client_ip", default=None)
+
+
+def set_client_ip(value: str | None):
+    """设置当前请求的来源 IP，返回 token 供 reset 使用"""
+    return _client_ip.set(value)
+
+
+def reset_client_ip(token) -> None:
+    """恢复上一个 IP（必须和 set_client_ip 成对出现）"""
+    try:
+        _client_ip.reset(token)
+    except ValueError:
+        pass
+
+
+def get_client_ip() -> str | None:
+    """读取当前请求的来源 IP；没有上下文时返回 None"""
+    return _client_ip.get()

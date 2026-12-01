@@ -1,0 +1,21 @@
+{
+  "endpoint": "models",
+  "method": "GET",
+  "path": "/api/v1/chat/models",
+  "concurrency": 10,
+  "duration_s": 10.02,
+  "requests": 1772,
+  "rps": 176.9,
+  "error_rate": 1.0,
+  "latency_ms": {
+    "min": 17.8,
+    "p50": 54.3,
+    "p95": 88.6,
+    "p99": 112.8,
+    "max": 384.7,
+    "mean": 56.4
+  },
+  "status_codes": {
+    "429": 1772
+  }
+}

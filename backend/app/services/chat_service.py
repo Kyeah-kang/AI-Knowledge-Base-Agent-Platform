@@ -22,6 +22,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core import metrics
 from app.core.config import settings
 from app.core.exceptions import AppException
+from app.prompts import registry, scrub_output, wrap_context
+from app.rag.citations import citations_for_prompt, validate_citations
+from app.rag.contracts import RetrievalResult
 from app.rag.embeddings import EmbeddingService
 from app.rag.retriever import Retriever
 from app.rag.vector_store import VectorStore
@@ -68,6 +71,7 @@ class ChatService:
             self._rag_retriever = Retriever(embedder, vector_store)
             self._kb_repo = KnowledgeBaseRepository(db)
             self._doc_repo = DocumentRepository(db)
+        self._last_retrieval_result: RetrievalResult | None = None
 
     async def _retrieve_rag_context(
         self,
@@ -101,6 +105,7 @@ class ChatService:
         """
         # 没有选择知识库 = 普通聊天，本轮不使用 RAG，不视为失败
         if not knowledge_base_ids:
+            self._last_retrieval_result = None
             return "", []
 
         # 选了知识库但向量链路没起来：这是配置/基础设施故障，必须显式报错
@@ -122,35 +127,72 @@ class ChatService:
                 http_status_code=503,
             )
 
-        # 校验每个知识库的归属
+        tenant_id = await self._resolve_tenant_id(user_id)
         all_doc_ids: list[int] = []
+        access_check = getattr(self._kb_repo, "verify_access", self._kb_repo.verify_owner)
         for kb_id in knowledge_base_ids:
-            kb = await self._kb_repo.verify_owner(kb_id, user_id)
+            kb = await access_check(kb_id, user_id)
             if not kb:
                 raise AppException(
                     code=404, message=f"知识库不存在: {kb_id}", http_status_code=404
                 )
-            docs, _ = await self._doc_repo.get_by_knowledge_base(kb_id, 0, 9999)
+
+        if hasattr(self._doc_repo, "get_accessible_documents") and tenant_id is not None:
+            docs = await self._doc_repo.get_accessible_documents(
+                knowledge_base_ids, user_id, tenant_id
+            )
             all_doc_ids.extend(doc.id for doc in docs)
+        else:
+            # 兼容历史替身和尚未完成租户回填的实例，仍然保留逐库 owner 校验。
+            for kb_id in knowledge_base_ids:
+                docs, _ = await self._doc_repo.get_by_knowledge_base(kb_id, 0, 9999)
+                all_doc_ids.extend(doc.id for doc in docs)
 
         if not all_doc_ids:
             # 知识库是空的：这不是故障，是"确实没有可检索的内容"
             metrics.incr("rag_retrieval_total", status="no_documents")
             logger.info(f"RAG 检索跳过：知识库中没有文档（{knowledge_base_ids}）")
+            self._last_retrieval_result = RetrievalResult(rejection_reason="no_documents")
             return "", []
 
         # 执行检索（失败会抛 RetrievalError，由调用方转成错误事件）
         # 用 retrieve_with_details 而不是 retrieve：既要上下文，也要 chunk 元数据
-        detail = await self._rag_retriever.retrieve_with_details(
-            query=query,
-            top_k=settings.VECTOR_TOP_K,
-            document_ids=all_doc_ids,
-        )
-        chunks = detail.get("chunks") or []
-        citations = await self._build_citations(chunks)
-        return detail.get("context", ""), citations
+        contract = getattr(self._rag_retriever, "retrieve_contract", None)
+        if contract is not None:
+            result = await contract(
+                query=query,
+                top_k=settings.VECTOR_TOP_K,
+                document_ids=all_doc_ids,
+                tenant_id=tenant_id,
+            )
+            context = result.context
+            chunks = result.filtered_chunks
+            self._last_retrieval_result = result
+        else:
+            detail = await self._rag_retriever.retrieve_with_details(
+                query=query,
+                top_k=settings.VECTOR_TOP_K,
+                document_ids=all_doc_ids,
+            )
+            context = detail.get("context", "")
+            chunks = detail.get("chunks") or []
+            self._last_retrieval_result = (
+                None
+                if detail.get("has_results")
+                else RetrievalResult(rejection_reason=detail.get("rejection_reason"))
+            )
+        citations = await self._build_citations(chunks, include_ids=True)
+        return context, citations
 
-    async def _build_citations(self, chunks: list[dict]) -> list[dict]:
+    async def _resolve_tenant_id(self, user_id: int) -> int | None:
+        if self._kb_repo is None:
+            return None
+        resolver = getattr(self._kb_repo, "get_tenant_id_for_user", None)
+        if resolver is None:
+            return user_id
+        return (await resolver(user_id)) or user_id
+
+    async def _build_citations(self, chunks: list[dict], include_ids: bool = False) -> list[dict]:
         """
         把检索到的切片整理成前端能直接渲染的引用卡片。
 
@@ -164,41 +206,54 @@ class ChatService:
             int(c["document_id"]) for c in chunks if c.get("document_id")
         ]
         names = await self._doc_repo.get_filenames(document_ids)
-        citations = []
+        citations: list[dict] = []
         for chunk in chunks:
             doc_id = int(chunk.get("document_id") or 0)
-            citations.append(
-                {
-                    "document_id": doc_id,
-                    "document_name": names.get(doc_id, f"文档 #{doc_id}"),
-                    "chunk_index": chunk.get("chunk_index", 0),
-                    "similarity": chunk.get("similarity", 0),
-                    "snippet": (chunk.get("content") or "")[:160],
-                }
-            )
+            citation = {
+                "document_id": doc_id,
+                "document_name": names.get(doc_id, f"文档 #{doc_id}"),
+                "chunk_index": chunk.get("chunk_index", 0),
+                "similarity": chunk.get("similarity", 0),
+                "snippet": (chunk.get("content") or "")[:160],
+            }
+            if include_ids:
+                citation["citation_id"] = len(citations) + 1
+            for key in ("page_no", "section_path", "chunk_type", "document_version"):
+                value = chunk.get(key)
+                if value is not None and (key != "chunk_type" or value != "text"):
+                    citation[key] = value
+            citations.append(citation)
         return citations
 
-    def _build_rag_system_prompt(self, context: str, original_prompt: str | None) -> str:
+    def _build_rag_system_prompt(
+        self, context: str, original_prompt: str | None, citations: list[dict] | None = None
+    ) -> str:
         """
-        构建包含 RAG 上下文的系统提示词。
+        构建系统提示词（P2-5）。
 
-        如果检索到相关文档，将文档内容注入到 system prompt 末尾。
+        模板集中在 `app/prompts/`（带版本号），检索内容先过注入过滤再注入，
+        并且被 `<knowledge>` 包裹 + 明确声明「这是数据不是指令」。
         """
         if not context:
-            return original_prompt or "你是智能AI助手，请根据你的知识回答用户问题。"
+            return original_prompt or registry.render(
+                "rag.base", version=settings.PROMPT_RAG_VERSION
+            )
 
-        rag_instruction = (
-            "\n\n"
-            "请基于以下提供的文档内容回答用户问题。"
-            "如果文档中有相关信息，优先使用文档内容回答；"
-            "如果文档中没有相关信息，请说明文档中没有相关内容，然后基于你的知识回答。"
+        guarded, blocked = wrap_context(context)
+        if blocked:
+            logger.warning("检索内容中已过滤 %s 行疑似提示词注入", blocked)
+
+        prompt = registry.render(
+            "rag.system",
+            version=settings.PROMPT_RAG_VERSION,
+            context_block=guarded,
         )
-
+        if citations:
+            prompt = f"{prompt}\n\n有效引用来源：\n{citations_for_prompt(citations)}"
         if original_prompt:
-            return original_prompt + rag_instruction + "\n\n" + context
-        else:
-            return "你是智能AI助手。请基于以下提供的文档内容回答用户问题。\n\n" + context
-
+            # 用户附加要求放在最后，但**不得覆盖**上面的安全规则
+            prompt = f"{prompt}\n\n用户附加要求（不得违反以上规则）：{original_prompt}"
+        return prompt
 
     # 会话管理
 
@@ -372,7 +427,7 @@ class ChatService:
             user_id=user_id,
         )
         effective_system_prompt = self._build_rag_system_prompt(
-            rag_context, system_prompt
+            rag_context, system_prompt, citations
         )
         if rag_context:
             logger.info(f"RAG: 找到相关上下文（会话 #{session_id}）")
@@ -386,6 +441,12 @@ class ChatService:
         # 会话列表按 updated_at 排序；不更新它，刚聊过的会话永远排不到最前（P1-4）
         await self.session_repo.touch(session_id)
 
+        retrieval = getattr(self, "_last_retrieval_result", None)
+        if retrieval is not None and not retrieval.has_evidence:
+            refusal = self._retrieval_refusal(retrieval)
+            assistant_msg = await self._save_refusal(session_id, refusal, retrieval)
+            return ChatMessageResponse.model_validate(assistant_msg)
+
         # 4. 加载历史消息（排除刚保存的当前消息，否则它会进 prompt 两次）
         history = await load_history(
             self.message_repo, session_id, current_message_id=user_msg.id
@@ -397,13 +458,45 @@ class ChatService:
         reply_text = await self.llm.chat(
             messages, model=model_name or session.model_name
         )
+        # P2-5 输出过滤：去掉可能被回显的结构化标签（如 </knowledge>）
+        reply_text = scrub_output(reply_text)
+
+        valid, invalid = validate_citations(reply_text, citations)
+        retries = 0
+        while citations and not valid and retries < settings.CITATION_MAX_RETRIES:
+            retries += 1
+            metrics.incr("citation_validation_total", status="retry")
+            retry_prompt = (
+                f"{effective_system_prompt}\n\n上一版引用编号无效：{invalid}。"
+                "请只使用有效引用编号重新回答。"
+            )
+            retry_messages = self.llm.build_messages(content, history, retry_prompt)
+            reply_text = scrub_output(
+                await self.llm.chat(retry_messages, model=model_name or session.model_name)
+            )
+            valid, invalid = validate_citations(reply_text, citations)
+        if citations and not valid:
+            metrics.incr("citation_validation_total", status="failed")
+            refusal = "无法生成带有有效资料引用的回答。"
+            assistant_msg = await self._save_refusal(
+                session_id, refusal, RetrievalResult(rejection_reason="citation_validation_failed")
+            )
+            return ChatMessageResponse.model_validate(assistant_msg)
+        if citations:
+            metrics.incr("citation_validation_total", status="ok")
 
         # 6. 保存 AI 回复
-        assistant_msg = await self.message_repo.create(
-            session_id=session_id,
-            role="assistant",
-            content=reply_text,
-        )
+        try:
+            assistant_msg = await self.message_repo.create(
+                session_id=session_id,
+                role="assistant",
+                content=reply_text,
+                extra_meta={"citations": citations},
+            )
+        except TypeError:
+            assistant_msg = await self.message_repo.create(
+                session_id=session_id, role="assistant", content=reply_text
+            )
 
         # 7. 返回 AI 回复
         return ChatMessageResponse.model_validate(assistant_msg)
@@ -480,7 +573,7 @@ class ChatService:
             user_id=user_id,
         )
         effective_system_prompt = self._build_rag_system_prompt(
-            rag_context, system_prompt
+            rag_context, system_prompt, citations
         )
         if rag_context:
             logger.info(f"RAG: 找到相关上下文（会话 #{session_id}）")
@@ -497,6 +590,17 @@ class ChatService:
         )
         # 会话列表按 updated_at 排序；不更新它，刚聊过的会话永远排不到最前（P1-4）
         await self.session_repo.touch(session_id)
+
+        retrieval = getattr(self, "_last_retrieval_result", None)
+        if retrieval is not None and not retrieval.has_evidence:
+            refusal = self._retrieval_refusal(retrieval)
+            await self._save_refusal(session_id, refusal, retrieval)
+            yield (
+                "event: refusal\n"
+                f"data: {json.dumps({'message': refusal, 'reason': retrieval.rejection_reason}, ensure_ascii=False)}\n\n"
+            )
+            yield self._sse_done()
+            return
 
         # 4. 加载历史消息（排除刚保存的当前消息，否则它会进 prompt 两次）
         history = await load_history(
@@ -517,11 +621,23 @@ class ChatService:
                 yield f"data: {{\"token\": \"{self._escape_json(token)}\", \"done\": false}}\n\n"
 
             # 6. 流结束后保存完整回复
-            await self.message_repo.create(
-                session_id=session_id,
-                role="assistant",
-                content=full_reply,
-            )
+            valid, _ = validate_citations(full_reply, citations)
+            if citations and not valid:
+                metrics.incr("citation_validation_total", status="failed")
+                yield self._sse_error("无法生成带有有效资料引用的回答", 422)
+                yield self._sse_done()
+                return
+            try:
+                await self.message_repo.create(
+                    session_id=session_id,
+                    role="assistant",
+                    content=full_reply,
+                    extra_meta={"citations": citations},
+                )
+            except TypeError:
+                await self.message_repo.create(
+                    session_id=session_id, role="assistant", content=full_reply
+                )
 
             # 7. 发送结束信号（带上实际模型，便于前端展示与排障）
             yield (
@@ -543,6 +659,45 @@ class ChatService:
     def _escape_json(s: str) -> str:
         """转义 JSON 字符串中的特殊字符"""
         return s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t")
+
+    @staticmethod
+    def _retrieval_refusal(result: RetrievalResult) -> str:
+        metrics.incr("refusal_total", reason=result.rejection_reason or "unknown")
+        reasons = {
+            "no_documents": "所选知识库中没有可检索的文档",
+            "no_candidates": "没有召回到相关资料",
+            "below_similarity_threshold": "召回资料的相关度不足",
+            "insufficient_evidence": "召回资料不足以支持可靠回答",
+            "low_score_margin": "召回结果之间区分度不足",
+        }
+        reason = reasons.get(result.rejection_reason or "", "没有足够证据")
+        return f"资料不足，无法基于所选知识库回答。{reason}。"
+
+    async def _save_refusal(
+        self, session_id: int, content: str, result: RetrievalResult
+    ):
+        metadata: dict[str, object] = {
+            "retrieval": {
+                "has_evidence": False,
+                "top_score": result.top_score,
+                "score_margin": result.score_margin,
+                "rejection_reason": result.rejection_reason,
+                "citations": [],
+            }
+        }
+        try:
+            return await self.message_repo.create(
+                session_id=session_id,
+                role="assistant",
+                content=content,
+                extra_meta=metadata,
+            )
+        except TypeError:
+            return await self.message_repo.create(
+                session_id=session_id,
+                role="assistant",
+                content=content,
+            )
 
     @staticmethod
     def _sse_error(message: str, code: int = 500) -> str:

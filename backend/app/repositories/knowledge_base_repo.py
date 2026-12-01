@@ -4,10 +4,11 @@
 封装对 knowledge_bases 表的数据库操作。
 """
 
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.knowledge_base import KnowledgeBase
+from app.models.tenant import TenantMembership
 from app.repositories.base import BaseRepository
 
 
@@ -22,7 +23,10 @@ class KnowledgeBaseRepository(BaseRepository[KnowledgeBase]):
     async def count_by_owner(self, owner_id: int) -> int:
         """某个用户拥有的知识库数量（Dashboard 真实统计用，P2-9）"""
         result = await self.db.execute(
-            select(func.count(self.model.id)).where(self.model.owner_id == owner_id)
+            select(func.count(self.model.id)).where(
+                self.model.owner_id == owner_id,
+                self.model.deleted_at.is_(None),
+            )
         )
         return result.scalar_one()
 
@@ -36,7 +40,8 @@ class KnowledgeBaseRepository(BaseRepository[KnowledgeBase]):
         """
         # 总数(查询这个用户一共有多少个知识库)
         count_query = select(func.count(self.model.id)).where(
-            self.model.owner_id == owner_id
+            self.model.owner_id == owner_id,
+            self.model.deleted_at.is_(None),
         )
         # 把这条查询发给数据库执行
         total_result = await self.db.execute(count_query)
@@ -46,7 +51,10 @@ class KnowledgeBaseRepository(BaseRepository[KnowledgeBase]):
         # 分页查询(查询具体的知识库列表)
         query = (
             select(self.model)
-            .where(self.model.owner_id == owner_id)
+            .where(
+                self.model.owner_id == owner_id,
+                self.model.deleted_at.is_(None),
+            )
             .order_by(self.model.updated_at.desc())    # 按照更新时间倒序排列(最近更新的知识库排在最前面)
             .offset(skip)                              # 跳过前 skip 条记录
             .limit(limit)                              # 最多返回 limit 条记录
@@ -68,7 +76,75 @@ class KnowledgeBaseRepository(BaseRepository[KnowledgeBase]):
             select(self.model).where(
                 self.model.id == kb_id,
                 self.model.owner_id == owner_id,
+                self.model.deleted_at.is_(None),
             )
         )
         # 如果查到了唯一一条数据，就返回它；如果没查到，就返回 None
         return result.scalar_one_or_none()
+
+    async def verify_access(self, kb_id: int, user_id: int) -> KnowledgeBase | None:
+        """校验请求用户是否能读取知识库。
+
+        owner 保留完整读取权。共享库必须同时满足同租户有效成员和
+        access_scope=tenant，避免仅凭可猜测的 knowledge_base_id 越权。
+        """
+        membership = and_(
+            TenantMembership.tenant_id == KnowledgeBase.tenant_id,
+            TenantMembership.user_id == user_id,
+            TenantMembership.is_active.is_(True),
+        )
+        result = await self.db.execute(
+            select(KnowledgeBase)
+            .outerjoin(TenantMembership, membership)
+            .where(
+                KnowledgeBase.id == kb_id,
+                KnowledgeBase.deleted_at.is_(None),
+                or_(
+                    KnowledgeBase.owner_id == user_id,
+                    and_(
+                        KnowledgeBase.access_scope == "tenant",
+                        TenantMembership.user_id == user_id,
+                    ),
+                ),
+            )
+        )
+        return result.scalar_one_or_none()
+
+    async def get_tenant_id_for_user(self, user_id: int) -> int | None:
+        result = await self.db.execute(
+            select(TenantMembership.tenant_id)
+            .where(
+                TenantMembership.user_id == user_id,
+                TenantMembership.is_active.is_(True),
+            )
+            .order_by(TenantMembership.tenant_id)
+            .limit(1)
+        )
+        return result.scalar_one_or_none()
+
+    # ─── 软删除 / 恢复（P2-3）───
+
+    async def soft_delete(self, kb_id: int) -> bool:
+        """标记删除（不物理删除，管理员可恢复）"""
+        from app.utils.datetime_utils import utc_now
+
+        kb = await self.get(kb_id)
+        if kb is None or kb.deleted_at is not None:
+            return False
+        kb.deleted_at = utc_now()
+        await self.db.flush()
+        return True
+
+    async def restore(self, kb_id: int) -> bool:
+        """恢复软删除的知识库"""
+        result = await self.db.execute(
+            select(self.model).where(
+                self.model.id == kb_id, self.model.deleted_at.isnot(None)
+            )
+        )
+        kb = result.scalar_one_or_none()
+        if kb is None:
+            return False
+        kb.deleted_at = None
+        await self.db.flush()
+        return True

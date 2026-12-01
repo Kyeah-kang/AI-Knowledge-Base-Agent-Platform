@@ -8,13 +8,16 @@ Document 和 DocumentChunk 分别在两个数据库中，
 """
 
 import logging
+import time
 
-from sqlalchemy import delete, func, select, text
+from sqlalchemy import delete, func, or_, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import metrics
 from app.core.config import settings
 from app.models.document import Document, DocumentChunk
+from app.models.knowledge_base import KnowledgeBase
+from app.models.tenant import TenantMembership
 from app.repositories.base import BaseRepository
 
 logger = logging.getLogger(__name__)
@@ -33,7 +36,8 @@ class DocumentRepository(BaseRepository[Document]):
         """获取某个知识库下的所有文档，按创建时间倒序"""
         # 统计这个知识库下的文档总数
         count_query = select(func.count(self.model.id)).where(
-            self.model.knowledge_base_id == kb_id
+            self.model.knowledge_base_id == kb_id,
+            self.model.deleted_at.is_(None),
         )
         total_result = await self.db.execute(count_query)
         total = total_result.scalar_one()
@@ -41,7 +45,10 @@ class DocumentRepository(BaseRepository[Document]):
         # 分页查询这个知识库下的文档列表，按创建时间倒序排列
         query = (
             select(self.model)
-            .where(self.model.knowledge_base_id == kb_id)
+            .where(
+                self.model.knowledge_base_id == kb_id,
+                self.model.deleted_at.is_(None),
+            )
             .order_by(self.model.created_at.desc())
             .offset(skip)
             .limit(limit)
@@ -55,10 +62,117 @@ class DocumentRepository(BaseRepository[Document]):
     async def count_by_knowledge_base(self, kb_id: int) -> int:
         """统计某个知识库下的文档总数"""
         query = select(func.count(self.model.id)).where(
-            self.model.knowledge_base_id == kb_id
+            self.model.knowledge_base_id == kb_id,
+            self.model.deleted_at.is_(None),
         )
         result = await self.db.execute(query)
         return result.scalar_one()
+
+    async def count_by_knowledge_base_batch(self, kb_ids: list[int]) -> dict[int, int]:
+        """一次 GROUP BY 统计多个知识库的文档数（避免列表接口 N+1）。
+
+        原来 service 层对每个知识库单独 count，50 个库就是 51 次 SQL；
+        这里用 `WHERE kb_id IN (...) GROUP BY kb_id` 收敛成一次查询。
+        未出现在结果里的 kb_id（文档数为 0）由调用方兜底为 0。
+        """
+        if not kb_ids:
+            return {}
+        query = (
+            select(self.model.knowledge_base_id, func.count(self.model.id))
+            .where(
+                self.model.knowledge_base_id.in_(kb_ids),
+                self.model.deleted_at.is_(None),
+            )
+            .group_by(self.model.knowledge_base_id)
+        )
+        result = await self.db.execute(query)
+        return {kb_id: count for kb_id, count in result.all()}
+
+    # ─── 异步处理租约（A1）───
+
+    async def claim_pending_document(self, owner: str, lease_seconds: int) -> Document | None:
+        """领取一条待处理文档并加租约（SELECT ... FOR UPDATE SKIP LOCKED）。
+
+        多个 Worker 并发时互不抢同一条；租约过期（Worker 崩溃）的记录可被重新领取。
+        没有可领取的返回 None。
+        """
+        from datetime import timedelta
+
+        from app.utils.datetime_utils import utc_now
+
+        now = utc_now()
+        stmt = (
+            select(self.model)
+            .where(
+                self.model.status == "pending",
+                self.model.deleted_at.is_(None),
+                or_(
+                    self.model.lease_owner.is_(None),
+                    self.model.lease_expires_at.is_(None),
+                    self.model.lease_expires_at < now,
+                ),
+            )
+            .order_by(self.model.id)
+            .limit(1)
+            .with_for_update(skip_locked=True)
+        )
+        doc = (await self.db.execute(stmt)).scalar_one_or_none()
+        if doc is None:
+            return None
+        doc.lease_owner = owner
+        doc.lease_expires_at = now + timedelta(seconds=lease_seconds)
+        if doc.queued_at is None:
+            doc.queued_at = now
+        await self.db.flush()
+        return doc
+
+    async def release_lease(self, doc_id: int, owner: str) -> None:
+        """释放租约（处理结束/失败后调用；只释放自己持有的）。"""
+        await self.db.execute(
+            update(self.model)
+            .where(self.model.id == doc_id, self.model.lease_owner == owner)
+            .values(lease_owner=None, lease_expires_at=None)
+        )
+        await self.db.flush()
+
+    async def recover_stale_processing(self, now, max_attempts: int) -> tuple[int, int]:
+        """回收过期 processing：超次数标 failed，其余重置 pending 并 +1 次。
+
+        返回 (标记失败数, 重新排队数)。
+        """
+        exhausted = await self.db.execute(
+            update(self.model)
+            .where(
+                self.model.status == "processing",
+                self.model.lease_expires_at.is_not(None),
+                self.model.lease_expires_at < now,
+                self.model.worker_attempts >= max_attempts,
+            )
+            .values(
+                status="failed",
+                lease_owner=None,
+                lease_expires_at=None,
+                error_message="后台处理超时且已达最大重试次数，请重新上传",
+                parse_error_code="worker_timeout",
+            )
+        )
+        requeued = await self.db.execute(
+            update(self.model)
+            .where(
+                self.model.status == "processing",
+                self.model.lease_expires_at.is_not(None),
+                self.model.lease_expires_at < now,
+                self.model.worker_attempts < max_attempts,
+            )
+            .values(
+                status="pending",
+                lease_owner=None,
+                lease_expires_at=None,
+                worker_attempts=self.model.worker_attempts + 1,
+            )
+        )
+        await self.db.flush()
+        return (exhausted.rowcount or 0, requeued.rowcount or 0)
 
     async def get_filenames(self, document_ids: list[int]) -> dict[int, str]:
         """
@@ -70,10 +184,45 @@ class DocumentRepository(BaseRepository[Document]):
             return {}
         result = await self.db.execute(
             select(Document.id, Document.filename).where(
-                Document.id.in_(document_ids)
+                Document.id.in_(document_ids),
+                Document.deleted_at.is_(None),
             )
         )
         return {row[0]: row[1] for row in result.all()}
+
+    async def get_accessible_documents(
+        self, knowledge_base_ids: list[int], user_id: int, tenant_id: int
+    ) -> list[Document]:
+        """在 MySQL 侧先完成租户、成员、知识库和文档范围裁决。"""
+        if not knowledge_base_ids:
+            return []
+        membership = (
+            (TenantMembership.tenant_id == KnowledgeBase.tenant_id)
+            & (TenantMembership.user_id == user_id)
+            & TenantMembership.is_active.is_(True)
+        )
+        result = await self.db.execute(
+            select(Document)
+            .join(KnowledgeBase, KnowledgeBase.id == Document.knowledge_base_id)
+            .outerjoin(TenantMembership, membership)
+            .where(
+                Document.knowledge_base_id.in_(knowledge_base_ids),
+                Document.tenant_id == tenant_id,
+                Document.deleted_at.is_(None),
+                KnowledgeBase.tenant_id == tenant_id,
+                KnowledgeBase.deleted_at.is_(None),
+                (
+                    (KnowledgeBase.owner_id == user_id)
+                    | (
+                        (KnowledgeBase.access_scope == "tenant")
+                        & (TenantMembership.user_id == user_id)
+                    )
+                ),
+                (Document.access_scope == "tenant") | (KnowledgeBase.owner_id == user_id),
+            )
+            .order_by(Document.id)
+        )
+        return list(result.scalars().all())
 
     async def count_by_owner(self, owner_id: int) -> int:
         """
@@ -86,7 +235,11 @@ class DocumentRepository(BaseRepository[Document]):
         result = await self.db.execute(
             select(func.count(Document.id))
             .join(KnowledgeBase, KnowledgeBase.id == Document.knowledge_base_id)
-            .where(KnowledgeBase.owner_id == owner_id)
+            .where(
+                KnowledgeBase.owner_id == owner_id,
+                KnowledgeBase.deleted_at.is_(None),
+                Document.deleted_at.is_(None),
+            )
         )
         return result.scalar_one()
 
@@ -98,7 +251,10 @@ class DocumentRepository(BaseRepository[Document]):
             select(func.count(Document.id))
             .join(KnowledgeBase, KnowledgeBase.id == Document.knowledge_base_id)
             .where(
-                KnowledgeBase.owner_id == owner_id, Document.status == "failed"
+                KnowledgeBase.owner_id == owner_id,
+                Document.status == "failed",
+                KnowledgeBase.deleted_at.is_(None),
+                Document.deleted_at.is_(None),
             )
         )
         return result.scalar_one()
@@ -117,6 +273,7 @@ class DocumentRepository(BaseRepository[Document]):
                 Document.knowledge_base_id == knowledge_base_id,
                 Document.file_hash == file_hash,
                 Document.status != "failed",
+                Document.deleted_at.is_(None),
             )
             .order_by(Document.id.desc())
             .limit(1)
@@ -131,6 +288,9 @@ class DocumentRepository(BaseRepository[Document]):
         chunk_count: int | None = None,
         error_message: str | None = None,
         clear_error: bool = False,
+        parse_error_code: str | None = None,
+        parse_warnings: dict | None = None,
+        parser_version: str | None = None,
     ) -> Document | None:
         """
         更新文档处理状态。
@@ -149,11 +309,87 @@ class DocumentRepository(BaseRepository[Document]):
             doc.error_message = error_message
         if clear_error:
             doc.error_message = None
+            doc.parse_error_code = None
+        if parse_error_code is not None:
+            doc.parse_error_code = parse_error_code
+        if parse_warnings is not None:
+            doc.parse_warnings = parse_warnings
+        if parser_version is not None:
+            doc.parser_version = parser_version
         await self.db.flush()          # 把修改写入数据库，但不提交事务（还可以继续修改）
         await self.db.refresh(doc)     # 刷新对象状态，从数据库重新加载数据（获取最新的 updated_at 时间）
         return doc
 
 # 操作 PostgreSQL 的 document_chunks 表
+    # ─── 软删除 / 恢复（P2-3）───
+
+    async def soft_delete(self, doc_id: int) -> bool:
+        """标记删除单个文档"""
+        from app.utils.datetime_utils import utc_now
+
+        doc = await self.get(doc_id)
+        if doc is None or doc.deleted_at is not None:
+            return False
+        doc.deleted_at = utc_now()
+        await self.db.flush()
+        return True
+
+    async def soft_delete_by_kb(self, kb_id: int) -> int:
+        """批量标记删除某知识库下的所有文档，返回影响行数"""
+        from app.utils.datetime_utils import utc_now
+
+        result = await self.db.execute(
+            select(self.model).where(
+                self.model.knowledge_base_id == kb_id,
+                self.model.deleted_at.is_(None),
+            )
+        )
+        docs = list(result.scalars().all())
+        now = utc_now()
+        for doc in docs:
+            doc.deleted_at = now
+        await self.db.flush()
+        return len(docs)
+
+    async def get_deleted_document_ids_by_kb(self, kb_id: int) -> list[int]:
+        """取某知识库下**已软删除**的文档 ID（恢复时用来重新激活切片）"""
+        result = await self.db.execute(
+            select(self.model.id).where(
+                self.model.knowledge_base_id == kb_id,
+                self.model.deleted_at.isnot(None),
+            )
+        )
+        return [row[0] for row in result.all()]
+
+    async def restore(self, doc_id: int) -> bool:
+        """恢复单个文档"""
+        result = await self.db.execute(
+            select(self.model).where(
+                self.model.id == doc_id, self.model.deleted_at.isnot(None)
+            )
+        )
+        doc = result.scalar_one_or_none()
+        if doc is None:
+            return False
+        doc.deleted_at = None
+        await self.db.flush()
+        return True
+
+    async def restore_by_kb(self, kb_id: int) -> int:
+        """恢复某知识库下所有软删除的文档，返回影响行数"""
+        result = await self.db.execute(
+            select(self.model).where(
+                self.model.knowledge_base_id == kb_id,
+                self.model.deleted_at.isnot(None),
+            )
+        )
+        docs = list(result.scalars().all())
+        for doc in docs:
+            doc.deleted_at = None
+        await self.db.flush()
+        return len(docs)
+
+
 class DocumentChunkRepository:
     """文档切片 Repository（PostgreSQL）
 
@@ -200,6 +436,26 @@ class DocumentChunkRepository:
         result = await self.db.execute(query)
         return list(result.scalars().all())
 
+    async def get_by_ids(
+        self,
+        chunk_ids: list[int],
+        tenant_id: int | None = None,
+        document_ids: list[int] | None = None,
+    ) -> list[DocumentChunk]:
+        if not chunk_ids:
+            return []
+        query = select(DocumentChunk).where(
+            DocumentChunk.id.in_(chunk_ids),
+            DocumentChunk.is_active.is_(True),
+            DocumentChunk.chunk_level == "parent",
+        )
+        if tenant_id is not None:
+            query = query.where(DocumentChunk.tenant_id == tenant_id)
+        if document_ids is not None:
+            query = query.where(DocumentChunk.document_id.in_(document_ids))
+        result = await self.db.execute(query)
+        return list(result.scalars().all())
+
     # 根据文档 ID 删除这个文档的所有切片
     async def delete_by_document(self, document_id: int) -> None:
         """删除某个文档的所有切片"""
@@ -239,6 +495,7 @@ class DocumentChunkRepository:
         query_embedding: list[float],
         top_k: int = 5,
         document_ids: list[int] | None = None,
+        tenant_id: int | None = None,
     ) -> list[tuple[DocumentChunk, float]]:
         """
         向量相似度搜索 — 使用余弦距离查找最相似的切片。
@@ -273,13 +530,20 @@ class DocumentChunkRepository:
         distance = DocumentChunk.embedding.cosine_distance(query_embedding)
         query = (
             select(DocumentChunk, (1 - distance).label("similarity"))
-            .where(DocumentChunk.embedding.isnot(None))
+            .where(
+                DocumentChunk.embedding.isnot(None),
+                DocumentChunk.is_active.is_(True),
+                DocumentChunk.chunk_level == "child",
+            )
             .order_by(distance)
             .limit(top_k)
         )
 
         if document_ids is not None:
             query = query.where(DocumentChunk.document_id.in_(document_ids))
+        if tenant_id is not None:
+            # 带租户上下文时，旧的未回填切片（NULL）必须被排除。
+            query = query.where(DocumentChunk.tenant_id == tenant_id)
 
         try:
             result = await self.db.execute(query)
@@ -291,6 +555,146 @@ class DocumentChunkRepository:
         metrics.incr("vector_search_total", status="ok")
         rows = result.all()
         return [(row[0], float(row[1])) for row in rows]
+
+    async def score_candidates(
+        self,
+        query_embedding: list[float],
+        chunk_ids: list[int],
+        *,
+        document_ids: list[int] | None,
+        tenant_id: int | None,
+    ) -> dict[int, float]:
+        if not chunk_ids or not document_ids or tenant_id is None:
+            return {}
+        distance = DocumentChunk.embedding.cosine_distance(query_embedding)
+        rows = await self.db.execute(
+            select(DocumentChunk.id, (1 - distance).label("similarity")).where(
+                DocumentChunk.id.in_(chunk_ids),
+                DocumentChunk.document_id.in_(document_ids),
+                DocumentChunk.tenant_id == tenant_id,
+                DocumentChunk.is_active.is_(True),
+                DocumentChunk.chunk_level == "child",
+                DocumentChunk.embedding.is_not(None),
+            )
+        )
+        return {chunk_id: round(float(score), 4) for chunk_id, score in rows if score is not None}
+
+    async def keyword_search(
+        self,
+        query_text: str,
+        top_k: int = 50,
+        document_ids: list[int] | None = None,
+        tenant_id: int | None = None,
+        search_mode: str | None = None,
+        trigram_threshold: float | None = None,
+    ) -> list[dict]:
+        """PostgreSQL tsvector/trigram keyword candidate search."""
+        if document_ids is not None and not document_ids:
+            return []
+        mode = (search_mode or settings.KEYWORD_SEARCH_MODE).lower()
+        if mode not in {"tsvector", "trigram", "tsvector_trgm"}:
+            raise ValueError(f"不支持的关键词检索模式：{mode}")
+
+        common = [
+            DocumentChunk.is_active.is_(True),
+            DocumentChunk.chunk_level == "child",
+        ]
+        if document_ids is not None:
+            common.append(DocumentChunk.document_id.in_(document_ids))
+        if tenant_id is not None:
+            common.append(DocumentChunk.tenant_id == tenant_id)
+
+        ts_rows: list[tuple] = []
+        trigram_rows: list[tuple] = []
+        if mode in {"tsvector", "tsvector_trgm"}:
+            ts_query = func.websearch_to_tsquery("simple", query_text)
+            ts_rank = func.ts_rank_cd(DocumentChunk.content_tsv, ts_query)
+            ts_stmt = (
+                select(DocumentChunk, ts_rank.label("tsvector_score"))
+                .where(*common, DocumentChunk.content_tsv.op("@@")(ts_query))
+                .order_by(ts_rank.desc(), DocumentChunk.id.asc())
+                .limit(top_k)
+            )
+            started = time.perf_counter()
+            try:
+                ts_rows = list((await self.db.execute(ts_stmt)).all())  # type: ignore[arg-type]
+            except Exception:
+                metrics.incr("keyword_search_total", source="tsvector", status="error")
+                raise
+            finally:
+                metrics.observe_ms(
+                    "keyword_tsvector_latency", (time.perf_counter() - started) * 1000
+                )
+            metrics.incr("keyword_search_total", source="tsvector", status="ok" if ts_rows else "empty")
+            metrics.incr("tsvector_candidate_count", value=len(ts_rows))
+
+        if mode in {"trigram", "tsvector_trgm"}:
+            trigram_score = func.word_similarity(query_text, DocumentChunk.content)
+            trigram_stmt = (
+                select(DocumentChunk, trigram_score.label("trigram_score"))
+                .where(
+                    *common,
+                    trigram_score >= (
+                        settings.TRGM_WORD_SIMILARITY_THRESHOLD
+                        if trigram_threshold is None else trigram_threshold
+                    ),
+                )
+                .order_by(trigram_score.desc(), DocumentChunk.id.asc())
+                .limit(top_k)
+            )
+            started = time.perf_counter()
+            try:
+                trigram_rows = list((await self.db.execute(trigram_stmt)).all())  # type: ignore[arg-type]
+            except Exception:
+                metrics.incr("keyword_search_total", source="trigram", status="error")
+                if mode == "tsvector_trgm" and ts_rows:
+                    metrics.incr("keyword_search_total", source="fallback", status="ok")
+                    trigram_rows = []
+                else:
+                    raise
+            finally:
+                metrics.observe_ms(
+                    "keyword_trigram_latency", (time.perf_counter() - started) * 1000
+                )
+            metrics.incr("keyword_search_total", source="trigram", status="ok" if trigram_rows else "empty")
+            metrics.incr("trigram_candidate_count", value=len(trigram_rows))
+
+        merged: dict[int, dict] = {}
+        for chunk, score in ts_rows:
+            merged[chunk.id] = {
+                "chunk": chunk,
+                "tsvector_score": float(score),
+                "trigram_score": 0.0,
+                "keyword_source": "tsvector",
+            }
+        for chunk, score in trigram_rows:
+            current = merged.setdefault(
+                chunk.id,
+                {
+                    "chunk": chunk,
+                    "tsvector_score": 0.0,
+                    "trigram_score": 0.0,
+                    "keyword_source": "trigram",
+                },
+            )
+            current["trigram_score"] = float(score)
+            if current["trigram_score"] > current["tsvector_score"]:
+                current["keyword_source"] = "trigram"
+
+        result = []
+        for item in merged.values():
+            item["keyword_score"] = max(item["tsvector_score"], item["trigram_score"])
+            result.append(item)
+        result.sort(
+            key=lambda item: (
+                -item["keyword_score"],
+                0 if item["keyword_source"] == "tsvector" else 1,
+                -item["trigram_score"],
+                item["chunk"].id,
+            )
+        )
+        metrics.incr("keyword_candidate_count", value=len(result[:top_k]))
+        return result[:top_k]
 
     async def update_embedding(
         self, chunk_id: int, embedding: list[float]
@@ -323,3 +727,36 @@ class DocumentChunkRepository:
         )
         result = await self.db.execute(query)
         return list(result.scalars().all())
+
+
+    # ─── 软删除联动：切片停用/激活（P2-3）───
+
+    async def deactivate_by_document(self, document_id: int) -> int:
+        """把某个文档的切片移出检索（软删除）"""
+        return await self._set_active([document_id], False)
+
+    async def deactivate_by_document_ids(self, document_ids: list[int]) -> int:
+        """批量移出检索"""
+        return await self._set_active(document_ids, False)
+
+    async def activate_by_document(self, document_id: int) -> int:
+        """恢复某个文档的切片到检索范围"""
+        return await self._set_active([document_id], True)
+
+    async def activate_by_document_ids(self, document_ids: list[int]) -> int:
+        """批量恢复"""
+        return await self._set_active(document_ids, True)
+
+    async def _set_active(self, document_ids: list[int], active: bool) -> int:
+        """批量更新 is_active，返回影响行数（空列表直接返回，避免全表更新）"""
+        if not document_ids:
+            return 0
+        from sqlalchemy import update
+
+        result = await self.db.execute(
+            update(DocumentChunk)
+            .where(DocumentChunk.document_id.in_(document_ids))
+            .values(is_active=active)
+        )
+        await self.db.flush()
+        return int(getattr(result, "rowcount", 0) or 0)

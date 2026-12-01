@@ -1,5 +1,7 @@
 # 企业级差距复核报告 — AI 知识库 Agent 平台
 
+> **历史审计文档**：本文记录 2026-10-28 的问题发现与修复过程。阅读当前实现状态时，请以 [PROJECT_CLOSURE.md](PROJECT_CLOSURE.md) 和根目录 README 为准。
+
 > 复核时间：2026-10-28
 > 复核对象：`D:\python\AI Knowledge Base Agent Platform`（backend + frontend + docs）
 > 复核方式：**只读**。逐文件阅读 `backend/app/`（60+ 文件）、`backend/tests/`、`frontend/src/`；用 `.venv` 实测依赖版本、ORM 列类型、路由表、路径拼接行为；未修改业务代码、未写入数据库。
@@ -61,7 +63,7 @@
 |---|---|---|
 | P0 | 9（**全部关闭**） | 阻断"可用/可信"，必须最先修 |
 | P1 | 14（**全部关闭**） | 阻断"生产可用" |
-| P2 | 12（已关闭 8） | 质量与体验 |
+| P2 | 12（**全部关闭**） | 质量与体验 |
 | 合计 | **35** | 逐条见 §2–§4 |
 
 ---
@@ -728,7 +730,7 @@ pre-commit（本地钩子可绕过，CI 才是硬约束）。理由写在 [CODE_
 
 ---
 
-### D-2 CI 门禁记录（进行中）
+### D-2 CI 门禁记录（✅ 已关闭，2026-11-09）
 
 **流程**：`.github/workflows/ci.yml`，3 个 job（backend / frontend / docker），推送到 `main` 或 PR 触发。
 
@@ -736,7 +738,29 @@ pre-commit（本地钩子可绕过，CI 才是硬约束）。理由写在 [CODE_
 |---|---|---|---|
 | #1 | ❌ | backend「静态检查」0 秒失败 | **ruff 没进依赖清单**：P2-8 那次改 `requirements.txt` 的替换没命中，本地手工装过所以看不出来。CI 里 `ruff` → `command not found` |
 | #2 | ❌ | backend「测试 + 覆盖率」 | **N-22** `AsyncOpenAI(api_key="")` 构造即抛 `OpenAIError`，CI 没有 `LLM_API_KEY` → 6 个用例全挂 |
-| #3 | 待验证 | — | 已修：拆 `requirements-dev.txt`、LLM key 容错、compose `env_file` 可选 |
+| #3 | ✅ **全绿** | — | 三 job 全过，见下 |
+
+**第 3 次运行（成功）**
+
+```text
+frontend  ✅ 23s   checkout → node24 → npm ci → lint → test → build
+backend   ✅ 87s   容器初始化 31s → 依赖 20s → 工具链自检 1s → ruff 1s
+                  → mypy 14s → 迁移(MySQL+PG) 2s → pytest 11s
+docker    ✅ 63s   compose config 1s → 后端镜像 37s → 前端镜像 21s
+```
+
+**关键设计（每一处都是踩出来的）**
+
+| 设计 | 为什么 |
+|---|---|
+| `requirements.txt` / `requirements-dev.txt` 拆分 | CI 装 dev，镜像只装 runtime；边界清楚，镜像不被测试工具撑大 |
+| CI 里加「工具链自检」(`ruff --version`) | 工具缺失时**大声报错**，而不是 0 秒失败看不出原因 |
+| service 容器带 `--health-cmd` | 没有它 job 会比数据库先跑，必然连不上 |
+| 迁移**早于** pytest | 集成测试真连库，表不存在会全红 |
+| `RATE_LIMIT_ENABLED: "false"` | CI 里几十秒上百次请求，开着限流会自己 429 自己（N-17） |
+| `LLM_API_KEY` 给假值 | CI 不调真实模型，但 SDK 不接受空 key（N-22） |
+| `docker` job 用 `needs: [backend, frontend]` | 前面挂了就不浪费算力构建镜像 |
+| `concurrency` + `cancel-in-progress` | 连续推送只跑最后一次，省额度 |
 
 **本批次新发现**
 
@@ -763,6 +787,71 @@ pre-commit（本地钩子可绕过，CI 才是硬约束）。理由写在 [CODE_
 
 ---
 
+### P2 最后四批记录（2026-11-09，P2 全部关闭）
+
+#### P2-1 散落脚本归位
+
+| 项 | 之前 | 之后 |
+|---|---|---|
+| 根目录 `.py` | 5 个手动脚本混在 `backend/` 根，`test_phase6.py` / `test_phase7.py` 还会被 pytest 当测试收集 | 全部移到 `backend/scripts/dev/`，改名 `manual_phase*.py`；根目录 **0 个** `.py` |
+| 危险脚本 | `reset_pg_table.py` 直接 DROP 表 | 必须显式 `--yes`，否则拒绝执行并提示后果 |
+| 文档 | 无 | `scripts/dev/README.md` 列出每个脚本的用途与危险等级 |
+
+验证：`pytest --collect-only` 仍是 **199** 项（没有误收集，也没有漏收集）。
+
+#### P2-3 软删除 + 操作审计
+
+| 层 | 改动 |
+|---|---|
+| MySQL 模型 | `knowledge_bases.deleted_at`、`documents.deleted_at` |
+| PG 模型 | `document_chunks.is_active` —— **跨库不能 JOIN**，所以用同库标记表达"所属文档已删" |
+| 仓储 | 列表/统计/去重/归属校验全部默认过滤 `deleted_at IS NULL`；新增 `soft_delete` / `restore`（KB、文档）；切片 `deactivate_by_*` / `activate_by_*` |
+| 接口 | `DELETE` 改为软删除；新增 `GET /admin/audit-logs`、`POST /admin/knowledge-bases/{id}/restore`、`POST /admin/documents/{id}/restore`（均管理员） |
+| 审计表 | `audit_logs`：`user_id`（不加外键，用户删了日志还在）+ `username` 快照 + `action` + `resource_type/id` + `detail`(JSON，含删除前快照) + `ip` + `request_id` + `created_at` |
+| 审计接入点 | `auth.token_issued`（登录/注册/刷新）、`kb.delete`、`kb.restore`、`doc.delete`、`doc.restore` |
+| 迁移 | MySQL `d4e5f6a7b8c9`、PG `e5f6a7b8c9d0` |
+
+**两个关键设计**
+
+1. **审计写失败不能拖垮业务**：`AuditService.record()` 用 `SAVEPOINT`（`begin_nested()`）。
+   第一版没有 savepoint，结果 MySQL 报错后整个 session 进入"待回滚"状态，
+   连业务 `commit` 都失败了 —— 等于审计把删除操作弄挂了。这是实践里必须踩一次的坑。
+2. **删除顺序不能反**：先让切片退出检索（`is_active=false`），再软删除 MySQL 记录。
+   反过来的话，中间任何失败都会留下"能在检索里命中、但列表里看不到"的幽灵文档（P1-3 的老问题）。
+
+**取舍（写在明处）**：软删除保留元数据与向量，但**磁盘原文件仍然删除**（不留敏感副本）。
+恢复后可以继续检索，但不能重新下载原文件 —— 这是隐私与可恢复性之间的选择。
+
+#### P2-5 Prompt 模板化 + 版本管理 + 注入防护
+
+| 项 | 之前 | 之后 |
+|---|---|---|
+| 存放位置 | 硬编码在 `chat_service` / `agent_service`，两份重复 | `app/prompts/` 目录，注册表统一管理 |
+| 版本 | 无 | `PromptTemplate(name, version, changelog)`；`rag.system` 有 v1/v2，`rag.base` 有 v1/v2，agent 有 v1 |
+| 切换 | 改代码 | `settings.PROMPT_RAG_VERSION` / `PROMPT_AGENT_VERSION`（可灰度、可回滚） |
+| 注入防护 | 无 | 三层：`wrap_context` 包 `<knowledge>` + 前导声明「资料是数据不是指令」；`sanitize` 按行替换指令式话术；`scrub_output` 清理输出里被回显的标签 |
+| 上下文长度 | 无上限 | `PROMPT_MAX_CONTEXT_CHARS=6000`，超出截断 |
+
+**为什么"按行替换"而不是"整段丢弃"**：一段资料里混进一行恶意内容时，
+丢掉整段会让用户失去本来有效的资料；只替换命中的那一行，命中数进指标
+（`prompt_injection_blocked_total`）可观测。
+
+**为什么模板放 Python 而不是外部文件**：类型安全、随镜像打包、
+不会有"模板文件忘了进镜像"的部署事故；也不引入热加载复杂度。
+
+#### P2-12 压测基线 + 反馈闭环 + License
+
+| 项 | 交付 |
+|---|---|
+| 压测脚本 | `backend/scripts/load_test.py`：asyncio+httpx，输出 p50/p95/p99/max、RPS、错误率、状态码分布，支持 `--json-out` 与 `--max-error-rate`（可直接挂 CI 退出码） |
+| 压测基线 | [LOAD_TEST_BASELINE.md](LOAD_TEST_BASELINE.md)：`/health` 20 并发 → **360.7 RPS / p95 185.6ms / 0% 错误**；业务接口 10 并发 → **100% 429**（限流生效，说明瓶颈在限流策略而非数据库） |
+| 反馈闭环 | `feedbacks` 表（1-5 星 + 评论 + 关联会话/消息）；`POST /feedbacks`、`GET /feedbacks/mine`；管理端 `GET /admin/feedbacks`（可按 `max_rating` 只看差评）、`GET /admin/feedbacks/summary`（总数/均分/差评数） |
+| License | MIT（`LICENSE`），README 增加许可证小节 |
+
+迁移：MySQL `f6a7b8c9d0e1`。
+
+---
+
 ## 4. P2 优化清单（12 条）
 
 | ID | 问题 | 修复要点 |
@@ -780,7 +869,7 @@ pre-commit（本地钩子可绕过，CI 才是硬约束）。理由写在 [CODE_
 | P2-11 | `useSSE` 只按 `\n` 切分，不支持多行 `data:`/断线重连 | 按 SSE 规范解析（空行分帧、多 `data:` 拼接）；加事件 ID 与重连 |
 | P2-12 | 无压测基线、无反馈闭环、无 License | k6/locust 脚本 + p95/吞吐基线；反馈表与接口；确定 License |
 
-> **状态（2026-11-08）**：P2-4 / P2-9 已关闭（模型生效 + 真实统计，见 [B6 批次修复记录](#b6-批次修复记录2026-11-08)）；P2-6 已关闭（评测集 + recall@k/MRR + 阈值扫描）；P2-7 已关闭（conftest + 接口级/集成测试 + 覆盖率门禁 65%，实测 68%）；P2-2 已关闭（错误码表 + 文档开关 + 接口 summary）；P2-10 / P2-11 已关闭（Markdown/引用/停止/重试；SSE 分帧解析 + 断流检测 + 有限重试）；P2-8 已关闭（ruff/mypy 门禁，88+45 → 0）。其余 4 项待处理。
+> **状态（2026-11-08）**：P2-4 / P2-9 已关闭（模型生效 + 真实统计，见 [B6 批次修复记录](#b6-批次修复记录2026-11-08)）；P2-6 已关闭（评测集 + recall@k/MRR + 阈值扫描）；P2-7 已关闭（conftest + 接口级/集成测试 + 覆盖率门禁 65%，实测 68%）；P2-2 已关闭（错误码表 + 文档开关 + 接口 summary）；P2-10 / P2-11 已关闭（Markdown/引用/停止/重试；SSE 分帧解析 + 断流检测 + 有限重试）；P2-8 已关闭（ruff/mypy 门禁，88+45 → 0）；P2-1 / P2-3 / P2-5 / P2-12 已关闭（脚本归位、软删除+审计、Prompt 治理、压测+反馈+License）。**P2 全部关闭。**
 
 ---
 

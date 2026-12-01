@@ -14,11 +14,18 @@ export interface ChatSession {
 
 /** 引用卡片数据（P2-10）：来自 SSE 的 `event: rag` */
 export interface Citation {
+  citation_id?: number;
   document_id: number;
   document_name: string;
   chunk_index: number;
   similarity: number;
   snippet: string;
+  page_no?: number;
+  section_path?: string;
+  chunk_id?: number;
+  parent_chunk_id?: number;
+  chunk_type?: string;
+  rerank_score?: number;
 }
 
 export interface ChatMessage {

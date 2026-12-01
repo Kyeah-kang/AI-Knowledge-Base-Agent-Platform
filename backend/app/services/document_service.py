@@ -20,7 +20,7 @@ from pathlib import Path
 from app.core import metrics
 from app.core.config import settings
 from app.core.exceptions import AppException
-from app.rag.document_parser import DocumentParser
+from app.rag.document_parser import DocumentParser, ParsedBlock, ParsedDocument
 from app.rag.embeddings import EmbeddingService
 from app.rag.text_splitter import TextSplitter
 from app.rag.vector_store import VectorStore
@@ -32,6 +32,7 @@ from app.schemas.document import (
     DocumentResponse,
     DocumentUploadResponse,
 )
+from app.utils.datetime_utils import utc_now
 
 logger = logging.getLogger(__name__)
 
@@ -126,9 +127,12 @@ class DocumentService:
                 http_status_code=409,
             )
 
-        # ⑤ 建立文档记录（此后的失败都会写进这条记录，而不是只留在日志里）
+        # ⑤ 建立文档记录（pending）——上传到此为止，解析/切片/embedding 交给后台 Worker（A1）
         doc = await self.doc_repo.create(
             knowledge_base_id=kb_id,
+            tenant_id=getattr(kb, "tenant_id", user_id),
+            access_scope=getattr(kb, "access_scope", "private"),
+            document_version="1",
             filename=safe_filename,
             file_type=file_type,
             file_size=file_size,
@@ -136,20 +140,30 @@ class DocumentService:
             status="pending",
             file_hash=file_hash,
         )
+        # 记录入队时间；租约由 Worker 领取时设置
+        doc.queued_at = utc_now()
+        # 显式提交：让"刷新列表 / 立即重传去重"立刻读到这条 pending 记录
+        await self.mysql_db.commit()
+        metrics.incr("document_upload_total", status="queued")
 
-        started = time.perf_counter()
-        try:
-            result = await self._process_document(doc, saved_path, file_type)
-            # ⑥ 显式提交：FastAPI 的 yield 依赖要**等响应发出去之后**才 commit，
-            #    客户端紧接着的"刷新列表"或"再传一次同一文件"会读到旧快照
-            #    （实测：立即重复上传同一个文件，去重会失效）。
-            await self._commit_uploaded()
-            return result
-        finally:
-            metrics.observe_ms(
-                "document_processing_latency",
-                (time.perf_counter() - started) * 1000,
-            )
+        # 关闭后台 Worker 时回退为请求内同步处理，保持旧行为可用（本地排障 / 小流量部署）
+        if not settings.DOCUMENT_TASK_WORKER_ENABLED:
+            started = time.perf_counter()
+            try:
+                result = await self._process_document(doc, saved_path, file_type)
+                await self._commit_uploaded()
+                return result
+            finally:
+                metrics.observe_ms(
+                    "document_processing_latency",
+                    (time.perf_counter() - started) * 1000,
+                )
+
+        return DocumentUploadResponse(
+            document=DocumentResponse.model_validate(doc),
+            chunk_count=0,
+            message="文件已接收，正在后台解析与向量化，请稍后刷新查看状态",
+        )
 
     async def _commit_uploaded(self) -> None:
         """
@@ -173,35 +187,151 @@ class DocumentService:
         """
         # ─── 解析（阻塞 IO → 线程池，不占事件循环） ───
         try:
-            text = await asyncio.to_thread(
-                self.parser.parse, str(saved_path), file_type
-            )
-        except Exception as e:
-            return await self._mark_failed(doc, f"文档解析失败：{e}", 0)
+            if hasattr(self.parser, "parse_document"):
+                parsed = await asyncio.to_thread(
+                    self.parser.parse_document, str(saved_path), file_type
+                )
+            else:
+                text = await asyncio.to_thread(self.parser.parse, str(saved_path), file_type)
+                parsed = ParsedDocument(
+                    blocks=[ParsedBlock(text, {})],
+                    issues=[],
+                    parser_name="legacy",
+                    parser_version="1",
+                )
+        except Exception as exc:
+            return await self._mark_failed(doc, f"文档解析失败：{exc}", 0, parse_error_code="invalid_document")
 
-        if not text or not text.strip():
-            return await self._mark_failed(doc, "文档解析结果为空，没有可索引的文本", 0)
+        warning_data = {
+            "issues": [
+                {
+                    "code": issue.code,
+                    "message": issue.message,
+                    "severity": issue.severity,
+                    "page_no": issue.page_no,
+                }
+                for issue in parsed.issues
+                if issue.severity == "warning"
+            ]
+        }
+        doc.parser_version = f"{parsed.parser_name}@{parsed.parser_version}"
+        doc.parse_warnings = warning_data if warning_data["issues"] else None
+        fatal_issue = next((issue for issue in parsed.issues if issue.severity == "error"), None)
+        if fatal_issue is not None:
+            return await self._mark_failed(
+                doc,
+                fatal_issue.message,
+                0,
+                parse_error_code=fatal_issue.code,
+                parse_warnings={
+                    "issues": [
+                        {
+                            "code": issue.code,
+                            "message": issue.message,
+                            "severity": issue.severity,
+                            "page_no": issue.page_no,
+                        }
+                        for issue in parsed.issues
+                    ]
+                },
+                parser_version=doc.parser_version,
+            )
+
+        if not parsed.blocks or not parsed.text.strip():
+            return await self._mark_failed(
+                doc,
+                "文档解析结果为空，没有可索引的文本",
+                0,
+                parse_error_code="empty_text",
+                parser_version=doc.parser_version,
+            )
 
         await self.doc_repo.update_status(doc.id, "processing")
 
-        # ─── 切片 ───
-        chunks_data = self.splitter.split_text(text)
-        if not chunks_data:
-            return await self._mark_failed(doc, "文本切片结果为空", 0)
-
-        # ─── 写入 PostgreSQL ───
+        # ─── 父子切片 + 写入 PostgreSQL ───
+        child_count = 0
+        created_children = []
         try:
-            await self.chunk_repo.bulk_create(
-                [
-                    {
-                        "document_id": doc.id,
-                        "chunk_index": chunk["index"],
-                        "content": chunk["content"],
-                        "extra_meta": chunk.get("metadata"),
-                    }
-                    for chunk in chunks_data
-                ]
-            )
+            if hasattr(self.splitter, "split_parent_child_blocks"):
+                hierarchy = self.splitter.split_parent_child_blocks(
+                    [{"content": block.content, "metadata": block.metadata} for block in parsed.blocks],
+                    parent_size=settings.PARENT_CHUNK_SIZE_TOKENS,
+                    parent_overlap=settings.PARENT_CHUNK_OVERLAP_TOKENS,
+                    child_size=settings.CHILD_CHUNK_SIZE_TOKENS,
+                    child_overlap=settings.CHILD_CHUNK_OVERLAP_TOKENS,
+                )
+                if not hierarchy:
+                    return await self._mark_failed(doc, "文本切片结果为空", 0)
+
+                common = {
+                    "document_id": doc.id,
+                    "tenant_id": getattr(doc, "tenant_id", None),
+                    "knowledge_base_id": getattr(doc, "knowledge_base_id", None),
+                    "access_scope": getattr(doc, "access_scope", "private"),
+                    "document_version": getattr(doc, "document_version", "1"),
+                }
+                parents = await self.chunk_repo.bulk_create(
+                    [
+                        {
+                            **common,
+                            "chunk_index": parent["parent_index"],
+                            "content": parent["parent_content"],
+                            "page_no": (parent["parent_metadata"] or {}).get("page_no"),
+                            "section_path": (parent["parent_metadata"] or {}).get("section_path"),
+                            "chunk_type": (parent["parent_metadata"] or {}).get("chunk_type", "text"),
+                            "chunk_level": "parent",
+                            "token_count": parent["parent_token_count"],
+                            "extra_meta": parent["parent_metadata"],
+                        }
+                        for parent in hierarchy
+                    ]
+                )
+                child_rows = []
+                child_index = 0
+                for parent, parent_obj in zip(hierarchy, parents, strict=True):
+                    for child in parent["children"]:
+                        child_rows.append(
+                            {
+                                **common,
+                                "parent_id": parent_obj.id,
+                                "chunk_index": child_index,
+                                "content": child["content"],
+                                "page_no": (child["metadata"] or {}).get("page_no"),
+                                "section_path": (child["metadata"] or {}).get("section_path"),
+                                "chunk_type": (child["metadata"] or {}).get("chunk_type", "text"),
+                                "chunk_level": "child",
+                                "token_count": child["token_count"],
+                                "extra_meta": child["metadata"],
+                            }
+                        )
+                        child_index += 1
+                created_children = await self.chunk_repo.bulk_create(child_rows)
+                child_count = len(created_children)
+            else:
+                chunks_data = self.splitter.split_text(parsed.text)
+                if not chunks_data:
+                    return await self._mark_failed(doc, "文本切片结果为空", 0)
+                created_children = await self.chunk_repo.bulk_create(
+                    [
+                        {
+                            "document_id": doc.id,
+                            "tenant_id": getattr(doc, "tenant_id", None),
+                            "knowledge_base_id": getattr(doc, "knowledge_base_id", None),
+                            "chunk_index": chunk["index"],
+                            "content": chunk["content"],
+                            "chunk_level": "child",
+                            "token_count": len(chunk["content"]),
+                            "page_no": (chunk.get("metadata") or {}).get("page_no"),
+                            "section_path": (chunk.get("metadata") or {}).get("section_path"),
+                            "chunk_type": (chunk.get("metadata") or {}).get("chunk_type", "text"),
+                            "access_scope": getattr(doc, "access_scope", "private"),
+                            "document_version": getattr(doc, "document_version", "1"),
+                            "extra_meta": chunk.get("metadata"),
+                        }
+                        for chunk in chunks_data
+                    ]
+                )
+                child_count = len(created_children)
         except Exception as e:
             await self._safe_pg_rollback()
             return await self._mark_failed(doc, f"切片写入向量库失败：{e}", 0)
@@ -211,16 +341,21 @@ class DocumentService:
             return await self._mark_failed(
                 doc,
                 "未配置 Embedding 服务（EMBEDDING_API_KEY 为空），该文档将检索不到",
-                len(chunks_data),
+                child_count,
             )
 
         try:
-            created_chunks = await self.chunk_repo.get_by_document(doc.id)
-            chunk_ids = [c.id for c in created_chunks]
-            chunk_texts = [c.content for c in created_chunks]
+            if not created_children:
+                created_children = [
+                    chunk
+                    for chunk in await self.chunk_repo.get_by_document(doc.id)
+                    if getattr(chunk, "chunk_level", "child") == "child"
+                ]
+            chunk_ids = [c.id for c in created_children]
+            chunk_texts = [c.content for c in created_children]
         except Exception as e:
             await self._safe_pg_rollback()
-            return await self._mark_failed(doc, f"读取切片失败：{e}", len(chunks_data))
+            return await self._mark_failed(doc, f"读取切片失败：{e}", child_count)
 
         try:
             embeddings = await self.embedder.embed_batch(chunk_texts)
@@ -230,29 +365,45 @@ class DocumentService:
                 )
         except Exception as e:
             # 外部 API 失败：切片已落库，保留它们以便后续补向量，只把文档标成 failed
-            return await self._mark_failed(doc, f"向量生成失败：{e}", len(chunks_data))
+            return await self._mark_failed(doc, f"向量生成失败：{e}", child_count)
 
         try:
             await self.vector_store.store_embeddings(chunk_ids, embeddings)
         except Exception as e:
             await self._safe_pg_rollback()
-            return await self._mark_failed(doc, f"向量写入向量库失败：{e}", len(chunks_data))
+            return await self._mark_failed(doc, f"向量写入向量库失败：{e}", child_count)
 
         # ─── 完成 ───
-        doc = await self.doc_repo.update_status(
-            doc.id, "completed", len(chunks_data), clear_error=True
-        )
+        try:
+            doc = await self.doc_repo.update_status(
+                doc.id,
+                "completed",
+                child_count,
+                clear_error=True,
+                parse_warnings=doc.parse_warnings,
+                parser_version=doc.parser_version,
+            )
+        except TypeError:
+            doc = await self.doc_repo.update_status(
+                doc.id, "completed", child_count, clear_error=True
+            )
         metrics.incr("document_upload_total", status="completed")
-        logger.info("文档处理完成 doc_id=%s chunks=%s", doc.id, len(chunks_data))
+        logger.info("文档处理完成 doc_id=%s chunks=%s", doc.id, child_count)
 
         return DocumentUploadResponse(
             document=DocumentResponse.model_validate(doc),
-            chunk_count=len(chunks_data),
-            message=f"文档上传并处理完成，共 {len(chunks_data)} 个切片，已生成向量索引",
+            chunk_count=child_count,
+            message=f"文档上传并处理完成，共 {child_count} 个检索子块，已生成向量索引",
         )
 
     async def _mark_failed(
-        self, doc, reason: str, chunk_count: int
+        self,
+        doc,
+        reason: str,
+        chunk_count: int,
+        parse_error_code: str | None = None,
+        parse_warnings: dict | None = None,
+        parser_version: str | None = None,
     ) -> DocumentUploadResponse:
         """
         把文档标记为 failed 并返回带原因的响应。
@@ -266,9 +417,23 @@ class DocumentService:
             reason,
         )
         metrics.incr("document_upload_total", status="failed")
-        doc = await self.doc_repo.update_status(
-            doc.id, "failed", chunk_count, error_message=reason
-        )
+        doc.parse_error_code = parse_error_code
+        doc.parse_warnings = parse_warnings
+        doc.parser_version = parser_version
+        try:
+            doc = await self.doc_repo.update_status(
+                doc.id,
+                "failed",
+                chunk_count,
+                error_message=reason,
+                parse_error_code=parse_error_code,
+                parse_warnings=parse_warnings,
+                parser_version=parser_version,
+            )
+        except TypeError:
+            doc = await self.doc_repo.update_status(
+                doc.id, "failed", chunk_count, error_message=reason
+            )
         return DocumentUploadResponse(
             document=DocumentResponse.model_validate(doc),
             chunk_count=chunk_count,
@@ -366,12 +531,29 @@ class DocumentService:
         except ImportError:
             pass
 
-        # 删除 PostgreSQL 中的切片（如果 PG 可用）
+        # 把切片移出检索（软删除：不物理删，恢复时可重新激活）
         if self.pg_db is not None:
-            await self.chunk_repo.delete_by_document(doc_id)
+            await self.chunk_repo.deactivate_by_document(doc_id)
 
-        # 删除 MySQL 中的文档记录
-        await self.doc_repo.delete(doc_id)
+        # 软删除 MySQL 记录（P2-3：管理员可通过 /admin/documents/{id}/restore 恢复）
+        await self.doc_repo.soft_delete(doc_id)
+
+        db = getattr(self.doc_repo, "db", None)
+        if db is not None:
+            from app.services.audit_service import AuditService
+
+            await AuditService(db).record(
+                "doc.delete",
+                user_id=user_id,
+                resource_type="document",
+                resource_id=doc_id,
+                detail={
+                    "filename": doc.filename,
+                    "status": doc.status,
+                    "chunk_count": doc.chunk_count,
+                    "knowledge_base_id": doc.knowledge_base_id,
+                },
+            )
 
     # ─── 私有辅助方法 ───
 

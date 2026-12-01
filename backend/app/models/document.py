@@ -7,8 +7,21 @@
 """
 
 from datetime import datetime
+from typing import Any
 
-from sqlalchemy import JSON, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    Computed,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    text,
+)
+from sqlalchemy.dialects.postgresql import TSVECTOR
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 # 同时导入两个 Base，分别用于两个数据库
@@ -43,6 +56,15 @@ class Document(MySQLBase):
         Integer, ForeignKey("knowledge_bases.id", ondelete="CASCADE"),
         nullable=False, index=True, comment="所属知识库ID"
     )
+    tenant_id: Mapped[int | None] = mapped_column(
+        Integer, ForeignKey("tenants.id"), nullable=True, index=True, comment="所属租户ID（历史直写数据可为空）"
+    )
+    access_scope: Mapped[str] = mapped_column(
+        String(20), nullable=False, default="private", index=True,
+    )
+    document_version: Mapped[str] = mapped_column(
+        String(40), nullable=False, default="1"
+    )
 
     filename: Mapped[str] = mapped_column(
         String(255), nullable=False, comment="原始文件名"
@@ -73,11 +95,36 @@ class Document(MySQLBase):
     error_message: Mapped[str | None] = mapped_column(
         Text, nullable=True, comment="最近一次处理失败的原因（成功后清空）"
     )
+    parse_error_code: Mapped[str | None] = mapped_column(
+        String(64), nullable=True, index=True, comment="结构化解析错误码"
+    )
+    parse_warnings: Mapped[dict | None] = mapped_column(
+        JSON, nullable=True, comment="解析警告和来源"
+    )
+    parser_version: Mapped[str | None] = mapped_column(
+        String(32), nullable=True, comment="解析器名称和版本"
+    )
 
     # 文件内容 sha256，用于同一知识库内的内容去重：
     # 同一份文件反复上传会重复切片、重复消耗 embedding 费用（P0-8 遗留）。
     file_hash: Mapped[str | None] = mapped_column(
         String(64), nullable=True, index=True, comment="文件内容 sha256（用于同库去重）"
+    )
+
+    # ─── 异步处理租约（A1）───
+    # 上传只落盘 + 建 pending 记录就返回，解析/切片/embedding 由后台 Worker 处理。
+    # 租约用于：① 防多 Worker 抢同一文档 ② Worker 崩溃后按过期时间回收。
+    lease_owner: Mapped[str | None] = mapped_column(
+        String(64), nullable=True, comment="当前处理该文档的 Worker 标识"
+    )
+    lease_expires_at: Mapped[datetime | None] = mapped_column(
+        DateTime, nullable=True, index=True, comment="租约到期时间（过期可被回收）"
+    )
+    queued_at: Mapped[datetime | None] = mapped_column(
+        DateTime, nullable=True, comment="进入待处理队列的时间"
+    )
+    worker_attempts: Mapped[int] = mapped_column(
+        Integer, default=0, nullable=False, comment="后台处理尝试次数（防无限重试）"
     )
 
     created_at: Mapped[datetime] = mapped_column(
@@ -98,6 +145,12 @@ class Document(MySQLBase):
         return f"<Document(id={self.id}, filename='{self.filename}')>"
 
 
+    # 软删除（P2-3）：非空 = 已删除；切片通过 is_active 一起失效
+    deleted_at: Mapped[datetime | None] = mapped_column(
+        DateTime, nullable=True, index=True, comment="软删除时间（NULL=未删除）"
+    )
+
+
 class DocumentChunk(PostgreSQLBase):
     """
     文档切片 + 向量嵌入（PostgreSQL + pgvector）
@@ -109,6 +162,26 @@ class DocumentChunk(PostgreSQLBase):
     跨数据库无法建立数据库级的外键约束。
     """
     __tablename__ = "document_chunks"
+    __table_args__ = (
+        Index(
+            "ix_document_chunks_embedding_hnsw",
+            "embedding",
+            postgresql_using="hnsw",
+            postgresql_ops={"embedding": "vector_cosine_ops"},
+            postgresql_with={"m": 16, "ef_construction": 64},
+        ),
+        Index(
+            "ix_document_chunks_content_tsv",
+            "content_tsv",
+            postgresql_using="gin",
+        ),
+        Index(
+            "ix_document_chunks_content_trgm",
+            "content",
+            postgresql_using="gin",
+            postgresql_ops={"content": "gin_trgm_ops"},
+        ),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
 
@@ -118,12 +191,64 @@ class DocumentChunk(PostgreSQLBase):
     document_id: Mapped[int] = mapped_column(
         Integer, index=True, nullable=False, comment="所属文档ID（跨库引用，无FK约束）"
     )
+    parent_id: Mapped[int | None] = mapped_column(
+        Integer,
+        ForeignKey("document_chunks.id", ondelete="SET NULL"),
+        index=True,
+        nullable=True,
+        comment="父块ID（NULL=历史切片或父块）",
+    )
+    chunk_level: Mapped[str] = mapped_column(
+        String(20), nullable=False, default="child", index=True,
+        comment="切片层级：parent/child",
+    )
+    token_count: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0, comment="估算 token 数"
+    )
+    tenant_id: Mapped[int | None] = mapped_column(
+        Integer, index=True, nullable=True, comment="所属租户ID（跨库复制，旧数据回填前可为空）"
+    )
+    knowledge_base_id: Mapped[int | None] = mapped_column(
+        Integer, index=True, nullable=True, comment="所属知识库ID（跨库复制）"
+    )
     chunk_index: Mapped[int] = mapped_column(
         Integer, default=0, comment="切片序号（文档内的第几个切片）"
+    )
+    page_no: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True, comment="来源页码")
+    section_path: Mapped[str | None] = mapped_column(
+        Text, nullable=True, comment="来源章节路径"
+    )
+    chunk_type: Mapped[str] = mapped_column(
+        String(30), nullable=False, default="text", index=True,
+        comment="切片类型：text/table/ocr"
+    )
+    access_scope: Mapped[str] = mapped_column(
+        String(20), nullable=False, default="private", index=True,
+        comment="访问范围快照：private/tenant"
+    )
+    document_version: Mapped[str] = mapped_column(
+        String(40), nullable=False, default="1", comment="文档版本快照"
     )
 
     content: Mapped[str] = mapped_column(
         Text, nullable=False, comment="切片文本内容"
+    )
+    content_tsv: Mapped[Any | None] = mapped_column(
+        TSVECTOR,
+        Computed("to_tsvector('simple', coalesce(content, ''))", persisted=True),
+        nullable=True,
+        comment="PostgreSQL 全文检索向量",
+    )
+
+    # 是否参与检索（P2-3）：切片在 PG、文档在 MySQL，跨库无法 join，
+    # 所以用同库标记表达"所属文档已软删除"，恢复时置回 true。
+    is_active: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=True,
+        server_default=text("true"),
+        index=True,
+        comment="是否参与检索（软删除时置 false）",
     )
 
     # embedding — 向量嵌入字段（pgvector Vector 类型）

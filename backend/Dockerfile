@@ -2,13 +2,20 @@
 FROM python:3.13-slim AS deps
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /build
-COPY requirements.txt .
-RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+COPY requirements.txt constraints-docker.txt ./
+RUN pip install --no-cache-dir --prefix=/install \
+    --extra-index-url https://download.pytorch.org/whl/cpu \
+    -c constraints-docker.txt -r requirements.txt
 
 # ---------- 阶段 2：运行时（不带 pip 缓存、不带编译工具） ----------
 FROM python:3.13-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 TZ=Asia/Shanghai
 WORKDIR /app
+
+# OCR is a fallback for image-only PDFs. Ordinary text PDFs do not invoke it.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-chi-sim tesseract-ocr-eng \
+    && rm -rf /var/lib/apt/lists/*
 
 # 非 root 运行
 RUN groupadd -r app && useradd -r -g app -m app

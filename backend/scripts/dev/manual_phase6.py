@@ -1,3 +1,4 @@
+# 手动脚本：需自行运行，不参与 pytest / CI（P2-1 归位）
 """阶段6 集成测试（含降级模式：PG不可用时不报错）"""
 import json
 import os
