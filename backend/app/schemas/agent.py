@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 
 class AgentToolBase(BaseModel):
     """工具注册表基础字段"""
+
     name: str = Field(..., description="工具标识名")
     display_name: str = Field(..., description="展示名称")
     description: str = Field(..., description="工具描述")
@@ -34,11 +35,13 @@ class AgentToolBase(BaseModel):
 
 class AgentToolCreate(AgentToolBase):
     """创建工具请求"""
+
     pass
 
 
 class AgentToolUpdate(BaseModel):
     """更新工具请求（所有字段可选）"""
+
     display_name: str | None = None
     description: str | None = None
     params_schema: dict | None = None
@@ -47,6 +50,7 @@ class AgentToolUpdate(BaseModel):
 
 class AgentToolResponse(AgentToolBase):
     """工具响应模型"""
+
     id: int
     enabled: bool
     created_at: datetime
@@ -59,6 +63,7 @@ class AgentToolResponse(AgentToolBase):
 
 class ToolCallInfo(BaseModel):
     """工具调用记录（返回给客户端）"""
+
     name: str = Field(..., description="工具名称")
     arguments: str = Field(..., description="调用参数（JSON 字符串）")
     result: str = Field(..., description="执行结果")
@@ -67,6 +72,7 @@ class ToolCallInfo(BaseModel):
 
 class AgentChatRequest(BaseModel):
     """Agent 聊天请求"""
+
     content: str = Field(..., min_length=1, description="用户消息内容")
     session_id: int | None = Field(None, description="会话 ID（复用历史上下文）")
     system_prompt: str | None = Field(None, description="系统提示词（可选）")
@@ -81,10 +87,9 @@ class AgentChatRequest(BaseModel):
 
 class AgentChatResponse(BaseModel):
     """Agent 聊天响应"""
+
     reply: str = Field(..., description="Agent 回复内容")
-    tool_calls: list[ToolCallInfo] = Field(
-        default_factory=list, description="工具调用记录"
-    )
+    tool_calls: list[ToolCallInfo] = Field(default_factory=list, description="工具调用记录")
     iterations: int = Field(0, description="LLM 调用次数")
     citations: list[dict] = Field(default_factory=list, description="可验证引用")
     run_id: str | None = None
@@ -92,6 +97,7 @@ class AgentChatResponse(BaseModel):
 
 class AgentStreamEvent(BaseModel):
     """Agent 流式事件（SSE）"""
+
     event: str = Field(..., description="事件类型：token / tool_call / rag / error / done")
     data: Any = Field(None, description="事件数据")
 

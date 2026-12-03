@@ -60,13 +60,9 @@ async def list_knowledge_bases(
     service: KnowledgeBaseService = Depends(get_service),
 ):
     """获取当前用户的知识库列表"""
-    items, total = await service.list_by_user(
-        current_user.id, page=page, page_size=page_size
-    )
+    items, total = await service.list_by_user(current_user.id, page=page, page_size=page_size)
     return Response(
-        data=PaginationResponse(
-            items=items, total=total, page=page, page_size=page_size
-        )
+        data=PaginationResponse(items=items, total=total, page=page, page_size=page_size)
     )
 
 

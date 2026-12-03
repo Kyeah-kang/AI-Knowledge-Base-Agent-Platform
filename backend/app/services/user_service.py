@@ -21,9 +21,7 @@ class UserService:
             raise AppException(code=404, message="用户不存在")
         return UserResponse.model_validate(user)
 
-    async def update_profile(
-        self, user_id: int, request: UpdateUserRequest
-    ) -> UserResponse:
+    async def update_profile(self, user_id: int, request: UpdateUserRequest) -> UserResponse:
         """更新个人信息"""
         user = await self.repo.update(
             user_id,

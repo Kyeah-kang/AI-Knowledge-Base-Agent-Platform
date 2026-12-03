@@ -39,9 +39,7 @@ class TenantRepository:
         tenant = Tenant(name=f"用户 {user_id} 的组织", slug=f"user-{user_id}")
         self.db.add(tenant)
         await self.db.flush()
-        self.db.add(
-            TenantMembership(tenant_id=tenant.id, user_id=user_id, role="owner")
-        )
+        self.db.add(TenantMembership(tenant_id=tenant.id, user_id=user_id, role="owner"))
         user.default_tenant_id = tenant.id
         await self.db.flush()
         return tenant

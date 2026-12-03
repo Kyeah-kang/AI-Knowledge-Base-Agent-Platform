@@ -96,9 +96,7 @@ def mysql_row_counts() -> dict[str, int]:
 def pg_row_counts(database: str | None = None, *, via_docker: bool = True) -> dict[str, int]:
     """查 PG 行数。同样支持"宿主机有 psql"和"只有容器"两种情况"""
     db = database or settings.POSTGRES_DATABASE
-    sql = " UNION ALL ".join(
-        f"SELECT '{table}', COUNT(*) FROM {table}" for table in PG_TABLES
-    )
+    sql = " UNION ALL ".join(f"SELECT '{table}', COUNT(*) FROM {table}" for table in PG_TABLES)
     if via_docker:
         out = _run(
             [
@@ -249,17 +247,17 @@ def create_backup(*, keep: int = 7, verbose: bool = True) -> Path:
     _apply_retention(keep)
     if verbose:
         print(f"✓ 备份完成：{target_dir}")
-        print(f"  MySQL {mysql_path.stat().st_size / 1024:.1f} KB | "
-              f"PG {pg_path.stat().st_size / 1024:.1f} KB | "
-              f"{manifest['elapsed_seconds']}s")
+        print(
+            f"  MySQL {mysql_path.stat().st_size / 1024:.1f} KB | "
+            f"PG {pg_path.stat().st_size / 1024:.1f} KB | "
+            f"{manifest['elapsed_seconds']}s"
+        )
     return target_dir
 
 
 def _apply_retention(keep: int) -> None:
     """只保留最近 keep 份，避免磁盘被备份吃满"""
-    backups = sorted(
-        (p for p in BACKUP_ROOT.iterdir() if p.is_dir()), reverse=True
-    )
+    backups = sorted((p for p in BACKUP_ROOT.iterdir() if p.is_dir()), reverse=True)
     for stale in backups[keep:]:
         shutil.rmtree(stale, ignore_errors=True)
 

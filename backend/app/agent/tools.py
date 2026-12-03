@@ -296,11 +296,15 @@ def get_tool_definitions(context: Mapping[str, Any] | None = None) -> list[dict]
         policies = context["tool_policies"]
         definitions = {tool["function"]["name"]: tool for tool in _SYSTEM_TOOLS}
         for name, policy in policies.items():
-            if policy.get("definition") and (policy.get("executor_name") in _TOOL_EXECUTORS or name in context.get("local_executors", {})):
+            if policy.get("definition") and (
+                policy.get("executor_name") in _TOOL_EXECUTORS
+                or name in context.get("local_executors", {})
+            ):
                 if name not in definitions or policy.get("schema_version", 1) > 1:
                     definitions[name] = policy["definition"]
         return [
-            definition for name, definition in definitions.items()
+            definition
+            for name, definition in definitions.items()
             if _check_tool_permission(name, context, check_approval=False) is None
         ]
 
@@ -316,9 +320,7 @@ def get_tool_definitions(context: Mapping[str, Any] | None = None) -> list[dict]
             logger.warning("忽略同名动态工具 '%s'（已由系统工具提供）", name)
             continue
         if name not in _TOOL_EXECUTORS:
-            logger.info(
-                "动态工具 '%s' 没有 executor 实现，不暴露给 LLM（仅管理端可见）", name
-            )
+            logger.info("动态工具 '%s' 没有 executor 实现，不暴露给 LLM（仅管理端可见）", name)
             continue
         seen.add(name)
         merged.append(tool)
@@ -343,7 +345,8 @@ def register_dynamic_tools(tools: list[dict]) -> None:
 
 def requires_approval(policy: dict) -> bool:
     return bool(
-        policy.get("requires_confirmation") or policy.get("risk_level") == "high"
+        policy.get("requires_confirmation")
+        or policy.get("risk_level") == "high"
         or policy.get("executor_name") in _WRITE_EXECUTORS
     )
 
@@ -406,72 +409,96 @@ async def execute_tool(tool_call: dict, context: dict | None = None) -> str:
     definition = governance.get("definition", {}).get("function", {})
     schema = (
         definition.get("parameters")
-        if definition and (func_name not in _TOOL_EXECUTORS or governance.get("schema_version", 1) > 1)
+        if definition
+        and (func_name not in _TOOL_EXECUTORS or governance.get("schema_version", 1) > 1)
         else _schema_for_tool(func_name)
     )
     if (context or {}).get("registry_loaded") and func_name not in policies:
         if func_name not in {tool["function"]["name"] for tool in _SYSTEM_TOOLS}:
             schema = None
     if schema is None:
-        return (
-            f"错误：未知工具 '{func_name}'，可用工具：{', '.join(_TOOL_EXECUTORS.keys())}"
-        )
+        return f"错误：未知工具 '{func_name}'，可用工具：{', '.join(_TOOL_EXECUTORS.keys())}"
     validation_errors = _validate_schema(args, schema)
     executor_name = governance.get("executor_name") or func_name
     if definition:
-        native_schema = next((
-            tool["function"]["parameters"] for tool in _SYSTEM_TOOLS
-            if tool["function"]["name"] == executor_name
-        ), None)
+        native_schema = next(
+            (
+                tool["function"]["parameters"]
+                for tool in _SYSTEM_TOOLS
+                if tool["function"]["name"] == executor_name
+            ),
+            None,
+        )
         if native_schema is not None and native_schema is not schema:
             validation_errors.extend(_validate_schema(args, native_schema))
     if validation_errors:
         return _invalid_arguments("；".join(validation_errors))
 
-    executor = (context or {}).get("local_executors", {}).get(func_name) or _TOOL_EXECUTORS.get(executor_name)
+    executor = (context or {}).get("local_executors", {}).get(func_name) or _TOOL_EXECUTORS.get(
+        executor_name
+    )
     if not executor:
-        return (
-            f"错误：未知工具 '{func_name}'，可用工具：{', '.join(_TOOL_EXECUTORS.keys())}"
-        )
+        return f"错误：未知工具 '{func_name}'，可用工具：{', '.join(_TOOL_EXECUTORS.keys())}"
 
     permission_error = _check_tool_permission(func_name, context, check_approval=False)
     if permission_error:
         return permission_error
     if requires_approval(governance):
         approved = (context or {}).get("approved_call")
-        if approved != (tool_call.get("id"), func_name, tool_call.get("function", {}).get("arguments")):
+        if approved != (
+            tool_call.get("id"),
+            func_name,
+            tool_call.get("function", {}).get("arguments"),
+        ):
             callback = (context or {}).get("approval_callback")
             approval_id = await callback(tool_call, args, governance) if callback else None
             if approval_id:
-                return json.dumps({
-                    "error_type": "approval_required", "message": "工具需要人工确认",
-                    "approval_id": approval_id,
-                }, ensure_ascii=False)
+                return json.dumps(
+                    {
+                        "error_type": "approval_required",
+                        "message": "工具需要人工确认",
+                        "approval_id": approval_id,
+                    },
+                    ensure_ascii=False,
+                )
             return _error_result("approval_required", "工具需要人工确认")
 
     policy = _TOOL_POLICIES.get(func_name, {})
     timeout = float(
-        governance["timeout_ms"] / 1000 if governance.get("timeout_ms") else
-        (context or {}).get("tool_timeout_seconds", policy.get("timeout_seconds", settings.TOOL_DEFAULT_TIMEOUT_SECONDS))
+        governance["timeout_ms"] / 1000
+        if governance.get("timeout_ms")
+        else (context or {}).get(
+            "tool_timeout_seconds",
+            policy.get("timeout_seconds", settings.TOOL_DEFAULT_TIMEOUT_SECONDS),
+        )
     )
     if remaining := (context or {}).get("remaining_seconds"):
         timeout = min(timeout, remaining)
     retry_policy = governance.get("retry_policy") or {}
-    retries = int(retry_policy.get("max_retries", (context or {}).get(
-        "tool_max_retries", policy.get("max_retries", settings.TOOL_MAX_RETRIES)
-    )))
-    if (governance and not governance.get("idempotent")) or governance.get("executor_name") in _WRITE_EXECUTORS:
+    retries = int(
+        retry_policy.get(
+            "max_retries",
+            (context or {}).get(
+                "tool_max_retries", policy.get("max_retries", settings.TOOL_MAX_RETRIES)
+            ),
+        )
+    )
+    if (governance and not governance.get("idempotent")) or governance.get(
+        "executor_name"
+    ) in _WRITE_EXECUTORS:
         retries = 0
     retries = min(5, max(0, retries))
-    limit = governance.get("max_output_chars", policy.get("max_output_chars", settings.TOOL_MAX_OUTPUT_CHARS))
-    if governance.get("executor_name") in _WRITE_EXECUTORS and not (context or {}).get("execution_id"):
+    limit = governance.get(
+        "max_output_chars", policy.get("max_output_chars", settings.TOOL_MAX_OUTPUT_CHARS)
+    )
+    if governance.get("executor_name") in _WRITE_EXECUTORS and not (context or {}).get(
+        "execution_id"
+    ):
         return _error_result("policy_blocked", "写工具缺少已认领的执行编号")
     for attempt in range(retries + 1):
         try:
             result = await asyncio.wait_for(executor(args, context), timeout=timeout)
-            result_text = _truncate_result(
-                str(result), int(limit)
-            )
+            result_text = _truncate_result(str(result), int(limit))
             try:
                 retryable = bool(json.loads(result_text).get("retryable"))
             except (TypeError, json.JSONDecodeError, AttributeError):
@@ -716,16 +743,14 @@ async def _execute_knowledge_retrieval(args: dict, context: dict | None = None) 
         parts = [f"从知识库中找到 {result['chunk_count']} 条相关内容：\n"]
         for i, chunk in enumerate(result["chunks"], 1):
             similarity = chunk.get("similarity", 0)
-            parts.append(
-                f"[结果 {i}]（相似度：{similarity:.2f}）\n"
-                f"{chunk['content']}"
-            )
+            parts.append(f"[结果 {i}]（相似度：{similarity:.2f}）\n{chunk['content']}")
 
         return "\n---\n".join(parts)
 
     except Exception as e:
         logger.exception("知识库检索失败")
         return f"知识库检索出错：{str(e)}"
+
 
 # ─── 工具执行器注册表（P1-7） ───
 # 只有登记在这里的工具才真的能执行。

@@ -46,7 +46,9 @@ def p1_database():
     if url.host not in {"localhost", "127.0.0.1", "::1"}:
         pytest.skip("Agent 测试需要本地 MySQL")
     name = "agent_p1_test_" + uuid4().hex[:12]
-    admin = create_engine(url.set(drivername="mysql+pymysql", database=None), isolation_level="AUTOCOMMIT")
+    admin = create_engine(
+        url.set(drivername="mysql+pymysql", database=None), isolation_level="AUTOCOMMIT"
+    )
     try:
         try:
             with admin.connect() as connection:
@@ -57,8 +59,12 @@ def p1_database():
             raise
         try:
             target = url.set(database=name)
-            env = dict(os.environ, ALEMBIC_DATABASE_URL=target.render_as_string(hide_password=False))
-            subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], check=True, env=env)
+            env = dict(
+                os.environ, ALEMBIC_DATABASE_URL=target.render_as_string(hide_password=False)
+            )
+            subprocess.run(
+                [sys.executable, "-m", "alembic", "upgrade", "head"], check=True, env=env
+            )
             yield target
         finally:
             with admin.connect() as connection:
@@ -91,10 +97,17 @@ async def model(self, messages, tools):
 async def enable_approval(db):
     tool = await AgentService(db).tool_repo.get_by_name("calculator")
     if tool is None:
-        db.add(AgentTool(
-            name="calculator", display_name="Calculator", description="Calculate", params_schema={},
-            enabled=True, risk_level="high", allowed_roles=["admin"],
-        ))
+        db.add(
+            AgentTool(
+                name="calculator",
+                display_name="Calculator",
+                description="Calculate",
+                params_schema={},
+                enabled=True,
+                risk_level="high",
+                allowed_roles=["admin"],
+            )
+        )
     await db.commit()
 
 
@@ -116,14 +129,19 @@ async def test_rest_p1_approval_and_recorded_replay(p1_database, monkeypatch):
             assert run_id
             run = (await get_agent_run(run_id, user, db)).data
             assert run.status == "waiting_approval"
-            approval, = (await list_agent_approvals(run_id, user, db)).data
+            (approval,) = (await list_agent_approvals(run_id, user, db)).data
             with pytest.raises(HTTPException) as error:
                 await get_agent_run(run_id, other_admin, db)
             assert error.value.status_code == 404
 
             for _ in range(2):
                 decision = await approve_agent_tool(
-                    run_id, approval.approval_id, ApprovalDecision(reason="confirmed"), user, db, AgentService(db),
+                    run_id,
+                    approval.approval_id,
+                    ApprovalDecision(reason="confirmed"),
+                    user,
+                    db,
+                    AgentService(db),
                 )
                 assert decision.data.status == "executed"
 
@@ -132,7 +150,10 @@ async def test_rest_p1_approval_and_recorded_replay(p1_database, monkeypatch):
                 assert "event: approved" in await anext(events)
             trace = (await export_agent_trace(run_id, user, db)).data
             assert trace["run"]["status"] == "completed"
-            assert [step["status"] for step in trace["tool_calls"]] == ["waiting_approval", "completed"]
+            assert [step["status"] for step in trace["tool_calls"]] == [
+                "waiting_approval",
+                "completed",
+            ]
             assert len(trace["llm_turns"]) == 2
             assert "input marker" not in json.dumps(trace)
             replay = (await replay_agent_run(run_id, user, db)).data
@@ -140,19 +161,27 @@ async def test_rest_p1_approval_and_recorded_replay(p1_database, monkeypatch):
             assert len(replay["tool_outputs"]) == 2
 
             rejected_run = await AgentService(db).chat("reject this", user.id)
-            pending, = (await list_agent_approvals(rejected_run.run_id, user, db)).data
+            (pending,) = (await list_agent_approvals(rejected_run.run_id, user, db)).data
             response = await reject_agent_tool(
-                rejected_run.run_id, pending.approval_id, ApprovalDecision(reason=None), user, db,
+                rejected_run.run_id,
+                pending.approval_id,
+                ApprovalDecision(reason=None),
+                user,
+                db,
             )
             assert response.data.status == "rejected"
             assert (await get_agent_run(rejected_run.run_id, user, db)).data.status == "failed"
 
             expiring_run = await AgentService(db).chat("expire this", user.id)
-            pending, = (await list_agent_approvals(expiring_run.run_id, user, db)).data
+            (pending,) = (await list_agent_approvals(expiring_run.run_id, user, db)).data
             pending.expires_at = utc_now() - timedelta(seconds=1)
             await db.commit()
-            assert (await get_agent_run(expiring_run.run_id, user, db)).data.failure_type == "timeout_error"
-            assert (await list_agent_approvals(expiring_run.run_id, user, db)).data[0].status == "expired"
+            assert (
+                await get_agent_run(expiring_run.run_id, user, db)
+            ).data.failure_type == "timeout_error"
+            assert (await list_agent_approvals(expiring_run.run_id, user, db)).data[
+                0
+            ].status == "expired"
 
             tool = await service.tool_repo.get_by_name("calculator")
             schema = {"type": "object", "properties": {"expression": {"type": "string"}}}
@@ -178,13 +207,17 @@ async def test_sse_p1_pause_and_live_cancel(p1_database, monkeypatch):
                 yield "tool_calls", [tool_call()]
 
             monkeypatch.setattr(LLMService, "chat_with_tools_stream", tool_stream)
-            events = [event async for event in AgentService(db).chat_stream("approve this", user.id)]
-            approval_event = next(event for event in events if event.startswith("event: approval_required"))
+            events = [
+                event async for event in AgentService(db).chat_stream("approve this", user.id)
+            ]
+            approval_event = next(
+                event for event in events if event.startswith("event: approval_required")
+            )
             pending = json.loads(approval_event.splitlines()[1].removeprefix("data: "))
             assert pending["run_id"] and pending["approval_id"]
             assert '"status": "waiting_approval"' in events[-1]
             assert (await cancel_agent_run(pending["run_id"], user, db)).data.status == "cancelled"
-            approval, = (await list_agent_approvals(pending["run_id"], user, db)).data
+            (approval,) = (await list_agent_approvals(pending["run_id"], user, db)).data
             assert approval.status == "cancelled"
 
             model_started = asyncio.Event()
@@ -202,14 +235,17 @@ async def test_sse_p1_pause_and_live_cancel(p1_database, monkeypatch):
             monkeypatch.setattr(LLMService, "chat_with_tools_stream", blocked_stream)
 
             async def collect():
-                async with async_session() as stream_db, aclosing(
-                    AgentService(stream_db).chat_stream("cancel this", user.id)
-                ) as stream:
+                async with (
+                    async_session() as stream_db,
+                    aclosing(AgentService(stream_db).chat_stream("cancel this", user.id)) as stream,
+                ):
                     collected = []
                     async for event in stream:
                         collected.append(event)
                         if event.startswith("event: run"):
-                            run_published.set_result(json.loads(event.splitlines()[1][6:])["run_id"])
+                            run_published.set_result(
+                                json.loads(event.splitlines()[1][6:])["run_id"]
+                            )
                     return collected
 
             task = asyncio.create_task(collect())
@@ -253,15 +289,19 @@ async def test_p2_approval_requeues_and_completes_same_run(p1_database, monkeypa
             claimed = await repo.claim_task("worker-a", 60)
             assert claimed and claimed.run_id == submitted.run_id
             await db.commit()
-            await AgentService(db).run_task(claimed.run_id, lease_owner="worker-a", lease_version=claimed.lease_version)
+            await AgentService(db).run_task(
+                claimed.run_id, lease_owner="worker-a", lease_version=claimed.lease_version
+            )
             assert claimed.status == "waiting_approval"
-            approval, = await repo.list_approvals(claimed.run_id)
+            (approval,) = await repo.list_approvals(claimed.run_id)
             await AgentService(db).resume_approval(claimed, approval, user.id, "confirmed")
             assert claimed.status == "pending"
             resumed = await repo.claim_task("worker-b", 60)
             assert resumed and resumed.run_id == submitted.run_id
             await db.commit()
-            await AgentService(db).run_task(resumed.run_id, lease_owner="worker-b", lease_version=resumed.lease_version)
+            await AgentService(db).run_task(
+                resumed.run_id, lease_owner="worker-b", lease_version=resumed.lease_version
+            )
             assert resumed.status == "completed"
             assert approval.status == "executed"
     finally:
@@ -311,13 +351,17 @@ async def test_p2_recovery_reuses_mysql_checkpoint_after_tool(p1_database, monke
             assert first and first.run_id == submitted.run_id
             await db.commit()
             with pytest.raises(InterruptedError):
-                await AgentService(db).run_task(first.run_id, lease_owner="worker-a", lease_version=first.lease_version)
+                await AgentService(db).run_task(
+                    first.run_id, lease_owner="worker-a", lease_version=first.lease_version
+                )
             first.lease_expires_at = utc_now() - timedelta(seconds=1)
             await db.commit()
             resumed = await repo.claim_task("worker-b", 60)
             assert resumed and resumed.run_id == submitted.run_id
             await db.commit()
-            await AgentService(db).run_task(resumed.run_id, lease_owner="worker-b", lease_version=resumed.lease_version)
+            await AgentService(db).run_task(
+                resumed.run_id, lease_owner="worker-b", lease_version=resumed.lease_version
+            )
             assert resumed.status == "completed"
             assert calls == 1
     finally:
@@ -373,7 +417,9 @@ async def test_p2_worker_renews_and_cancels_task(p1_database, monkeypatch):
 
 def test_p2_mysql_migration_roundtrip(p1_database):
     env = dict(os.environ, ALEMBIC_DATABASE_URL=p1_database.render_as_string(hide_password=False))
-    subprocess.run([sys.executable, "-m", "alembic", "downgrade", "g1a2b3c4d5e6"], check=True, env=env)
+    subprocess.run(
+        [sys.executable, "-m", "alembic", "downgrade", "g1a2b3c4d5e6"], check=True, env=env
+    )
     subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], check=True, env=env)
 
 
@@ -454,10 +500,14 @@ asyncio.run(main())
         AGENT_CHECKPOINT_ENCRYPTION_KEY=Fernet.generate_key().decode(),
     )
     original = subprocess.run(
-        [sys.executable, "-c", program], env=env | {"P2_TEST_PROCESS": "original"}, timeout=120,
+        [sys.executable, "-c", program],
+        env=env | {"P2_TEST_PROCESS": "original"},
+        timeout=120,
     )
     assert original.returncode == 17
     subprocess.run(
-        [sys.executable, "-c", program], env=env | {"P2_TEST_PROCESS": "replacement"},
-        timeout=120, check=True,
+        [sys.executable, "-c", program],
+        env=env | {"P2_TEST_PROCESS": "replacement"},
+        timeout=120,
+        check=True,
     )

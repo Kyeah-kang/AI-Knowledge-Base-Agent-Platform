@@ -14,7 +14,9 @@ def test_sensitive_arguments_are_redacted_and_hash_is_stable():
     service = AgentRunService.__new__(AgentRunService)
     value = {"api_token": "secret", "query": "hello"}
     assert "secret" not in service.redact(value)
-    assert service.hash_arguments({"query": "hello", "api_token": "secret"}) == service.hash_arguments(value)
+    assert service.hash_arguments(
+        {"query": "hello", "api_token": "secret"}
+    ) == service.hash_arguments(value)
 
 
 def test_tool_permission_rejects_role_and_scope():
@@ -135,13 +137,9 @@ async def test_approval_decision_expires_and_is_idempotent():
         reason=None,
         decided_at=None,
     )
-    expired = await service.decide_approval(
-        approval, approver_id=9, approved=True, reason="late"
-    )
+    expired = await service.decide_approval(approval, approver_id=9, approved=True, reason="late")
     assert expired.status == "expired"
-    again = await service.decide_approval(
-        approval, approver_id=10, approved=True, reason="again"
-    )
+    again = await service.decide_approval(approval, approver_id=10, approved=True, reason="again")
     assert again.approver_id == 9
 
 
@@ -266,7 +264,10 @@ async def test_batch_deduplicates_before_parallel_execution(monkeypatch):
 
     monkeypatch.setitem(tools._TOOL_EXECUTORS, "calculator", executor)
     calls = [
-        {"id": str(i), "function": {"name": "calculator", "arguments": json.dumps({"expression": value})}}
+        {
+            "id": str(i),
+            "function": {"name": "calculator", "arguments": json.dumps({"expression": value})},
+        }
         for i, value in enumerate(("1", "1", "2"))
     ]
     state = get_default_state(
@@ -294,7 +295,8 @@ async def test_high_risk_calls_require_approval_and_permission_first(monkeypatch
     call = {"id": "one", "function": {"name": "calculator", "arguments": '{"expression":"2+3"}'}}
     context = {
         "tool_policies": {"calculator": {"risk_level": "high", "allowed_roles": ["admin"]}},
-        "user_role": "user", "approval_callback": request_approval,
+        "user_role": "user",
+        "approval_callback": request_approval,
     }
     assert json.loads(await tools.execute_tool(call, context))["error_type"] == "permission_error"
     assert not requests

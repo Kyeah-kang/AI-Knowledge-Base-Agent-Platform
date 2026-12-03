@@ -150,13 +150,18 @@ class AgentService:
         user = await self.db.get(User, user_id)
         if user is None or not user.is_active:
             raise AppException(403, "用户不可用", http_status_code=403)
-        membership = (await self.db.execute(select(
-            TenantMembership.role, literal_column("tenant_memberships.department", String()),
-        ).where(
-            TenantMembership.tenant_id == tenant_id,
-            TenantMembership.user_id == user_id,
-            TenantMembership.is_active.is_(True),
-        ))).one_or_none()
+        membership = (
+            await self.db.execute(
+                select(
+                    TenantMembership.role,
+                    literal_column("tenant_memberships.department", String()),
+                ).where(
+                    TenantMembership.tenant_id == tenant_id,
+                    TenantMembership.user_id == user_id,
+                    TenantMembership.is_active.is_(True),
+                )
+            )
+        ).one_or_none()
         scopes = []
         if membership is not None:
             tenant_role, department = membership
@@ -200,14 +205,27 @@ class AgentService:
                 await self.db.rollback()
                 persisted = await self.run_service.runs.get_run(run_id)
                 if persisted is not None and persisted.status == "running":
-                    status = "cancelled" if cancelled else "stopped" if isinstance(
-                        exc, asyncio.CancelledError | GeneratorExit
-                    ) else "failed"
-                    error = "cancelled" if status != "failed" else (
-                        "timeout_error" if isinstance(exc, TimeoutError) else
-                        "upstream_error" if getattr(exc, "code", 0) == 502 else "state_error"
+                    status = (
+                        "cancelled"
+                        if cancelled
+                        else "stopped"
+                        if isinstance(exc, asyncio.CancelledError | GeneratorExit)
+                        else "failed"
                     )
-                    await self.run_service.finish_run(persisted, status=status, budget={}, failure_type=error)
+                    error = (
+                        "cancelled"
+                        if status != "failed"
+                        else (
+                            "timeout_error"
+                            if isinstance(exc, TimeoutError)
+                            else "upstream_error"
+                            if getattr(exc, "code", 0) == 502
+                            else "state_error"
+                        )
+                    )
+                    await self.run_service.finish_run(
+                        persisted, status=status, budget={}, failure_type=error
+                    )
                     await self.db.commit()
             if cancelled:
                 parent.uncancel()
@@ -220,13 +238,17 @@ class AgentService:
             await asyncio.gather(watcher, return_exceptions=True)
 
     @asynccontextmanager
-    async def _session_guard(self, session_id: int | None, user_id: int, *, new_content: str | None = None):
+    async def _session_guard(
+        self, session_id: int | None, user_id: int, *, new_content: str | None = None
+    ):
         if not hasattr(self, "run_service"):
             yield session_id
             return
         if session_id is None:
             session = await self.session_repo.create(
-                user_id=user_id, title=(new_content or "")[:50], model_name=settings.LLM_MODEL_NAME,
+                user_id=user_id,
+                title=(new_content or "")[:50],
+                model_name=settings.LLM_MODEL_NAME,
             )
             session_id = session.id
         elif not await self.session_repo.verify_owner(session_id, user_id):
@@ -289,7 +311,9 @@ class AgentService:
         self._sync_tools = False
         return AgentToolResponse.model_validate(tool)
 
-    async def update_tool_schema(self, tool_id: int, schema: dict, actor_id: int) -> AgentToolResponse:
+    async def update_tool_schema(
+        self, tool_id: int, schema: dict, actor_id: int
+    ) -> AgentToolResponse:
         if schema.get("type") != "object" or not isinstance(schema.get("properties", {}), dict):
             raise AppException(422, "工具参数 schema 必须描述 JSON 对象")
         tool = await self.tool_repo.update_schema(tool_id, schema, actor_id)
@@ -311,7 +335,9 @@ class AgentService:
     ) -> AgentChatResponse:
         async with self._session_guard(session_id, user_id, new_content=content) as guarded_session:
             async with self._track_run():
-                return await self._chat(content, user_id, guarded_session, system_prompt, knowledge_base_ids, model_name)
+                return await self._chat(
+                    content, user_id, guarded_session, system_prompt, knowledge_base_ids, model_name
+                )
 
     async def submit_task(
         self,
@@ -333,7 +359,9 @@ class AgentService:
                 raise AppException(404, "会话不存在", http_status_code=404)
         else:
             session = await self.session_repo.create(
-                user_id=user_id, title=content[:50], model_name=resolve_model_name(model_name),
+                user_id=user_id,
+                title=content[:50],
+                model_name=resolve_model_name(model_name),
             )
             session_id = session.id
         tenant_id = await self._resolve_tenant_id(user_id)
@@ -341,7 +369,9 @@ class AgentService:
         if knowledge_base_ids:
             await self._resolve_document_ids(knowledge_base_ids, user_id)
         user_message = await self.message_repo.create(
-            session_id=session_id, role="user", content=content,
+            session_id=session_id,
+            role="user",
+            content=content,
         )
         await self.session_repo.touch(session_id)
         run = await self.run_service.submit_task(
@@ -363,8 +393,7 @@ class AgentService:
             raise AppException(404, "Agent 任务不存在", http_status_code=404)
         payload = self.run_service.decrypt_task_data(run.task_payload)
         resume_data = (
-            self.run_service.decrypt_task_data(run.resume_payload)
-            if run.resume_payload else None
+            self.run_service.decrypt_task_data(run.resume_payload) if run.resume_payload else None
         )
         from app.agent.checkpoint import MySQLCheckpointSaver, checkpoint_cipher
         from app.database.session import MySQLAsyncSessionLocal
@@ -446,14 +475,16 @@ class AgentService:
             await self.session_repo.touch(session_id)
         else:
             existing_message = await self.db.get(ChatMessage, existing_user_message_id)
-            if existing_message is None or existing_message.session_id != session_id or existing_message.role != "user":
+            if (
+                existing_message is None
+                or existing_message.session_id != session_id
+                or existing_message.role != "user"
+            ):
                 raise AppException(409, "Agent 任务输入消息不存在", http_status_code=409)
             user_msg = existing_message
 
         # 4. 加载历史消息（排除刚保存的当前消息，否则它会进 prompt 两次）
-        history = await load_history(
-            self.message_repo, session_id, current_message_id=user_msg.id
-        )
+        history = await load_history(self.message_repo, session_id, current_message_id=user_msg.id)
 
         # 5. 先把知识库展开成文档范围（P0-3）：同一份范围同时用于
         #    "注入 system prompt 的上下文" 和 "工具能不能检索、能检索什么"
@@ -478,9 +509,11 @@ class AgentService:
 
         saved_checkpoint = None
         if checkpoint_saver is not None and run is not None:
-            saved_checkpoint = await checkpoint_saver.aget_tuple({
-                "configurable": {"thread_id": run.run_id},
-            })
+            saved_checkpoint = await checkpoint_saver.aget_tuple(
+                {
+                    "configurable": {"thread_id": run.run_id},
+                }
+            )
         if saved_checkpoint is None:
             rag_context = await self._retrieve_rag_context(
                 query=content,
@@ -495,12 +528,29 @@ class AgentService:
                 if checkpoint_saver is not None:
                     await checkpoint_saver._assert_lease(self.db)
                 await self.message_repo.create(
-                    session_id=session_id, role="assistant", content=refusal,
-                    **({"extra_meta": {"run_id": run.run_id}} if existing_run is not None and run else {}),
+                    session_id=session_id,
+                    role="assistant",
+                    content=refusal,
+                    **(
+                        {"extra_meta": {"run_id": run.run_id}}
+                        if existing_run is not None and run
+                        else {}
+                    ),
                 )
                 if run_service is not None and run is not None:
-                    await run_service.finish_run(run, status="completed", budget={}, result_summary=run_service.redact(refusal))
-                return AgentChatResponse(reply=refusal, tool_calls=[], iterations=0, citations=[], run_id=run.run_id if run else None)
+                    await run_service.finish_run(
+                        run,
+                        status="completed",
+                        budget={},
+                        result_summary=run_service.redact(refusal),
+                    )
+                return AgentChatResponse(
+                    reply=refusal,
+                    tool_calls=[],
+                    iterations=0,
+                    citations=[],
+                    run_id=run.run_id if run else None,
+                )
             effective_system_prompt = self._build_rag_system_prompt(
                 rag_context, system_prompt, getattr(self, "_last_citations", [])
             )
@@ -513,10 +563,23 @@ class AgentService:
         # 7. 运行 Agent 循环
         logger.info(f"Agent chat 开始（会话 #{session_id}，历史 {len(history)} 条）")
 
-        trace = run_service.trace_callback(run, getattr(self, "_policies", None)) if run_service and run else None
+        trace = (
+            run_service.trace_callback(run, getattr(self, "_policies", None))
+            if run_service and run
+            else None
+        )
         runtime_input = await self._checkpoint_runtime_input(
-            checkpoint_saver, resume_input, run, user_id, tenant_id, session_id,
-            document_ids, knowledge_base_ids, user_role, user_scopes, trace,
+            checkpoint_saver,
+            resume_input,
+            run,
+            user_id,
+            tenant_id,
+            session_id,
+            document_ids,
+            knowledge_base_ids,
+            user_role,
+            user_scopes,
+            trace,
             saved_checkpoint,
         )
         agent_result = await run_agent(
@@ -549,8 +612,13 @@ class AgentService:
         citations = getattr(self, "_last_citations", [])
         valid, invalid = validate_citations(result_text, citations)
         retries = 0
-        while (checkpoint_saver is None and citations and not valid and agent_result.get("status", "completed") == "completed"
-               and retries < settings.CITATION_MAX_RETRIES):
+        while (
+            checkpoint_saver is None
+            and citations
+            and not valid
+            and agent_result.get("status", "completed") == "completed"
+            and retries < settings.CITATION_MAX_RETRIES
+        ):
             retries += 1
             metrics.incr("citation_validation_total", status="retry")
             retry_prompt = f"{effective_system_prompt}\n\n上一版引用编号无效：{invalid}。请只使用有效引用编号重新回答。"
@@ -597,7 +665,9 @@ class AgentService:
                 status=run_status,
                 budget=agent_result.get("budget", {}),
                 failure_type=None if run_status == "completed" else agent_result.get("error_type"),
-                result_summary=run_service.redact(result_text) if run_status == "completed" else None,
+                result_summary=run_service.redact(result_text)
+                if run_status == "completed"
+                else None,
             )
 
         if run_status != "completed":
@@ -613,18 +683,25 @@ class AgentService:
         try:
             if run_status != "completed":
                 return AgentChatResponse(
-                    reply=result_text, tool_calls=[], iterations=iterations,
-                    citations=citations, run_id=run.run_id if run else None,
+                    reply=result_text,
+                    tool_calls=[],
+                    iterations=iterations,
+                    citations=citations,
+                    run_id=run.run_id if run else None,
                 )
             await self.message_repo.create(
                 session_id=session_id,
                 role="assistant",
                 content=result_text,
-                extra_meta={"citations": citations, "agent_status": run_status, "run_id": run.run_id if run else None},
+                extra_meta={
+                    "citations": citations,
+                    "agent_status": run_status,
+                    "run_id": run.run_id if run else None,
+                },
             )
         except TypeError:
             await self.message_repo.create(
-                    session_id=session_id, role="assistant", content=result_text
+                session_id=session_id, role="assistant", content=result_text
             )
 
         # 8. 提取工具调用记录
@@ -672,9 +749,14 @@ class AgentService:
             return None
         resumed = {
             "status": "running",
-            "started_at": time.monotonic() - (
-                saved_checkpoint.checkpoint.get("channel_values", {}).get("budget", {}).get("elapsed_ms", 0)
-                / 1000 if saved_checkpoint is not None else 0
+            "started_at": time.monotonic()
+            - (
+                saved_checkpoint.checkpoint.get("channel_values", {})
+                .get("budget", {})
+                .get("elapsed_ms", 0)
+                / 1000
+                if saved_checkpoint is not None
+                else 0
             ),
             "pg_db": self.pg_db,
             "trace_callback": trace,
@@ -690,12 +772,17 @@ class AgentService:
             "request_id": get_request_id(),
             "citations": (
                 saved_checkpoint.checkpoint.get("channel_values", {}).get("citations", [])
-                if saved_checkpoint is not None else getattr(self, "_last_citations", [])
+                if saved_checkpoint is not None
+                else getattr(self, "_last_citations", [])
             ),
             "approval_callback": (
                 await self.run_service.approval_callback(
-                    run_id=run.run_id, user_id=user_id, tenant_id=tenant_id,
-                ) if run is not None and hasattr(self, "run_service") else None
+                    run_id=run.run_id,
+                    user_id=user_id,
+                    tenant_id=tenant_id,
+                )
+                if run is not None and hasattr(self, "run_service")
+                else None
             ),
         }
         if resume_data:
@@ -708,7 +795,8 @@ class AgentService:
                 "call": call,
                 "approval_id": resume_data.get("approval_id"),
                 "approval_grant": (
-                    call.get("id"), call.get("function", {}).get("name"),
+                    call.get("id"),
+                    call.get("function", {}).get("name"),
                     call.get("function", {}).get("arguments"),
                 ),
             }
@@ -735,12 +823,23 @@ class AgentService:
             async with (
                 self._session_guard(session_id, user_id, new_content=content) as guarded_session,
                 self._track_run(),
-                aclosing(self._stream_events(
-                    content, user_id, guarded_session, system_prompt, knowledge_base_ids, model_name
-                )) as events,
+                aclosing(
+                    self._stream_events(
+                        content,
+                        user_id,
+                        guarded_session,
+                        system_prompt,
+                        knowledge_base_ids,
+                        model_name,
+                    )
+                ) as events,
             ):
                 if session_id is None and guarded_session is not None:
-                    yield "event: session\ndata: " + json.dumps({"session_id": guarded_session}) + "\n\n"
+                    yield (
+                        "event: session\ndata: "
+                        + json.dumps({"session_id": guarded_session})
+                        + "\n\n"
+                    )
                 async for event in events:
                     yield event
             metrics.incr("agent_stream_total", status="ok")
@@ -748,7 +847,9 @@ class AgentService:
             metrics.incr("agent_stream_total", status="error")
             logger.warning("Agent 流式对话失败：%s", exc.message)
             yield self._sse_error(exc.message, exc.code)
-            yield self._sse_done(status="cancelled" if exc.message == "Agent 运行已取消" else "failed")
+            yield self._sse_done(
+                status="cancelled" if exc.message == "Agent 运行已取消" else "failed"
+            )
         except Exception:
             metrics.incr("agent_stream_total", status="error")
             logger.exception("Agent 流式对话出现未预期异常")
@@ -788,7 +889,7 @@ class AgentService:
         if session_id:
             session = await self.session_repo.verify_owner(session_id, user_id)
             if not session:
-                yield "event: error\ndata: {\"message\": \"会话不存在\"}\n\n"
+                yield 'event: error\ndata: {"message": "会话不存在"}\n\n'
                 return
         else:
             session = await self.session_repo.create(
@@ -797,7 +898,7 @@ class AgentService:
                 model_name=settings.LLM_MODEL_NAME,
             )
             session_id = session.id
-            yield f"event: session\ndata: {{\"session_id\": {session_id}}}\n\n"
+            yield f'event: session\ndata: {{"session_id": {session_id}}}\n\n'
 
         # 3. 保存用户消息
         user_msg = await self.message_repo.create(
@@ -809,9 +910,7 @@ class AgentService:
         await self.session_repo.touch(session_id)
 
         # 4. 加载历史消息（排除刚保存的当前消息，否则它会进 prompt 两次）
-        history = await load_history(
-            self.message_repo, session_id, current_message_id=user_msg.id
-        )
+        history = await load_history(self.message_repo, session_id, current_message_id=user_msg.id)
 
         # 5. 先把知识库展开成文档范围（P0-3）
         document_ids = await self._resolve_document_ids(knowledge_base_ids, user_id)
@@ -875,19 +974,32 @@ class AgentService:
         user_role, user_scopes = await self._identity(user_id, tenant_id)
         policies = getattr(self, "_policies", None)
         state = get_default_state(
-            status="running", session_id=session_id, tenant_id=tenant_id, user_id=user_id,
-            user_role=user_role, user_scopes=user_scopes, request_id=get_request_id(),
-            tool_policies=policies or {}, registry_loaded=policies is not None,
-            pg_db=getattr(self, "pg_db", None), document_ids=document_ids,
+            status="running",
+            session_id=session_id,
+            tenant_id=tenant_id,
+            user_id=user_id,
+            user_role=user_role,
+            user_scopes=user_scopes,
+            request_id=get_request_id(),
+            tool_policies=policies or {},
+            registry_loaded=policies is not None,
+            pg_db=getattr(self, "pg_db", None),
+            document_ids=document_ids,
             knowledge_base_ids=knowledge_base_ids,
             citations=getattr(self, "_last_citations", []),
             approval_callback=(
                 await stream_run_service.approval_callback(
-                    run_id=stream_run.run_id, user_id=user_id, tenant_id=tenant_id,
-                ) if stream_run_service and stream_run else None
+                    run_id=stream_run.run_id,
+                    user_id=user_id,
+                    tenant_id=tenant_id,
+                )
+                if stream_run_service and stream_run
+                else None
             ),
             trace_callback=(
-                stream_run_service.trace_callback(stream_run, policies) if stream_run_service and stream_run else None
+                stream_run_service.trace_callback(stream_run, policies)
+                if stream_run_service and stream_run
+                else None
             ),
         )
         budget = state["budget"]
@@ -895,15 +1007,14 @@ class AgentService:
         stream_started = time.perf_counter()
 
         for iteration in range(1, max_iterations + 1):
-            if (
-                time.perf_counter() - stream_started
-                > settings.AGENT_MAX_TOTAL_SECONDS
-            ):
+            if time.perf_counter() - stream_started > settings.AGENT_MAX_TOTAL_SECONDS:
                 stream_status = "failed"
                 break
             definitions = get_tool_definitions(state)
             budget["llm_calls"] += 1
-            budget["prompt_tokens"] += LLMService.count_tokens(json.dumps([current_messages, definitions]))
+            budget["prompt_tokens"] += LLMService.count_tokens(
+                json.dumps([current_messages, definitions])
+            )
             if budget_exceeded(budget):
                 stream_status = "failed"
                 break
@@ -936,10 +1047,15 @@ class AgentService:
                 stream_status = "failed"
                 break
             if callback := state.get("trace_callback"):
-                await callback("llm_turn", {
-                    "type": "tool_calls" if pending_tool_calls else "text",
-                    "content": "".join(turn_text_parts), "tool_calls": pending_tool_calls,
-                }, tools=definitions)
+                await callback(
+                    "llm_turn",
+                    {
+                        "type": "tool_calls" if pending_tool_calls else "text",
+                        "content": "".join(turn_text_parts),
+                        "tool_calls": pending_tool_calls,
+                    },
+                    tools=definitions,
+                )
             if not pending_tool_calls:
                 # 没有工具调用 = 这一轮就是最终回答，直接结束
                 break
@@ -977,7 +1093,11 @@ class AgentService:
             batch = await execute_tool_node(state)
             current_messages.extend(batch["messages"])
             stream_status = batch["status"]
-            if stream_status == "waiting_approval" and stream_run is not None and stream_run_service is not None:
+            if (
+                stream_status == "waiting_approval"
+                and stream_run is not None
+                and stream_run_service is not None
+            ):
                 await stream_run_service.finish_run(stream_run, status=stream_status, budget=budget)
                 await self.db.commit()
             for call, result in zip(openai_tool_calls, batch["tool_results"], strict=False):
@@ -986,14 +1106,30 @@ class AgentService:
                 name = call["function"]["name"]
                 if result.get("error_type") == "approval_required":
                     approval_id = json.loads(result_text).get("approval_id")
-                    yield "event: approval_required\ndata: " + json.dumps({
-                        "name": name, "tool_call_id": tool_call_id, "approval_id": approval_id,
-                        "run_id": stream_run.run_id if stream_run else None,
-                    }) + "\n\n"
+                    yield (
+                        "event: approval_required\ndata: "
+                        + json.dumps(
+                            {
+                                "name": name,
+                                "tool_call_id": tool_call_id,
+                                "approval_id": approval_id,
+                                "run_id": stream_run.run_id if stream_run else None,
+                            }
+                        )
+                        + "\n\n"
+                    )
                 tool_calls_count += 1
-                yield "event: tool_result\ndata: " + json.dumps({
-                    "name": name, "result": result_text[:200],
-                }, ensure_ascii=False) + "\n\n"
+                yield (
+                    "event: tool_result\ndata: "
+                    + json.dumps(
+                        {
+                            "name": name,
+                            "result": result_text[:200],
+                        },
+                        ensure_ascii=False,
+                    )
+                    + "\n\n"
+                )
 
             if stream_status in {"failed", "waiting_approval"}:
                 break
@@ -1005,13 +1141,10 @@ class AgentService:
         #     原来的实现在这里只推一条 error 事件，用户看到的是"没有回答"。
         if not full_reply and stream_status == "running":
             metrics.incr("agent_max_iterations_total")
-            logger.warning(
-                "Agent 达到最大迭代次数（%s），触发兜底总结", max_iterations
-            )
+            logger.warning("Agent 达到最大迭代次数（%s），触发兜底总结", max_iterations)
             full_reply = await summarize_without_tools(current_messages, max_iterations)
             yield (
-                f"event: token\n"
-                f"data: {json.dumps({'token': full_reply}, ensure_ascii=False)}\n\n"
+                f"event: token\ndata: {json.dumps({'token': full_reply}, ensure_ascii=False)}\n\n"
             )
 
         if stream_status == "running":
@@ -1024,7 +1157,9 @@ class AgentService:
             if citations and not valid:
                 metrics.incr("citation_validation_total", status="failed")
                 if stream_run is not None and stream_run_service is not None:
-                    await stream_run_service.finish_run(stream_run, status="failed", budget=budget, failure_type="citation_error")
+                    await stream_run_service.finish_run(
+                        stream_run, status="failed", budget=budget, failure_type="citation_error"
+                    )
                     await self.db.commit()
                 yield self._sse_error("无法生成带有有效资料引用的回答", 422, "citation_error")
                 yield self._sse_done()
@@ -1069,7 +1204,11 @@ class AgentService:
         )
 
     async def resume_approval(
-        self, run: AgentRun, approval: AgentApproval, approver_id: int, reason: str | None,
+        self,
+        run: AgentRun,
+        approval: AgentApproval,
+        approver_id: int,
+        reason: str | None,
     ) -> AgentApproval:
         if run.session_id is None or run.user_id is None:
             raise AppException(409, "运行缺少会话上下文")
@@ -1082,15 +1221,22 @@ class AgentService:
             if await self._resolve_tenant_id(run.user_id) != run.tenant_id:
                 raise AppException(403, "运行租户已变更", http_status_code=403)
             await self.run_service.decide_approval(
-                current, approver_id=approver_id, approved=True, reason=reason,
+                current,
+                approver_id=approver_id,
+                approved=True,
+                reason=reason,
             )
             if current.status != "approved":
-                await self.run_service.finish_run(run, status="failed", budget={}, failure_type="timeout_error")
+                await self.run_service.finish_run(
+                    run, status="failed", budget={}, failure_type="timeout_error"
+                )
                 return current
             if current.continuation is None:
                 raise AppException(409, "审批缺少续跑数据")
             try:
-                saved = json.loads(self.run_service.continuation_cipher().decrypt(current.continuation.encode()))
+                saved = json.loads(
+                    self.run_service.continuation_cipher().decrypt(current.continuation.encode())
+                )
             except (InvalidToken, ValueError) as exc:
                 raise AppException(409, "审批续跑数据无法读取") from exc
 
@@ -1101,7 +1247,9 @@ class AgentService:
             policy = self._policies.get(name, {})
             if not policy.get("enabled") or policy.get("version") != saved["version"]:
                 raise AppException(409, "工具配置已变更")
-            document_ids = await self._resolve_document_ids(saved["knowledge_base_ids"], run.user_id)
+            document_ids = await self._resolve_document_ids(
+                saved["knowledge_base_ids"], run.user_id
+            )
             if not set(saved.get("document_ids", [])).issubset(document_ids):
                 raise AppException(409, "知识库访问范围已变更")
             citations = saved.get("citations", [])
@@ -1124,18 +1272,32 @@ class AgentService:
             trace = self.run_service.trace_callback(run, self._policies)
             arguments = call["function"]["arguments"]
             started_at = utc_now()
-            result = await execute_tool(call, {
-                "approved_call": (call.get("id"), name, arguments),
-                "execution_id": execution_id, "idempotency_key": execution_id,
-                "tool_policies": self._policies, "registry_loaded": True,
-                "user_role": role, "user_scopes": scopes, "user_id": run.user_id,
-                "tenant_id": run.tenant_id, "session_id": run.session_id,
-                "request_id": get_request_id(), "retriever": self._rag_retriever,
-                "document_ids": document_ids, "remaining_seconds": settings.AGENT_MAX_TOTAL_SECONDS,
-            })
-            await trace("tool_call", result, call=call, started_at=started_at, execution_id=execution_id)
+            result = await execute_tool(
+                call,
+                {
+                    "approved_call": (call.get("id"), name, arguments),
+                    "execution_id": execution_id,
+                    "idempotency_key": execution_id,
+                    "tool_policies": self._policies,
+                    "registry_loaded": True,
+                    "user_role": role,
+                    "user_scopes": scopes,
+                    "user_id": run.user_id,
+                    "tenant_id": run.tenant_id,
+                    "session_id": run.session_id,
+                    "request_id": get_request_id(),
+                    "retriever": self._rag_retriever,
+                    "document_ids": document_ids,
+                    "remaining_seconds": settings.AGENT_MAX_TOTAL_SECONDS,
+                },
+            )
+            await trace(
+                "tool_call", result, call=call, started_at=started_at, execution_id=execution_id
+            )
             if error := tool_error_type(result):
-                await self.run_service.finish_run(run, status="failed", budget=saved["budget"], failure_type=error)
+                await self.run_service.finish_run(
+                    run, status="failed", budget=saved["budget"], failure_type=error
+                )
                 return current
 
             messages = _close_pending_tool_calls(saved["messages"])
@@ -1143,16 +1305,30 @@ class AgentService:
                 if message.get("role") == "tool" and message.get("tool_call_id") == call.get("id"):
                     message["content"] = wrap_tool_result(result)
                     break
-            saved["budget"]["tool_result_chars"] = saved["budget"].get("tool_result_chars", 0) + len(result)
+            saved["budget"]["tool_result_chars"] = saved["budget"].get(
+                "tool_result_chars", 0
+            ) + len(result)
             current.status = "executed"
             await self.db.commit()
             outcome = await run_agent(
-                messages=messages, pg_db=self.pg_db, knowledge_base_ids=saved["knowledge_base_ids"],
-                document_ids=document_ids, tenant_id=run.tenant_id, session_id=run.session_id,
-                user_id=run.user_id, user_role=role, user_scopes=scopes,
-                tool_policies=self._policies, request_id=get_request_id(), trace_callback=trace,
-                continuation=saved, citations=citations, approval_callback=await self.run_service.approval_callback(
-                    run_id=run.run_id, user_id=run.user_id, tenant_id=run.tenant_id,
+                messages=messages,
+                pg_db=self.pg_db,
+                knowledge_base_ids=saved["knowledge_base_ids"],
+                document_ids=document_ids,
+                tenant_id=run.tenant_id,
+                session_id=run.session_id,
+                user_id=run.user_id,
+                user_role=role,
+                user_scopes=scopes,
+                tool_policies=self._policies,
+                request_id=get_request_id(),
+                trace_callback=trace,
+                continuation=saved,
+                citations=citations,
+                approval_callback=await self.run_service.approval_callback(
+                    run_id=run.run_id,
+                    user_id=run.user_id,
+                    tenant_id=run.tenant_id,
                 ),
             )
             status = outcome["status"]
@@ -1162,12 +1338,21 @@ class AgentService:
                 outcome["error_type"] = "citation_error"
             await trace("answer", answer)
             await self.run_service.finish_run(
-                run, status=status, budget=outcome.get("budget", {}), failure_type=outcome.get("error_type"),
+                run,
+                status=status,
+                budget=outcome.get("budget", {}),
+                failure_type=outcome.get("error_type"),
             )
             if status == "completed":
                 await self.message_repo.create(
-                    session_id=run.session_id, role="assistant", content=answer,
-                    extra_meta={"agent_status": status, "run_id": run.run_id, "citations": citations},
+                    session_id=run.session_id,
+                    role="assistant",
+                    content=answer,
+                    extra_meta={
+                        "agent_status": status,
+                        "run_id": run.run_id,
+                        "citations": citations,
+                    },
                 )
             return current
 
@@ -1197,9 +1382,7 @@ class AgentService:
         for kb_id in knowledge_base_ids:
             kb = await access_check(kb_id, user_id)
             if not kb:
-                raise AppException(
-                    code=404, message=f"知识库不存在: {kb_id}", http_status_code=404
-                )
+                raise AppException(code=404, message=f"知识库不存在: {kb_id}", http_status_code=404)
         if hasattr(self.doc_repo, "get_accessible_documents") and tenant_id is not None:
             docs = await self.doc_repo.get_accessible_documents(
                 knowledge_base_ids, user_id, tenant_id
@@ -1285,8 +1468,8 @@ class AgentService:
                 document_ids=all_doc_ids,
                 tenant_id=tenant_id,
             )
-        self._last_retrieval_result = None if context else RetrievalResult(
-            rejection_reason="no_candidates"
+        self._last_retrieval_result = (
+            None if context else RetrievalResult(rejection_reason="no_candidates")
         )
         self._last_citations = []
         return context
@@ -1299,7 +1482,9 @@ class AgentService:
             {
                 "citation_id": index,
                 "document_id": int(chunk["document_id"]),
-                "document_name": names.get(int(chunk["document_id"]), f"文档 #{chunk['document_id']}"),
+                "document_name": names.get(
+                    int(chunk["document_id"]), f"文档 #{chunk['document_id']}"
+                ),
                 "page_no": chunk.get("page_no"),
                 "section_path": chunk.get("section_path"),
                 "chunk_id": chunk.get("chunk_id"),
@@ -1353,11 +1538,15 @@ class AgentService:
     @staticmethod
     def _sse_error(message: str, code: int = 500, error_type: str = "state_error") -> str:
         """构造标准 SSE 错误事件"""
-        payload = json.dumps({"message": message, "code": code, "error_type": error_type}, ensure_ascii=False)
+        payload = json.dumps(
+            {"message": message, "code": code, "error_type": error_type}, ensure_ascii=False
+        )
         return f"event: error\ndata: {payload}\n\n"
 
     @staticmethod
     def _sse_done(status: str = "failed") -> str:
         """构造 Agent 结束事件（失败时也要发，前端据此收尾）"""
-        payload = json.dumps({"iterations": 0, "tool_calls_count": 0, "status": status}, ensure_ascii=False)
+        payload = json.dumps(
+            {"iterations": 0, "tool_calls_count": 0, "status": status}, ensure_ascii=False
+        )
         return f"event: done\ndata: {payload}\n\n"

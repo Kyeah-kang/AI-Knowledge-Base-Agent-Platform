@@ -31,7 +31,9 @@ def test_parent_child_splitter_preserves_source_metadata_and_levels():
 
     assert hierarchy
     assert all(parent["parent_token_count"] > 0 for parent in hierarchy)
-    assert all(child["metadata"]["page_no"] == 3 for parent in hierarchy for child in parent["children"])
+    assert all(
+        child["metadata"]["page_no"] == 3 for parent in hierarchy for child in parent["children"]
+    )
     assert all(child["token_count"] > 0 for parent in hierarchy for child in parent["children"])
 
 
@@ -141,14 +143,31 @@ async def test_comparison_drops_unscored_hits_and_limits_after_parent_dedup(monk
         async def similarity_search(self, **kwargs):
             assert kwargs["top_k"] == 20
             return [
-                {"chunk_id": 1, "parent_id": 10, "content": "A1", "similarity": 0.90, "document_id": 1},
-                {"chunk_id": 2, "parent_id": 10, "content": "A2", "similarity": 0.85, "document_id": 1},
+                {
+                    "chunk_id": 1,
+                    "parent_id": 10,
+                    "content": "A1",
+                    "similarity": 0.90,
+                    "document_id": 1,
+                },
+                {
+                    "chunk_id": 2,
+                    "parent_id": 10,
+                    "content": "A2",
+                    "similarity": 0.85,
+                    "document_id": 1,
+                },
             ]
 
         async def keyword_search(self, **kwargs):
             assert kwargs["trigram_threshold"] == 0.14
             return [
-                {"chunk_id": chunk_id, "content": str(chunk_id), "document_id": 1, "keyword_score": 1.0}
+                {
+                    "chunk_id": chunk_id,
+                    "content": str(chunk_id),
+                    "document_id": 1,
+                    "keyword_score": 1.0,
+                }
                 for chunk_id in (3, 4, 5)
             ]
 
@@ -159,8 +178,13 @@ async def test_comparison_drops_unscored_hits_and_limits_after_parent_dedup(monk
 
     options = RetrievalOptions(20, 50, "tsvector_trgm", 0.14, 60)
     result = await Retriever(HybridEmbedder(), Store()).retrieve_contract(
-        "审批", top_k=2, document_ids=[1], tenant_id=7, retrieval_mode="hybrid",
-        options=options, query_embedding=[1.0],
+        "审批",
+        top_k=2,
+        document_ids=[1],
+        tenant_id=7,
+        retrieval_mode="hybrid",
+        options=options,
+        query_embedding=[1.0],
     )
     assert {chunk["chunk_id"] for chunk in result.candidates} == {1, 2, 3, 4, 5}
     assert [chunk["parent_chunk_id"] for chunk in result.filtered_chunks] == [10, 5]
@@ -170,8 +194,15 @@ def test_document_service_writes_parent_then_child_rows(tmp_path):
     class Parser:
         def parse_document(self, *_):
             return ParsedDocument(
-                blocks=[ParsedBlock("POLICY-123 approval limit is 2000 RMB. " * 20, {"page_no": 2, "chunk_type": "text"})],
-                issues=[], parser_name="test", parser_version="1",
+                blocks=[
+                    ParsedBlock(
+                        "POLICY-123 approval limit is 2000 RMB. " * 20,
+                        {"page_no": 2, "chunk_type": "text"},
+                    )
+                ],
+                issues=[],
+                parser_name="test",
+                parser_version="1",
             )
 
     class Repo:
@@ -211,9 +242,21 @@ def test_document_service_writes_parent_then_child_rows(tmp_path):
             self.calls.append((ids, vectors))
 
     doc = SimpleNamespace(
-        id=91, tenant_id=7, knowledge_base_id=8, access_scope="tenant", document_version="1",
-        filename="policy.txt", file_type="txt", file_size=10, status="pending", chunk_count=0, parse_warnings=None,
-        parser_version=None, error_message=None, created_at=datetime(2026, 1, 1), updated_at=datetime(2026, 1, 1),
+        id=91,
+        tenant_id=7,
+        knowledge_base_id=8,
+        access_scope="tenant",
+        document_version="1",
+        filename="policy.txt",
+        file_type="txt",
+        file_size=10,
+        status="pending",
+        chunk_count=0,
+        parse_warnings=None,
+        parser_version=None,
+        error_message=None,
+        created_at=datetime(2026, 1, 1),
+        updated_at=datetime(2026, 1, 1),
     )
     service = DocumentService.__new__(DocumentService)
     service.parser = Parser()
@@ -229,7 +272,9 @@ def test_document_service_writes_parent_then_child_rows(tmp_path):
     assert result.document.status == "completed"
     assert service.chunk_repo.rows[0].chunk_level == "parent"
     assert all(row.chunk_level == "child" for row in service.chunk_repo.rows[1:])
-    assert all(row.parent_id == service.chunk_repo.rows[0].id for row in service.chunk_repo.rows[1:])
+    assert all(
+        row.parent_id == service.chunk_repo.rows[0].id for row in service.chunk_repo.rows[1:]
+    )
     assert len(service.vector_store.calls) == 1
     assert len(service.vector_store.calls[0][0]) == len(service.chunk_repo.rows) - 1
 
@@ -260,13 +305,25 @@ async def test_postgres_keyword_modes_filter_scope_and_return_source(db_availabl
         repo = DocumentChunkRepository(session)
 
         exact = await repo.keyword_search(
-            "POLICY-123", top_k=5, document_ids=[document_id], tenant_id=tenant_id, search_mode="tsvector"
+            "POLICY-123",
+            top_k=5,
+            document_ids=[document_id],
+            tenant_id=tenant_id,
+            search_mode="tsvector",
         )
         trigram = await repo.keyword_search(
-            "住宿标准", top_k=5, document_ids=[document_id], tenant_id=tenant_id, search_mode="trigram"
+            "住宿标准",
+            top_k=5,
+            document_ids=[document_id],
+            tenant_id=tenant_id,
+            search_mode="trigram",
         )
         denied = await repo.keyword_search(
-            "POLICY-123", top_k=5, document_ids=[document_id], tenant_id=tenant_id + 1, search_mode="tsvector_trgm"
+            "POLICY-123",
+            top_k=5,
+            document_ids=[document_id],
+            tenant_id=tenant_id + 1,
+            search_mode="tsvector_trgm",
         )
 
         assert exact

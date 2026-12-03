@@ -94,7 +94,9 @@ def test_count_tokens_weights_cjk_higher_than_ascii():
 
 
 def _delta(content=None, tool_calls=None):
-    return SimpleNamespace(choices=[SimpleNamespace(delta=SimpleNamespace(content=content, tool_calls=tool_calls))])
+    return SimpleNamespace(
+        choices=[SimpleNamespace(delta=SimpleNamespace(content=content, tool_calls=tool_calls))]
+    )
 
 
 class FakeStream:
@@ -220,9 +222,7 @@ async def test_agent_stream_emits_incremental_token_events():
     svc.llm = StreamingFakeLLM()
     svc._ensure_tools_synced = _noop
     svc.session_repo = SimpleNamespace(verify_owner=_owner, touch=_noop)
-    svc.message_repo = SimpleNamespace(
-        create=create, get_recent_history=lambda *a, **k: _empty()
-    )
+    svc.message_repo = SimpleNamespace(create=create, get_recent_history=lambda *a, **k: _empty())
     svc._retrieve_rag_context = _noop
     svc._rag_retriever = None
     svc.pg_db = None

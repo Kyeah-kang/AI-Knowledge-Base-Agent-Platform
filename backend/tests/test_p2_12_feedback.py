@@ -23,7 +23,9 @@ class FakeFeedbackRepo:
         return [r for r in self.rows if r["user_id"] == user_id][:limit]
 
     async def list_all(self, max_rating=None, skip=0, limit=50):
-        rows = self.rows if max_rating is None else [r for r in self.rows if r["rating"] <= max_rating]
+        rows = (
+            self.rows if max_rating is None else [r for r in self.rows if r["rating"] <= max_rating]
+        )
         return rows[skip : skip + limit], len(rows)
 
     async def summary(self):
@@ -40,9 +42,7 @@ async def test_service_records_feedback_fields():
     svc = FeedbackService.__new__(FeedbackService)
     svc.repo = FakeFeedbackRepo()
 
-    feedback = await svc.create(
-        user_id=7, rating=5, comment="很有用", session_id=3, message_id=11
-    )
+    feedback = await svc.create(user_id=7, rating=5, comment="很有用", session_id=3, message_id=11)
 
     assert feedback.rating == 5
     assert feedback.comment == "很有用"

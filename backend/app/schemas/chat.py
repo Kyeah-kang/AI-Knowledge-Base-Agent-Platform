@@ -15,6 +15,7 @@ from app.core.config import settings
 # 请求 Schema（前端→后端：校验入参）
 class CreateSessionRequest(BaseModel):
     """创建会话的请求参数校验模型"""
+
     title: str = Field(default="新对话", max_length=100, description="会话标题")
     model_name: str = Field(
         default=settings.LLM_MODEL_NAME,
@@ -25,17 +26,18 @@ class CreateSessionRequest(BaseModel):
 
 class UpdateSessionRequest(BaseModel):
     """更新会话的请求参数校验模型"""
+
     title: str = Field(..., max_length=100, description="新的会话标题")
 
 
 class SendMessageRequest(BaseModel):
     """发送消息的请求参数校验模型"""
+
     content: str = Field(..., min_length=1, description="消息内容")
-    system_prompt: Optional[str] = Field(
-        None, max_length=2000, description="系统提示词（可选）"
-    )
+    system_prompt: Optional[str] = Field(None, max_length=2000, description="系统提示词（可选）")
     knowledge_base_ids: Optional[list[int]] = Field(
-        None, description="知识库 ID 列表（可选），指定后 RAG 会从这些知识库中检索相关内容注入上下文"
+        None,
+        description="知识库 ID 列表（可选），指定后 RAG 会从这些知识库中检索相关内容注入上下文",
     )
     # P2-4：按请求指定模型（优先级：请求 > 会话 > 配置默认）
     # 不在允许列表里会被解析器退回默认模型并记指标，不会 400
@@ -47,9 +49,10 @@ class SendMessageRequest(BaseModel):
 # 响应 Schema（后端→前端：规范返回数据格式）
 class ChatMessageResponse(BaseModel):
     """单条消息的响应数据模型"""
+
     id: int
     session_id: int
-    role: str                     # user / assistant / system
+    role: str  # user / assistant / system
     content: str
     extra_meta: Optional[dict] = None
     created_at: datetime
@@ -62,6 +65,7 @@ class ChatMessageResponse(BaseModel):
 
 class ChatSessionResponse(BaseModel):
     """会话列表的响应数据模型（仅返回会话基本信息，不含消息）"""
+
     id: int
     title: str
     model_name: str
@@ -76,6 +80,7 @@ class ChatSessionResponse(BaseModel):
 
 class ChatSessionDetailResponse(BaseModel):
     """会话详情的响应数据模型（含该会话下的所有消息）"""
+
     id: int
     title: str
     model_name: str

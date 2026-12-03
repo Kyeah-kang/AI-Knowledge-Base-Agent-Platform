@@ -99,9 +99,7 @@ class LLMService:
                 if not has_next or not _is_switchable(e):
                     raise
                 metrics.incr("llm_model_fallback_total", reason="upstream_error")
-                logger.warning(
-                    "模型 %s 调用失败（%s），切换到 %s", candidate, e, chain[index + 1]
-                )
+                logger.warning("模型 %s 调用失败（%s），切换到 %s", candidate, e, chain[index + 1])
 
         raise last_error or RuntimeError("模型调用失败")  # pragma: no cover
 
@@ -127,7 +125,11 @@ class LLMService:
             prompt_tokens / 1000 * settings.LLM_INPUT_COST_PER_1K_TOKENS
             + completion_tokens / 1000 * settings.LLM_OUTPUT_COST_PER_1K_TOKENS
         )
-        metrics.incr("llm_cost_microunits_total", value=round(estimated_cost * 1_000_000), operation=operation)
+        metrics.incr(
+            "llm_cost_microunits_total",
+            value=round(estimated_cost * 1_000_000),
+            operation=operation,
+        )
         metrics.incr(
             "llm_tokens_total",
             value=int(getattr(usage, "completion_tokens", 0) or 0),
@@ -162,6 +164,7 @@ class LLMService:
         if use_cache:
             try:
                 from app.core.cache import get_cached_llm_response
+
                 cached = await get_cached_llm_response(messages, effective_model)
                 if cached is not None:
                     return cached
@@ -192,6 +195,7 @@ class LLMService:
             if use_cache:
                 try:
                     from app.core.cache import cache_llm_response
+
                     await cache_llm_response(messages, effective_model, result)
                 except ImportError:
                     pass
@@ -244,7 +248,8 @@ class LLMService:
             response = await self._call_with_model_fallback(
                 # **base_kwargs 把 tools/tool_choice 一起展开，SDK 的 overload 推断不了
                 lambda name: self.client.chat.completions.create(
-                    model=name, **base_kwargs  # type: ignore[call-overload]
+                    model=name,
+                    **base_kwargs,  # type: ignore[call-overload]
                 ),
                 operation="llm_tools",
                 model=model or self.model,
@@ -371,7 +376,8 @@ class LLMService:
             # 同上：只在建流阶段允许重试与切换备用模型
             stream = await self._call_with_model_fallback(
                 lambda name: self.client.chat.completions.create(
-                    model=name, **base_kwargs  # type: ignore[call-overload]
+                    model=name,
+                    **base_kwargs,  # type: ignore[call-overload]
                 ),
                 operation="llm_tools_stream",
                 model=model or self.model,
@@ -394,9 +400,7 @@ class LLMService:
 
                 for tc in getattr(delta, "tool_calls", None) or []:
                     index = getattr(tc, "index", 0) or 0
-                    slot = buffers.setdefault(
-                        index, {"id": None, "name": "", "arguments": ""}
-                    )
+                    slot = buffers.setdefault(index, {"id": None, "name": "", "arguments": ""})
                     if getattr(tc, "id", None):
                         slot["id"] = tc.id
                     function = getattr(tc, "function", None)
@@ -477,6 +481,7 @@ class LLMService:
         cjk = sum(1 for ch in text if "\u4e00" <= ch <= "\u9fff")
         other = len(text) - cjk
         return cjk + other // 4 + 1
+
 
 def resolve_model_name(requested: str | None) -> str:
     """

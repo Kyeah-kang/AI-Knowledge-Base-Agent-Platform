@@ -70,9 +70,7 @@ def _session_cache_key(session_id: int) -> str:
 # ─── LLM 响应缓存 ───
 
 
-async def get_cached_llm_response(
-    messages: list[dict], model: str = ""
-) -> str | None:
+async def get_cached_llm_response(messages: list[dict], model: str = "") -> str | None:
     """
     获取缓存的 LLM 响应。
 
@@ -136,9 +134,7 @@ async def get_cached_document_chunks(document_id: int) -> list[dict] | None:
     return None
 
 
-async def cache_document_chunks(
-    document_id: int, chunks: list[dict], expire: int = 1800
-) -> bool:
+async def cache_document_chunks(document_id: int, chunks: list[dict], expire: int = 1800) -> bool:
     """
     缓存文档切片列表。
 
@@ -180,6 +176,7 @@ def cached(expire: int = 300, key_prefix: str = "cache:"):
         expire: 缓存过期时间（秒）
         key_prefix: 缓存键前缀，用于区分不同功能
     """
+
     def decorator(func: Callable) -> Callable:
         @wraps(func)
         async def wrapper(*args, **kwargs) -> Any:
@@ -216,5 +213,7 @@ def cached(expire: int = 300, key_prefix: str = "cache:"):
                 logger.warning(f"缓存序列化失败: {e}")
 
             return result
+
         return wrapper
+
     return decorator

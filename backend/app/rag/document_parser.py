@@ -50,8 +50,7 @@ class ParserAdapter(Protocol):
     parser_name: str
     parser_version: str
 
-    def parse(self, file_path: str) -> ParsedDocument:
-        ...
+    def parse(self, file_path: str) -> ParsedDocument: ...
 
 
 def _issue(
@@ -71,9 +70,13 @@ class TextParserAdapter:
         try:
             text = Path(file_path).read_text(encoding="utf-8", errors="replace")
         except Exception as exc:
-            return ParsedDocument([], [_issue("invalid_document", str(exc))], self.parser_name, self.parser_version)
+            return ParsedDocument(
+                [], [_issue("invalid_document", str(exc))], self.parser_name, self.parser_version
+            )
         if not text.strip():
-            return ParsedDocument([], [_issue("empty_text", "文件内容为空")], self.parser_name, self.parser_version)
+            return ParsedDocument(
+                [], [_issue("empty_text", "文件内容为空")], self.parser_name, self.parser_version
+            )
         return ParsedDocument(
             [ParsedBlock(text, {"chunk_type": "text"})], [], self.parser_name, self.parser_version
         )
@@ -131,7 +134,11 @@ class DocxParserAdapter:
                     try:
                         markdown = self._table_to_markdown(item)
                     except Exception as exc:
-                        issues.append(_issue("table_extraction_failed", f"DOCX 表格 {table_no} 解析失败：{exc}"))
+                        issues.append(
+                            _issue(
+                                "table_extraction_failed", f"DOCX 表格 {table_no} 解析失败：{exc}"
+                            )
+                        )
                         continue
                     if markdown.strip():
                         blocks.append(
@@ -148,7 +155,12 @@ class DocxParserAdapter:
                 issues.append(_issue("empty_text", "Word 文件未能提取出任何文本内容"))
             return ParsedDocument(blocks, issues, self.parser_name, self.parser_version)
         except Exception as exc:
-            return ParsedDocument([], [_issue("invalid_document", f"Word 文件解析失败：{exc}")], self.parser_name, self.parser_version)
+            return ParsedDocument(
+                [],
+                [_issue("invalid_document", f"Word 文件解析失败：{exc}")],
+                self.parser_name,
+                self.parser_version,
+            )
 
     @staticmethod
     def _table_to_markdown(table: Any) -> str:
@@ -176,11 +188,21 @@ class PdfParserAdapter:
         try:
             import fitz  # type: ignore[import-untyped]
         except ImportError:
-            return ParsedDocument([], [_issue("invalid_document", "未安装 PyMuPDF，无法解析 PDF")], self.parser_name, self.parser_version)
+            return ParsedDocument(
+                [],
+                [_issue("invalid_document", "未安装 PyMuPDF，无法解析 PDF")],
+                self.parser_name,
+                self.parser_version,
+            )
         try:
             document = fitz.open(file_path)
         except Exception as exc:
-            return ParsedDocument([], [_issue("invalid_document", f"PDF 打开失败：{exc}")], self.parser_name, self.parser_version)
+            return ParsedDocument(
+                [],
+                [_issue("invalid_document", f"PDF 打开失败：{exc}")],
+                self.parser_name,
+                self.parser_version,
+            )
 
         section_by_page = self._section_by_page(document)
         blocks: list[ParsedBlock] = []
@@ -226,14 +248,26 @@ class PdfParserAdapter:
                 except AttributeError:
                     tables = []
                 except Exception as exc:
-                    issues.append(_issue("table_extraction_failed", f"PDF 第 {page_no} 页表格解析失败：{exc}", page_no=page_no))
+                    issues.append(
+                        _issue(
+                            "table_extraction_failed",
+                            f"PDF 第 {page_no} 页表格解析失败：{exc}",
+                            page_no=page_no,
+                        )
+                    )
                     tables = []
                 for table in tables:
                     table_no += 1
                     try:
                         markdown = self._table_to_markdown(table.extract())
                     except Exception as exc:
-                        issues.append(_issue("table_extraction_failed", f"PDF 表格 {table_no} 解析失败：{exc}", page_no=page_no))
+                        issues.append(
+                            _issue(
+                                "table_extraction_failed",
+                                f"PDF 表格 {table_no} 解析失败：{exc}",
+                                page_no=page_no,
+                            )
+                        )
                         continue
                     if markdown.strip():
                         blocks.append(
@@ -280,11 +314,15 @@ class PdfParserAdapter:
             import pytesseract  # type: ignore[import-untyped]
             from PIL import Image  # type: ignore[import-untyped]
         except ImportError:
-            return "", _issue("ocr_unavailable", "未安装 pytesseract 或 Pillow，无法执行 OCR", page_no=page_no)
+            return "", _issue(
+                "ocr_unavailable", "未安装 pytesseract 或 Pillow，无法执行 OCR", page_no=page_no
+            )
         command = settings.TESSERACT_CMD.strip()
         if command:
             pytesseract.pytesseract.tesseract_cmd = command
-        elif shutil.which("tesseract") is None and not os.path.exists(getattr(pytesseract.pytesseract, "tesseract_cmd", "")):
+        elif shutil.which("tesseract") is None and not os.path.exists(
+            getattr(pytesseract.pytesseract, "tesseract_cmd", "")
+        ):
             return "", _issue("ocr_unavailable", "系统未找到 Tesseract 可执行文件", page_no=page_no)
         try:
             pixmap = page.get_pixmap(dpi=settings.OCR_DPI, alpha=False)
@@ -305,7 +343,10 @@ class PdfParserAdapter:
     def _table_to_markdown(rows: list[list[Any]]) -> str:
         if not rows:
             return ""
-        normalized = [[str(value or "").strip().replace("|", "\\|").replace("\n", " ") for value in row] for row in rows]
+        normalized = [
+            [str(value or "").strip().replace("|", "\\|").replace("\n", " ") for value in row]
+            for row in rows
+        ]
         width = max(len(row) for row in normalized)
         normalized = [row + [""] * (width - len(row)) for row in normalized]
         lines = [
@@ -331,7 +372,9 @@ class DocumentParser:
     def parse_document(self, file_path: str, file_type: str) -> ParsedDocument:
         adapter = self._adapters.get(file_type.lower())
         if adapter is None:
-            return ParsedDocument([], [_issue("invalid_document", f"不支持的文档格式：{file_type}")], "unknown", "1")
+            return ParsedDocument(
+                [], [_issue("invalid_document", f"不支持的文档格式：{file_type}")], "unknown", "1"
+            )
         return adapter.parse(file_path)
 
     def parse(self, file_path: str, file_type: str) -> str:

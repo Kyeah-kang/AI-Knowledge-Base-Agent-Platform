@@ -103,7 +103,9 @@ async def test_load_recovers_after_cooldown(monkeypatch, tmp_path):
             raise OSError("模型文件缺失")
 
     monkeypatch.setitem(
-        sys.modules, "sentence_transformers", types.SimpleNamespace(CrossEncoder=ExplodingCrossEncoder)
+        sys.modules,
+        "sentence_transformers",
+        types.SimpleNamespace(CrossEncoder=ExplodingCrossEncoder),
     )
     monkeypatch.setattr(reranker_module.settings, "RERANK_CACHE_DIR", str(tmp_path))
 

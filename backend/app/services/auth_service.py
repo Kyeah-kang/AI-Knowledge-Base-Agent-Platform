@@ -74,9 +74,7 @@ class AuthService:
             metrics.incr("login_locked_total")
             raise AppException(
                 code=429,
-                message=(
-                    f"登录失败次数过多，请 {settings.LOGIN_LOCKOUT_MINUTES} 分钟后再试"
-                ),
+                message=(f"登录失败次数过多，请 {settings.LOGIN_LOCKOUT_MINUTES} 分钟后再试"),
                 http_status_code=429,
             )
 
@@ -131,15 +129,11 @@ class AuthService:
             store_available, stored_user_id = await consume_refresh(jti)
         # Redis 可用但 jti 查不到 = 已用过 / 已吊销 / 伪造
         if store_available and stored_user_id is None:
-            raise AppException(
-                code=401, message="刷新令牌已失效，请重新登录", http_status_code=401
-            )
+            raise AppException(code=401, message="刷新令牌已失效，请重新登录", http_status_code=401)
 
         subject = payload.get("sub")
         if stored_user_id is None and subject is None:
-            raise AppException(
-                code=401, message="无效的刷新令牌", http_status_code=401
-            )
+            raise AppException(code=401, message="无效的刷新令牌", http_status_code=401)
         user_id = stored_user_id or int(subject)  # type: ignore[arg-type]
         user = await self.repo.get(user_id)
         if not user or not user.is_active:

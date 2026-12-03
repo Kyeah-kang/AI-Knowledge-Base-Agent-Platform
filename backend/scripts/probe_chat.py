@@ -1,4 +1,5 @@
 """验证聊天 RAG：选会话 → 选知识库 → 提问 → 等回答（临时）。"""
+
 import os
 import sys
 
@@ -37,7 +38,11 @@ with sync_playwright() as p:
         page.locator(".ant-select").nth(0).click()
         page.wait_for_timeout(800)
         opts = page.locator(".ant-select-dropdown .ant-select-item-option")
-        print("kb options:", opts.count(), [opts.nth(i).inner_text() for i in range(min(opts.count(), 5))])
+        print(
+            "kb options:",
+            opts.count(),
+            [opts.nth(i).inner_text() for i in range(min(opts.count(), 5))],
+        )
         page.get_by_text("验证测试库", exact=True).first.click()
         page.keyboard.press("Escape")
         page.wait_for_timeout(400)

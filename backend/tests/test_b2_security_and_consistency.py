@@ -92,9 +92,7 @@ async def test_knowledge_retrieval_tool_refuses_without_scope():
     """工具拿不到 document_ids 时必须拒绝，而不是退化成全库检索"""
     retriever = SimpleNamespace(embedder=SimpleNamespace(is_available=True))
 
-    text = await _execute_knowledge_retrieval(
-        {"query": "任意问题"}, {"retriever": retriever}
-    )
+    text = await _execute_knowledge_retrieval({"query": "任意问题"}, {"retriever": retriever})
 
     assert "没有可检索的文档范围" in text
 
@@ -169,9 +167,7 @@ class FakeUploadFile:
 
 def test_stream_to_disk_writes_and_counts(tmp_path):
     dest = tmp_path / "out.bin"
-    size, digest = DocumentService._stream_to_disk(
-        FakeUploadFile(b"x" * 100), dest, 1024
-    )
+    size, digest = DocumentService._stream_to_disk(FakeUploadFile(b"x" * 100), dest, 1024)
 
     assert size == 100
     assert dest.read_bytes() == b"x" * 100
@@ -304,9 +300,7 @@ async def test_list_sessions_uses_one_batch_count():
     now = datetime(2026, 1, 1, 12, 0, 0)
     svc.session_repo = ListSessionRepo(
         [
-            SimpleNamespace(
-                id=i, title=f"s{i}", model_name="m", created_at=now, updated_at=now
-            )
+            SimpleNamespace(id=i, title=f"s{i}", model_name="m", created_at=now, updated_at=now)
             for i in (1, 2, 3)
         ]
     )

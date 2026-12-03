@@ -25,6 +25,7 @@ class AgentTool(MySQLBase):
     预设好系统支持的工具，LLM 在对话过程中根据用户问题自动选择调用。
     新增工具只需要在这里插入一条记录，不需要改代码逻辑。
     """
+
     __tablename__ = "agent_tools"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
@@ -60,9 +61,7 @@ class AgentTool(MySQLBase):
         JSON, nullable=False, comment="参数 JSON Schema（LLM 按此生成参数）"
     )
 
-    enabled: Mapped[bool] = mapped_column(
-        Boolean, default=True, comment="是否启用（管理员可开关）"
-    )
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True, comment="是否启用（管理员可开关）")
 
     version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
     executor_name: Mapped[str | None] = mapped_column(String(100), nullable=True)

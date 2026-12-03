@@ -154,10 +154,7 @@ async def test_chat_stream_injects_current_question_once():
     svc = make_chat_service(repo, llm)
 
     events = [
-        e
-        async for e in svc.send_message_stream(
-            session_id=1, user_id=1, content="同一个问题"
-        )
+        e async for e in svc.send_message_stream(session_id=1, user_id=1, content="同一个问题")
     ]
 
     contents = [m["content"] for m in llm.messages]
@@ -201,9 +198,7 @@ def test_merge_state_appends_messages_and_overwrites_scalars():
         state,
         {"messages": [{"role": "assistant", "content": None}], "iteration": 1},
     )
-    graph._merge_state(
-        state, {"messages": [{"role": "tool", "content": "r"}], "tool_calls": []}
-    )
+    graph._merge_state(state, {"messages": [{"role": "tool", "content": "r"}], "tool_calls": []})
 
     assert [m["role"] for m in state["messages"]] == ["system", "assistant", "tool"]
     assert state["iteration"] == 1
@@ -244,9 +239,7 @@ async def test_manual_loop_keeps_full_tool_history(monkeypatch):
     monkeypatch.setattr(graph, "call_llm_node", fake_call_llm)
     monkeypatch.setattr(graph, "execute_tool_node", fake_exec_tool)
 
-    state = graph.get_default_state(
-        messages=[{"role": "user", "content": "q"}], max_iterations=3
-    )
+    state = graph.get_default_state(messages=[{"role": "user", "content": "q"}], max_iterations=3)
     result = await graph._run_manual_loop(state)
 
     assert result["result"] == "最终答案"
@@ -283,9 +276,7 @@ async def test_langgraph_exception_degrades_to_manual_loop(monkeypatch):
 @pytest.mark.asyncio
 async def test_manual_loop_falls_back_when_iterations_exhausted(monkeypatch):
     async def always_tool_calls(state):
-        tc = [
-            {"id": "c", "function": {"name": "calculator", "arguments": "{}"}}
-        ]
+        tc = [{"id": "c", "function": {"name": "calculator", "arguments": "{}"}}]
         return {
             "messages": [{"role": "assistant", "content": None, "tool_calls": tc}],
             "tool_calls": tc,
@@ -306,9 +297,7 @@ async def test_manual_loop_falls_back_when_iterations_exhausted(monkeypatch):
     monkeypatch.setattr(graph, "execute_tool_node", fake_exec_tool)
     monkeypatch.setattr(graph, "summarize_without_tools", fake_summarize)
 
-    state = graph.get_default_state(
-        messages=[{"role": "user", "content": "q"}], max_iterations=2
-    )
+    state = graph.get_default_state(messages=[{"role": "user", "content": "q"}], max_iterations=2)
     result = await graph._run_manual_loop(state)
 
     assert result["result"] == "兜底总结（2 轮）"
@@ -325,9 +314,7 @@ async def test_summarize_returns_readable_fallback_when_llm_fails(monkeypatch):
 
     monkeypatch.setattr(graph, "LLMService", BoomLLM)
 
-    text = await graph.summarize_without_tools(
-        [{"role": "user", "content": "q"}], max_iterations=4
-    )
+    text = await graph.summarize_without_tools([{"role": "user", "content": "q"}], max_iterations=4)
 
     assert text.strip(), "兜底文案不能为空"
     assert "4" in text
@@ -345,8 +332,16 @@ def test_close_pending_tool_calls_appends_placeholder_tool_messages():
             "role": "assistant",
             "content": None,
             "tool_calls": [
-                {"id": "c1", "type": "function", "function": {"name": "calculator", "arguments": "{}"}},
-                {"id": "c2", "type": "function", "function": {"name": "calculator", "arguments": "{}"}},
+                {
+                    "id": "c1",
+                    "type": "function",
+                    "function": {"name": "calculator", "arguments": "{}"},
+                },
+                {
+                    "id": "c2",
+                    "type": "function",
+                    "function": {"name": "calculator", "arguments": "{}"},
+                },
             ],
         },
     ]

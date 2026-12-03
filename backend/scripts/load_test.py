@@ -95,7 +95,9 @@ async def run(args: argparse.Namespace) -> int:
             deadline_warm = time.perf_counter() + args.warmup
             await asyncio.gather(
                 *[
-                    worker(client, method, path, headers, deadline_warm, latencies, statuses, errors)
+                    worker(
+                        client, method, path, headers, deadline_warm, latencies, statuses, errors
+                    )
                     for _ in range(max(1, args.concurrency // 2))
                 ]
             )
@@ -159,7 +161,9 @@ async def run(args: argparse.Namespace) -> int:
         print(f"已写入 {out}")
 
     if error_rate > args.max_error_rate:
-        print(f"\n未通过：错误率 {error_rate:.2%} 超过阈值 {args.max_error_rate:.2%}", file=sys.stderr)
+        print(
+            f"\n未通过：错误率 {error_rate:.2%} 超过阈值 {args.max_error_rate:.2%}", file=sys.stderr
+        )
         return 1
     return 0
 

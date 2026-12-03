@@ -1,5 +1,5 @@
 """
- KnowledgeBase 模型
+KnowledgeBase 模型
 """
 
 from datetime import datetime
@@ -13,30 +13,33 @@ from app.utils.datetime_utils import utc_now
 
 class KnowledgeBase(MySQLBase):
     """知识库模型"""
+
     __tablename__ = "knowledge_bases"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    name: Mapped[str] = mapped_column(
-        String(100), nullable=False, comment="知识库名称"
-    )
-    description: Mapped[str | None] = mapped_column(
-        Text, nullable=True, comment="知识库描述"
-    )
+    name: Mapped[str] = mapped_column(String(100), nullable=False, comment="知识库名称")
+    description: Mapped[str | None] = mapped_column(Text, nullable=True, comment="知识库描述")
 
     # 分类字段
     category: Mapped[str | None] = mapped_column(
         String(50), nullable=True, index=True, comment="分类（如：销售部、技术部）"
     )
 
-
     owner_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("users.id"), nullable=False, comment="创建者ID"
     )
     tenant_id: Mapped[int | None] = mapped_column(
-        Integer, ForeignKey("tenants.id"), nullable=True, index=True, comment="所属租户ID（历史直写数据可为空）"
+        Integer,
+        ForeignKey("tenants.id"),
+        nullable=True,
+        index=True,
+        comment="所属租户ID（历史直写数据可为空）",
     )
     access_scope: Mapped[str] = mapped_column(
-        String(20), nullable=False, default="private", index=True,
+        String(20),
+        nullable=False,
+        default="private",
+        index=True,
     )
 
     created_at: Mapped[datetime] = mapped_column(
@@ -68,8 +71,7 @@ class KnowledgeBase(MySQLBase):
     # "delete-orphan" → 从关系中移除的文档也被删除
     # 如果不加 cascade，删除知识库时文档会变成"无主数据"
     documents = relationship(
-        "Document", back_populates="knowledge_base",
-        cascade="all, delete-orphan"
+        "Document", back_populates="knowledge_base", cascade="all, delete-orphan"
     )
 
     def __repr__(self) -> str:

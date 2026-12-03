@@ -111,7 +111,7 @@ def _close_pending_tool_calls(messages: list[dict]) -> list[dict]:
     last = messages[last_index]
     if last.get("role") != "assistant" or not last.get("tool_calls"):
         return list(messages)
-    answered = {message.get("tool_call_id") for message in messages[last_index + 1:]}
+    answered = {message.get("tool_call_id") for message in messages[last_index + 1 :]}
     pending = [tc["id"] for tc in last["tool_calls"] if tc.get("id") and tc["id"] not in answered]
     if not pending:
         return list(messages)
@@ -150,18 +150,16 @@ async def _ensure_final_answer(state: dict, max_iterations: int) -> dict:
     """
     result = _extract_result(state)
     if state.get("status") in {"waiting_approval", "failed"}:
-        result["result"] = "工具调用等待审批" if state["status"] == "waiting_approval" else "Agent 执行已结束"
+        result["result"] = (
+            "工具调用等待审批" if state["status"] == "waiting_approval" else "Agent 执行已结束"
+        )
         return result
     if result["result"]:
         return result
 
-    logger.warning(
-        "Agent 未产出回答（已用 %s 轮迭代），触发兜底总结", max_iterations
-    )
+    logger.warning("Agent 未产出回答（已用 %s 轮迭代），触发兜底总结", max_iterations)
     text = await summarize_without_tools(state.get("messages") or [], max_iterations)
-    state["messages"] = list(state.get("messages") or []) + [
-        {"role": "assistant", "content": text}
-    ]
+    state["messages"] = list(state.get("messages") or []) + [{"role": "assistant", "content": text}]
     return _extract_result(state)
 
 
@@ -174,7 +172,8 @@ def budget_exceeded(budget: dict) -> bool:
         + budget.get("completion_tokens", 0) * settings.AGENT_OUTPUT_COST_PER_1K_TOKENS
     ) / 1000
     return (
-        budget.get("prompt_tokens", 0) + budget.get("completion_tokens", 0) > settings.AGENT_MAX_TOKENS
+        budget.get("prompt_tokens", 0) + budget.get("completion_tokens", 0)
+        > settings.AGENT_MAX_TOKENS
         or budget["estimated_cost"] > settings.AGENT_MAX_ESTIMATED_COST
         or budget.get("tool_result_chars", 0) > settings.AGENT_MAX_RESULT_CHARS
     )
@@ -205,24 +204,32 @@ async def call_llm_node(state: AgentState) -> dict:
         result_text = await _execute_with_checkpoint(state, call, context, context["execution_id"])
         error_type = _error_type(result_text)
         call_id = call.get("id", "")
-        previous_result = next((item for item in state.get("tool_results", [])
-                                if item.get("tool_call_id") == call_id), {})
+        previous_result = next(
+            (item for item in state.get("tool_results", []) if item.get("tool_call_id") == call_id),
+            {},
+        )
         budget["tool_result_chars"] = max(
             0, budget.get("tool_result_chars", 0) - len(previous_result.get("result", ""))
         ) + len(result_text)
         replacement = {
-            "role": "tool", "tool_call_id": call_id,
+            "role": "tool",
+            "tool_call_id": call_id,
             "content": wrap_tool_result(result_text),
         }
         resumed_messages.append(replacement)
-        resumed_tool_results.append({
-            "tool_call_id": call_id,
-            "result": result_text,
-            "error_type": error_type,
-        })
+        resumed_tool_results.append(
+            {
+                "tool_call_id": call_id,
+                "result": result_text,
+                "error_type": error_type,
+            }
+        )
         if callback := state.get("trace_callback"):
             await callback(
-                "tool_call", result_text, call=call, started_at=utc_now(),
+                "tool_call",
+                result_text,
+                call=call,
+                started_at=utc_now(),
                 execution_id=f"approval:{approved_call.get('approval_id', '')}",
             )
         if error_type:
@@ -344,9 +351,8 @@ async def _build_tool_context(state: AgentState) -> dict:
         "request_id": state.get("request_id"),
         "remaining_seconds": max(
             0.001,
-            settings.AGENT_MAX_TOTAL_SECONDS - (
-                time.monotonic() - state.get("started_at", time.monotonic())
-            ),
+            settings.AGENT_MAX_TOTAL_SECONDS
+            - (time.monotonic() - state.get("started_at", time.monotonic())),
         ),
     }
     document_ids = state.get("document_ids") or []
@@ -380,13 +386,16 @@ async def execute_tool_node(state: AgentState) -> dict:
     # 也绝不能让它去全库检索 —— 那等于跨用户数据泄露。
     context: dict = await _build_tool_context(state)
     if approval_callback := state.get("approval_callback"):
+
         async def request_approval(call, arguments, policy):
             continuation = {
-                "call": call, "messages": state["messages"] + tool_messages,
+                "call": call,
+                "messages": state["messages"] + tool_messages,
                 "knowledge_base_ids": state.get("knowledge_base_ids") or [],
                 "document_ids": state.get("document_ids") or [],
                 "citations": state.get("citations") or [],
-                "budget": budget, "fingerprints": fingerprints,
+                "budget": budget,
+                "fingerprints": fingerprints,
                 "iteration": state.get("iteration", 0),
                 "version": policy.get("version", 1),
             }
@@ -441,8 +450,12 @@ async def execute_tool_node(state: AgentState) -> dict:
             break
 
     candidates = [tc for tc, _, rejection in prepared if rejection is None]
-    parallel = (not state.get("checkpoint_saver") and state.get("status") != "failed" and len(candidates) > 1
-                and all(can_parallelize(tc, context) for tc in candidates))
+    parallel = (
+        not state.get("checkpoint_saver")
+        and state.get("status") != "failed"
+        and len(candidates) > 1
+        and all(can_parallelize(tc, context) for tc in candidates)
+    )
     batch_started = utc_now()
     outputs = iter(await execute_tools_parallel(candidates, context)) if parallel else iter(())
     for tc, tool_call_id, rejection in prepared:
@@ -454,7 +467,9 @@ async def execute_tool_node(state: AgentState) -> dict:
         elif state.get("status") in {"waiting_approval", "failed"}:
             continue
         else:
-            result_text = await _execute_with_checkpoint(state, tc, context, f'{state.get("iteration", 0)}:{tool_call_id}')
+            result_text = await _execute_with_checkpoint(
+                state, tc, context, f"{state.get('iteration', 0)}:{tool_call_id}"
+            )
         results.append({"tool_call_id": tool_call_id, "result": result_text})
         try:
             result_error_type = json.loads(result_text).get("error_type")
@@ -477,7 +492,6 @@ async def execute_tool_node(state: AgentState) -> dict:
         )
         if callback := state.get("trace_callback"):
             await callback("tool_call", result_text, call=tc, started_at=started_at)
-
 
     budget["elapsed_ms"] = budget.get("elapsed_ms", 0.0) + (time.perf_counter() - started) * 1000
     return {
@@ -524,6 +538,7 @@ def should_continue(state: AgentState) -> str:
 
 
 # ─── 构建并编译图 ───
+
 
 def _build_agent_graph(checkpointer=None, runtime=None):
     """
@@ -666,17 +681,24 @@ async def run_agent(
         initial_state["tool_call_fingerprints"] = continuation["fingerprints"]
         initial_state["iteration"] = continuation["iteration"]
 
-
     try:
         if checkpointer is not None:
             if not run_id:
                 raise ValueError("run_id is required for checkpointed Agent runs")
             config = {"configurable": {"thread_id": run_id}}
-            runtime_keys = ("pg_db", "trace_callback", "approval_callback", "request_id", "started_at")
+            runtime_keys = (
+                "pg_db",
+                "trace_callback",
+                "approval_callback",
+                "request_id",
+                "started_at",
+            )
             runtime = {key: initial_state.pop(key) for key in runtime_keys}
             approved = (resume_input or {}).get("approved_call")
             if resume_input:
-                runtime.update({key: resume_input[key] for key in runtime_keys if key in resume_input})
+                runtime.update(
+                    {key: resume_input[key] for key in runtime_keys if key in resume_input}
+                )
             runtime["checkpoint_saver"] = checkpointer
             graph = create_agent_graph(checkpointer=checkpointer, runtime=runtime)
             if graph is None:
@@ -685,32 +707,50 @@ async def run_agent(
             if not saved.values:
                 final = await graph.ainvoke(initial_state, config=config, durability="sync")
             else:
-                for key in ("tenant_id", "user_id", "session_id", "document_ids",
-                            "user_role", "user_scopes", "tool_policies"):
+                for key in (
+                    "tenant_id",
+                    "user_id",
+                    "session_id",
+                    "document_ids",
+                    "user_role",
+                    "user_scopes",
+                    "tool_policies",
+                ):
                     if key in saved.values and saved.values[key] != initial_state[key]:
                         raise ValueError(f"Agent task context changed: {key}")
                 if saved.next:
                     final = await graph.ainvoke(None, config=config, durability="sync")
                 elif approved and saved.values.get("status") == "waiting_approval":
                     final = await graph.ainvoke(
-                        {"approved_call": approved}, config=config, durability="sync",
+                        {"approved_call": approved},
+                        config=config,
+                        durability="sync",
                     )
                 else:
                     final = saved.values
             result = _extract_result(final)
         else:
             graph = create_agent_graph()
-            result = await _run_langgraph(graph, initial_state) if graph is not None else await _run_manual_loop(initial_state)
+            result = (
+                await _run_langgraph(graph, initial_state)
+                if graph is not None
+                else await _run_manual_loop(initial_state)
+            )
         prior_status = result.get("status", "running")
         if prior_status == "failed":
             result.setdefault("error_type", "budget_exceeded")
-        final_status = prior_status if prior_status in {"failed", "waiting_approval", "cancelled", "stopped"} else (
-            "completed" if result.get("result") else "failed"
+        final_status = (
+            prior_status
+            if prior_status in {"failed", "waiting_approval", "cancelled", "stopped"}
+            else ("completed" if result.get("result") else "failed")
         )
         initial_state["status"] = final_status
         result["status"] = initial_state["status"]
         budget = result.get("budget", initial_state["budget"])
-        budget["elapsed_ms"] = (time.monotonic() - (runtime["started_at"] if checkpointer is not None else initial_state["started_at"])) * 1000
+        budget["elapsed_ms"] = (
+            time.monotonic()
+            - (runtime["started_at"] if checkpointer is not None else initial_state["started_at"])
+        ) * 1000
         result["budget"] = budget
         return result
     except Exception as e:
@@ -739,7 +779,9 @@ async def _run_langgraph(graph, state: AgentState, *, config=None, graph_input=N
     """
     max_iterations = state.get("max_iterations", settings.AGENT_MAX_ITERATIONS)
     try:
-        final_state = await graph.ainvoke(graph_input if graph_input is not None else state, config=config)
+        final_state = await graph.ainvoke(
+            graph_input if graph_input is not None else state, config=config
+        )
     except Exception:
         if config is not None or state.get("registry_loaded") or state.get("trace_callback"):
             raise

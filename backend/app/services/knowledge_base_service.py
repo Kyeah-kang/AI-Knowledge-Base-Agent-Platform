@@ -131,9 +131,7 @@ class KnowledgeBaseService:
                     message="向量库不可用，暂时无法安全删除知识库（请稍后重试）",
                     http_status_code=503,
                 )
-            deactivated = await self.chunk_repo.deactivate_by_document_ids(
-                document_ids
-            )
+            deactivated = await self.chunk_repo.deactivate_by_document_ids(document_ids)
             logger.info(
                 "软删除知识库 #%s：停用 %s 个文档的 %s 条切片",
                 kb_id,

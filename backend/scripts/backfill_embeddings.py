@@ -66,9 +66,7 @@ async def main(apply: bool) -> None:
             # 维度不匹配时 embed_batch 会抛 RuntimeError，不会写入脏数据
             vectors = await embedder.embed_batch([c.content for c in batch])
             if len(vectors) != len(batch):
-                raise RuntimeError(
-                    f"向量数量与切片数量不一致：{len(vectors)} vs {len(batch)}"
-                )
+                raise RuntimeError(f"向量数量与切片数量不一致：{len(vectors)} vs {len(batch)}")
             for chunk, vector in zip(batch, vectors, strict=True):
                 chunk.embedding = vector
             await pg.flush()

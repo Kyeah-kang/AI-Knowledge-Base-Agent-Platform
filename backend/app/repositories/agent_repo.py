@@ -5,7 +5,6 @@ Agent 工具数据访问层 — AgentTool 表 CRUD
 提供"工具注册表"的增删改查 + 获取已启用的工具列表。
 """
 
-
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -56,7 +55,9 @@ class AgentToolRepository(BaseRepository[AgentTool]):
         return tool
 
     async def update_schema(self, tool_id: int, schema: dict, actor_id: int) -> AgentTool | None:
-        tool = await self.db.scalar(select(AgentTool).where(AgentTool.id == tool_id).with_for_update())
+        tool = await self.db.scalar(
+            select(AgentTool).where(AgentTool.id == tool_id).with_for_update()
+        )
         if tool is None or tool.params_schema == schema:
             return tool
         history = list(tool.schema_history or [])
@@ -110,7 +111,8 @@ class AgentToolRepository(BaseRepository[AgentTool]):
             name=name,
             display_name=display_name,
             description=description,
-            params_schema=params_schema or {
+            params_schema=params_schema
+            or {
                 "type": "object",
                 "properties": {},
                 "required": [],

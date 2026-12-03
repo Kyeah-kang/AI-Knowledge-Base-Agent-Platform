@@ -74,7 +74,9 @@ class CrossEncoderReranker:
         if not candidates:
             return []
         model = await self._load()
-        pairs = [(query, item.get("parent_content") or item.get("content", "")) for item in candidates]
+        pairs = [
+            (query, item.get("parent_content") or item.get("content", "")) for item in candidates
+        ]
         started = time.perf_counter()
         try:
             scores = await asyncio.wait_for(

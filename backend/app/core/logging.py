@@ -24,10 +24,29 @@ from app.core.request_context import get_request_id
 
 # 不属于 extras 的标准 LogRecord 属性，序列化时跳过
 _RESERVED = {
-    "name", "msg", "args", "levelname", "levelno", "pathname", "filename",
-    "module", "exc_info", "exc_text", "stack_info", "lineno", "funcName",
-    "created", "msecs", "relativeCreated", "thread", "threadName",
-    "processName", "process", "taskName", "message", "asctime",
+    "name",
+    "msg",
+    "args",
+    "levelname",
+    "levelno",
+    "pathname",
+    "filename",
+    "module",
+    "exc_info",
+    "exc_text",
+    "stack_info",
+    "lineno",
+    "funcName",
+    "created",
+    "msecs",
+    "relativeCreated",
+    "thread",
+    "threadName",
+    "processName",
+    "process",
+    "taskName",
+    "message",
+    "asctime",
 }
 
 
@@ -96,7 +115,9 @@ def setup_logging() -> None:
     log_dir = Path(settings.LOG_DIR)
     log_dir.mkdir(parents=True, exist_ok=True)
 
-    formatter_class = "app.core.logging.JsonFormatter" if settings.LOG_JSON else "app.core.logging.TextFormatter"
+    formatter_class = (
+        "app.core.logging.JsonFormatter" if settings.LOG_JSON else "app.core.logging.TextFormatter"
+    )
 
     logging.config.dictConfig(
         {
@@ -107,9 +128,7 @@ def setup_logging() -> None:
             },
             "formatters": {
                 "app": {"()": formatter_class},
-                "access": {
-                    "()": formatter_class
-                },
+                "access": {"()": formatter_class},
             },
             "handlers": {
                 "console": {

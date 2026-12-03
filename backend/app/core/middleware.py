@@ -55,10 +55,10 @@ class RequestContextMiddleware:
             await self.app(scope, receive, send_wrapper)
         finally:
             elapsed_ms = (time.perf_counter() - started) * 1000
-            metrics.observe_ms("http_request_duration", elapsed_ms, status=str(status_code // 100) + "xx")
-            metrics.incr(
-                "http_requests_total", status=str(status_code // 100) + "xx"
+            metrics.observe_ms(
+                "http_request_duration", elapsed_ms, status=str(status_code // 100) + "xx"
             )
+            metrics.incr("http_requests_total", status=str(status_code // 100) + "xx")
 
             path = scope.get("path", "")
             if path not in _QUIET_PATHS:

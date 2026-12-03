@@ -33,12 +33,8 @@ class Feedback(MySQLBase):
         Integer, nullable=True, comment="关联消息（可空）"
     )
 
-    rating: Mapped[int] = mapped_column(
-        Integer, nullable=False, comment="评分 1-5 星"
-    )
-    comment: Mapped[str | None] = mapped_column(
-        Text, nullable=True, comment="文字反馈"
-    )
+    rating: Mapped[int] = mapped_column(Integer, nullable=False, comment="评分 1-5 星")
+    comment: Mapped[str | None] = mapped_column(Text, nullable=True, comment="文字反馈")
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime, default=utc_now, nullable=False, index=True, comment="反馈时间（UTC）"

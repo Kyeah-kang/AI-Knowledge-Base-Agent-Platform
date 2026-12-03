@@ -43,9 +43,15 @@ class AgentRun(MySQLBase):
     estimated_cost: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
     failure_type: Mapped[str | None] = mapped_column(String(64), nullable=True)
     metadata_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
-    task_type: Mapped[str] = mapped_column(String(24), default="interactive", nullable=False, index=True)
-    task_payload: Mapped[str | None] = mapped_column(Text().with_variant(MEDIUMTEXT(), "mysql"), nullable=True)
-    resume_payload: Mapped[str | None] = mapped_column(Text().with_variant(MEDIUMTEXT(), "mysql"), nullable=True)
+    task_type: Mapped[str] = mapped_column(
+        String(24), default="interactive", nullable=False, index=True
+    )
+    task_payload: Mapped[str | None] = mapped_column(
+        Text().with_variant(MEDIUMTEXT(), "mysql"), nullable=True
+    )
+    resume_payload: Mapped[str | None] = mapped_column(
+        Text().with_variant(MEDIUMTEXT(), "mysql"), nullable=True
+    )
     result_summary: Mapped[str | None] = mapped_column(Text, nullable=True)
     lease_owner: Mapped[str | None] = mapped_column(String(64), nullable=True)
     lease_expires_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True, index=True)
@@ -53,10 +59,14 @@ class AgentRun(MySQLBase):
     worker_attempts: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     cancel_requested_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     expires_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True, index=True)
+
+
 class AgentCheckpoint(MySQLBase):
     __tablename__ = "agent_checkpoints"
     __table_args__ = (
-        UniqueConstraint("thread_id", "checkpoint_ns", "checkpoint_id", name="uq_agent_checkpoint_identity"),
+        UniqueConstraint(
+            "thread_id", "checkpoint_ns", "checkpoint_id", name="uq_agent_checkpoint_identity"
+        ),
         Index("ix_agent_checkpoints_thread_created", "thread_id", "created_at"),
     )
 
@@ -66,8 +76,12 @@ class AgentCheckpoint(MySQLBase):
     checkpoint_id: Mapped[str] = mapped_column(String(128), nullable=False)
     parent_checkpoint_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
     checkpoint_type: Mapped[str] = mapped_column(String(64), nullable=False)
-    checkpoint_data: Mapped[bytes] = mapped_column(LargeBinary().with_variant(MEDIUMBLOB(), "mysql"), nullable=False)
-    metadata_data: Mapped[bytes] = mapped_column(LargeBinary().with_variant(MEDIUMBLOB(), "mysql"), nullable=False)
+    checkpoint_data: Mapped[bytes] = mapped_column(
+        LargeBinary().with_variant(MEDIUMBLOB(), "mysql"), nullable=False
+    )
+    metadata_data: Mapped[bytes] = mapped_column(
+        LargeBinary().with_variant(MEDIUMBLOB(), "mysql"), nullable=False
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, nullable=False)
 
 
@@ -75,10 +89,19 @@ class AgentCheckpointWrite(MySQLBase):
     __tablename__ = "agent_checkpoint_writes"
     __table_args__ = (
         UniqueConstraint(
-            "thread_id", "checkpoint_ns", "checkpoint_id", "task_id", "write_index",
+            "thread_id",
+            "checkpoint_ns",
+            "checkpoint_id",
+            "task_id",
+            "write_index",
             name="uq_agent_checkpoint_write_identity",
         ),
-        Index("ix_agent_checkpoint_writes_thread_checkpoint", "thread_id", "checkpoint_ns", "checkpoint_id"),
+        Index(
+            "ix_agent_checkpoint_writes_thread_checkpoint",
+            "thread_id",
+            "checkpoint_ns",
+            "checkpoint_id",
+        ),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
@@ -90,7 +113,9 @@ class AgentCheckpointWrite(MySQLBase):
     write_index: Mapped[int] = mapped_column(Integer, nullable=False)
     channel: Mapped[str] = mapped_column(String(255), nullable=False)
     value_type: Mapped[str] = mapped_column(String(64), nullable=False)
-    value_data: Mapped[bytes] = mapped_column(LargeBinary().with_variant(MEDIUMBLOB(), "mysql"), nullable=False)
+    value_data: Mapped[bytes] = mapped_column(
+        LargeBinary().with_variant(MEDIUMBLOB(), "mysql"), nullable=False
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, nullable=False)
 
 
@@ -114,7 +139,9 @@ class AgentToolCall(MySQLBase):
     retry_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     requires_approval: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     approval_status: Mapped[str | None] = mapped_column(String(32), nullable=True)
-    idempotency_key: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True, unique=True)
+    idempotency_key: Mapped[str | None] = mapped_column(
+        String(128), nullable=True, index=True, unique=True
+    )
 
 
 class AgentApproval(MySQLBase):
@@ -127,7 +154,9 @@ class AgentApproval(MySQLBase):
     tool_call_id: Mapped[str] = mapped_column(String(128), nullable=False)
     tenant_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
     requester_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
-    continuation: Mapped[str | None] = mapped_column(Text().with_variant(MEDIUMTEXT(), "mysql"), nullable=True)
+    continuation: Mapped[str | None] = mapped_column(
+        Text().with_variant(MEDIUMTEXT(), "mysql"), nullable=True
+    )
     approver_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     tool_name: Mapped[str] = mapped_column(String(100), nullable=False)
     arguments_summary: Mapped[str | None] = mapped_column(Text, nullable=True)

@@ -23,9 +23,14 @@ def merge_messages(current: list[dict], updates: list[dict]) -> list[dict]:
     merged = list(current or [])
     for message in updates or []:
         call_id = message.get("tool_call_id") if message.get("role") == "tool" else None
-        existing = next((index for index, item in enumerate(merged)
-                         if call_id and item.get("role") == "tool"
-                         and item.get("tool_call_id") == call_id), None)
+        existing = next(
+            (
+                index
+                for index, item in enumerate(merged)
+                if call_id and item.get("role") == "tool" and item.get("tool_call_id") == call_id
+            ),
+            None,
+        )
         if existing is None:
             merged.append(message)
         else:
@@ -36,8 +41,14 @@ def merge_messages(current: list[dict], updates: list[dict]) -> list[dict]:
 def merge_tool_results(current: list[dict], updates: list[dict]) -> list[dict]:
     merged = list(current or [])
     for result in updates or []:
-        existing = next((index for index, item in enumerate(merged)
-                         if item.get("tool_call_id") == result.get("tool_call_id")), None)
+        existing = next(
+            (
+                index
+                for index, item in enumerate(merged)
+                if item.get("tool_call_id") == result.get("tool_call_id")
+            ),
+            None,
+        )
         if existing is None:
             merged.append(result)
         else:
@@ -118,9 +129,13 @@ def get_default_state(**kwargs) -> AgentState:
         "pg_db": None,
         "status": "pending",
         "budget": {
-            "llm_calls": 0, "tool_calls": 0, "elapsed_ms": 0.0,
-            "prompt_tokens": 0, "completion_tokens": 0,
-            "tool_result_chars": 0, "estimated_cost": 0.0,
+            "llm_calls": 0,
+            "tool_calls": 0,
+            "elapsed_ms": 0.0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "tool_result_chars": 0,
+            "estimated_cost": 0.0,
         },
         "tool_call_fingerprints": {},
         "duplicate_call_count": 0,

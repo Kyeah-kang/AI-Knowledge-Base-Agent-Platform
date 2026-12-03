@@ -115,4 +115,3 @@ docker compose down -v                 # 连数据卷一起删（清库，慎用
 - run: docker compose build                                    # 构建
 - run: docker compose up -d && timeout 120 sh -c 'until curl -fsS http://localhost/; do sleep 3; done'
 ```
-

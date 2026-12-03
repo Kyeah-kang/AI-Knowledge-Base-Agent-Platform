@@ -55,9 +55,11 @@ class KnowledgeBaseRepository(BaseRepository[KnowledgeBase]):
                 self.model.owner_id == owner_id,
                 self.model.deleted_at.is_(None),
             )
-            .order_by(self.model.updated_at.desc())    # 按照更新时间倒序排列(最近更新的知识库排在最前面)
-            .offset(skip)                              # 跳过前 skip 条记录
-            .limit(limit)                              # 最多返回 limit 条记录
+            .order_by(
+                self.model.updated_at.desc()
+            )  # 按照更新时间倒序排列(最近更新的知识库排在最前面)
+            .offset(skip)  # 跳过前 skip 条记录
+            .limit(limit)  # 最多返回 limit 条记录
         )
         result = await self.db.execute(query)
         items = list(result.scalars().all())
@@ -138,9 +140,7 @@ class KnowledgeBaseRepository(BaseRepository[KnowledgeBase]):
     async def restore(self, kb_id: int) -> bool:
         """恢复软删除的知识库"""
         result = await self.db.execute(
-            select(self.model).where(
-                self.model.id == kb_id, self.model.deleted_at.isnot(None)
-            )
+            select(self.model).where(self.model.id == kb_id, self.model.deleted_at.isnot(None))
         )
         kb = result.scalar_one_or_none()
         if kb is None:

@@ -1,5 +1,5 @@
 """
- 管理端反馈视图（P2-12）：差评优先，方便形成闭环
+管理端反馈视图（P2-12）：差评优先，方便形成闭环
 """
 
 from datetime import datetime
@@ -53,9 +53,7 @@ async def list_feedback(
 ) -> FeedbackPage:
     service = FeedbackService(db)
     items, total = await service.list_all(max_rating=max_rating, skip=skip, limit=limit)
-    return FeedbackPage(
-        items=[FeedbackItem.model_validate(item) for item in items], total=total
-    )
+    return FeedbackPage(items=[FeedbackItem.model_validate(item) for item in items], total=total)
 
 
 @router.get(

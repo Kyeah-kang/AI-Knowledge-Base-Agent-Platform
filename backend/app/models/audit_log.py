@@ -36,24 +36,18 @@ class AuditLog(MySQLBase):
     )
 
     # 做了什么
-    action: Mapped[str] = mapped_column(
-        String(64), nullable=False, index=True
-    )
+    action: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
     resource_type: Mapped[str | None] = mapped_column(
         String(32), nullable=True, index=True, comment="资源类型"
     )
-    resource_id: Mapped[int | None] = mapped_column(
-        Integer, nullable=True, comment="资源ID"
-    )
+    resource_id: Mapped[int | None] = mapped_column(Integer, nullable=True, comment="资源ID")
 
     # 上下文
     detail: Mapped[dict | None] = mapped_column(
         JSON, nullable=True, comment="动作详情（含删除前快照）"
     )
     ip: Mapped[str | None] = mapped_column(String(64), nullable=True, comment="来源 IP")
-    request_id: Mapped[str | None] = mapped_column(
-        String(64), nullable=True, comment="请求ID"
-    )
+    request_id: Mapped[str | None] = mapped_column(String(64), nullable=True, comment="请求ID")
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime, default=utc_now, nullable=False, index=True, comment="发生时间（UTC）"

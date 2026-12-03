@@ -1,5 +1,5 @@
 """
- 用户反馈数据访问层（P2-12）
+用户反馈数据访问层（P2-12）
 """
 
 from sqlalchemy import case, func, select
@@ -45,9 +45,7 @@ class FeedbackRepository:
             query = query.where(cond)
 
         total = (await self.db.execute(count_query)).scalar_one()
-        result = await self.db.execute(
-            query.order_by(Feedback.id.desc()).offset(skip).limit(limit)
-        )
+        result = await self.db.execute(query.order_by(Feedback.id.desc()).offset(skip).limit(limit))
         return list(result.scalars().all()), total
 
     async def summary(self) -> dict[str, float | int]:

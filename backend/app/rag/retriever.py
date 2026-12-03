@@ -69,9 +69,7 @@ class Retriever:
         self.vector_store = vector_store
         # 复用进程级单例：Retriever 每请求新建，模型不能跟着每请求重载（否则每次问答 +6~10s）
         self.reranker: CrossEncoderReranker | None = (
-            get_reranker()
-            if settings.RERANK_ENABLED and hasattr(vector_store, "pg_db")
-            else None
+            get_reranker() if settings.RERANK_ENABLED and hasattr(vector_store, "pg_db") else None
         )
 
     async def retrieve(
@@ -138,9 +136,7 @@ class Retriever:
             except Exception as e:
                 metrics.incr("rag_retrieval_total", status="error")
                 logger.error("RAG 检索失败：查询向量生成失败: %s", e)
-                raise RetrievalError(
-                    "知识库检索失败：查询向量生成失败", detail=str(e)
-                ) from e
+                raise RetrievalError("知识库检索失败：查询向量生成失败", detail=str(e)) from e
 
             if not query_embedding:
                 metrics.incr("rag_retrieval_total", status="empty")
@@ -163,9 +159,7 @@ class Retriever:
             except Exception as e:
                 metrics.incr("rag_retrieval_total", status="error")
                 logger.error("RAG 检索失败：向量检索出错: %s", e)
-                raise RetrievalError(
-                    "知识库检索失败：向量检索出错", detail=str(e)
-                ) from e
+                raise RetrievalError("知识库检索失败：向量检索出错", detail=str(e)) from e
 
             if not results:
                 metrics.incr("rag_retrieval_total", status="empty")
@@ -175,9 +169,7 @@ class Retriever:
             metrics.incr("rag_retrieval_total", status="ok")
             return results
         finally:
-            metrics.observe_ms(
-                "rag_retrieval_latency", (time.perf_counter() - started) * 1000
-            )
+            metrics.observe_ms("rag_retrieval_latency", (time.perf_counter() - started) * 1000)
 
     async def retrieve_contract(
         self,
@@ -197,7 +189,9 @@ class Retriever:
         if options and (tenant_id is None or not document_ids):
             return RetrievalResult(rejection_reason="no_candidates")
         if (
-            options and options.require_dense_evidence and mode == "hybrid"
+            options
+            and options.require_dense_evidence
+            and mode == "hybrid"
             and query_embedding is None
         ):
             try:
@@ -238,7 +232,9 @@ class Retriever:
                         top_k=keyword_limit if options or mode == "hybrid" else top_k,
                         document_ids=document_ids,
                         tenant_id=tenant_id,
-                        search_mode=options.keyword_mode if options else settings.KEYWORD_SEARCH_MODE,
+                        search_mode=options.keyword_mode
+                        if options
+                        else settings.KEYWORD_SEARCH_MODE,
                         **keyword_options,
                     )
                     for rank, item in enumerate(keyword, start=1):
@@ -284,7 +280,10 @@ class Retriever:
                 started = time.perf_counter()
                 try:
                     scores = await self.vector_store.score_candidates(
-                        query_embedding, keyword_only, document_ids=document_ids, tenant_id=tenant_id
+                        query_embedding,
+                        keyword_only,
+                        document_ids=document_ids,
+                        tenant_id=tenant_id,
                     )
                 except Exception as exc:
                     raise RetrievalError("知识库检索失败：候选向量评分出错") from exc
@@ -334,7 +333,8 @@ class Retriever:
             # 只有真正重排成功才按 rerank_score 过滤；降级结果没有该字段，不能拿它过滤
             if rerank_ok and context_chunks and settings.RERANK_SCORE_THRESHOLD > 0:
                 context_chunks = [
-                    item for item in context_chunks
+                    item
+                    for item in context_chunks
                     if item.get("rerank_score", 0) >= settings.RERANK_SCORE_THRESHOLD
                 ]
             if not context_chunks:
@@ -348,7 +348,10 @@ class Retriever:
 
         if not filtered:
             reason = "below_similarity_threshold"
-        elif len(context_chunks if matched_evidence else filtered) < settings.VECTOR_MIN_EVIDENCE_CHUNKS:
+        elif (
+            len(context_chunks if matched_evidence else filtered)
+            < settings.VECTOR_MIN_EVIDENCE_CHUNKS
+        ):
             reason = "insufficient_evidence"
         elif margin < settings.VECTOR_MIN_SCORE_MARGIN:
             reason = "low_score_margin"
@@ -389,19 +392,18 @@ class Retriever:
     ) -> tuple[list[dict[str, Any]], int]:
         if not chunks:
             return [], 0
-        parent_ids = list(dict.fromkeys(
-            int(chunk["parent_id"]) for chunk in chunks if chunk.get("parent_id") is not None
-        ))
+        parent_ids = list(
+            dict.fromkeys(
+                int(chunk["parent_id"]) for chunk in chunks if chunk.get("parent_id") is not None
+            )
+        )
         get_chunks = getattr(self.vector_store, "get_chunks_by_ids", None)
         parents = {}
         if get_chunks is not None and parent_ids:
             parent_rows = await get_chunks(
                 parent_ids, tenant_id=tenant_id, document_ids=document_ids
             )
-            parents = {
-                int(item["chunk_id"]): item
-                for item in parent_rows
-            }
+            parents = {int(item["chunk_id"]): item for item in parent_rows}
 
         result: list[dict[str, Any]] = []
         seen: set[int] = set()
@@ -413,7 +415,13 @@ class Retriever:
             parent = parents.get(int(parent_id_value)) if parent_id_value is not None else None
             if parent and any(
                 parent.get(field) != chunk.get(field)
-                for field in ("document_id", "tenant_id", "knowledge_base_id", "document_version", "access_scope")
+                for field in (
+                    "document_id",
+                    "tenant_id",
+                    "knowledge_base_id",
+                    "document_version",
+                    "access_scope",
+                )
             ):
                 parent = None
             parent_id = int(parent["chunk_id"] if parent else chunk["chunk_id"])

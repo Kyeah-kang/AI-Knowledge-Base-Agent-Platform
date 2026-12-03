@@ -107,9 +107,13 @@ async def submit_agent_task(
         knowledge_base_ids=request.knowledge_base_ids,
         model_name=request.model_name,
     )
-    return Response(data=AgentTaskAccepted(
-        run_id=run.run_id, session_id=run.session_id or 0, status=run.status,
-    ))
+    return Response(
+        data=AgentTaskAccepted(
+            run_id=run.run_id,
+            session_id=run.session_id or 0,
+            status=run.status,
+        )
+    )
 
 
 @router.get("/tasks/{run_id}", response_model=Response[AgentTaskStatusResponse])
@@ -129,11 +133,16 @@ async def get_agent_task(
 
         from app.models.chat import ChatMessage
 
-        payload.result = await db.scalar(select(ChatMessage.content).where(
-            ChatMessage.session_id == run.session_id,
-            ChatMessage.role == "assistant",
-            ChatMessage.extra_meta["run_id"].as_string() == run.run_id,
-        ).order_by(ChatMessage.id.desc()).limit(1))
+        payload.result = await db.scalar(
+            select(ChatMessage.content)
+            .where(
+                ChatMessage.session_id == run.session_id,
+                ChatMessage.role == "assistant",
+                ChatMessage.extra_meta["run_id"].as_string() == run.run_id,
+            )
+            .order_by(ChatMessage.id.desc())
+            .limit(1)
+        )
     return Response(data=payload)
 
 
@@ -312,11 +321,15 @@ async def _can_access_run(db, run, user: User) -> bool:
         return False
     if run.tenant_id is None:
         return run.user_id == user.id
-    return bool(await db.scalar(select(TenantMembership.id).where(
-        TenantMembership.tenant_id == run.tenant_id,
-        TenantMembership.user_id == user.id,
-        TenantMembership.is_active.is_(True),
-    )))
+    return bool(
+        await db.scalar(
+            select(TenantMembership.id).where(
+                TenantMembership.tenant_id == run.tenant_id,
+                TenantMembership.user_id == user.id,
+                TenantMembership.is_active.is_(True),
+            )
+        )
+    )
 
 
 @router.get("/runs/{run_id}", response_model=Response[AgentRunResponse])
@@ -386,7 +399,10 @@ async def get_agent_trace(
                 }
                 for call in calls
             ],
-            "approvals": [ApprovalResponse.model_validate(item).model_dump(mode="json", exclude={"reason"}) for item in approvals],
+            "approvals": [
+                ApprovalResponse.model_validate(item).model_dump(mode="json", exclude={"reason"})
+                for item in approvals
+            ],
         }
     )
 
@@ -418,7 +434,9 @@ async def _decide_approval(
     if not await _can_access_run(db, run, current_user):
         raise HTTPException(status_code=404, detail="审批不存在")
     if approved and agent_service is not None:
-        approval = await agent_service.resume_approval(run, approval, current_user.id, decision.reason)
+        approval = await agent_service.resume_approval(
+            run, approval, current_user.id, decision.reason
+        )
         return Response(data=approval)
     approval = await service.runs.get_approval(approval_id, lock=True)
     if approval is None:
@@ -431,15 +449,24 @@ async def _decide_approval(
         reason=decision.reason,
     )
     if was_pending and approval.status in {"rejected", "expired"}:
-        await service.finish_run(run, status="failed", budget={
-            "prompt_tokens": run.prompt_tokens, "completion_tokens": run.completion_tokens,
-            "tool_result_chars": run.tool_result_chars, "estimated_cost": run.estimated_cost,
-        }, failure_type="timeout_error" if approval.status == "expired" else "permission_error")
+        await service.finish_run(
+            run,
+            status="failed",
+            budget={
+                "prompt_tokens": run.prompt_tokens,
+                "completion_tokens": run.completion_tokens,
+                "tool_result_chars": run.tool_result_chars,
+                "estimated_cost": run.estimated_cost,
+            },
+            failure_type="timeout_error" if approval.status == "expired" else "permission_error",
+        )
     await db.commit()
     return Response(data=approval)
 
 
-@router.post("/runs/{run_id}/approvals/{approval_id}/approve", response_model=Response[ApprovalResponse])
+@router.post(
+    "/runs/{run_id}/approvals/{approval_id}/approve", response_model=Response[ApprovalResponse]
+)
 async def approve_agent_tool(
     run_id: str,
     approval_id: str,
@@ -448,10 +475,14 @@ async def approve_agent_tool(
     db: AsyncSession = Depends(get_db),
     agent_service: AgentService = Depends(get_agent_service),
 ):
-    return await _decide_approval(run_id, approval_id, decision, True, current_user, db, agent_service)
+    return await _decide_approval(
+        run_id, approval_id, decision, True, current_user, db, agent_service
+    )
 
 
-@router.post("/runs/{run_id}/approvals/{approval_id}/reject", response_model=Response[ApprovalResponse])
+@router.post(
+    "/runs/{run_id}/approvals/{approval_id}/reject", response_model=Response[ApprovalResponse]
+)
 async def reject_agent_tool(
     run_id: str,
     approval_id: str,
@@ -478,10 +509,17 @@ async def cancel_agent_run(
             if locked and locked.status == "waiting_approval":
                 locked.status = "cancelled"
                 locked.continuation = None
-                await service.finish_run(run, status="cancelled", budget={
-                    "prompt_tokens": run.prompt_tokens, "completion_tokens": run.completion_tokens,
-                    "tool_result_chars": run.tool_result_chars, "estimated_cost": run.estimated_cost,
-                }, failure_type="cancelled")
+                await service.finish_run(
+                    run,
+                    status="cancelled",
+                    budget={
+                        "prompt_tokens": run.prompt_tokens,
+                        "completion_tokens": run.completion_tokens,
+                        "tool_result_chars": run.tool_result_chars,
+                        "estimated_cost": run.estimated_cost,
+                    },
+                    failure_type="cancelled",
+                )
         await db.commit()
     elif run.status == "running":
         if not await redis_manager.set(f"agent:cancel:{run_id}", "1", expire=600):
@@ -497,17 +535,23 @@ async def replay_agent_run(
 ):
     trace = await get_agent_trace(run_id, current_user, db)
     data = trace.data or {}
-    return Response(data={
-        "run_id": run_id,
-        "mode": "recorded",
-        "llm_turns": data.get("llm_turns", []),
-        "tool_outputs": [
-            {"tool_call_id": call["tool_call_id"], "result_summary": call["result_summary"],
-             "status": call["status"], "error_type": call["error_type"]}
-            for call in data.get("tool_calls", [])
-        ],
-        "answer_summary": data.get("answer_summary"),
-    })
+    return Response(
+        data={
+            "run_id": run_id,
+            "mode": "recorded",
+            "llm_turns": data.get("llm_turns", []),
+            "tool_outputs": [
+                {
+                    "tool_call_id": call["tool_call_id"],
+                    "result_summary": call["result_summary"],
+                    "status": call["status"],
+                    "error_type": call["error_type"],
+                }
+                for call in data.get("tool_calls", [])
+            ],
+            "answer_summary": data.get("answer_summary"),
+        }
+    )
 
 
 @router.get("/runs/{run_id}/approvals/{approval_id}/events")
@@ -520,7 +564,12 @@ async def stream_approval_status(
     service = AgentRunService(db)
     run = await service.runs.get_run(run_id)
     approval = await service.runs.get_approval(approval_id)
-    if not run or not approval or approval.run_id != run_id or not await _can_access_run(db, run, current_user):
+    if (
+        not run
+        or not approval
+        or approval.run_id != run_id
+        or not await _can_access_run(db, run, current_user)
+    ):
         raise HTTPException(status_code=404, detail="审批不存在")
 
     async def events():
@@ -536,15 +585,24 @@ async def stream_approval_status(
                 return
             if current.status != "waiting_approval":
                 event = "approved" if current.status == "executed" else current.status
-                payload = json.dumps({
-                    "status": current.status, "approval_id": approval_id, "run_id": run_id,
-                })
+                payload = json.dumps(
+                    {
+                        "status": current.status,
+                        "approval_id": approval_id,
+                        "run_id": run_id,
+                    }
+                )
                 yield f"event: {event}\ndata: {payload}\n\n"
                 return
             await db.commit()
             yield ": waiting for approval\n\n"
             await asyncio.sleep(1)
 
-    return StreamingResponse(events(), media_type="text/event-stream", headers={
-        "Cache-Control": "no-cache", "X-Accel-Buffering": "no",
-    })
+    return StreamingResponse(
+        events(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no",
+        },
+    )

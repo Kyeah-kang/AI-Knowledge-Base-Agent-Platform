@@ -1,8 +1,8 @@
 """
- Document + DocumentChunk — 跨数据库模型
+Document + DocumentChunk — 跨数据库模型
 
- Document 继承 MySQLBase    → 存在 MySQL（业务数据）
- DocumentChunk 继承 PostgreSQLBase → 存在 PostgreSQL（向量数据）
+Document 继承 MySQLBase    → 存在 MySQL（业务数据）
+DocumentChunk 继承 PostgreSQLBase → 存在 PostgreSQL（向量数据）
 
 """
 
@@ -46,6 +46,7 @@ class Document(MySQLBase):
     只存文档的元信息（文件名、大小、状态等），
     实际文本内容存在 DocumentChunk 的切片中。
     """
+
     __tablename__ = "documents"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
@@ -53,42 +54,44 @@ class Document(MySQLBase):
     # ondelete="CASCADE" → 数据库级别的级联删除
     # 当 knowledge_bases 表中的记录被删除时，自动删除这个文档
     knowledge_base_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("knowledge_bases.id", ondelete="CASCADE"),
-        nullable=False, index=True, comment="所属知识库ID"
+        Integer,
+        ForeignKey("knowledge_bases.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+        comment="所属知识库ID",
     )
     tenant_id: Mapped[int | None] = mapped_column(
-        Integer, ForeignKey("tenants.id"), nullable=True, index=True, comment="所属租户ID（历史直写数据可为空）"
+        Integer,
+        ForeignKey("tenants.id"),
+        nullable=True,
+        index=True,
+        comment="所属租户ID（历史直写数据可为空）",
     )
     access_scope: Mapped[str] = mapped_column(
-        String(20), nullable=False, default="private", index=True,
+        String(20),
+        nullable=False,
+        default="private",
+        index=True,
     )
-    document_version: Mapped[str] = mapped_column(
-        String(40), nullable=False, default="1"
-    )
+    document_version: Mapped[str] = mapped_column(String(40), nullable=False, default="1")
 
-    filename: Mapped[str] = mapped_column(
-        String(255), nullable=False, comment="原始文件名"
-    )
+    filename: Mapped[str] = mapped_column(String(255), nullable=False, comment="原始文件名")
     file_type: Mapped[str] = mapped_column(
         String(20), nullable=False, comment="文件类型：pdf/docx/md/txt"
     )
-    file_size: Mapped[int] = mapped_column(
-        Integer, nullable=False, comment="文件大小（字节）"
-    )
-    file_path: Mapped[str] = mapped_column(
-        String(255), nullable=False, comment="服务器存储路径"
-    )
+    file_size: Mapped[int] = mapped_column(Integer, nullable=False, comment="文件大小（字节）")
+    file_path: Mapped[str] = mapped_column(String(255), nullable=False, comment="服务器存储路径")
 
     # 状态字段 — 跟踪文档处理进度
     # pending → processing → completed / failed
     # index=True → 经常按状态查询（如查询所有处理失败的文档）
     status: Mapped[str] = mapped_column(
-        String(20), default="pending", index=True,
-        comment="状态：pending/processing/completed/failed"
+        String(20),
+        default="pending",
+        index=True,
+        comment="状态：pending/processing/completed/failed",
     )
-    chunk_count: Mapped[int] = mapped_column(
-        Integer, default=0, comment="切片数量"
-    )
+    chunk_count: Mapped[int] = mapped_column(Integer, default=0, comment="切片数量")
 
     # 最近一次处理失败的原因（成功时清空）。
     # 之前失败原因只写进响应和日志，过几天回看就只知道"failed"、不知道为什么（P0-1 遗留）。
@@ -144,7 +147,6 @@ class Document(MySQLBase):
     def __repr__(self) -> str:
         return f"<Document(id={self.id}, filename='{self.filename}')>"
 
-
     # 软删除（P2-3）：非空 = 已删除；切片通过 is_active 一起失效
     deleted_at: Mapped[datetime | None] = mapped_column(
         DateTime, nullable=True, index=True, comment="软删除时间（NULL=未删除）"
@@ -161,6 +163,7 @@ class DocumentChunk(PostgreSQLBase):
     这个表没有 ForeignKey，因为 Document 在 MySQL 中，
     跨数据库无法建立数据库级的外键约束。
     """
+
     __tablename__ = "document_chunks"
     __table_args__ = (
         Index(
@@ -199,7 +202,10 @@ class DocumentChunk(PostgreSQLBase):
         comment="父块ID（NULL=历史切片或父块）",
     )
     chunk_level: Mapped[str] = mapped_column(
-        String(20), nullable=False, default="child", index=True,
+        String(20),
+        nullable=False,
+        default="child",
+        index=True,
         comment="切片层级：parent/child",
     )
     token_count: Mapped[int] = mapped_column(
@@ -214,25 +220,25 @@ class DocumentChunk(PostgreSQLBase):
     chunk_index: Mapped[int] = mapped_column(
         Integer, default=0, comment="切片序号（文档内的第几个切片）"
     )
-    page_no: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True, comment="来源页码")
-    section_path: Mapped[str | None] = mapped_column(
-        Text, nullable=True, comment="来源章节路径"
+    page_no: Mapped[int | None] = mapped_column(
+        Integer, nullable=True, index=True, comment="来源页码"
     )
+    section_path: Mapped[str | None] = mapped_column(Text, nullable=True, comment="来源章节路径")
     chunk_type: Mapped[str] = mapped_column(
-        String(30), nullable=False, default="text", index=True,
-        comment="切片类型：text/table/ocr"
+        String(30), nullable=False, default="text", index=True, comment="切片类型：text/table/ocr"
     )
     access_scope: Mapped[str] = mapped_column(
-        String(20), nullable=False, default="private", index=True,
-        comment="访问范围快照：private/tenant"
+        String(20),
+        nullable=False,
+        default="private",
+        index=True,
+        comment="访问范围快照：private/tenant",
     )
     document_version: Mapped[str] = mapped_column(
         String(40), nullable=False, default="1", comment="文档版本快照"
     )
 
-    content: Mapped[str] = mapped_column(
-        Text, nullable=False, comment="切片文本内容"
-    )
+    content: Mapped[str] = mapped_column(Text, nullable=False, comment="切片文本内容")
     content_tsv: Mapped[Any | None] = mapped_column(
         TSVECTOR,
         Computed("to_tsvector('simple', coalesce(content, ''))", persisted=True),

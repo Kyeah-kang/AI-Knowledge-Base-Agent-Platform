@@ -182,8 +182,6 @@ class VectorStore:
         """存储单个切片的向量嵌入"""
         await self.chunk_repo.update_embedding(chunk_id, embedding)
 
-    async def store_embeddings(
-        self, chunk_ids: list[int], embeddings: list[list[float]]
-    ) -> None:
+    async def store_embeddings(self, chunk_ids: list[int], embeddings: list[list[float]]) -> None:
         """批量存储向量嵌入"""
         await self.chunk_repo.update_embeddings_batch(chunk_ids, embeddings)

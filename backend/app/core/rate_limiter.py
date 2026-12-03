@@ -34,10 +34,10 @@ from app.core.redis_client import redis_manager
 logger = logging.getLogger(__name__)
 
 # 默认限流配置
-DEFAULT_USER_LIMIT: int = 30        # 每个用户每分钟最多 30 次
-DEFAULT_IP_LIMIT: int = 60          # 每个 IP 每分钟最多 60 次
-DEFAULT_GLOBAL_LIMIT: int = 1000    # 全系统每分钟最多 1000 次
-DEFAULT_WINDOW: int = 60            # 时间窗口（秒）
+DEFAULT_USER_LIMIT: int = 30  # 每个用户每分钟最多 30 次
+DEFAULT_IP_LIMIT: int = 60  # 每个 IP 每分钟最多 60 次
+DEFAULT_GLOBAL_LIMIT: int = 1000  # 全系统每分钟最多 1000 次
+DEFAULT_WINDOW: int = 60  # 时间窗口（秒）
 
 
 class RateLimiter:
@@ -119,7 +119,7 @@ class RateLimiter:
             now = time.time()
             current_window = int(now // window)
             elapsed = now - current_window * window
-            prev_weight = 1 - elapsed / window       # 上一窗口还剩多少权重
+            prev_weight = 1 - elapsed / window  # 上一窗口还剩多少权重
 
             current_key = f"{key}:{current_window}"
             previous_key = f"{key}:{current_window - 1}"

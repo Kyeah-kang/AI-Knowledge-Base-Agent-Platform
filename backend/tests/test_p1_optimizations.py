@@ -60,12 +60,22 @@ async def test_list_by_user_uses_single_batch_count():
         async def get_by_owner_id(self, owner_id, skip=0, limit=20):
             items = [
                 KnowledgeBase(
-                    id=1, name="a", owner_id=1, tenant_id=1, access_scope="private",
-                    created_at=datetime(2026, 1, 1), updated_at=datetime(2026, 1, 1),
+                    id=1,
+                    name="a",
+                    owner_id=1,
+                    tenant_id=1,
+                    access_scope="private",
+                    created_at=datetime(2026, 1, 1),
+                    updated_at=datetime(2026, 1, 1),
                 ),
                 KnowledgeBase(
-                    id=2, name="b", owner_id=1, tenant_id=1, access_scope="private",
-                    created_at=datetime(2026, 1, 1), updated_at=datetime(2026, 1, 1),
+                    id=2,
+                    name="b",
+                    owner_id=1,
+                    tenant_id=1,
+                    access_scope="private",
+                    created_at=datetime(2026, 1, 1),
+                    updated_at=datetime(2026, 1, 1),
                 ),
             ]
             return items, 2
@@ -93,7 +103,7 @@ async def test_list_by_user_uses_single_batch_count():
 
     assert total == 2
     assert [item.doc_count for item in items] == [3, 5]
-    assert doc_repo.batch_calls == 1   # 只发一次批量查询
+    assert doc_repo.batch_calls == 1  # 只发一次批量查询
     assert doc_repo.single_calls == 0  # 不再逐库 count
 
 

@@ -33,14 +33,10 @@ class RecordingVectorStore:
 @pytest.mark.asyncio
 async def test_retrieval_contract_applies_threshold_and_reports_reason(monkeypatch):
     monkeypatch.setattr(settings, "VECTOR_SIMILARITY_THRESHOLD", 0.8)
-    store = RecordingVectorStore(
-        [{"document_id": 1, "content": "低相关内容", "similarity": 0.79}]
-    )
+    store = RecordingVectorStore([{"document_id": 1, "content": "低相关内容", "similarity": 0.79}])
     retriever = Retriever(FakeEmbedder(), store)
 
-    result = await retriever.retrieve_contract(
-        "问题", document_ids=[1], tenant_id=42
-    )
+    result = await retriever.retrieve_contract("问题", document_ids=[1], tenant_id=42)
 
     assert result.has_evidence is False
     assert result.filtered_chunks == []
@@ -119,14 +115,10 @@ async def test_chat_refuses_without_evidence_before_calling_llm():
             raise AssertionError("low-evidence query must not build an LLM prompt")
 
     service = object.__new__(ChatService)
-    service.session_repo = SimpleNamespace(
-        verify_owner=_verify_session, touch=_noop
-    )
+    service.session_repo = SimpleNamespace(verify_owner=_verify_session, touch=_noop)
     service.message_repo = MessageRepo()
     service.llm = FailingLLM()
-    service._last_retrieval_result = RetrievalResult(
-        rejection_reason="below_similarity_threshold"
-    )
+    service._last_retrieval_result = RetrievalResult(rejection_reason="below_similarity_threshold")
 
     async def fake_retrieve(*args, **kwargs):
         return "", []

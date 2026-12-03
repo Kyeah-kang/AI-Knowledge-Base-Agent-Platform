@@ -50,8 +50,8 @@ class TextSplitter:
 
     def __init__(
         self,
-        chunk_size: int = 500,           # 每个切片的目标字符数
-        chunk_overlap: int = 50,         # 相邻切片的重叠字符数
+        chunk_size: int = 500,  # 每个切片的目标字符数
+        chunk_overlap: int = 50,  # 相邻切片的重叠字符数
         separators: list[str] | None = None,  # 分隔符优先级列表
     ):
         """
@@ -115,8 +115,16 @@ class TextSplitter:
             content = str(block.get("content", ""))
             metadata = dict(block.get("metadata") or {})
             for chunk in self.split_text(content):
-                result.append({"content": chunk["content"], "metadata": {**metadata, **chunk.get("metadata", {})}})
-        return [{"content": item["content"], "index": index, "metadata": item["metadata"]} for index, item in enumerate(result)]
+                result.append(
+                    {
+                        "content": chunk["content"],
+                        "metadata": {**metadata, **chunk.get("metadata", {})},
+                    }
+                )
+        return [
+            {"content": item["content"], "index": index, "metadata": item["metadata"]}
+            for index, item in enumerate(result)
+        ]
 
     @staticmethod
     def _token_count(text: str) -> int:
@@ -124,9 +132,7 @@ class TextSplitter:
 
         return LLMService.count_tokens(text)
 
-    def _split_with_token_budget(
-        self, text: str, chunk_size: int, chunk_overlap: int
-    ) -> list[str]:
+    def _split_with_token_budget(self, text: str, chunk_size: int, chunk_overlap: int) -> list[str]:
         if _HAS_LANGCHAIN:
             splitter = LangChainSplitter(
                 chunk_size=chunk_size,
@@ -162,9 +168,17 @@ class TextSplitter:
             if not content:
                 continue
             metadata = dict(block.get("metadata") or {})
-            parent_texts = [content] if metadata.get("chunk_type") == "table" else self._split_with_token_budget(content, parent_size, parent_overlap)
+            parent_texts = (
+                [content]
+                if metadata.get("chunk_type") == "table"
+                else self._split_with_token_budget(content, parent_size, parent_overlap)
+            )
             for parent_text in parent_texts:
-                child_texts = [parent_text] if metadata.get("chunk_type") == "table" else self._split_with_token_budget(parent_text, child_size, child_overlap)
+                child_texts = (
+                    [parent_text]
+                    if metadata.get("chunk_type") == "table"
+                    else self._split_with_token_budget(parent_text, child_size, child_overlap)
+                )
                 result.append(
                     {
                         "parent_index": parent_index,
@@ -236,7 +250,4 @@ class TextSplitter:
             # 移动起始位置（考虑重叠）
             start = end - self.chunk_overlap
 
-        return [
-            {"content": chunk, "index": i, "metadata": {}}
-            for i, chunk in enumerate(chunks)
-        ]
+        return [{"content": chunk, "index": i, "metadata": {}} for i, chunk in enumerate(chunks)]

@@ -58,11 +58,15 @@ def validate_questions(questions: list[dict], corpus: dict[str, str]) -> None:
 def evidence_rank(item: dict, rows: list[dict]) -> int | None:
     if not item["expected_source"]:
         return None
-    return next((
-        rank for rank, row in enumerate(rows, 1)
-        if row["source"] == item["expected_source"]
-        and all(normalize(span) in normalize(row["content"]) for span in item["evidence"])
-    ), None)
+    return next(
+        (
+            rank
+            for rank, row in enumerate(rows, 1)
+            if row["source"] == item["expected_source"]
+            and all(normalize(span) in normalize(row["content"]) for span in item["evidence"])
+        ),
+        None,
+    )
 
 
 def visible_context(context: str, chunks: list[dict], budget: int) -> list[dict]:
@@ -79,7 +83,7 @@ def visible_context(context: str, chunks: list[dict], budget: int) -> list[dict]
         if begin < 0:
             break
         end = visible.find(f"[文档片段 {rank + 1}]", begin)
-        body = visible[begin + 1:] if end < 0 else visible[begin + 1:end]
+        body = visible[begin + 1 :] if end < 0 else visible[begin + 1 : end]
         sections.append({**chunk, "content": body})
         cursor = begin + 1
     return sections
@@ -114,17 +118,25 @@ def latencies(rows: list[dict], key: str) -> dict:
 
 
 async def evaluate(
-    session: AsyncSession, ids: dict[int, str], questions: list[dict],
-    embeddings: dict[str, tuple[list[float], float]], options: RetrievalOptions,
-    *, hybrid: bool,
+    session: AsyncSession,
+    ids: dict[int, str],
+    questions: list[dict],
+    embeddings: dict[str, tuple[list[float], float]],
+    options: RetrievalOptions,
+    *,
+    hybrid: bool,
 ) -> dict:
     retriever = Retriever(EmbeddingService(), VectorStore(session))
     rows = []
     for index, item in enumerate(questions):
         vector, embed_ms = embeddings[item["id"]]
         arguments = dict(
-            top_k=TOP_K, document_ids=list(ids), tenant_id=EVAL_TENANT,
-            retrieval_mode="hybrid" if hybrid else "dense", query_embedding=vector, options=options,
+            top_k=TOP_K,
+            document_ids=list(ids),
+            tenant_id=EVAL_TENANT,
+            retrieval_mode="hybrid" if hybrid else "dense",
+            query_embedding=vector,
+            options=options,
         )
         if index == 0:
             await retriever.retrieve_contract(item["question"], **arguments)
@@ -136,31 +148,50 @@ async def evaluate(
             result.context, result.filtered_chunks, settings.PROMPT_MAX_CONTEXT_CHARS
         )
         final = [{**chunk, "source": ids[chunk["document_id"]]} for chunk in context]
-        rows.append({
-            "id": item["id"], "type": item["type"], "question": item["question"],
-            "expected_source": item["expected_source"],
-            "source_rank": next((
-                rank for rank, chunk in enumerate(final, 1)
-                if chunk["source"] == item["expected_source"]
-            ), None),
-            "candidate_rank": evidence_rank(item, candidates),
-            "evidence_rank": evidence_rank(item, final),
-            "candidate_count": len(candidates),
-            "keyword_only_count": sum(
-                chunk.get("keyword_rank") is not None and chunk.get("dense_rank") is None
-                for chunk in candidates
-            ),
-            "candidate_ranking": [
-                {key: chunk.get(key) for key in (
-                    "chunk_id", "parent_id", "source", "similarity", "dense_rank", "keyword_rank"
-                )} for chunk in candidates
-            ],
-            "sources": [chunk["source"] for chunk in final],
-            "has_evidence": result.has_evidence, "rejection_reason": result.rejection_reason,
-            "embedding_ms": embed_ms, "retrieval_ms": retrieval_ms,
-            "with_embedding_ms": retrieval_ms + embed_ms,
-            "phase_ms": result.phase_ms,
-        })
+        rows.append(
+            {
+                "id": item["id"],
+                "type": item["type"],
+                "question": item["question"],
+                "expected_source": item["expected_source"],
+                "source_rank": next(
+                    (
+                        rank
+                        for rank, chunk in enumerate(final, 1)
+                        if chunk["source"] == item["expected_source"]
+                    ),
+                    None,
+                ),
+                "candidate_rank": evidence_rank(item, candidates),
+                "evidence_rank": evidence_rank(item, final),
+                "candidate_count": len(candidates),
+                "keyword_only_count": sum(
+                    chunk.get("keyword_rank") is not None and chunk.get("dense_rank") is None
+                    for chunk in candidates
+                ),
+                "candidate_ranking": [
+                    {
+                        key: chunk.get(key)
+                        for key in (
+                            "chunk_id",
+                            "parent_id",
+                            "source",
+                            "similarity",
+                            "dense_rank",
+                            "keyword_rank",
+                        )
+                    }
+                    for chunk in candidates
+                ],
+                "sources": [chunk["source"] for chunk in final],
+                "has_evidence": result.has_evidence,
+                "rejection_reason": result.rejection_reason,
+                "embedding_ms": embed_ms,
+                "retrieval_ms": retrieval_ms,
+                "with_embedding_ms": retrieval_ms + embed_ms,
+                "phase_ms": result.phase_ms,
+            }
+        )
     return {
         **summarize(rows),
         "options": asdict(options),
@@ -183,8 +214,10 @@ def passes_gates(report: dict, baseline: dict) -> bool:
 
 def quality_order(report: dict, baseline: dict) -> tuple:
     return (
-        passes_gates(report, baseline), report["evidence_hits_at_5"],
-        report["evidence_mrr"], -report["retrieval_ms"]["p95"],
+        passes_gates(report, baseline),
+        report["evidence_hits_at_5"],
+        report["evidence_mrr"],
+        -report["retrieval_ms"]["p95"],
     )
 
 
@@ -192,14 +225,21 @@ async def verify_scope(session: AsyncSession, vector: list[float]) -> None:
     """Verify filtering in recall, exact scoring and parent expansion against PostgreSQL."""
     rows = [
         DocumentChunk(
-            document_id=doc, tenant_id=tenant, is_active=active, chunk_level=level,
-            chunk_index=0, content="SCOPE-997 scope verification",
+            document_id=doc,
+            tenant_id=tenant,
+            is_active=active,
+            chunk_level=level,
+            chunk_index=0,
+            content="SCOPE-997 scope verification",
             embedding=vector if level == "child" else None,
         )
         for doc, tenant, active, level in (
-            (9001, EVAL_TENANT, True, "child"), (9001, EVAL_TENANT + 1, True, "child"),
-            (9001, EVAL_TENANT, False, "child"), (9002, EVAL_TENANT, True, "child"),
-            (9001, EVAL_TENANT, False, "parent"), (9002, EVAL_TENANT, True, "parent"),
+            (9001, EVAL_TENANT, True, "child"),
+            (9001, EVAL_TENANT + 1, True, "child"),
+            (9001, EVAL_TENANT, False, "child"),
+            (9002, EVAL_TENANT, True, "child"),
+            (9001, EVAL_TENANT, False, "parent"),
+            (9002, EVAL_TENANT, True, "parent"),
         )
     ]
     async with session.begin_nested() as fixture:
@@ -218,7 +258,11 @@ async def verify_scope(session: AsyncSession, vector: list[float]) -> None:
         assert list(await store.score_candidates(vector, ids, **scope)) == ids[:1]
         assert await store.get_chunks_by_ids(ids[-2:], **scope) == []
         result = await Retriever(EmbeddingService(), store).retrieve_contract(
-            "SCOPE-997", query_embedding=vector, options=BASE_OPTIONS, retrieval_mode="hybrid", **scope,
+            "SCOPE-997",
+            query_embedding=vector,
+            options=BASE_OPTIONS,
+            retrieval_mode="hybrid",
+            **scope,
         )
         assert [hit["parent_chunk_id"] for hit in result.filtered_chunks] == ids[:1]
         await fixture.rollback()
@@ -255,35 +299,54 @@ async def run_comparison(qa_path: Path, output_path: Path) -> None:
         options = BASE_OPTIONS
         for field, values in (
             ("trigram_threshold", (0.10, 0.14, 0.18, 0.22)),
-            ("dense_top_k", (20, 50, 100)), ("keyword_top_k", (20, 50, 100)),
+            ("dense_top_k", (20, 50, 100)),
+            ("keyword_top_k", (20, 50, 100)),
             ("rrf_k", (20, 60, 100)),
         ):
             variants = [replace(options, **{field: value}) for value in values]
             for variant in variants:
                 if variant not in trials:
-                    trials[variant] = await evaluate(session, ids, tune, embeddings, variant, hybrid=True)
+                    trials[variant] = await evaluate(
+                        session, ids, tune, embeddings, variant, hybrid=True
+                    )
             options = max(variants, key=lambda variant: quality_order(trials[variant], baseline))
 
         fixed = {"A": a}
         for name, variant in (
-            ("B", BASE_OPTIONS), ("C", replace(BASE_OPTIONS, keyword_mode="tsvector")),
+            ("B", BASE_OPTIONS),
+            ("C", replace(BASE_OPTIONS, keyword_mode="tsvector")),
             ("D", BASE_OPTIONS),
         ):
-            fixed[name] = await evaluate(session, ids, holdout, embeddings, variant, hybrid=name != "B")
-        finalist = fixed["D"] if options == BASE_OPTIONS else await evaluate(
-            session, ids, holdout, embeddings, options, hybrid=True
+            fixed[name] = await evaluate(
+                session, ids, holdout, embeddings, variant, hybrid=name != "B"
+            )
+        finalist = (
+            fixed["D"]
+            if options == BASE_OPTIONS
+            else await evaluate(session, ids, holdout, embeddings, options, hybrid=True)
         )
         current_behavior = await evaluate(
-            session, ids, holdout, embeddings,
-            replace(options, require_dense_evidence=False), hybrid=True,
+            session,
+            ids,
+            holdout,
+            embeddings,
+            replace(options, require_dense_evidence=False),
+            hybrid=True,
         )
 
     b = fixed["B"]
     changes = [
-        {"id": base["id"], "type": base["type"], "question": base["question"],
-         "expected_source": base["expected_source"], "dense_rank": base["evidence_rank"],
-         "hybrid_rank": candidate["evidence_rank"], "hybrid_candidate_rank": candidate["candidate_rank"],
-         "dense_admitted": base["has_evidence"], "hybrid_admitted": candidate["has_evidence"]}
+        {
+            "id": base["id"],
+            "type": base["type"],
+            "question": base["question"],
+            "expected_source": base["expected_source"],
+            "dense_rank": base["evidence_rank"],
+            "hybrid_rank": candidate["evidence_rank"],
+            "hybrid_candidate_rank": candidate["candidate_rank"],
+            "dense_admitted": base["has_evidence"],
+            "hybrid_admitted": candidate["has_evidence"],
+        }
         for base, candidate in zip(b["per_question"], finalist["per_question"], strict=True)
         if (base["evidence_rank"], base["has_evidence"])
         != (candidate["evidence_rank"], candidate["has_evidence"])
@@ -292,19 +355,26 @@ async def run_comparison(qa_path: Path, output_path: Path) -> None:
     gates = passes_gates(finalist, b)
     recommendation = "hybrid" if gates and gain >= 3 else "dense"
     report = {
-        "generated_at": datetime.now(UTC).isoformat(), "qa": str(qa_path),
+        "generated_at": datetime.now(UTC).isoformat(),
+        "qa": str(qa_path),
         "embedding_model": settings.EMBEDDING_MODEL_NAME,
         "evidence_threshold": settings.VECTOR_SIMILARITY_THRESHOLD,
         "min_evidence_chunks": settings.VECTOR_MIN_EVIDENCE_CHUNKS,
         "min_score_margin": settings.VECTOR_MIN_SCORE_MARGIN,
         "hnsw_ef_search": settings.HNSW_EF_SEARCH,
-        "top_k": TOP_K, "context_budget_chars": settings.PROMPT_MAX_CONTEXT_CHARS,
+        "top_k": TOP_K,
+        "context_budget_chars": settings.PROMPT_MAX_CONTEXT_CHARS,
         "indexed_children": {"legacy": legacy_count, "parent_child": child_count},
-        "scope_check": "passed", "tune_dense": baseline, "tuning_trials": list(trials.values()),
-        "holdout_controls": fixed, "holdout_finalist": finalist,
+        "scope_check": "passed",
+        "tune_dense": baseline,
+        "tuning_trials": list(trials.values()),
+        "holdout_controls": fixed,
+        "holdout_finalist": finalist,
         "holdout_with_original_evidence_policy": current_behavior,
-        "changed_questions": changes, "holdout_net_evidence_hits": gain,
-        "gates_passed": gates, "recommendation": recommendation,
+        "changed_questions": changes,
+        "holdout_net_evidence_hits": gain,
+        "gates_passed": gates,
+        "recommendation": recommendation,
         "recommendation_rule": "Require gates and at least three net holdout evidence hits.",
     }
     with output_path.open("x", encoding="utf-8") as file:

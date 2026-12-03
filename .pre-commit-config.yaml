@@ -18,6 +18,9 @@ repos:
       - id: end-of-file-fixer            # 文件末尾恰好一个换行
       - id: check-yaml                   # YAML 语法
       - id: check-json                   # JSON 语法
+        # tsconfig*.json 是 JSONC（TypeScript 官方允许注释与尾逗号），
+        # 严格 JSON 解析必然误报。精确排除，而不是关掉整个 check-json。
+        exclude: ^frontend/tsconfig.*\.json$
       - id: check-toml                   # TOML 语法
       - id: check-merge-conflict         # 禁止提交冲突标记
       - id: check-added-large-files      # 禁止误提交大文件

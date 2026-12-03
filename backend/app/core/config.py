@@ -33,7 +33,7 @@ class Settings(BaseSettings):
 
     # 日志（P1-9）
     LOG_LEVEL: str = "INFO"
-    LOG_JSON: bool = False                # true → 单行 JSON（生产/采集用）
+    LOG_JSON: bool = False  # true → 单行 JSON（生产/采集用）
     LOG_DIR: str = "logs"
 
     # 数据库（P1-10）
@@ -99,9 +99,9 @@ class Settings(BaseSettings):
     # JWT 配置
     # JWT 三要素：密钥 + 算法 + 过期时间
     JWT_SECRET_KEY: str = "your-secret-key-change-in-production"
-    JWT_ALGORITHM: str = "HS256"                                   # 对称加密算法
-    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 30                      # Access Token 短期有效
-    JWT_REFRESH_TOKEN_EXPIRE_DAYS: int = 7                         # Refresh Token 长期有效
+    JWT_ALGORITHM: str = "HS256"  # 对称加密算法
+    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 30  # Access Token 短期有效
+    JWT_REFRESH_TOKEN_EXPIRE_DAYS: int = 7  # Refresh Token 长期有效
 
     # LLM 配置
     LLM_API_KEY: str = ""
@@ -111,7 +111,7 @@ class Settings(BaseSettings):
     LLM_TEMPERATURE: float = 0.7
     # 上游不可靠是常态：没有超时 + 重试时，一次 429/5xx 就直接变成用户可见的失败（P1-14）
     LLM_TIMEOUT_SECONDS: float = 60.0
-    LLM_MAX_RETRIES: int = 2          # 额外重试次数（总尝试 = 1 + n），仅对超时/429/5xx 生效
+    LLM_MAX_RETRIES: int = 2  # 额外重试次数（总尝试 = 1 + n），仅对超时/429/5xx 生效
 
     # Embedding 配置
     EMBEDDING_API_KEY: str = ""
@@ -127,16 +127,16 @@ class Settings(BaseSettings):
 
     # 文件上传配置
     UPLOAD_DIR: str = "uploads"
-    MAX_UPLOAD_SIZE_MB: int = 50                      # 单文件最大 50MB
+    MAX_UPLOAD_SIZE_MB: int = 50  # 单文件最大 50MB
     ALLOWED_EXTENSIONS: list[str] = ["pdf", "docx", "md", "txt", "html"]
 
     # 文档后台处理 Worker（A1）：上传只落盘 + 建 pending，解析/切片/embedding 交给 Worker。
     # 关闭后回退为请求内同步处理（旧行为），便于本地排障或小流量部署。
     DOCUMENT_TASK_WORKER_ENABLED: bool = True
-    DOCUMENT_TASK_WORKER_CONCURRENCY: int = 2         # 并发处理文档数
-    DOCUMENT_TASK_LEASE_SECONDS: int = 300            # 租约时长；超时未续期视为 Worker 崩溃可回收
-    DOCUMENT_TASK_MAX_ATTEMPTS: int = 3               # 最多重试次数，超过标 failed
-    DOCUMENT_TASK_POLL_SECONDS: float = 1.0           # 空闲轮询间隔
+    DOCUMENT_TASK_WORKER_CONCURRENCY: int = 2  # 并发处理文档数
+    DOCUMENT_TASK_LEASE_SECONDS: int = 300  # 租约时长；超时未续期视为 Worker 崩溃可回收
+    DOCUMENT_TASK_MAX_ATTEMPTS: int = 3  # 最多重试次数，超过标 failed
+    DOCUMENT_TASK_POLL_SECONDS: float = 1.0  # 空闲轮询间隔
 
     # 文档解析 / OCR
     OCR_ENABLED: bool = True
@@ -147,14 +147,14 @@ class Settings(BaseSettings):
     OCR_TESSDATA_DIR: str = ""
 
     # 文档切片配置
-    VECTOR_CHUNK_SIZE: int = 500        # 每个切片的目标字符数
-    VECTOR_CHUNK_OVERLAP: int = 50      # 相邻切片重叠字符数（保持上下文连贯）
+    VECTOR_CHUNK_SIZE: int = 500  # 每个切片的目标字符数
+    VECTOR_CHUNK_OVERLAP: int = 50  # 相邻切片重叠字符数（保持上下文连贯）
 
     # PG 跑在容器里时，宿主机没有 pg_dump —— 备份/恢复脚本走 docker exec
     POSTGRES_DOCKER_CONTAINER: str = "kb-postgres-published"
 
     # 向量检索配置
-    VECTOR_TOP_K: int = 5                              # 检索返回 Top-K 条结果
+    VECTOR_TOP_K: int = 5  # 检索返回 Top-K 条结果
     RETRIEVAL_MODE: str = "hybrid"
     KEYWORD_SEARCH_MODE: str = "tsvector_trgm"
     TRGM_WORD_SIMILARITY_THRESHOLD: float = 0.18
@@ -205,17 +205,17 @@ class Settings(BaseSettings):
     LLM_FALLBACK_MODELS: list[str] = []
 
     # Agent 搜索配置
-    SEARCH_API_URL: str = ""                           # 搜索 API 地址，留空则返回模拟结果
-    SEARCH_ALLOWED_DOMAINS: list[str] = []              # 空值时只允许 SEARCH_API_URL 的主机
+    SEARCH_API_URL: str = ""  # 搜索 API 地址，留空则返回模拟结果
+    SEARCH_ALLOWED_DOMAINS: list[str] = []  # 空值时只允许 SEARCH_API_URL 的主机
     TOOL_DEFAULT_TIMEOUT_SECONDS: float = 15.0
     TOOL_MAX_OUTPUT_CHARS: int = 12_000
     TOOL_MAX_RESPONSE_BYTES: int = 2_000_000
     TOOL_MAX_RETRIES: int = 0
 
     # 上下文装配（chat 与 agent 共用同一个入口，见 services/message_context.py）
-    CONTEXT_HISTORY_LIMIT: int = 20                    # 送进 LLM 的历史消息**条数**上限
-    CONTEXT_MAX_TOKENS: int = 3000                     # 历史消息的 token 预算（超过则从最旧的开始丢）
-    SESSION_DETAIL_MAX_MESSAGES: int = 500             # 会话详情最多返回多少条消息（超出会截断并告警）
+    CONTEXT_HISTORY_LIMIT: int = 20  # 送进 LLM 的历史消息**条数**上限
+    CONTEXT_MAX_TOKENS: int = 3000  # 历史消息的 token 预算（超过则从最旧的开始丢）
+    SESSION_DETAIL_MAX_MESSAGES: int = 500  # 会话详情最多返回多少条消息（超出会截断并告警）
 
     # Agent 循环
     # ─── Prompt 模板（P2-5）───
@@ -225,7 +225,7 @@ class Settings(BaseSettings):
     # 注入 prompt 的检索上下文上限（字符）：防止一份超大文档把窗口吃光
     PROMPT_MAX_CONTEXT_CHARS: int = 6000
 
-    AGENT_MAX_ITERATIONS: int = 10                     # 单次提问最多允许的工具调用轮数
+    AGENT_MAX_ITERATIONS: int = 10  # 单次提问最多允许的工具调用轮数
     AGENT_MAX_TOOL_CALLS: int = 20
     AGENT_MAX_TOTAL_SECONDS: float = 120.0
     AGENT_MAX_RESULT_CHARS: int = 60_000
@@ -247,27 +247,27 @@ class Settings(BaseSettings):
     # 关掉后中间件不注册：给"前面已经有网关限流"的部署，以及跑集成测试用。
     # 注意：关掉等于没有任何保护，生产默认必须为 True。
     RATE_LIMIT_ENABLED: bool = True
-    RATE_LIMIT_USER_PER_MINUTE: int = 30              # 每用户每分钟最多请求数
-    RATE_LIMIT_IP_PER_MINUTE: int = 60                # 每 IP 每分钟最多请求数
-    RATE_LIMIT_GLOBAL_PER_MINUTE: int = 1000          # 全系统每分钟最多请求数
+    RATE_LIMIT_USER_PER_MINUTE: int = 30  # 每用户每分钟最多请求数
+    RATE_LIMIT_IP_PER_MINUTE: int = 60  # 每 IP 每分钟最多请求数
+    RATE_LIMIT_GLOBAL_PER_MINUTE: int = 1000  # 全系统每分钟最多请求数
 
     # 登录防爆破（P1-13）
-    LOGIN_MAX_FAILURES: int = 5                       # 同一用户名连续失败多少次后锁定
-    LOGIN_LOCKOUT_MINUTES: int = 15                   # 锁定时长（分钟）
+    LOGIN_MAX_FAILURES: int = 5  # 同一用户名连续失败多少次后锁定
+    LOGIN_LOCKOUT_MINUTES: int = 15  # 锁定时长（分钟）
 
     # Redis 故障时的重连冷却：避免每个请求都白等 3 秒连接超时
     REDIS_RETRY_COOLDOWN_SECONDS: int = 30
 
     # 数据库连接池配置
     # 连接池的作用：不用每次请求都创建新连接，而是复用已有连接，大幅提升性能
-    DB_POOL_SIZE: int = 10          # 连接池中保持的连接数
-    DB_MAX_OVERFLOW: int = 20       # 高峰时最多额外创建的连接数
-    DB_POOL_PRE_PING: bool = True   # 从连接池取出连接前先 ping 一下，确保连接有效
+    DB_POOL_SIZE: int = 10  # 连接池中保持的连接数
+    DB_MAX_OVERFLOW: int = 20  # 高峰时最多额外创建的连接数
+    DB_POOL_PRE_PING: bool = True  # 从连接池取出连接前先 ping 一下，确保连接有效
 
     # class Config — pydantic-settings 的配置元类
     # 告诉 pydantic 从 .env 文件读取配置
     class Config:
-        env_file = _ENV_FILE            # 指定 backend/.env 的绝对路径
+        env_file = _ENV_FILE  # 指定 backend/.env 的绝对路径
         env_file_encoding = "utf-8"
 
 

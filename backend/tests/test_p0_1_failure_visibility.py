@@ -39,9 +39,7 @@ class FakeEmbeddingAPI:
             raise self.error
         if isinstance(input, str):
             return SimpleNamespace(data=[SimpleNamespace(embedding=self.vector)])
-        return SimpleNamespace(
-            data=[SimpleNamespace(embedding=self.vector) for _ in input]
-        )
+        return SimpleNamespace(data=[SimpleNamespace(embedding=self.vector) for _ in input])
 
 
 def make_embedding_service(vector=None, dimension: int = 1024, error=None) -> EmbeddingService:
@@ -120,9 +118,7 @@ async def test_retriever_raises_when_embedding_unavailable():
 @pytest.mark.asyncio
 async def test_retriever_raises_when_vector_search_fails():
     """检索报错不能被当成"没有相关内容"返回空字符串"""
-    retriever = Retriever(
-        FakeEmbedder(), FakeVectorStore(error=RuntimeError("connection refused"))
-    )
+    retriever = Retriever(FakeEmbedder(), FakeVectorStore(error=RuntimeError("connection refused")))
     with pytest.raises(RetrievalError) as exc_info:
         await retriever.retrieve("什么是 RAG")
     assert "向量检索出错" in exc_info.value.message
@@ -131,9 +127,7 @@ async def test_retriever_raises_when_vector_search_fails():
 
 @pytest.mark.asyncio
 async def test_retriever_raises_when_embedding_call_fails():
-    retriever = Retriever(
-        FakeEmbedder(error=RuntimeError("401 Unauthorized")), FakeVectorStore()
-    )
+    retriever = Retriever(FakeEmbedder(error=RuntimeError("401 Unauthorized")), FakeVectorStore())
     with pytest.raises(RetrievalError, match="查询向量生成失败"):
         await retriever.retrieve("什么是 RAG")
 
@@ -439,9 +433,7 @@ async def test_chat_stream_emits_error_event_when_vector_db_missing():
 
 @pytest.mark.asyncio
 async def test_chat_stream_emits_error_event_when_retrieval_fails():
-    retriever = Retriever(
-        FakeEmbedder(), FakeVectorStore(error=RuntimeError("connection refused"))
-    )
+    retriever = Retriever(FakeEmbedder(), FakeVectorStore(error=RuntimeError("connection refused")))
     svc = make_chat_service(rag_retriever=retriever)
     svc._kb_repo = SimpleNamespace()
     svc._doc_repo = SimpleNamespace()

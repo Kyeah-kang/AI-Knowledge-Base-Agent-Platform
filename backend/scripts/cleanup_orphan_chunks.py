@@ -36,8 +36,9 @@ async def main(apply: bool) -> None:
 
     async with PostgreSQLAsyncSessionLocal() as pg:
         result = await pg.execute(
-            select(DocumentChunk.document_id, func.count(DocumentChunk.id))
-            .group_by(DocumentChunk.document_id)
+            select(DocumentChunk.document_id, func.count(DocumentChunk.id)).group_by(
+                DocumentChunk.document_id
+            )
         )
         stats = result.all()
 
@@ -68,6 +69,7 @@ async def main(apply: bool) -> None:
 
 
 if __name__ == "__main__":
+
     async def _run() -> None:
         try:
             await main(apply="--apply" in sys.argv)

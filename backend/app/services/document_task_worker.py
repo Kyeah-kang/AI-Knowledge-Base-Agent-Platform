@@ -57,9 +57,7 @@ class DocumentTaskWorker:
                         owner, settings.DOCUMENT_TASK_LEASE_SECONDS
                     )
                     await db.commit()
-                    claimed = (
-                        (doc.id, doc.file_path, doc.file_type) if doc is not None else None
-                    )
+                    claimed = (doc.id, doc.file_path, doc.file_type) if doc is not None else None
                 if claimed is not None:
                     await self._execute(*claimed, owner=owner)
             except Exception as exc:  # noqa: BLE001 - 单个任务失败不应拖垮 Worker 循环
@@ -71,9 +69,7 @@ class DocumentTaskWorker:
             except TimeoutError:
                 pass
 
-    async def _execute(
-        self, doc_id: int, file_path: str, file_type: str, *, owner: str
-    ) -> None:
+    async def _execute(self, doc_id: int, file_path: str, file_type: str, *, owner: str) -> None:
         async with MySQLAsyncSessionLocal() as db, PostgreSQLAsyncSessionLocal() as pg:
             service = DocumentService(db, pg)
             doc = await service.doc_repo.get(doc_id)

@@ -24,6 +24,7 @@ from app.repositories.base import BaseRepository
 
 logger = logging.getLogger(__name__)
 
+
 # 操作 MySQL 的 documents 表
 class DocumentRepository(BaseRepository[Document]):
     """文档 Repository（MySQL）"""
@@ -267,9 +268,7 @@ class DocumentRepository(BaseRepository[Document]):
         )
         return result.scalar_one()
 
-    async def get_by_hash(
-        self, knowledge_base_id: int, file_hash: str
-    ) -> Document | None:
+    async def get_by_hash(self, knowledge_base_id: int, file_hash: str) -> Document | None:
         """
         查同一知识库里是否已有相同内容的文档（内容去重，P0-8）。
 
@@ -324,11 +323,13 @@ class DocumentRepository(BaseRepository[Document]):
             doc.parse_warnings = parse_warnings
         if parser_version is not None:
             doc.parser_version = parser_version
-        await self.db.flush()          # 把修改写入数据库，但不提交事务（还可以继续修改）
-        await self.db.refresh(doc)     # 刷新对象状态，从数据库重新加载数据（获取最新的 updated_at 时间）
+        await self.db.flush()  # 把修改写入数据库，但不提交事务（还可以继续修改）
+        await self.db.refresh(
+            doc
+        )  # 刷新对象状态，从数据库重新加载数据（获取最新的 updated_at 时间）
         return doc
 
-# 操作 PostgreSQL 的 document_chunks 表
+    # 操作 PostgreSQL 的 document_chunks 表
     # ─── 软删除 / 恢复（P2-3）───
 
     async def soft_delete(self, doc_id: int) -> bool:
@@ -372,9 +373,7 @@ class DocumentRepository(BaseRepository[Document]):
     async def restore(self, doc_id: int) -> bool:
         """恢复单个文档"""
         result = await self.db.execute(
-            select(self.model).where(
-                self.model.id == doc_id, self.model.deleted_at.isnot(None)
-            )
+            select(self.model).where(self.model.id == doc_id, self.model.deleted_at.isnot(None))
         )
         doc = result.scalar_one_or_none()
         if doc is None:
@@ -467,9 +466,7 @@ class DocumentChunkRepository:
     # 根据文档 ID 删除这个文档的所有切片
     async def delete_by_document(self, document_id: int) -> None:
         """删除某个文档的所有切片"""
-        await self.db.execute(
-            delete(DocumentChunk).where(DocumentChunk.document_id == document_id)
-        )
+        await self.db.execute(delete(DocumentChunk).where(DocumentChunk.document_id == document_id))
         await self.db.flush()
 
     async def delete_by_document_ids(self, document_ids: list[int]) -> int:
@@ -490,9 +487,7 @@ class DocumentChunkRepository:
     # 统计某个文档的切片数量
     async def count_by_document(self, document_id: int) -> int:
         """统计某个文档的切片数量"""
-        query = select(func.count(DocumentChunk.id)).where(
-            DocumentChunk.document_id == document_id
-        )
+        query = select(func.count(DocumentChunk.id)).where(DocumentChunk.document_id == document_id)
         result = await self.db.execute(query)
         return result.scalar_one()
 
@@ -633,7 +628,9 @@ class DocumentChunkRepository:
                 metrics.observe_ms(
                     "keyword_tsvector_latency", (time.perf_counter() - started) * 1000
                 )
-            metrics.incr("keyword_search_total", source="tsvector", status="ok" if ts_rows else "empty")
+            metrics.incr(
+                "keyword_search_total", source="tsvector", status="ok" if ts_rows else "empty"
+            )
             metrics.incr("tsvector_candidate_count", value=len(ts_rows))
 
         if mode in {"trigram", "tsvector_trgm"}:
@@ -642,9 +639,11 @@ class DocumentChunkRepository:
                 select(DocumentChunk, trigram_score.label("trigram_score"))
                 .where(
                     *common,
-                    trigram_score >= (
+                    trigram_score
+                    >= (
                         settings.TRGM_WORD_SIMILARITY_THRESHOLD
-                        if trigram_threshold is None else trigram_threshold
+                        if trigram_threshold is None
+                        else trigram_threshold
                     ),
                 )
                 .order_by(trigram_score.desc(), DocumentChunk.id.asc())
@@ -664,7 +663,9 @@ class DocumentChunkRepository:
                 metrics.observe_ms(
                     "keyword_trigram_latency", (time.perf_counter() - started) * 1000
                 )
-            metrics.incr("keyword_search_total", source="trigram", status="ok" if trigram_rows else "empty")
+            metrics.incr(
+                "keyword_search_total", source="trigram", status="ok" if trigram_rows else "empty"
+            )
             metrics.incr("trigram_candidate_count", value=len(trigram_rows))
 
         merged: dict[int, dict] = {}
@@ -704,9 +705,7 @@ class DocumentChunkRepository:
         metrics.incr("keyword_candidate_count", value=len(result[:top_k]))
         return result[:top_k]
 
-    async def update_embedding(
-        self, chunk_id: int, embedding: list[float]
-    ) -> None:
+    async def update_embedding(self, chunk_id: int, embedding: list[float]) -> None:
         """更新单个切片的向量嵌入"""
         chunk = await self.db.get(DocumentChunk, chunk_id)
         if chunk:
@@ -735,7 +734,6 @@ class DocumentChunkRepository:
         )
         result = await self.db.execute(query)
         return list(result.scalars().all())
-
 
     # ─── 软删除联动：切片停用/激活（P2-3）───
 

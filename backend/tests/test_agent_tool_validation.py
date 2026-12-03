@@ -11,9 +11,7 @@ def _error_type(result: str) -> str:
 
 @pytest.mark.asyncio
 async def test_tool_arguments_must_be_json_object():
-    result = await execute_tool(
-        {"function": {"name": "calculator", "arguments": "[1, 2]"}}
-    )
+    result = await execute_tool({"function": {"name": "calculator", "arguments": "[1, 2]"}})
     assert _error_type(result) == "invalid_arguments"
 
 
@@ -33,9 +31,7 @@ async def test_tool_arguments_require_declared_fields():
 
 @pytest.mark.asyncio
 async def test_tool_arguments_enforce_ranges_and_required_fields():
-    missing = await execute_tool(
-        {"function": {"name": "web_search", "arguments": "{}"}}
-    )
+    missing = await execute_tool({"function": {"name": "web_search", "arguments": "{}"}})
     too_many = await execute_tool(
         {
             "function": {

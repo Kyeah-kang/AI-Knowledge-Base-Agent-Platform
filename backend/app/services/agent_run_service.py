@@ -47,7 +47,9 @@ class AgentRunService:
 
     @staticmethod
     def continuation_cipher() -> Fernet:
-        digest = hmac.digest(settings.JWT_SECRET_KEY.encode(), b"agent-approval-continuation-v1", "sha256")
+        digest = hmac.digest(
+            settings.JWT_SECRET_KEY.encode(), b"agent-approval-continuation-v1", "sha256"
+        )
         return Fernet(base64.urlsafe_b64encode(digest))
 
     @staticmethod
@@ -74,7 +76,9 @@ class AgentRunService:
                 else:
                     safe[key] = AgentRunService._redacted_value(item)
             value = safe
-        text = json.dumps(AgentRunService._redacted_value(value), ensure_ascii=False, sort_keys=True, default=str)
+        text = json.dumps(
+            AgentRunService._redacted_value(value), ensure_ascii=False, sort_keys=True, default=str
+        )
         return text[:2000]
 
     @staticmethod
@@ -85,8 +89,18 @@ class AgentRunService:
             return [AgentRunService._redacted_value(item) for item in value[:20]]
         if isinstance(value, dict):
             return {
-                key: "[REDACTED]" if any(word in key.casefold() for word in
-                    ("token", "secret", "password", "key", "authorization", "credential"))
+                key: "[REDACTED]"
+                if any(
+                    word in key.casefold()
+                    for word in (
+                        "token",
+                        "secret",
+                        "password",
+                        "key",
+                        "authorization",
+                        "credential",
+                    )
+                )
                 else AgentRunService._redacted_value(item)
                 for key, item in value.items()
             }
@@ -94,7 +108,9 @@ class AgentRunService:
 
     @staticmethod
     def hash_arguments(arguments: Any) -> str:
-        normalized = json.dumps(arguments, ensure_ascii=False, sort_keys=True, separators=(",", ":"), default=str)
+        normalized = json.dumps(
+            arguments, ensure_ascii=False, sort_keys=True, separators=(",", ":"), default=str
+        )
         return hashlib.sha256(normalized.encode()).hexdigest()
 
     async def start_run(
@@ -124,10 +140,18 @@ class AgentRunService:
         )
         return run
 
-    async def submit_task(self, *, user_id: int, tenant_id: int | None, session_id: int,
-                          content: str, system_prompt: str | None,
-                          knowledge_base_ids: list[int] | None, model_name: str | None,
-                          user_message_id: int) -> AgentRun:
+    async def submit_task(
+        self,
+        *,
+        user_id: int,
+        tenant_id: int | None,
+        session_id: int,
+        content: str,
+        system_prompt: str | None,
+        knowledge_base_ids: list[int] | None,
+        model_name: str | None,
+        user_message_id: int,
+    ) -> AgentRun:
         payload = {
             "content": content,
             "system_prompt": system_prompt,
@@ -136,8 +160,11 @@ class AgentRunService:
             "user_message_id": user_message_id,
         }
         run = await self.start_run(
-            user_id=user_id, tenant_id=tenant_id, session_id=session_id,
-            content=content, model_name=model_name,
+            user_id=user_id,
+            tenant_id=tenant_id,
+            session_id=session_id,
+            content=content,
+            model_name=model_name,
         )
         run.task_type = "long"
         run.status = "pending"
@@ -173,10 +200,18 @@ class AgentRunService:
             metrics.incr("agent_runs_total", status=status, error=failure_type or "none")
             metrics.observe_ms("agent_run_duration_ms", duration_ms, quantiles=True, status=status)
             metrics.observe_ms("agent_iterations", float(budget.get("llm_calls", 0)), status=status)
-            metrics.observe_ms("agent_tools_per_run", float(budget.get("tool_calls", 0)), status=status)
-            metrics.incr("agent_token_usage", int(budget.get("prompt_tokens", 0)), direction="prompt")
-            metrics.incr("agent_token_usage", int(budget.get("completion_tokens", 0)), direction="completion")
-            metrics.observe_ms("agent_estimated_cost", float(budget.get("estimated_cost", 0.0)), status=status)
+            metrics.observe_ms(
+                "agent_tools_per_run", float(budget.get("tool_calls", 0)), status=status
+            )
+            metrics.incr(
+                "agent_token_usage", int(budget.get("prompt_tokens", 0)), direction="prompt"
+            )
+            metrics.incr(
+                "agent_token_usage", int(budget.get("completion_tokens", 0)), direction="completion"
+            )
+            metrics.observe_ms(
+                "agent_estimated_cost", float(budget.get("estimated_cost", 0.0)), status=status
+            )
             if failure_type == "budget_exceeded":
                 metrics.incr("agent_budget_exceeded_total")
         return await self.runs.update_run(
@@ -189,12 +224,20 @@ class AgentRunService:
             tool_result_chars=int(budget.get("tool_result_chars", 0)),
             estimated_cost=float(budget.get("estimated_cost", 0.0)),
             failure_type=failure_type,
-            result_summary=result_summary if result_summary is not None else getattr(run, "result_summary", None),
-            task_payload=None if status in {"completed", "cancelled", "stopped"} else getattr(run, "task_payload", None),
-            resume_payload=None if status != "waiting_approval" else getattr(run, "resume_payload", None),
+            result_summary=result_summary
+            if result_summary is not None
+            else getattr(run, "result_summary", None),
+            task_payload=None
+            if status in {"completed", "cancelled", "stopped"}
+            else getattr(run, "task_payload", None),
+            resume_payload=None
+            if status != "waiting_approval"
+            else getattr(run, "resume_payload", None),
         )
 
-    async def authorize(self, tool: AgentTool, *, user_id: int, role: str, scopes: set[str]) -> None:
+    async def authorize(
+        self, tool: AgentTool, *, user_id: int, role: str, scopes: set[str]
+    ) -> None:
         if tool.disabled_at is not None or not tool.enabled:
             raise AgentPermissionError("工具已禁用")
         allowed_roles = set(tool.allowed_roles or [])
@@ -221,7 +264,11 @@ class AgentRunService:
             tool_call_id=tool_call_id,
             tenant_id=tenant_id,
             requester_id=user_id,
-            continuation=self.continuation_cipher().encrypt(json.dumps(continuation).encode()).decode() if continuation else None,
+            continuation=self.continuation_cipher()
+            .encrypt(json.dumps(continuation).encode())
+            .decode()
+            if continuation
+            else None,
             tool_name=tool.name,
             arguments_summary=self.redact(arguments),
             arguments_hash=self.hash_arguments(arguments),
@@ -234,20 +281,27 @@ class AgentRunService:
         return approval
 
     async def approval_callback(self, *, run_id: str, user_id: int, tenant_id: int | None):
-        async def callback(tool_call: dict, arguments: Any, policy: dict, continuation: dict | None = None) -> str:
+        async def callback(
+            tool_call: dict, arguments: Any, policy: dict, continuation: dict | None = None
+        ) -> str:
             approval = await self.require_approval(
                 run_id=run_id,
                 tool_call_id=tool_call.get("id", ""),
-                tool=type("ToolPolicy", (), {
-                    "name": tool_call.get("function", {}).get("name", ""),
-                    "risk_level": policy.get("risk_level", "high"),
-                })(),
+                tool=type(
+                    "ToolPolicy",
+                    (),
+                    {
+                        "name": tool_call.get("function", {}).get("name", ""),
+                        "risk_level": policy.get("risk_level", "high"),
+                    },
+                )(),
                 user_id=user_id,
                 tenant_id=tenant_id,
                 arguments=arguments,
                 continuation=continuation,
             )
             return approval.approval_id
+
         return callback
 
     async def expire_pending(self, run: AgentRun) -> None:
@@ -263,13 +317,22 @@ class AgentRunService:
             current.status = "expired"
             current.continuation = None
             current.decided_at = now
-            await self.finish_run(run, status="failed", failure_type="timeout_error", budget={
-                "prompt_tokens": run.prompt_tokens, "completion_tokens": run.completion_tokens,
-                "tool_result_chars": run.tool_result_chars, "estimated_cost": run.estimated_cost,
-            })
+            await self.finish_run(
+                run,
+                status="failed",
+                failure_type="timeout_error",
+                budget={
+                    "prompt_tokens": run.prompt_tokens,
+                    "completion_tokens": run.completion_tokens,
+                    "tool_result_chars": run.tool_result_chars,
+                    "estimated_cost": run.estimated_cost,
+                },
+            )
             await self.db.commit()
 
-    async def decide_approval(self, approval: AgentApproval, *, approver_id: int, approved: bool, reason: str | None) -> AgentApproval:
+    async def decide_approval(
+        self, approval: AgentApproval, *, approver_id: int, approved: bool, reason: str | None
+    ) -> AgentApproval:
         now = utc_now()
         if approval.status != "waiting_approval":
             return approval
@@ -283,30 +346,43 @@ class AgentRunService:
         approval.reason = reason
         approval.decided_at = now
         await self.db.flush()
-        metrics.observe_ms("agent_approval_wait_ms", (now - approval.created_at).total_seconds() * 1000
-                           if getattr(approval, "created_at", None) else 0, status=approval.status)
+        metrics.observe_ms(
+            "agent_approval_wait_ms",
+            (now - approval.created_at).total_seconds() * 1000
+            if getattr(approval, "created_at", None)
+            else 0,
+            status=approval.status,
+        )
         metrics.incr("agent_approval_total", status=approval.status)
         return approval
 
     def trace_callback(self, run: AgentRun, policies: dict | None = None):
         sequence = int((run.metadata_json or {}).get("tool_sequence", 0))
 
-        async def trace(kind, payload, *, call=None, tools=None, started_at=None, execution_id=None):
+        async def trace(
+            kind, payload, *, call=None, tools=None, started_at=None, execution_id=None
+        ):
             nonlocal sequence
             metadata = dict(run.metadata_json or {})
             if kind == "llm_turn":
                 turns = list(metadata.get("llm_turns", []))
-                turns.append({
-                    "type": payload.get("type"),
-                    "summary": self.redact(payload.get("content", "")),
-                    "tool_names": [item["function"]["name"] for item in payload.get("tool_calls", [])],
-                })
+                turns.append(
+                    {
+                        "type": payload.get("type"),
+                        "summary": self.redact(payload.get("content", "")),
+                        "tool_names": [
+                            item["function"]["name"] for item in payload.get("tool_calls", [])
+                        ],
+                    }
+                )
                 metadata["llm_turns"] = turns
                 metadata["available_tools"] = [item["function"]["name"] for item in (tools or [])]
             elif kind == "tool_call":
                 sequence += 1
                 metadata["tool_sequence"] = sequence
-                await self.trace_tool(run, sequence, call, payload, started_at, policies or {}, execution_id)
+                await self.trace_tool(
+                    run, sequence, call, payload, started_at, policies or {}, execution_id
+                )
             else:
                 metadata["answer_summary"] = self.redact(payload)
             run.metadata_json = metadata
@@ -316,8 +392,14 @@ class AgentRunService:
         return trace
 
     async def trace_tool(
-        self, run: AgentRun, sequence: int, call: dict, result: str,
-        started_at: datetime, policies: dict, execution_id: str | None,
+        self,
+        run: AgentRun,
+        sequence: int,
+        call: dict,
+        result: str,
+        started_at: datetime,
+        policies: dict,
+        execution_id: str | None,
     ) -> None:
         function = call.get("function", {})
         name = function.get("name", "")
@@ -327,20 +409,38 @@ class AgentRunService:
         except (TypeError, json.JSONDecodeError):
             arguments = raw
         error = tool_error_type(result)
-        status = "waiting_approval" if error == "approval_required" else "failed" if error else "completed"
+        status = (
+            "waiting_approval"
+            if error == "approval_required"
+            else "failed"
+            if error
+            else "completed"
+        )
         finished = utc_now()
         duration_ms = (finished - started_at).total_seconds() * 1000
         if execution_id and await self.runs.has_execution(execution_id):
             return
         await self.record_tool_call(
-            audit_user_id=run.user_id, run_id=run.run_id, sequence_no=sequence,
+            audit_user_id=run.user_id,
+            run_id=run.run_id,
+            sequence_no=sequence,
             tool_call_id=str(call.get("id") or f"call_{sequence}")[:128],
-            tool_name=name[:100], tool_version=policies.get(name, {}).get("version", 1),
-            arguments_summary=self.redact(arguments), arguments_hash=self.hash_arguments(arguments),
-            result_summary=self.redact(result), status=status, error_type=error,
-            started_at=started_at, finished_at=finished, duration_ms=duration_ms,
+            tool_name=name[:100],
+            tool_version=policies.get(name, {}).get("version", 1),
+            arguments_summary=self.redact(arguments),
+            arguments_hash=self.hash_arguments(arguments),
+            result_summary=self.redact(result),
+            status=status,
+            error_type=error,
+            started_at=started_at,
+            finished_at=finished,
+            duration_ms=duration_ms,
             requires_approval=error == "approval_required",
-            approval_status=status if error == "approval_required" else "approved" if execution_id else None,
+            approval_status=status
+            if error == "approval_required"
+            else "approved"
+            if execution_id
+            else None,
             idempotency_key=execution_id,
         )
         if execution_id and execution_id.startswith("approval:") and status == "completed":
@@ -376,12 +476,17 @@ async def expire_agent_approvals() -> None:
         try:
             async with asyncio.timeout(10), MySQLAsyncSessionLocal() as db:
                 service = AgentRunService(db)
-                run_ids = list(await db.scalars(
-                    select(AgentApproval.run_id).where(
-                        AgentApproval.status == "waiting_approval",
-                        AgentApproval.expires_at <= utc_now(),
-                    ).order_by(AgentApproval.expires_at).limit(100)
-                ))
+                run_ids = list(
+                    await db.scalars(
+                        select(AgentApproval.run_id)
+                        .where(
+                            AgentApproval.status == "waiting_approval",
+                            AgentApproval.expires_at <= utc_now(),
+                        )
+                        .order_by(AgentApproval.expires_at)
+                        .limit(100)
+                    )
+                )
                 for run_id in dict.fromkeys(run_ids):
                     run = await service.runs.get_run(run_id)
                     if run is not None:

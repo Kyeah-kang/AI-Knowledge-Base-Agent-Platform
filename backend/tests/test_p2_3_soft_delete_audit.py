@@ -318,11 +318,17 @@ async def test_similarity_search_skips_inactive_chunks(db_available):
     async with PostgreSQLAsyncSessionLocal() as pg:
         repo = DocumentChunkRepository(pg)
         active = DocumentChunk(
-            document_id=doc_id, chunk_index=0, content="在检索范围内的切片", embedding=vector,
+            document_id=doc_id,
+            chunk_index=0,
+            content="在检索范围内的切片",
+            embedding=vector,
             is_active=True,
         )
         inactive = DocumentChunk(
-            document_id=doc_id, chunk_index=1, content="已软删除的切片", embedding=vector,
+            document_id=doc_id,
+            chunk_index=1,
+            content="已软删除的切片",
+            embedding=vector,
             is_active=False,
         )
         pg.add_all([active, inactive])

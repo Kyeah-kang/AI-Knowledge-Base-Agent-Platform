@@ -27,7 +27,6 @@ def get_user_service(db: AsyncSession = Depends(get_db)) -> UserService:
     return UserService(repo)
 
 
-
 # 普通用户接口（需登录）
 @router.get(
     "/me",
@@ -73,9 +72,7 @@ async def list_users(
     """[管理员] 获取用户列表"""
     items, total = await service.get_user_list(page=page, page_size=page_size)
     return Response(
-        data=PaginationResponse(
-            items=items, total=total, page=page, page_size=page_size
-        )
+        data=PaginationResponse(items=items, total=total, page=page, page_size=page_size)
     )
 
 

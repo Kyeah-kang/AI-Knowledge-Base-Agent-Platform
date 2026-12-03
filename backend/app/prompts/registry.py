@@ -78,9 +78,7 @@ class PromptRegistry:
         try:
             return template.template.format(**kwargs)
         except KeyError as exc:
-            raise PromptNotFoundError(
-                f"prompt {name}@{template.version} 缺少变量: {exc}"
-            ) from exc
+            raise PromptNotFoundError(f"prompt {name}@{template.version} 缺少变量: {exc}") from exc
 
     def describe(self) -> list[dict[str, str]]:
         """列出全部模板（管理端展示 / 排障用）"""

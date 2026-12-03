@@ -20,6 +20,7 @@ from app.repositories.user_repo import UserRepository
 # 如果请求头缺失或格式错误，自动返回 401
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login")
 
+
 # 登录用户认证
 async def get_current_user(
     token: str = Depends(oauth2_scheme),
@@ -42,9 +43,7 @@ async def get_current_user(
 
     subject = payload.get("sub")
     if subject is None:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED, detail="令牌缺少用户标识"
-        )
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="令牌缺少用户标识")
     user_id = int(subject)
     repo = UserRepository(db)
     user = await repo.get(user_id)
@@ -74,6 +73,7 @@ async def get_current_user(
         )
 
     return user
+
 
 # 管理员权限校验
 async def get_current_admin(

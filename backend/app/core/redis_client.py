@@ -71,20 +71,18 @@ class RedisManager:
                 encoding="utf-8",
                 decode_responses=True,
                 # 连接池配置
-                socket_connect_timeout=3,       # 连接超时 3 秒
-                socket_timeout=3,               # 读写超时 3 秒
-                retry_on_timeout=True,          # 超时自动重试
-                max_connections=20,             # 最大连接数
-                health_check_interval=30,       # 每 30 秒心跳检测
+                socket_connect_timeout=3,  # 连接超时 3 秒
+                socket_timeout=3,  # 读写超时 3 秒
+                retry_on_timeout=True,  # 超时自动重试
+                max_connections=20,  # 最大连接数
+                health_check_interval=30,  # 每 30 秒心跳检测
             )
 
             # 测试连接是否可用
             await client.ping()
             self._client = client
             self._available = True
-            logger.info(
-                f"Redis 连接成功: {settings.REDIS_HOST}:{settings.REDIS_PORT}"
-            )
+            logger.info(f"Redis 连接成功: {settings.REDIS_HOST}:{settings.REDIS_PORT}")
 
         except ImportError:
             logger.warning("redis 包未安装，缓存功能不可用")
@@ -93,9 +91,7 @@ class RedisManager:
         except Exception as e:
             logger.warning(f"Redis 连接失败，缓存功能降级: {e}")
             self._available = False
-            self._next_retry_at = (
-                time.monotonic() + settings.REDIS_RETRY_COOLDOWN_SECONDS
-            )
+            self._next_retry_at = time.monotonic() + settings.REDIS_RETRY_COOLDOWN_SECONDS
         finally:
             # ping 失败或任务被取消，也必须关闭刚创建的连接池。
             if client is not None and self._client is not client:
@@ -224,5 +220,7 @@ class RedisManager:
         except Exception as e:
             logger.warning("Redis lock release 失败 (key=%s): %s", key, e)
             return False
+
+
 # 全局单例
 redis_manager = RedisManager()

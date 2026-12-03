@@ -78,9 +78,7 @@ async def list_audit_logs(
         skip=skip,
         limit=limit,
     )
-    return AuditLogPage(
-        items=[AuditLogItem.model_validate(item) for item in items], total=total
-    )
+    return AuditLogPage(items=[AuditLogItem.model_validate(item) for item in items], total=total)
 
 
 @router.post(

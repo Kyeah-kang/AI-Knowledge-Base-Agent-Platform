@@ -82,15 +82,22 @@ class MySQLCheckpointSaver(BaseCheckpointSaver):
         thread_id = configurable.get("thread_id")
         if not thread_id:
             raise ValueError("LangGraph checkpoint config requires thread_id")
-        return str(thread_id), str(configurable.get("checkpoint_ns", "")), configurable.get("checkpoint_id")
+        return (
+            str(thread_id),
+            str(configurable.get("checkpoint_ns", "")),
+            configurable.get("checkpoint_id"),
+        )
 
     def _pack(self, value: Any) -> tuple[str, bytes]:
         value = _serializable(value)
         type_tag, payload = self.serde.dumps_typed(value)
-        envelope = json.dumps({
-            "type": type_tag,
-            "payload": base64.b64encode(payload).decode("ascii"),
-        }, separators=(",", ":")).encode("utf-8")
+        envelope = json.dumps(
+            {
+                "type": type_tag,
+                "payload": base64.b64encode(payload).decode("ascii"),
+            },
+            separators=(",", ":"),
+        ).encode("utf-8")
         return type_tag, self.cipher.encrypt(envelope)
 
     def _unpack(self, encrypted: bytes) -> Any:
@@ -111,7 +118,9 @@ class MySQLCheckpointSaver(BaseCheckpointSaver):
         if self.run_id is None:
             return
         run = await db.scalar(
-            select(AgentRun).where(AgentRun.run_id == self.run_id).with_for_update()
+            select(AgentRun)
+            .where(AgentRun.run_id == self.run_id)
+            .with_for_update()
             .execution_options(populate_existing=True)
         )
         if (
@@ -130,7 +139,9 @@ class MySQLCheckpointSaver(BaseCheckpointSaver):
 
         name = call["function"]["name"]
         if context["tool_policies"].get(name, {}).get("executor_name", name) in _WRITE_EXECUTORS:
-            return json.dumps({"error_type": "policy_blocked", "message": "写操作需要外部幂等与对账支持"})
+            return json.dumps(
+                {"error_type": "policy_blocked", "message": "写操作需要外部幂等与对账支持"}
+            )
         fingerprint = tool_call_fingerprint(
             call, tenant_id=context["tenant_id"], session_id=context["session_id"]
         )
@@ -149,11 +160,18 @@ class MySQLCheckpointSaver(BaseCheckpointSaver):
         async with self.sessions() as db, db.begin():
             await self._assert_lease(db)
             value_type, value_data = self._pack(result)
-            db.add(AgentCheckpointWrite(
-                thread_id=self.run_id, checkpoint_ns="tool_results", checkpoint_id=step,
-                task_id=step, write_index=0, channel="result", value_type=value_type,
-                value_data=value_data,
-            ))
+            db.add(
+                AgentCheckpointWrite(
+                    thread_id=self.run_id,
+                    checkpoint_ns="tool_results",
+                    checkpoint_id=step,
+                    task_id=step,
+                    write_index=0,
+                    channel="result",
+                    value_type=value_type,
+                    value_data=value_data,
+                )
+            )
         return result
 
     async def aget_tuple(self, config: RunnableConfig) -> CheckpointTuple | None:
@@ -184,18 +202,28 @@ class MySQLCheckpointSaver(BaseCheckpointSaver):
             writes: list[PendingWrite] = [
                 (item.task_id, item.channel, self._unpack(item.value_data)) for item in rows
             ]
-            restored_config = cast(RunnableConfig, {"configurable": {
-                "thread_id": thread_id,
-                "checkpoint_ns": checkpoint_ns,
-                "checkpoint_id": row.checkpoint_id,
-            }})
+            restored_config = cast(
+                RunnableConfig,
+                {
+                    "configurable": {
+                        "thread_id": thread_id,
+                        "checkpoint_ns": checkpoint_ns,
+                        "checkpoint_id": row.checkpoint_id,
+                    }
+                },
+            )
             parent_config = None
             if row.parent_checkpoint_id:
-                parent_config = cast(RunnableConfig, {"configurable": {
-                    "thread_id": thread_id,
-                    "checkpoint_ns": checkpoint_ns,
-                    "checkpoint_id": row.parent_checkpoint_id,
-                }})
+                parent_config = cast(
+                    RunnableConfig,
+                    {
+                        "configurable": {
+                            "thread_id": thread_id,
+                            "checkpoint_ns": checkpoint_ns,
+                            "checkpoint_id": row.parent_checkpoint_id,
+                        }
+                    },
+                )
             return CheckpointTuple(
                 restored_config,
                 self._unpack(row.checkpoint_data),
@@ -222,11 +250,13 @@ class MySQLCheckpointSaver(BaseCheckpointSaver):
                 )
             if before is not None:
                 before_thread, before_ns, before_id = self._identity(before)
-                before_row = await db.scalar(select(AgentCheckpoint).where(
-                    AgentCheckpoint.thread_id == before_thread,
-                    AgentCheckpoint.checkpoint_ns == before_ns,
-                    AgentCheckpoint.checkpoint_id == before_id,
-                ))
+                before_row = await db.scalar(
+                    select(AgentCheckpoint).where(
+                        AgentCheckpoint.thread_id == before_thread,
+                        AgentCheckpoint.checkpoint_ns == before_ns,
+                        AgentCheckpoint.checkpoint_id == before_id,
+                    )
+                )
                 if before_row is not None:
                     query = query.where(AgentCheckpoint.created_at < before_row.created_at)
             query = query.order_by(AgentCheckpoint.created_at.desc(), AgentCheckpoint.id.desc())
@@ -236,18 +266,28 @@ class MySQLCheckpointSaver(BaseCheckpointSaver):
                 metadata = self._unpack(row.metadata_data)
                 if filter and any(metadata.get(key) != value for key, value in filter.items()):
                     continue
-                cfg = cast(RunnableConfig, {"configurable": {
-                    "thread_id": row.thread_id,
-                    "checkpoint_ns": row.checkpoint_ns,
-                    "checkpoint_id": row.checkpoint_id,
-                }})
+                cfg = cast(
+                    RunnableConfig,
+                    {
+                        "configurable": {
+                            "thread_id": row.thread_id,
+                            "checkpoint_ns": row.checkpoint_ns,
+                            "checkpoint_id": row.checkpoint_id,
+                        }
+                    },
+                )
                 parent = None
                 if row.parent_checkpoint_id:
-                    parent = cast(RunnableConfig, {"configurable": {
-                        "thread_id": row.thread_id,
-                        "checkpoint_ns": row.checkpoint_ns,
-                        "checkpoint_id": row.parent_checkpoint_id,
-                    }})
+                    parent = cast(
+                        RunnableConfig,
+                        {
+                            "configurable": {
+                                "thread_id": row.thread_id,
+                                "checkpoint_ns": row.checkpoint_ns,
+                                "checkpoint_id": row.parent_checkpoint_id,
+                            }
+                        },
+                    )
                 yield CheckpointTuple(cfg, self._unpack(row.checkpoint_data), metadata, parent, [])
 
     async def aput(
@@ -264,11 +304,15 @@ class MySQLCheckpointSaver(BaseCheckpointSaver):
         _, metadata_data = self._pack(dict(metadata))
         async with self.sessions() as db, db.begin():
             await self._assert_lease(db)
-            row = await db.scalar(select(AgentCheckpoint).where(
-                AgentCheckpoint.thread_id == thread_id,
-                AgentCheckpoint.checkpoint_ns == checkpoint_ns,
-                AgentCheckpoint.checkpoint_id == checkpoint_id,
-            ).with_for_update())
+            row = await db.scalar(
+                select(AgentCheckpoint)
+                .where(
+                    AgentCheckpoint.thread_id == thread_id,
+                    AgentCheckpoint.checkpoint_ns == checkpoint_ns,
+                    AgentCheckpoint.checkpoint_id == checkpoint_id,
+                )
+                .with_for_update()
+            )
             values = {
                 "parent_checkpoint_id": parent_id,
                 "checkpoint_type": checkpoint_type,
@@ -277,20 +321,24 @@ class MySQLCheckpointSaver(BaseCheckpointSaver):
                 "created_at": utc_now(),
             }
             if row is None:
-                db.add(AgentCheckpoint(
-                    thread_id=thread_id,
-                    checkpoint_ns=checkpoint_ns,
-                    checkpoint_id=checkpoint_id,
-                    **values,
-                ))
+                db.add(
+                    AgentCheckpoint(
+                        thread_id=thread_id,
+                        checkpoint_ns=checkpoint_ns,
+                        checkpoint_id=checkpoint_id,
+                        **values,
+                    )
+                )
             else:
                 for key, value in values.items():
                     setattr(row, key, value)
-        return {"configurable": {
-            "thread_id": thread_id,
-            "checkpoint_ns": checkpoint_ns,
-            "checkpoint_id": checkpoint_id,
-        }}
+        return {
+            "configurable": {
+                "thread_id": thread_id,
+                "checkpoint_ns": checkpoint_ns,
+                "checkpoint_id": checkpoint_id,
+            }
+        }
 
     async def aput_writes(
         self,
@@ -306,27 +354,33 @@ class MySQLCheckpointSaver(BaseCheckpointSaver):
             await self._assert_lease(db)
             for index, (channel, value) in enumerate(writes):
                 write_index = WRITES_IDX_MAP.get(channel, index)
-                row = await db.scalar(select(AgentCheckpointWrite).where(
-                    AgentCheckpointWrite.thread_id == thread_id,
-                    AgentCheckpointWrite.checkpoint_ns == checkpoint_ns,
-                    AgentCheckpointWrite.checkpoint_id == checkpoint_id,
-                    AgentCheckpointWrite.task_id == task_id,
-                    AgentCheckpointWrite.write_index == write_index,
-                ).with_for_update())
+                row = await db.scalar(
+                    select(AgentCheckpointWrite)
+                    .where(
+                        AgentCheckpointWrite.thread_id == thread_id,
+                        AgentCheckpointWrite.checkpoint_ns == checkpoint_ns,
+                        AgentCheckpointWrite.checkpoint_id == checkpoint_id,
+                        AgentCheckpointWrite.task_id == task_id,
+                        AgentCheckpointWrite.write_index == write_index,
+                    )
+                    .with_for_update()
+                )
                 value_type, value_data = self._pack(value)
                 if row is None:
-                    db.add(AgentCheckpointWrite(
-                        thread_id=thread_id,
-                        checkpoint_ns=checkpoint_ns,
-                        checkpoint_id=checkpoint_id,
-                        task_id=task_id,
-                        task_path=task_path,
-                        write_index=write_index,
-                        channel=channel,
-                        value_type=value_type,
-                        value_data=value_data,
-                        created_at=utc_now(),
-                    ))
+                    db.add(
+                        AgentCheckpointWrite(
+                            thread_id=thread_id,
+                            checkpoint_ns=checkpoint_ns,
+                            checkpoint_id=checkpoint_id,
+                            task_id=task_id,
+                            task_path=task_path,
+                            write_index=write_index,
+                            channel=channel,
+                            value_type=value_type,
+                            value_data=value_data,
+                            created_at=utc_now(),
+                        )
+                    )
                 elif channel in WRITES_IDX_MAP:
                     row.value_type = value_type
                     row.value_data = value_data
@@ -334,9 +388,7 @@ class MySQLCheckpointSaver(BaseCheckpointSaver):
 
     async def adelete_thread(self, thread_id: str) -> None:
         async with self.sessions() as db, db.begin():
-            await db.execute(delete(AgentCheckpointWrite).where(
-                AgentCheckpointWrite.thread_id == thread_id
-            ))
-            await db.execute(delete(AgentCheckpoint).where(
-                AgentCheckpoint.thread_id == thread_id
-            ))
+            await db.execute(
+                delete(AgentCheckpointWrite).where(AgentCheckpointWrite.thread_id == thread_id)
+            )
+            await db.execute(delete(AgentCheckpoint).where(AgentCheckpoint.thread_id == thread_id))

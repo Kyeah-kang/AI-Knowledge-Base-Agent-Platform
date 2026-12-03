@@ -19,9 +19,9 @@ logger = logging.getLogger(__name__)
 # 创建异步数据库引擎
 mysql_engine = create_async_engine(
     settings.ASYNC_MYSQL_URL,
-    pool_size=settings.DB_POOL_SIZE,              # 连接池保持的连接数，避免反复创建新连接
-    max_overflow=settings.DB_MAX_OVERFLOW,        # 高峰时允许额外创建的连接数（总共 pool_size + max_overflow）
-    pool_pre_ping=settings.DB_POOL_PRE_PING,      # 取出连接前先执行 SELECT 1 验证连接是否有效
+    pool_size=settings.DB_POOL_SIZE,  # 连接池保持的连接数，避免反复创建新连接
+    max_overflow=settings.DB_MAX_OVERFLOW,  # 高峰时允许额外创建的连接数（总共 pool_size + max_overflow）
+    pool_pre_ping=settings.DB_POOL_PRE_PING,  # 取出连接前先执行 SELECT 1 验证连接是否有效
     echo=settings.DB_ECHO_SQL,
 )
 
@@ -29,7 +29,7 @@ mysql_engine = create_async_engine(
 MySQLAsyncSessionLocal = async_sessionmaker(
     bind=mysql_engine,
     class_=AsyncSession,
-    expire_on_commit=False,    # 防止 commit 后所有模型对象过期（无法访问属性）
+    expire_on_commit=False,  # 防止 commit 后所有模型对象过期（无法访问属性）
 )
 
 
@@ -57,6 +57,7 @@ PostgreSQLAsyncSessionLocal = async_sessionmaker(
 # 依赖是否存在，不在 SQLAlchemy 的 connect 事件里注册 asyncpg codec。
 try:
     import pgvector.sqlalchemy  # noqa: F401
+
     _HAS_PGVECTOR_DRIVER = True
     logger.info("pgvector SQLAlchemy 类型已加载")
 except ImportError:
@@ -64,19 +65,18 @@ except ImportError:
     logger.warning("pgvector 未安装，Vector 类型不可用")
 
 
-
 # FastAPI 依赖注入（Depends）— 请求生命周期管理
 async def get_mysql_db() -> AsyncSession:
     """FastAPI 依赖注入：获取 MySQL 会话（业务数据）"""
     async with MySQLAsyncSessionLocal() as session:
         try:
-            yield session                      # 把会话交给路由函数
-            await session.commit()             # 成功后提交事务
+            yield session  # 把会话交给路由函数
+            await session.commit()  # 成功后提交事务
         except Exception:
-            await session.rollback()           # 失败后回滚事务
+            await session.rollback()  # 失败后回滚事务
             raise
         finally:
-            await session.close()              # 释放连接回连接池
+            await session.close()  # 释放连接回连接池
 
 
 async def get_pg_db() -> AsyncSession:

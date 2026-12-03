@@ -31,6 +31,7 @@ def get_service(
 # 上传 + 列表 — 归属于知识库的子路由
 # 用 /knowledge-bases/{kb_id}/documents
 
+
 @router.post(
     "/knowledge-bases/{kb_id}/documents",
     summary="上传文档（落盘即返回，后台解析与向量化）",
@@ -75,13 +76,12 @@ async def list_documents(
         kb_id, current_user.id, page=page, page_size=page_size
     )
     return Response(
-        data=PaginationResponse(
-            items=items, total=total, page=page, page_size=page_size
-        )
+        data=PaginationResponse(items=items, total=total, page=page, page_size=page_size)
     )
 
 
 # 详情 + 删除 — 直接用文档 ID
+
 
 @router.get(
     "/documents/{doc_id}",

@@ -99,8 +99,12 @@ def snapshot() -> dict[str, Any]:
             }
             if samples := _samples.get(key):
                 ordered = sorted(samples)
-                timers[_render(key)]["p50_ms"] = round(ordered[math.ceil(len(ordered) * 0.5) - 1], 2)
-                timers[_render(key)]["p95_ms"] = round(ordered[math.ceil(len(ordered) * 0.95) - 1], 2)
+                timers[_render(key)]["p50_ms"] = round(
+                    ordered[math.ceil(len(ordered) * 0.5) - 1], 2
+                )
+                timers[_render(key)]["p95_ms"] = round(
+                    ordered[math.ceil(len(ordered) * 0.95) - 1], 2
+                )
     return {"counters": counters, "timers": timers, "rates": _derived_rates(counters)}
 
 
@@ -116,7 +120,7 @@ def _label_buckets(counters: dict[str, int], name: str) -> dict[str, int]:
     """取出某个指标的所有 label 组合：{'status=empty': 3, 'status=ok': 7}"""
     prefix = f"{name}{{"
     return {
-        key[len(name):]: value
+        key[len(name) :]: value
         for key, value in counters.items()
         if key == name or key.startswith(prefix)
     }
@@ -129,9 +133,9 @@ def _derived_rates(counters: dict[str, int]) -> dict[str, float]:
     """
     rates: dict[str, float] = {}
     for metric, failure_label in (
-        ("rag_retrieval_total", "status=empty"),          # 检索空结果率（质量信号）
-        ("document_upload_total", "status=failed"),       # 上传失败率
-        ("agent_runs_total", "error=budget_exceeded"),    # Agent 预算超限率
+        ("rag_retrieval_total", "status=empty"),  # 检索空结果率（质量信号）
+        ("document_upload_total", "status=failed"),  # 上传失败率
+        ("agent_runs_total", "error=budget_exceeded"),  # Agent 预算超限率
     ):
         buckets = _label_buckets(counters, metric)
         total = sum(buckets.values())
@@ -147,9 +151,7 @@ def _prometheus_labels(raw: str) -> str:
     inner = raw.strip("{}")
     parts = [
         f'{key}="{value}"'
-        for key, value in (
-            pair.split("=", 1) for pair in inner.split(",") if "=" in pair
-        )
+        for key, value in (pair.split("=", 1) for pair in inner.split(",") if "=" in pair)
     ]
     return "{" + ",".join(parts) + "}" if parts else ""
 

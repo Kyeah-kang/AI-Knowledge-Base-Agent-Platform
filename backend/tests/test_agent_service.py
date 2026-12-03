@@ -46,16 +46,11 @@ def test_chat_stream_passes_tool_definitions_to_llm():
         service._ensure_tools_synced = _noop
         service.session_repo = SimpleNamespace(verify_owner=_owner, touch=_noop)
         # P0-2 后，历史由 services/message_context.load_history 读取
-        service.message_repo = SimpleNamespace(
-            create=_create, get_recent_history=_recent_history
-        )
+        service.message_repo = SimpleNamespace(create=_create, get_recent_history=_recent_history)
         service._retrieve_rag_context = _noop
         service._rag_retriever = None
 
-        events = [
-            event
-            async for event in service.chat_stream("hello", user_id=1, session_id=1)
-        ]
+        events = [event async for event in service.chat_stream("hello", user_id=1, session_id=1)]
 
         assert events
         assert llm.tools_seen == [get_tool_definitions()]

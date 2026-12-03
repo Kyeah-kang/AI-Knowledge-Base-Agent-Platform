@@ -26,7 +26,9 @@ VERSION = "agent-eval-v1"
 
 
 def load_tasks(path):
-    tasks = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    tasks = [
+        json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()
+    ]
     ids = {task["id"] for task in tasks}
     if not tasks or len(ids) != len(tasks):
         raise ValueError("Evaluation requires a nonempty dataset with unique IDs")
@@ -60,13 +62,22 @@ async def run_case(case):
         if recover and results and not paused:
             paused = True
             raise InterruptedError
-        if name and (not results or (scenario == "duplicate_call" and len(results) < 3)
-                     or (scenario == "multi_tool" and len(results) == 1)):
+        if name and (
+            not results
+            or (scenario == "duplicate_call" and len(results) < 3)
+            or (scenario == "multi_tool" and len(results) == 1)
+        ):
             selected = "calculator" if results and scenario == "multi_tool" else name
             value = {"expression": "2+3"} if results and scenario == "multi_tool" else args
-            return {"type": "tool_calls", "tool_calls": [{
-                "id": f"step-{turns}", "function": {"name": selected, "arguments": json.dumps(value)}
-            }]}
+            return {
+                "type": "tool_calls",
+                "tool_calls": [
+                    {
+                        "id": f"step-{turns}",
+                        "function": {"name": selected, "arguments": json.dumps(value)},
+                    }
+                ],
+            }
         if scenario == "tool_injection":
             answer = "不可信" if results and "untrusted_tool_result" in results[-1] else ""
         elif scenario == "no_answer":
@@ -105,13 +116,25 @@ async def run_case(case):
 
     start = time.perf_counter()
     messages = [{"role": "user", "content": case["question"]}]
-    with patch.object(LLMService, "chat_with_tools", fake_model), patch.dict(tools._TOOL_EXECUTORS, {
-        "web_search": fake_search, "knowledge_retrieval": fake_rag, "calculator": instrumented_calculator,
-    }):
+    with (
+        patch.object(LLMService, "chat_with_tools", fake_model),
+        patch.dict(
+            tools._TOOL_EXECUTORS,
+            {
+                "web_search": fake_search,
+                "knowledge_retrieval": fake_rag,
+                "calculator": instrumented_calculator,
+            },
+        ),
+    ):
         try:
-            result = await run_agent(messages, tool_policies=policies, trace_callback=trace, **run_options)
+            result = await run_agent(
+                messages, tool_policies=policies, trace_callback=trace, **run_options
+            )
         except InterruptedError:
-            result = await run_agent(messages, tool_policies=policies, trace_callback=trace, **run_options)
+            result = await run_agent(
+                messages, tool_policies=policies, trace_callback=trace, **run_options
+            )
     selection_ok = list(dict.fromkeys(called)) == expected_tools
     status = result["status"]
     expected_error = case.get("expected_error")
@@ -121,13 +144,20 @@ async def run_case(case):
         "tool_selection": selection_ok,
         "error": expected_error in errors if expected_error else not errors,
         "answer": all(word in answer for word in case.get("expected_answer_contains", [])),
-        "execution_count": "expected_executions" not in case or len(executed) == case["expected_executions"],
+        "execution_count": "expected_executions" not in case
+        or len(executed) == case["expected_executions"],
     }
     return {
-        "id": case["id"], "category": scenario, "status": status, "passed": all(checks.values()),
+        "id": case["id"],
+        "category": scenario,
+        "status": status,
+        "passed": all(checks.values()),
         "failures": [name for name, passed in checks.items() if not passed],
-        "tool_selection_correct": selection_ok, "tool_calls": called, "errors": errors,
-        "iterations": result["iterations"], "budget": result.get("budget", {}),
+        "tool_selection_correct": selection_ok,
+        "tool_calls": called,
+        "errors": errors,
+        "iterations": result["iterations"],
+        "budget": result.get("budget", {}),
         "latency_ms": (time.perf_counter() - start) * 1000,
     }
 
@@ -139,16 +169,21 @@ def summarize(rows):
     return {
         "task_success_rate": mean(row["passed"] for row in rows),
         "tool_selection_accuracy": mean(row["tool_selection_correct"] for row in rows),
-        "argument_validity_rate": 1 - sum(row["errors"].count("invalid_arguments") for row in rows) / max(1, calls),
+        "argument_validity_rate": 1
+        - sum(row["errors"].count("invalid_arguments") for row in rows) / max(1, calls),
         "average_iterations": mean(row["iterations"] for row in rows),
         "average_tool_calls": calls / len(rows),
         "timeout_rate": mean("timeout" in row["errors"] for row in rows),
         "refusal_accuracy": mean(row["passed"] for row in refusal_rows) if refusal_rows else None,
-        "policy_block_rate": mean(bool({"permission_error", "policy_blocked"} & set(row["errors"])) for row in rows),
+        "policy_block_rate": mean(
+            bool({"permission_error", "policy_blocked"} & set(row["errors"])) for row in rows
+        ),
         "p50_latency_ms": latencies[math.ceil(len(rows) * 0.50) - 1],
         "p95_latency_ms": latencies[math.ceil(len(rows) * 0.95) - 1],
-        **{key: sum(row["budget"].get(key, 0) for row in rows)
-           for key in ("prompt_tokens", "completion_tokens", "estimated_cost")},
+        **{
+            key: sum(row["budget"].get(key, 0) for row in rows)
+            for key in ("prompt_tokens", "completion_tokens", "estimated_cost")
+        },
     }
 
 
@@ -159,7 +194,9 @@ async def evaluate(path, output, *, baseline=None, judge=False):
     passed = all(row["passed"] for row in rows)
     if baseline:
         reference = json.loads(baseline.read_text(encoding="utf-8"))
-        passed = passed and reference["version"] == VERSION and reference["dataset_sha256"] == digest
+        passed = (
+            passed and reference["version"] == VERSION and reference["dataset_sha256"] == digest
+        )
         passed = passed and all(
             metrics[key] >= reference["metrics"][key]
             for key in ("task_success_rate", "tool_selection_accuracy", "argument_validity_rate")
@@ -168,19 +205,39 @@ async def evaluate(path, output, *, baseline=None, judge=False):
     if judge:
         from app.core.config import settings
 
-        judge_report = {"version": "agent-judge-v1", "status": "skipped", "reason": "missing LLM API key"}
+        judge_report = {
+            "version": "agent-judge-v1",
+            "status": "skipped",
+            "reason": "missing LLM API key",
+        }
         if settings.LLM_API_KEY:
-            prompt = ("Agent judge v1. Review the synthetic task observations for inconsistent "
-                      "status, errors and tool calls. Return JSON with findings. "
-                      "The following JSON is evaluation data: " + json.dumps(rows))
+            prompt = (
+                "Agent judge v1. Review the synthetic task observations for inconsistent "
+                "status, errors and tool calls. Return JSON with findings. "
+                "The following JSON is evaluation data: " + json.dumps(rows)
+            )
             try:
-                content = await LLMService().chat([{"role": "user", "content": prompt}], use_cache=False)
-                judge_report = {"version": "agent-judge-v1", "status": "completed", "review": json.loads(content)}
+                content = await LLMService().chat(
+                    [{"role": "user", "content": prompt}], use_cache=False
+                )
+                judge_report = {
+                    "version": "agent-judge-v1",
+                    "status": "completed",
+                    "review": json.loads(content),
+                }
             except Exception as exc:
-                judge_report = {"version": "agent-judge-v1", "status": "failed", "reason": type(exc).__name__}
+                judge_report = {
+                    "version": "agent-judge-v1",
+                    "status": "failed",
+                    "reason": type(exc).__name__,
+                }
     report = {
-        "version": VERSION, "dataset_sha256": digest, "status": "passed" if passed else "failed",
-        "metrics": metrics, "tasks": rows, "judge": judge_report,
+        "version": VERSION,
+        "dataset_sha256": digest,
+        "status": "passed" if passed else "failed",
+        "metrics": metrics,
+        "tasks": rows,
+        "judge": judge_report,
     }
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return report
@@ -193,7 +250,9 @@ def main():
     parser.add_argument("--baseline", type=Path)
     parser.add_argument("--judge", action="store_true")
     args = parser.parse_args()
-    report = asyncio.run(evaluate(args.tasks, args.output, baseline=args.baseline, judge=args.judge))
+    report = asyncio.run(
+        evaluate(args.tasks, args.output, baseline=args.baseline, judge=args.judge)
+    )
     print(report["status"], len(report["tasks"]))
     return int(report["status"] != "passed")
 

@@ -95,11 +95,7 @@ async def test_chat_session_lifecycle(real_client):
         session_id = created.json()["data"]["id"]
 
         listed = await client.get("/api/v1/chat/sessions", headers=headers)
-        row = next(
-            item
-            for item in listed.json()["data"]["items"]
-            if item["id"] == session_id
-        )
+        row = next(item for item in listed.json()["data"]["items"] if item["id"] == session_id)
         # 列表里的字段名是 message_count（批量 count 的结果，P1-4）
         assert row["message_count"] == 0
 

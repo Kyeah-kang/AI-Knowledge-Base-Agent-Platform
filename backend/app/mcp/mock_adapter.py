@@ -36,11 +36,14 @@ class MockMCPAdapter:
             )
         except TimeoutError:
             return MCPToolResult(
-                name, "failed", error_type="timeout_error",
+                name,
+                "failed",
+                error_type="timeout_error",
                 duration_ms=(time.perf_counter() - started) * 1000,
             )
         return MCPToolResult(
-            name, "completed",
+            name,
+            "completed",
             content=_truncate_result(content, descriptor.max_output_chars),
             duration_ms=(time.perf_counter() - started) * 1000,
         )
@@ -61,6 +64,7 @@ async def execute_local_mcp(
     if descriptor is None or name not in allowed_tools or not descriptor.read_only:
         result = _error_result("policy_blocked", "模拟工具未授权")
     else:
+
         async def invoke(arguments, _context):
             output = await adapter.call(name, arguments)
             if output.error_type:
@@ -69,19 +73,33 @@ async def execute_local_mcp(
 
         policy = dict(context.get("tool_policies", {}).get(name, {}))
         policy.update(
-            definition={"type": "function", "function": {
-                "name": name, "description": descriptor.description, "parameters": descriptor.input_schema,
-            }},
+            definition={
+                "type": "function",
+                "function": {
+                    "name": name,
+                    "description": descriptor.description,
+                    "parameters": descriptor.input_schema,
+                },
+            },
             schema_version=2,
-            risk_level="high" if "high" in {policy.get("risk_level"), descriptor.risk_level}
+            risk_level="high"
+            if "high" in {policy.get("risk_level"), descriptor.risk_level}
             else descriptor.risk_level,
-            timeout_ms=min(policy.get("timeout_ms", 120_000), max(1, int(descriptor.timeout_seconds * 1000))),
-            max_output_chars=min(policy.get("max_output_chars", 12_000), descriptor.max_output_chars),
+            timeout_ms=min(
+                policy.get("timeout_ms", 120_000), max(1, int(descriptor.timeout_seconds * 1000))
+            ),
+            max_output_chars=min(
+                policy.get("max_output_chars", 12_000), descriptor.max_output_chars
+            ),
         )
-        result = await execute_tool(call, context | {
-            "registry_loaded": True,
-            "tool_policies": {name: policy},
-            "local_executors": {name: invoke},
-        })
+        result = await execute_tool(
+            call,
+            context
+            | {
+                "registry_loaded": True,
+                "tool_policies": {name: policy},
+                "local_executors": {name: invoke},
+            },
+        )
     await audit("tool_call", result, call=call, started_at=started)
     return result

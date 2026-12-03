@@ -62,7 +62,9 @@ class AgentTaskWorker:
     async def _execute(self, run_id: str, owner: str, version: int) -> None:
         async def work() -> None:
             async with MySQLAsyncSessionLocal() as db, PostgreSQLAsyncSessionLocal() as pg:
-                await AgentService(db, pg).run_task(run_id, lease_owner=owner, lease_version=version)
+                await AgentService(db, pg).run_task(
+                    run_id, lease_owner=owner, lease_version=version
+                )
 
         execution = asyncio.create_task(work())
         heartbeat = asyncio.create_task(self._renew(run_id, owner, version))
@@ -87,25 +89,45 @@ class AgentTaskWorker:
                 await db.commit()
 
     @staticmethod
-    async def _finish_interrupted(run_id: str, owner: str, version: int, error: Exception | None) -> None:
+    async def _finish_interrupted(
+        run_id: str, owner: str, version: int, error: Exception | None
+    ) -> None:
         async with MySQLAsyncSessionLocal() as db:
-            run = await db.scalar(select(AgentRun).where(AgentRun.run_id == run_id).with_for_update())
-            if run is None or run.lease_owner != owner or run.lease_version != version or run.status != "running":
+            run = await db.scalar(
+                select(AgentRun).where(AgentRun.run_id == run_id).with_for_update()
+            )
+            if (
+                run is None
+                or run.lease_owner != owner
+                or run.lease_version != version
+                or run.status != "running"
+            ):
                 return
             if run.cancel_requested_at is not None:
                 status, failure = "cancelled", "cancelled"
             elif run.expires_at is not None and run.expires_at <= utc_now():
                 status, failure = "failed", "task_expired"
-            elif error is None or isinstance(error, LostTaskLease) or getattr(error, "code", None) in {409, 503}:
+            elif (
+                error is None
+                or isinstance(error, LostTaskLease)
+                or getattr(error, "code", None) in {409, 503}
+            ):
                 run.status = "pending"
                 await db.commit()
                 return
             else:
                 status, failure = "failed", "state_error"
-            await AgentRunService(db).finish_run(run, status=status, failure_type=failure, budget={
-                "prompt_tokens": run.prompt_tokens, "completion_tokens": run.completion_tokens,
-                "tool_result_chars": run.tool_result_chars, "estimated_cost": run.estimated_cost,
-            })
+            await AgentRunService(db).finish_run(
+                run,
+                status=status,
+                failure_type=failure,
+                budget={
+                    "prompt_tokens": run.prompt_tokens,
+                    "completion_tokens": run.completion_tokens,
+                    "tool_result_chars": run.tool_result_chars,
+                    "estimated_cost": run.estimated_cost,
+                },
+            )
             await db.commit()
 
     async def _renew(self, run_id: str, owner: str, version: int) -> None:
@@ -118,7 +140,9 @@ class AgentTaskWorker:
                 if run is None or run.cancel_requested_at or run.status != "running":
                     return
                 if time.monotonic() - last_renewal >= settings.AGENT_TASK_LEASE_RENEW_SECONDS:
-                    renewed = await repository.renew_task_lease(run_id, owner, version, settings.AGENT_TASK_LEASE_SECONDS)
+                    renewed = await repository.renew_task_lease(
+                        run_id, owner, version, settings.AGENT_TASK_LEASE_SECONDS
+                    )
                     await db.commit()
                     if not renewed:
                         return

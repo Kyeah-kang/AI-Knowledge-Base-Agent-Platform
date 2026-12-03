@@ -234,15 +234,16 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
-    allow_credentials=True,    # 是否允许携带 Cookie
-    allow_methods=["*"],       # 允许的 HTTP 方法
-    allow_headers=["*"],       # 允许的请求头
+    allow_credentials=True,  # 是否允许携带 Cookie
+    allow_methods=["*"],  # 允许的 HTTP 方法
+    allow_headers=["*"],  # 允许的请求头
 )
 
 # 速率限制中间件（基于 Redis，Redis 不可用时自动降级）
 # RATE_LIMIT_ENABLED=false 时不注册：集成测试或"网关前面已限流"的部署会用
 if settings.RATE_LIMIT_ENABLED:
     from app.core.rate_limiter import RateLimitMiddleware
+
     app.add_middleware(
         RateLimitMiddleware,
         user_limit=settings.RATE_LIMIT_USER_PER_MINUTE,
@@ -288,9 +289,7 @@ for _router in (
     feedback.router,
     stats.router,
 ):
-    app.include_router(
-        _router, prefix="/api/v1", responses=_COMMON_RESPONSES
-    )
+    app.include_router(_router, prefix="/api/v1", responses=_COMMON_RESPONSES)
 
 
 # 根路由（健康检查）

@@ -133,9 +133,7 @@ class ChatService:
         for kb_id in knowledge_base_ids:
             kb = await access_check(kb_id, user_id)
             if not kb:
-                raise AppException(
-                    code=404, message=f"知识库不存在: {kb_id}", http_status_code=404
-                )
+                raise AppException(code=404, message=f"知识库不存在: {kb_id}", http_status_code=404)
 
         if hasattr(self._doc_repo, "get_accessible_documents") and tenant_id is not None:
             docs = await self._doc_repo.get_accessible_documents(
@@ -202,9 +200,7 @@ class ChatService:
             return []
         if self._doc_repo is None:  # pragma: no cover - 构造函数里必注入
             return []
-        document_ids: list[int] = [
-            int(c["document_id"]) for c in chunks if c.get("document_id")
-        ]
+        document_ids: list[int] = [int(c["document_id"]) for c in chunks if c.get("document_id")]
         names = await self._doc_repo.get_filenames(document_ids)
         citations: list[dict] = []
         for chunk in chunks:
@@ -319,9 +315,7 @@ class ChatService:
         return result, total
 
     # 获取会话详情（含历史消息）
-    async def get_session_detail(
-        self, session_id: int, user_id: int
-    ) -> ChatSessionDetailResponse:
+    async def get_session_detail(self, session_id: int, user_id: int) -> ChatSessionDetailResponse:
         """
         获取会话详情（包含该会话下所有历史消息）
         :param session_id: 会话ID
@@ -375,9 +369,7 @@ class ChatService:
         if not session:
             raise AppException(code=404, message="会话不存在")
 
-        session = await self.session_repo.update(
-            session_id, title=request.title
-        )
+        session = await self.session_repo.update(session_id, title=request.title)
         return ChatSessionResponse.model_validate(session)
 
     # 删除会话
@@ -448,16 +440,12 @@ class ChatService:
             return ChatMessageResponse.model_validate(assistant_msg)
 
         # 4. 加载历史消息（排除刚保存的当前消息，否则它会进 prompt 两次）
-        history = await load_history(
-            self.message_repo, session_id, current_message_id=user_msg.id
-        )
+        history = await load_history(self.message_repo, session_id, current_message_id=user_msg.id)
 
         # 5. 组装并调用 LLM
         messages = self.llm.build_messages(content, history, effective_system_prompt)
         # P2-4：请求 > 会话 > 配置默认（LLMService 内部再校验白名单）
-        reply_text = await self.llm.chat(
-            messages, model=model_name or session.model_name
-        )
+        reply_text = await self.llm.chat(messages, model=model_name or session.model_name)
         # P2-5 输出过滤：去掉可能被回显的结构化标签（如 </knowledge>）
         reply_text = scrub_output(reply_text)
 
@@ -603,9 +591,7 @@ class ChatService:
             return
 
         # 4. 加载历史消息（排除刚保存的当前消息，否则它会进 prompt 两次）
-        history = await load_history(
-            self.message_repo, session_id, current_message_id=user_msg.id
-        )
+        history = await load_history(self.message_repo, session_id, current_message_id=user_msg.id)
 
         # 5. 组装并调用 LLM（流式）
         messages = self.llm.build_messages(content, history, effective_system_prompt)
@@ -614,11 +600,9 @@ class ChatService:
         # P2-4：请求 > 会话 > 配置默认；resolve 后就是真正会用的模型名
         effective_model = resolve_model_name(model_name or session.model_name)
         try:
-            async for token in self.llm.chat_stream(
-                messages, model=effective_model
-            ):
+            async for token in self.llm.chat_stream(messages, model=effective_model):
                 full_reply += token
-                yield f"data: {{\"token\": \"{self._escape_json(token)}\", \"done\": false}}\n\n"
+                yield f'data: {{"token": "{self._escape_json(token)}", "done": false}}\n\n'
 
             # 6. 流结束后保存完整回复
             valid, _ = validate_citations(full_reply, citations)
@@ -640,9 +624,7 @@ class ChatService:
                 )
 
             # 7. 发送结束信号（带上实际模型，便于前端展示与排障）
-            yield (
-                f'data: {{"token": "", "done": true, "model": "{effective_model}"}}\n\n'
-            )
+            yield (f'data: {{"token": "", "done": true, "model": "{effective_model}"}}\n\n')
 
         except Exception as e:
             # 流式过程中出错，仍然保存已经收到的部分回复
@@ -652,13 +634,19 @@ class ChatService:
                     role="assistant",
                     content=full_reply,
                 )
-            yield f"data: {{\"error\": \"{self._escape_json(str(e))}\", \"done\": true}}\n\n"
+            yield f'data: {{"error": "{self._escape_json(str(e))}", "done": true}}\n\n'
 
     # 辅助方法
     @staticmethod
     def _escape_json(s: str) -> str:
         """转义 JSON 字符串中的特殊字符"""
-        return s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t")
+        return (
+            s.replace("\\", "\\\\")
+            .replace('"', '\\"')
+            .replace("\n", "\\n")
+            .replace("\r", "\\r")
+            .replace("\t", "\\t")
+        )
 
     @staticmethod
     def _retrieval_refusal(result: RetrievalResult) -> str:
@@ -673,9 +661,7 @@ class ChatService:
         reason = reasons.get(result.rejection_reason or "", "没有足够证据")
         return f"资料不足，无法基于所选知识库回答。{reason}。"
 
-    async def _save_refusal(
-        self, session_id: int, content: str, result: RetrievalResult
-    ):
+    async def _save_refusal(self, session_id: int, content: str, result: RetrievalResult):
         metadata: dict[str, object] = {
             "retrieval": {
                 "has_evidence": False,

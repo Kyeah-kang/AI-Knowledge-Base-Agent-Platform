@@ -31,9 +31,7 @@ class ChatSessionRepository(BaseRepository[ChatSession]):
             消息数请用 ChatMessageRepository.count_by_sessions() 一次性批量取。
         """
         # 查询当前用户的会话总数量
-        count_query = select(func.count(self.model.id)).where(
-            self.model.user_id == user_id
-        )
+        count_query = select(func.count(self.model.id)).where(self.model.user_id == user_id)
         total_result = await self.db.execute(count_query)
         total = total_result.scalar_one()
 
@@ -78,11 +76,10 @@ class ChatSessionRepository(BaseRepository[ChatSession]):
         于是"按 updated_at 排序"的会话列表永远不变，刚聊过的会话排不到最前（P1-4）。
         """
         await self.db.execute(
-            update(ChatSession)
-            .where(ChatSession.id == session_id)
-            .values(updated_at=utc_now())
+            update(ChatSession).where(ChatSession.id == session_id).values(updated_at=utc_now())
         )
         await self.db.flush()
+
 
 # 定义消息数据操作类，专门处理ChatMessage（聊天消息）模型的数据库操作
 class ChatMessageRepository(BaseRepository[ChatMessage]):
@@ -100,9 +97,7 @@ class ChatMessageRepository(BaseRepository[ChatMessage]):
         同时返回该会话的消息总数
         """
         # 统计当前会话消息总数
-        count_query = select(func.count(self.model.id)).where(
-            self.model.session_id == session_id
-        )
+        count_query = select(func.count(self.model.id)).where(self.model.session_id == session_id)
         total_result = await self.db.execute(count_query)
         total = total_result.scalar_one()
         # 分页查询会话内消息，按创建时间正序
@@ -154,9 +149,7 @@ class ChatMessageRepository(BaseRepository[ChatMessage]):
 
     async def count_by_session(self, session_id: int) -> int:
         """统计某个会话的消息总数"""
-        query = select(func.count(self.model.id)).where(
-            self.model.session_id == session_id
-        )
+        query = select(func.count(self.model.id)).where(self.model.session_id == session_id)
         result = await self.db.execute(query)
         return result.scalar_one()
 
@@ -179,7 +172,5 @@ class ChatMessageRepository(BaseRepository[ChatMessage]):
 
     async def delete_by_session(self, session_id: int) -> None:
         """删除某个会话的所有消息（级联删除的备用方案）"""
-        await self.db.execute(
-            delete(self.model).where(self.model.session_id == session_id)
-        )
+        await self.db.execute(delete(self.model).where(self.model.session_id == session_id))
         await self.db.flush()

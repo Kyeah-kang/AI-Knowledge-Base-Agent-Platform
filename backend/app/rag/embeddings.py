@@ -120,9 +120,7 @@ class EmbeddingService:
             logger.error(f"Embedding 调用失败: {e}")
             raise RuntimeError(f"Embedding 生成失败: {e}")
         finally:
-            metrics.observe_ms(
-                "embedding_latency", (time.perf_counter() - started) * 1000
-            )
+            metrics.observe_ms("embedding_latency", (time.perf_counter() - started) * 1000)
 
     async def embed_batch(self, texts: list[str]) -> list[list[float]]:
         """
@@ -199,6 +197,4 @@ class EmbeddingService:
             logger.error(f"批量 Embedding 调用失败: {e}")
             raise RuntimeError(f"批量 Embedding 生成失败: {e}")
         finally:
-            metrics.observe_ms(
-                "embedding_latency", (time.perf_counter() - started) * 1000
-            )
+            metrics.observe_ms("embedding_latency", (time.perf_counter() - started) * 1000)

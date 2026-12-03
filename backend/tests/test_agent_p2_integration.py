@@ -39,8 +39,10 @@ async def test_durable_task_claim_checkpoint_and_completion(monkeypatch):
     if await redis_manager.get_client() is None:
         pytest.skip("Redis 不可用")
     monkeypatch.setattr(settings, "AGENT_CHECKPOINT_ENCRYPTION_KEY", Fernet.generate_key().decode())
+
     async def text_answer(self, messages, tools):
         return {"type": "text", "content": "长任务已完成"}
+
     monkeypatch.setattr(LLMService, "chat_with_tools", text_answer)
 
     async with MySQLAsyncSessionLocal() as db:
@@ -115,14 +117,21 @@ async def test_checkpoint_update_filter_before_delete_and_lost_lease(monkeypatch
         await db.commit()
         assert claimed is not None
         saver = MySQLCheckpointSaver(
-            MySQLAsyncSessionLocal, checkpoint_cipher(),
-            run_id=run.run_id, lease_owner="checkpoint-worker", lease_version=claimed.lease_version,
+            MySQLAsyncSessionLocal,
+            checkpoint_cipher(),
+            run_id=run.run_id,
+            lease_owner="checkpoint-worker",
+            lease_version=claimed.lease_version,
         )
         config = {"configurable": {"thread_id": run.run_id}}
         first = {
-            "v": 4, "id": "cp-a", "ts": "2026-11-30T00:00:00Z",
+            "v": 4,
+            "id": "cp-a",
+            "ts": "2026-11-30T00:00:00Z",
             "channel_values": {"messages": [], "trace_callback": lambda: None},
-            "channel_versions": {}, "versions_seen": {}, "pending_sends": [],
+            "channel_versions": {},
+            "versions_seen": {},
+            "pending_sends": [],
         }
         stored = await saver.aput(config, first, {"source": "input", "step": 0}, {})
         await saver.aput_writes(stored, [("messages", {"version": 1})], "task", "node")
@@ -138,8 +147,11 @@ async def test_checkpoint_update_filter_before_delete_and_lost_lease(monkeypatch
         assert await saver.aget_tuple(stored) is None
 
         invalid = MySQLCheckpointSaver(
-            MySQLAsyncSessionLocal, checkpoint_cipher(),
-            run_id=run.run_id, lease_owner="wrong", lease_version=999,
+            MySQLAsyncSessionLocal,
+            checkpoint_cipher(),
+            run_id=run.run_id,
+            lease_owner="wrong",
+            lease_version=999,
         )
         with pytest.raises(LostTaskLease):
             await invalid.aput(config, first, {"source": "invalid"}, {})

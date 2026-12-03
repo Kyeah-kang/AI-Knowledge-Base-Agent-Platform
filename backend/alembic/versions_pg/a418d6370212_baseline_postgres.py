@@ -2,7 +2,7 @@
 baseline postgres
 
 Revision ID: a418d6370212
-Revises: 
+Revises:
 Create Date: 2026-11-02 13:13:15.346723
 """
 from typing import Sequence, Union

@@ -1,12 +1,14 @@
 # 手动脚本：需自行运行，不参与 pytest / CI（P2-1 归位）
 """阶段6 集成测试（含降级模式：PG不可用时不报错）"""
+
 import json
 import os
 import tempfile
 
 import httpx
 
-BASE = 'http://localhost:8000/api/v1'
+BASE = "http://localhost:8000/api/v1"
+
 
 def p(label, r, fields=None):
     data = r.json()
@@ -19,6 +21,7 @@ def p(label, r, fields=None):
     else:
         print(f"msg={data.get('message')}")
     return d
+
 
 # 1. 尝试登录，如果用户不存在则注册
 r = httpx.post(f"{BASE}/auth/login", json={"username": "kbuser", "password": "test123456"})
@@ -56,7 +59,10 @@ print()
 # 5. 创建临时测试文件
 tmp = os.path.join(tempfile.gettempdir(), "py_intro.txt")
 with open(tmp, "w", encoding="utf-8") as f:
-    f.write("Python编程语言入门\n\nPython是一种高级编程语言，由Guido van Rossum于1991年创建。\n\nPython的设计哲学强调代码的可读性，使用缩进来定义代码块。\n\nPython广泛应用于Web开发、数据分析、人工智能、科学计算等领域。\n\n" * 5)
+    f.write(
+        "Python编程语言入门\n\nPython是一种高级编程语言，由Guido van Rossum于1991年创建。\n\nPython的设计哲学强调代码的可读性，使用缩进来定义代码块。\n\nPython广泛应用于Web开发、数据分析、人工智能、科学计算等领域。\n\n"
+        * 5
+    )
 
 # 6. 上传文档
 with open(tmp, "rb") as f:

@@ -55,16 +55,22 @@ B1 不是"加功能"，而是把系统从**「看起来在工作」修成「不�
 **旧代码**（`chat_service.send_message`，旧版约 300–320 行）：
 
 ```python
-user_msg = await self.message_repo.create(session_id=..., role="user", content=content)  # 先存
-history = await self._get_context_messages(session_id)                                   # 读最近 20 条，已含刚落库的这条
-messages = self.llm.build_messages(content, history, effective_system_prompt)            # 再把 content 拼一次
+user_msg = await self.message_repo.create(
+    session_id=..., role="user", content=content
+)  # 先存
+history = await self._get_context_messages(session_id)  # 读最近 20 条，已含刚落库的这条
+messages = self.llm.build_messages(
+    content, history, effective_system_prompt
+)  # 再把 content 拼一次
 ```
 
 **新代码**：
 
 ```python
-user_msg = await self.message_repo.create(session_id=session_id, role="user", content=content)
-history = await load_history(                                   # 唯一入口
+user_msg = await self.message_repo.create(
+    session_id=session_id, role="user", content=content
+)
+history = await load_history(  # 唯一入口
     self.message_repo, session_id, current_message_id=user_msg.id
 )
 messages = self.llm.build_messages(content, history, effective_system_prompt)
@@ -75,7 +81,7 @@ messages = self.llm.build_messages(content, history, effective_system_prompt)
 ```python
 query = select(self.model).where(self.model.session_id == session_id)
 if exclude_id is not None:
-    query = query.where(self.model.id != exclude_id)   # 排除在 SQL 层，精确
+    query = query.where(self.model.id != exclude_id)  # 排除在 SQL 层，精确
 query = query.order_by(self.model.created_at.desc()).limit(limit)
 ```
 
@@ -102,8 +108,13 @@ query = query.order_by(self.model.created_at.desc()).limit(limit)
 **新行为**（`agent/graph.py`）：
 
 ```python
-_FINAL_SUMMARY_INSTRUCTION = "现在不要再调用任何工具。请仅基于上面已经获得的工具结果，直接给出最终回答……"
-_NO_ANSWER_TEMPLATE = "我已经连续调用了 {n} 轮工具，但没能整理出最终结论。建议把问题拆成更小的一步……"
+_FINAL_SUMMARY_INSTRUCTION = (
+    "现在不要再调用任何工具。请仅基于上面已经获得的工具结果，直接给出最终回答……"
+)
+_NO_ANSWER_TEMPLATE = (
+    "我已经连续调用了 {n} 轮工具，但没能整理出最终结论。建议把问题拆成更小的一步……"
+)
+
 
 async def summarize_without_tools(messages, max_iterations) -> str:
     try:
@@ -117,12 +128,13 @@ async def summarize_without_tools(messages, max_iterations) -> str:
         ...
     return _NO_ANSWER_TEMPLATE.format(n=max_iterations)
 
+
 async def _ensure_final_answer(state, max_iterations):
     result = _extract_result(state)
     if result["result"]:
         return result
     text = await summarize_without_tools(state["messages"], max_iterations)
-    state["messages"].append({"role": "assistant", "content": text})   # 让提取器能取到
+    state["messages"].append({"role": "assistant", "content": text})  # 让提取器能取到
     return _extract_result(state)
 ```
 
@@ -188,8 +200,14 @@ URL 也补上了 `&session_id=`，并在 `useEffect` 里读取 `?session_id=` �
 **旧代码**：
 
 ```python
-def __init__(self, code: int = 400, message: str = "请求失败", data: any = None,
-             detail: any = None, http_status_code: int = 400):
+def __init__(
+    self,
+    code: int = 400,
+    message: str = "请求失败",
+    data: any = None,
+    detail: any = None,
+    http_status_code: int = 400,
+):
     ...
     self.http_status_code = http_status_code
 ```
@@ -199,13 +217,14 @@ def __init__(self, code: int = 400, message: str = "请求失败", data: any = N
 **新代码**：
 
 ```python
-_HTTP_STATUS_LIKE = range(400, 600)   # 当 code 落在 4xx/5xx 时，它与 HTTP 状态码同义
+_HTTP_STATUS_LIKE = range(400, 600)  # 当 code 落在 4xx/5xx 时，它与 HTTP 状态码同义
 
 self.http_status_code = (
-    http_status_code if http_status_code is not None
+    http_status_code
+    if http_status_code is not None
     else (code if code in _HTTP_STATUS_LIKE else 400)
 )
-super().__init__(message)   # 否则 str(exc) 是空串（N-6）
+super().__init__(message)  # 否则 str(exc) 是空串（N-6）
 ```
 
 **这里有一个非常值得学的"修了但看起来没修"的坑（N-3）**：`deps.get_vector_db` 把 `yield` 包在 `try/except Exception` 里。FastAPI 会把路由抛出的异常 `throw` 回生成器的 `yield` 处，外层 `except` 接住后又 `yield` 一次 → `RuntimeError: generator didn't stop after athrow()` → **500**。也就是说：P0-6 把 `AppException` 修对了，但 `GET /chat/sessions/{不存在的id}` 依然是 500。必须同时改依赖层，状态码才真正到达客户端。
@@ -226,7 +245,7 @@ try:
     await session.commit()
 except Exception:
     await session.rollback()
-    raise          # ← 关键：不吞
+    raise  # ← 关键：不吞
 finally:
     await session.close()
 ```
@@ -247,7 +266,7 @@ finally:
 current_state = dict(state)
 for _ in range(max_iterations):
     result = await call_llm_node(current_state)
-    current_state.update(result)          # ← dict.update 是"替换 messages 列表"
+    current_state.update(result)  # ← dict.update 是"替换 messages 列表"
     ...
 ```
 
@@ -259,9 +278,11 @@ for _ in range(max_iterations):
 def _merge_state(state: dict, delta: dict | None) -> None:
     for key, value in (delta or {}).items():
         if key == "messages":
-            state["messages"] = list(state.get("messages") or []) + list(value or [])  # 追加
+            state["messages"] = list(state.get("messages") or []) + list(
+                value or []
+            )  # 追加
         else:
-            state[key] = value                                                          # 覆盖
+            state[key] = value  # 覆盖
 ```
 
 **可迁移结论：**

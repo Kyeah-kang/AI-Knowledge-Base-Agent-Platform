@@ -17,7 +17,8 @@ from app.utils.datetime_utils import utc_now
 # User 模型 — 对应数据库的 users 表
 class User(MySQLBase):
     """用户模型"""
-    __tablename__ = "users"     # 表名
+
+    __tablename__ = "users"  # 表名
 
     # 主键
     # id: Mapped[int] → 表示 id 是 int 类型
@@ -44,20 +45,14 @@ class User(MySQLBase):
     # 可选字段
     # str | None 表示这个字段可以为 NULL
     # nullable=True → 数据库列允许为空
-    nickname: Mapped[str | None] = mapped_column(
-        String(50), nullable=True, comment="昵称"
-    )
-    avatar: Mapped[str | None] = mapped_column(
-        String(255), nullable=True, comment="头像 URL"
-    )
+    nickname: Mapped[str | None] = mapped_column(String(50), nullable=True, comment="昵称")
+    avatar: Mapped[str | None] = mapped_column(String(255), nullable=True, comment="头像 URL")
 
     # 布尔字段
     is_active: Mapped[bool] = mapped_column(
         Boolean, default=True, comment="是否启用（管理员可禁用）"
     )
-    is_admin: Mapped[bool] = mapped_column(
-        Boolean, default=False, comment="是否管理员"
-    )
+    is_admin: Mapped[bool] = mapped_column(Boolean, default=False, comment="是否管理员")
 
     # 时间
     # default=utc_now → 创建记录时自动填入当前 UTC 时间

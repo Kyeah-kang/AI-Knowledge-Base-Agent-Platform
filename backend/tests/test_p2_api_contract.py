@@ -67,9 +67,7 @@ def test_openapi_declares_envelope_fields():
     """响应模型必须暴露 code/message/data 三个字段，否则契约文档会误导前端"""
     schema = app.openapi()
     components = schema.get("components", {}).get("schemas", {})
-    envelope = next(
-        (name for name in components if name.startswith("Response_")), None
-    )
+    envelope = next((name for name in components if name.startswith("Response_")), None)
     if envelope is None:
         pytest.skip("响应信封未出现在 components（可能被内联了）")
     props = set(components[envelope].get("properties", {}))

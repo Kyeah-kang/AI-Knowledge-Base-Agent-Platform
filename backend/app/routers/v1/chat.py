@@ -43,6 +43,7 @@ def get_chat_service(
 
 # 会话管理
 
+
 @router.get(
     "/models",
     summary="可用模型列表",
@@ -95,13 +96,9 @@ async def list_sessions(
     service: ChatService = Depends(get_chat_service),
 ):
     """获取当前用户的会话列表"""
-    items, total = await service.list_sessions(
-        current_user.id, page=page, page_size=page_size
-    )
+    items, total = await service.list_sessions(current_user.id, page=page, page_size=page_size)
     return Response(
-        data=PaginationResponse(
-            items=items, total=total, page=page, page_size=page_size
-        )
+        data=PaginationResponse(items=items, total=total, page=page, page_size=page_size)
     )
 
 
@@ -153,6 +150,7 @@ async def delete_session(
 
 # 消息发送（非流式）
 
+
 @router.post(
     "/sessions/{session_id}/messages",
     summary="发送消息（非流式）",
@@ -177,6 +175,7 @@ async def send_message(
 
 
 # 消息发送（SSE 流式）
+
 
 @router.post(
     "/sessions/{session_id}/messages/stream",

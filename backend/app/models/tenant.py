@@ -21,7 +21,9 @@ class Tenant(MySQLBase):
     slug: Mapped[str] = mapped_column(String(120), nullable=False, unique=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, nullable=False)
 
-    memberships = relationship("TenantMembership", back_populates="tenant", cascade="all, delete-orphan")
+    memberships = relationship(
+        "TenantMembership", back_populates="tenant", cascade="all, delete-orphan"
+    )
     knowledge_bases = relationship("KnowledgeBase", back_populates="tenant")
 
 

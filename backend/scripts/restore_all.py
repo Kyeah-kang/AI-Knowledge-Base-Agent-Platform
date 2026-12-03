@@ -64,8 +64,7 @@ def create_mysql_db(name: str) -> None:
         with conn.cursor() as cur:
             cur.execute(f"DROP DATABASE IF EXISTS `{name}`")
             cur.execute(
-                f"CREATE DATABASE `{name}` "
-                "CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+                f"CREATE DATABASE `{name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
             )
         conn.commit()
     finally:
@@ -134,9 +133,7 @@ def restore_mysql(dump: Path, *, source_db: str, target_db: str) -> None:
         check=False,
     )
     if proc.returncode != 0:
-        raise RuntimeError(
-            f"MySQL 恢复失败：{proc.stderr.decode('utf-8', 'replace')[:600]}"
-        )
+        raise RuntimeError(f"MySQL 恢复失败：{proc.stderr.decode('utf-8', 'replace')[:600]}")
 
 
 def restore_postgres(dump: Path, *, target_db: str) -> None:
@@ -190,9 +187,7 @@ def drill(*, keep_source: bool = False) -> int:
             target_db=MYSQL_DRILL_DB,
         )
         print("④ 恢复 PostgreSQL ...")
-        restore_postgres(
-            backup_dir / manifest["postgres"]["file"], target_db=PG_DRILL_DB
-        )
+        restore_postgres(backup_dir / manifest["postgres"]["file"], target_db=PG_DRILL_DB)
         restore_seconds = round(time.perf_counter() - started, 2)
 
         print("⑤ 逐表比对数 ...")
@@ -281,9 +276,7 @@ def main() -> int:
     parser.add_argument("--drill", action="store_true", help="恢复到临时库演练（默认）")
     parser.add_argument("--backup", type=str, default="", help="指定备份目录")
     parser.add_argument("--yes", action="store_true", help="真恢复确认")
-    parser.add_argument(
-        "--keep-source", action="store_true", help="演练后保留临时库"
-    )
+    parser.add_argument("--keep-source", action="store_true", help="演练后保留临时库")
     args = parser.parse_args()
 
     if args.backup:

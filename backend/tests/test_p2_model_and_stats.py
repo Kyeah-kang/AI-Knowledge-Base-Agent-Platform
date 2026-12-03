@@ -21,9 +21,7 @@ from app.services.stats_service import StatsService
 
 
 def test_resolve_model_keeps_allowed_model(monkeypatch):
-    monkeypatch.setattr(
-        settings, "LLM_ALLOWED_MODELS", ["deepseek-chat", "deepseek-reasoner"]
-    )
+    monkeypatch.setattr(settings, "LLM_ALLOWED_MODELS", ["deepseek-chat", "deepseek-reasoner"])
     assert LLMService.resolve_model("deepseek-reasoner") == "deepseek-reasoner"
 
 
@@ -34,10 +32,7 @@ def test_resolve_model_falls_back_when_not_allowed(monkeypatch):
 
     assert LLMService.resolve_model("gpt-5-turbo") == "deepseek-chat"
     assert (
-        metrics.snapshot()["counters"].get(
-            "llm_model_fallback_total{reason=not_allowed}"
-        )
-        == 1
+        metrics.snapshot()["counters"].get("llm_model_fallback_total{reason=not_allowed}") == 1
     ), "静默退回是不行的，必须留下指标"
 
 
@@ -101,9 +96,7 @@ async def test_fallback_switches_to_next_model_on_5xx(monkeypatch):
     svc.max_tokens = 16
     svc.temperature = 0
     svc.client = SimpleNamespace(
-        chat=SimpleNamespace(
-            completions=SimpleNamespace(create=FakeCreate({"primary"}))
-        )
+        chat=SimpleNamespace(completions=SimpleNamespace(create=FakeCreate({"primary"})))
     )
 
     result = await svc.chat([{"role": "user", "content": "hi"}], use_cache=False)

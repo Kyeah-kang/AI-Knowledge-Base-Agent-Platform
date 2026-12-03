@@ -1,5 +1,5 @@
 """
- 审计日志数据访问层（P2-3）
+审计日志数据访问层（P2-3）
 """
 
 from sqlalchemy import func, select
@@ -45,9 +45,7 @@ class AuditLogRepository:
             query = query.where(cond)
 
         total = (await self.db.execute(count_query)).scalar_one()
-        result = await self.db.execute(
-            query.order_by(AuditLog.id.desc()).offset(skip).limit(limit)
-        )
+        result = await self.db.execute(query.order_by(AuditLog.id.desc()).offset(skip).limit(limit))
         return list(result.scalars().all()), total
 
     async def count_by_action(self, since=None) -> dict[str, int]:

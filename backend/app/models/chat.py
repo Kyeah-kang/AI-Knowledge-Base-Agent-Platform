@@ -1,5 +1,5 @@
 """
- ChatSession + ChatMessage — 一对多关系 + 级联删除 + 排序
+ChatSession + ChatMessage — 一对多关系 + 级联删除 + 排序
 """
 
 from datetime import datetime
@@ -18,6 +18,7 @@ class ChatSession(MySQLBase):
     一次对话就是一个会话，包含多条消息。
     model_name 记录本次对话使用的模型，方便切换不同厂商的模型。
     """
+
     __tablename__ = "chat_sessions"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
@@ -56,9 +57,10 @@ class ChatSession(MySQLBase):
     # 这样获取消息列表时就是按对话顺序排列的
     # cascade="all, delete-orphan" → 删除会话时级联删除所有消息
     messages = relationship(
-        "ChatMessage", back_populates="session",
+        "ChatMessage",
+        back_populates="session",
         cascade="all, delete-orphan",
-        order_by="ChatMessage.created_at"
+        order_by="ChatMessage.created_at",
     )
 
     def __repr__(self) -> str:
@@ -74,6 +76,7 @@ class ChatMessage(MySQLBase):
     user   → 用户消息
     assistant → AI 回复
     """
+
     __tablename__ = "chat_messages"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
@@ -81,8 +84,7 @@ class ChatMessage(MySQLBase):
     # ondelete="CASCADE" → 数据库级联删除
     # 如果 ChatSession 被删了，MySQL 自动删除这个会话的所有消息
     session_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("chat_sessions.id", ondelete="CASCADE"),
-        nullable=False, index=True
+        Integer, ForeignKey("chat_sessions.id", ondelete="CASCADE"), nullable=False, index=True
     )
 
     # role: user / assistant / system
@@ -90,9 +92,7 @@ class ChatMessage(MySQLBase):
         String(20), nullable=False, comment="角色：user / assistant / system"
     )
 
-    content: Mapped[str] = mapped_column(
-        Text, nullable=False, comment="消息内容"
-    )
+    content: Mapped[str] = mapped_column(Text, nullable=False, comment="消息内容")
 
     # JSON 字段 — 存储辅助信息
     # 注意字段名用 extra_meta，因为 metadata 是 SQLAlchemy 保留属性

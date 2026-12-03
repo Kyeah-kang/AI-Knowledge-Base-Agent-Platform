@@ -14,8 +14,7 @@ BASE_V1 = registry.register(
         name="rag.base",
         version="v1",
         template=(
-            "你是企业知识库问答助手。回答要准确、简洁；"
-            "涉及企业内部规定时，以检索到的资料为准。"
+            "你是企业知识库问答助手。回答要准确、简洁；涉及企业内部规定时，以检索到的资料为准。"
         ),
         changelog="初版",
         description="没有检索上下文时的默认系统提示词",

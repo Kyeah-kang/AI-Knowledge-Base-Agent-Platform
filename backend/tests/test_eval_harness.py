@@ -75,7 +75,9 @@ def test_qa_and_corpus_paths_exist():
 
 
 def _report_with(per_question: list[dict]) -> Report:
-    report = Report(mode="retrieve", top_k=5, chunk_size=500, overlap=50, total_questions=len(per_question))
+    report = Report(
+        mode="retrieve", top_k=5, chunk_size=500, overlap=50, total_questions=len(per_question)
+    )
     report.per_question = per_question
     return report
 
@@ -95,7 +97,9 @@ def test_sweep_recall_and_mrr_math():
         },
         {"id": "c", "expected": None, "ranked": [["doc-z.md", 0.65]]},
     ]
-    rows = {row["threshold"]: row for row in sweep_thresholds(_report_with(per_question), [0.10, 0.75])}
+    rows = {
+        row["threshold"]: row for row in sweep_thresholds(_report_with(per_question), [0.10, 0.75])
+    }
 
     # 阈值 0.10：两题都保留 → recall@1 = 1/2，recall@3 = 2/2，MRR = (1 + 1/3)/2
     assert rows[0.10]["recall@1"] == 0.5

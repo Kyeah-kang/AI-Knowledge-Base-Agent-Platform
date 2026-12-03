@@ -1,5 +1,6 @@
 # 手动脚本：需自行运行，不参与 pytest / CI（P2-1 归位）
 """Drop and recreate document_chunks table"""
+
 import asyncio
 import sys
 from pathlib import Path
@@ -18,6 +19,7 @@ async def main():
         await conn.execute(text("DROP TABLE IF EXISTS document_chunks CASCADE"))
         await conn.run_sync(PostgreSQLBase.metadata.create_all)
         print("document_chunks 表已重建（带 pgvector Vector 类型）")
+
 
 asyncio.run(main())
 

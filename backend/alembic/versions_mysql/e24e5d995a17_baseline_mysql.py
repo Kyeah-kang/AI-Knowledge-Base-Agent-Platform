@@ -2,7 +2,7 @@
 baseline mysql
 
 Revision ID: e24e5d995a17
-Revises: 
+Revises:
 Create Date: 2026-11-02 13:13:09.037820
 """
 from typing import Sequence, Union

@@ -76,9 +76,7 @@ async def test_middleware_generates_request_id_when_absent():
     async def send(message):
         sent.append(message)
 
-    await middleware(
-        {"type": "http", "method": "GET", "path": "/y", "headers": []}, _receive, send
-    )
+    await middleware({"type": "http", "method": "GET", "path": "/y", "headers": []}, _receive, send)
 
     assert len(seen["request_id"]) == 16
     assert get_request_id() == "-", "请求结束后必须复位，不能污染下一个请求"
@@ -255,9 +253,7 @@ async def test_login_locked_after_too_many_failures(monkeypatch):
 
     service = AuthService(FakeUserRepo(_active_user()))
     with pytest.raises(AppException) as exc_info:
-        await service.login(
-            SimpleNamespace(username="alice", password="correct-password")
-        )
+        await service.login(SimpleNamespace(username="alice", password="correct-password"))
 
     assert exc_info.value.http_status_code == 429
     assert "登录失败次数过多" in exc_info.value.message

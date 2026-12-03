@@ -79,6 +79,7 @@ class RetrievalError(AppException):
 # 全局异常处理器（注册函数）
 # 在 main.py 中通过 app.add_exception_handler 或 @app.exception_handler 注册
 
+
 def register_exception_handlers(app):
     """
     注册所有异常处理器到 FastAPI 应用
@@ -106,9 +107,7 @@ def register_exception_handlers(app):
     # FastAPI 自动校验 Pydantic 模型，参数不合法时抛出此异常
     # 这里把错误格式化成统一的格式
     @app.exception_handler(RequestValidationError)
-    async def validation_exception_handler(
-        request: Request, exc: RequestValidationError
-    ):
+    async def validation_exception_handler(request: Request, exc: RequestValidationError):
         # 提取详细的校验错误信息
         errors = exc.errors()
         error_messages = []

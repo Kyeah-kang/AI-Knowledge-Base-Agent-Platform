@@ -93,7 +93,14 @@ def test_ocr_failure_is_explicit(tmp_path, monkeypatch):
     monkeypatch.setattr(
         PdfParserAdapter,
         "_ocr_page",
-        staticmethod(lambda page, page_no: ("", SimpleNamespace(code="ocr_failed", message="OCR boom", severity="error", page_no=page_no))),
+        staticmethod(
+            lambda page, page_no: (
+                "",
+                SimpleNamespace(
+                    code="ocr_failed", message="OCR boom", severity="error", page_no=page_no
+                ),
+            )
+        ),
     )
     result = DocumentParser().parse_document(str(pdf), "pdf")
 
@@ -139,7 +146,10 @@ def test_split_blocks_preserves_page_and_table_boundaries():
     chunks = splitter.split_blocks(
         [
             {"content": "page one content", "metadata": {"page_no": 1, "chunk_type": "text"}},
-            {"content": "| A | B |\n|---|---|\n| 1 | 2 |", "metadata": {"page_no": 2, "chunk_type": "table"}},
+            {
+                "content": "| A | B |\n|---|---|\n| 1 | 2 |",
+                "metadata": {"page_no": 2, "chunk_type": "table"},
+            },
         ]
     )
 
@@ -160,7 +170,11 @@ def test_document_service_persists_structured_parse_failure(tmp_path):
         def parse_document(self, file_path, file_type):
             return ParsedDocument(
                 blocks=[],
-                issues=[SimpleNamespace(code="ocr_failed", message="OCR boom", severity="error", page_no=2)],
+                issues=[
+                    SimpleNamespace(
+                        code="ocr_failed", message="OCR boom", severity="error", page_no=2
+                    )
+                ],
                 parser_name="pymupdf+tesseract",
                 parser_version="1",
             )
@@ -218,8 +232,14 @@ def test_document_service_passes_source_metadata_to_chunk_repository(tmp_path):
         def parse_document(self, file_path, file_type):
             return ParsedDocument(
                 blocks=[
-                    SimpleNamespace(content="page text", metadata={"page_no": 3, "section_path": "Policy", "chunk_type": "text"}),
-                    SimpleNamespace(content="| A | B |", metadata={"page_no": 4, "table_no": 1, "chunk_type": "table"}),
+                    SimpleNamespace(
+                        content="page text",
+                        metadata={"page_no": 3, "section_path": "Policy", "chunk_type": "text"},
+                    ),
+                    SimpleNamespace(
+                        content="| A | B |",
+                        metadata={"page_no": 4, "table_no": 1, "chunk_type": "table"},
+                    ),
                 ],
                 issues=[],
                 parser_name="test",

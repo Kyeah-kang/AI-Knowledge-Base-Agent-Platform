@@ -26,21 +26,15 @@ REQ = httpx.Request("POST", "https://api.test/v1/chat/completions")
 
 
 def rate_limit_error() -> RateLimitError:
-    return RateLimitError(
-        "429 rate limited", response=httpx.Response(429, request=REQ), body=None
-    )
+    return RateLimitError("429 rate limited", response=httpx.Response(429, request=REQ), body=None)
 
 
 def server_error() -> InternalServerError:
-    return InternalServerError(
-        "500 internal", response=httpx.Response(500, request=REQ), body=None
-    )
+    return InternalServerError("500 internal", response=httpx.Response(500, request=REQ), body=None)
 
 
 def bad_request_error() -> BadRequestError:
-    return BadRequestError(
-        "400 bad request", response=httpx.Response(400, request=REQ), body=None
-    )
+    return BadRequestError("400 bad request", response=httpx.Response(400, request=REQ), body=None)
 
 
 @pytest.fixture(autouse=True)
@@ -210,13 +204,9 @@ def make_embedding_service(call_log: list[int], dimensions: int = 4) -> Embeddin
 
     async def fake_create(model: str, input):  # noqa: A002 - 与 SDK 签名一致
         call_log.append(len(input))
-        return SimpleNamespace(
-            data=[SimpleNamespace(embedding=[0.1] * dimensions) for _ in input]
-        )
+        return SimpleNamespace(data=[SimpleNamespace(embedding=[0.1] * dimensions) for _ in input])
 
-    svc.client = SimpleNamespace(
-        embeddings=SimpleNamespace(create=fake_create)
-    )
+    svc.client = SimpleNamespace(embeddings=SimpleNamespace(create=fake_create))
     return svc
 
 
@@ -256,9 +246,7 @@ async def test_embed_batch_retries_transient_failure(monkeypatch, _fast_retry):
         calls["n"] += 1
         if calls["n"] == 1:
             raise server_error()
-        return SimpleNamespace(
-            data=[SimpleNamespace(embedding=[0.1] * 4) for _ in input]
-        )
+        return SimpleNamespace(data=[SimpleNamespace(embedding=[0.1] * 4) for _ in input])
 
     svc = EmbeddingService.__new__(EmbeddingService)
     svc.model = "fake-embed"

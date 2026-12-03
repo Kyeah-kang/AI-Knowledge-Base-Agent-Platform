@@ -15,7 +15,9 @@ from app.database.session import mysql_engine, pg_engine
 @pytest.mark.asyncio
 @pytest.mark.parametrize("failure_at", [None, "startup", "running"])
 async def test_lifespan_releases_resources_on_every_exit(monkeypatch, failure_at):
-    startup = AsyncMock(side_effect=RuntimeError("startup failed") if failure_at == "startup" else None)
+    startup = AsyncMock(
+        side_effect=RuntimeError("startup failed") if failure_at == "startup" else None
+    )
     close_redis = AsyncMock()
     close_mysql = AsyncMock()
     close_pg = AsyncMock()

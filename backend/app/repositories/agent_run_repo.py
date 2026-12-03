@@ -25,14 +25,17 @@ class AgentRunRepository:
 
     async def get_run(self, run_id: str) -> AgentRun | None:
         return await self.db.scalar(
-            select(AgentRun).where(AgentRun.run_id == run_id)
+            select(AgentRun)
+            .where(AgentRun.run_id == run_id)
             .execution_options(populate_existing=True)
         )
 
     async def get_task(self, run_id: str, *, lock: bool = False) -> AgentRun | None:
-        query = select(AgentRun).where(
-            AgentRun.run_id == run_id, AgentRun.task_type == "long"
-        ).execution_options(populate_existing=True)
+        query = (
+            select(AgentRun)
+            .where(AgentRun.run_id == run_id, AgentRun.task_type == "long")
+            .execution_options(populate_existing=True)
+        )
         if lock:
             query = query.with_for_update()
         return await self.db.scalar(query)
@@ -64,7 +67,9 @@ class AgentRunRepository:
             await self.db.flush()
             return run
 
-    async def renew_task_lease(self, run_id: str, owner: str, version: int, lease_seconds: int) -> bool:
+    async def renew_task_lease(
+        self, run_id: str, owner: str, version: int, lease_seconds: int
+    ) -> bool:
         now = utc_now()
         result = await self.db.execute(
             update(AgentRun)
@@ -90,9 +95,13 @@ class AgentRunRepository:
                 AgentRun.lease_owner == owner,
                 AgentRun.lease_version == version,
             )
-            .values(lease_owner=None, lease_expires_at=case(
-                (AgentRun.status == "running", utc_now()), else_=None,
-            ))
+            .values(
+                lease_owner=None,
+                lease_expires_at=case(
+                    (AgentRun.status == "running", utc_now()),
+                    else_=None,
+                ),
+            )
         )
         await self.db.flush()
 
@@ -138,15 +147,21 @@ class AgentRunRepository:
         return expired
 
     async def prune_checkpoints(self, finished_before: datetime, limit: int = 500) -> int:
-        run_ids = list(await self.db.scalars(
-            select(AgentRun.run_id)
-            .where(AgentRun.task_type == "long", AgentRun.finished_at <= finished_before)
-            .limit(limit)
-        ))
+        run_ids = list(
+            await self.db.scalars(
+                select(AgentRun.run_id)
+                .where(AgentRun.task_type == "long", AgentRun.finished_at <= finished_before)
+                .limit(limit)
+            )
+        )
         if not run_ids:
             return 0
-        await self.db.execute(delete(AgentCheckpointWrite).where(AgentCheckpointWrite.thread_id.in_(run_ids)))
-        result = await self.db.execute(delete(AgentCheckpoint).where(AgentCheckpoint.thread_id.in_(run_ids)))
+        await self.db.execute(
+            delete(AgentCheckpointWrite).where(AgentCheckpointWrite.thread_id.in_(run_ids))
+        )
+        result = await self.db.execute(
+            delete(AgentCheckpoint).where(AgentCheckpoint.thread_id.in_(run_ids))
+        )
         await self.db.flush()
         return getattr(result, "rowcount", 0) or 0
 
@@ -157,9 +172,11 @@ class AgentRunRepository:
         return run
 
     async def has_execution(self, execution_id: str) -> bool:
-        return (await self.db.scalar(select(AgentToolCall.id).where(
-            AgentToolCall.idempotency_key == execution_id
-        ))) is not None
+        return (
+            await self.db.scalar(
+                select(AgentToolCall.id).where(AgentToolCall.idempotency_key == execution_id)
+            )
+        ) is not None
 
     async def create_tool_call(self, **kwargs) -> AgentToolCall:
         call = AgentToolCall(**kwargs)
@@ -182,9 +199,11 @@ class AgentRunRepository:
         return approval
 
     async def get_approval(self, approval_id: str, *, lock: bool = False) -> AgentApproval | None:
-        query = select(AgentApproval).where(
-            AgentApproval.approval_id == approval_id
-        ).execution_options(populate_existing=True)
+        query = (
+            select(AgentApproval)
+            .where(AgentApproval.approval_id == approval_id)
+            .execution_options(populate_existing=True)
+        )
         if lock:
             query = query.with_for_update()
         return await self.db.scalar(query)

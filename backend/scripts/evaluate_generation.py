@@ -32,7 +32,9 @@ CRITERIA = (
 
 
 def load_items(path: Path) -> list[dict]:
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return [
+        json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()
+    ]
 
 
 def local_citation_score(item: dict) -> dict:
@@ -41,7 +43,9 @@ def local_citation_score(item: dict) -> dict:
     valid, invalid = validate_citations(answer, citations)
     expected = set(item.get("expected_citation_ids", []))
     found = {int(value) for value in item.get("citation_ids", [])}
-    precision = len(found & {int(c["citation_id"]) for c in citations}) / len(found) if found else 0.0
+    precision = (
+        len(found & {int(c["citation_id"]) for c in citations}) / len(found) if found else 0.0
+    )
     recall = len(found & expected) / len(expected) if expected else (1.0 if not found else 0.0)
     return {
         "citation_precision": precision,

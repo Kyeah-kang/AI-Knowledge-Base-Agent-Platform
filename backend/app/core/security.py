@@ -121,9 +121,7 @@ def verify_token(token: str, expected_type: str = "access") -> dict | None:
     """
     try:
         # 解码令牌：验证签名、过期时间（jose 自动校验 exp 字段）
-        payload = jwt.decode(
-            token, settings.JWT_SECRET_KEY, algorithms=[settings.JWT_ALGORITHM]
-        )
+        payload = jwt.decode(token, settings.JWT_SECRET_KEY, algorithms=[settings.JWT_ALGORITHM])
         # 校验令牌类型是否匹配（如接口认证只能用 access token）
         if payload.get("type") != expected_type:
             return None

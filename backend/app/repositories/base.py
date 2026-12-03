@@ -32,7 +32,7 @@ class BaseRepository(Generic[T]):
         """创建一条记录"""
         obj = self.model(**kwargs)
         self.db.add(obj)
-        await self.db.flush()   # flush 让数据库生成 id，但不 commit
+        await self.db.flush()  # flush 让数据库生成 id，但不 commit
         await self.db.refresh(obj)
         return obj
 
@@ -41,9 +41,7 @@ class BaseRepository(Generic[T]):
         result = await self.db.execute(select(self.model).where(self.model.id == id))
         return result.scalar_one_or_none()
 
-    async def get_all(
-        self, skip: int = 0, limit: int = 20, **filters
-    ) -> tuple[list[T], int]:
+    async def get_all(self, skip: int = 0, limit: int = 20, **filters) -> tuple[list[T], int]:
         """
         分页查询列表 + 总数。
 
@@ -75,7 +73,7 @@ class BaseRepository(Generic[T]):
         if not obj:
             return None
         for key, value in kwargs.items():
-            if value is not None:   # 只更新非 None 的字段
+            if value is not None:  # 只更新非 None 的字段
                 setattr(obj, key, value)
         await self.db.flush()
         await self.db.refresh(obj)

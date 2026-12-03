@@ -200,7 +200,9 @@ class DocumentService:
                     parser_version="1",
                 )
         except Exception as exc:
-            return await self._mark_failed(doc, f"文档解析失败：{exc}", 0, parse_error_code="invalid_document")
+            return await self._mark_failed(
+                doc, f"文档解析失败：{exc}", 0, parse_error_code="invalid_document"
+            )
 
         warning_data = {
             "issues": [
@@ -254,7 +256,10 @@ class DocumentService:
         try:
             if hasattr(self.splitter, "split_parent_child_blocks"):
                 hierarchy = self.splitter.split_parent_child_blocks(
-                    [{"content": block.content, "metadata": block.metadata} for block in parsed.blocks],
+                    [
+                        {"content": block.content, "metadata": block.metadata}
+                        for block in parsed.blocks
+                    ],
                     parent_size=settings.PARENT_CHUNK_SIZE_TOKENS,
                     parent_overlap=settings.PARENT_CHUNK_OVERLAP_TOKENS,
                     child_size=settings.CHILD_CHUNK_SIZE_TOKENS,
@@ -278,7 +283,9 @@ class DocumentService:
                             "content": parent["parent_content"],
                             "page_no": (parent["parent_metadata"] or {}).get("page_no"),
                             "section_path": (parent["parent_metadata"] or {}).get("section_path"),
-                            "chunk_type": (parent["parent_metadata"] or {}).get("chunk_type", "text"),
+                            "chunk_type": (parent["parent_metadata"] or {}).get(
+                                "chunk_type", "text"
+                            ),
                             "chunk_level": "parent",
                             "token_count": parent["parent_token_count"],
                             "extra_meta": parent["parent_metadata"],
@@ -462,9 +469,7 @@ class DocumentService:
         result = [DocumentResponse.model_validate(doc) for doc in items]
         return result, total
 
-    async def get_detail(
-        self, doc_id: int, user_id: int
-    ) -> DocumentDetailResponse:
+    async def get_detail(self, doc_id: int, user_id: int) -> DocumentDetailResponse:
         """获取文档详情（含切片内容）"""
         doc = await self.doc_repo.get(doc_id)
         if not doc:
@@ -481,6 +486,7 @@ class DocumentService:
             # 尝试从缓存读取
             try:
                 from app.core.cache import get_cached_document_chunks
+
                 cached_chunks = await get_cached_document_chunks(doc_id)
                 if cached_chunks is not None:
                     chunk_responses = [DocumentChunkResponse(**c) for c in cached_chunks]
@@ -499,6 +505,7 @@ class DocumentService:
         if chunks:
             try:
                 from app.core.cache import cache_document_chunks
+
                 chunks_data = [c.model_dump() for c in chunk_responses]
                 await cache_document_chunks(doc_id, chunks_data)
             except ImportError:
@@ -527,6 +534,7 @@ class DocumentService:
         # 清除缓存
         try:
             from app.core.cache import invalidate_document_cache
+
             await invalidate_document_cache(doc_id)
         except ImportError:
             pass
@@ -633,9 +641,7 @@ class DocumentService:
         resolved_dest = dest.resolve()
         if not resolved_dest.is_relative_to(resolved_dir):
             logger.error("拒绝可疑的上传路径：%r → %s", filename, resolved_dest)
-            raise AppException(
-                code=400, message="非法的文件名", http_status_code=400
-            )
+            raise AppException(code=400, message="非法的文件名", http_status_code=400)
 
         size, digest = await asyncio.to_thread(
             self._stream_to_disk, file_obj, resolved_dest, max_bytes
@@ -651,9 +657,7 @@ class DocumentService:
         """
         inner = getattr(file_obj, "file", None)
         if inner is None:  # pragma: no cover - UploadFile 一定有 .file
-            raise AppException(
-                code=400, message="无法读取上传内容", http_status_code=400
-            )
+            raise AppException(code=400, message="无法读取上传内容", http_status_code=400)
 
         total = 0
         digest = hashlib.sha256()
@@ -669,10 +673,7 @@ class DocumentService:
                     if total > max_bytes:
                         raise AppException(
                             code=413,
-                            message=(
-                                "文件大小超过限制"
-                                f"（最大 {max_bytes // (1024 * 1024)}MB）"
-                            ),
+                            message=(f"文件大小超过限制（最大 {max_bytes // (1024 * 1024)}MB）"),
                             http_status_code=413,
                         )
                     out.write(chunk)

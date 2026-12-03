@@ -1,5 +1,6 @@
 # 手动脚本：需自行运行，不参与 pytest / CI（P2-1 归位）
 """检查 pgvector 扩展"""
+
 import asyncio
 import os
 
@@ -28,5 +29,6 @@ async def check():
             print(f"创建失败: {e}")
             print("提示: 需要在 PostgreSQL 服务器上安装 pgvector 扩展")
     await conn.close()
+
 
 asyncio.run(check())
