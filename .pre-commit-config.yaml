@@ -46,3 +46,12 @@ repos:
         language: system
         files: ^frontend/src/.*\.(ts|tsx)$
         pass_filenames: false
+
+      # ── 提交信息规范 ──
+      # stages: [commit-msg] 表示只在写提交信息时触发。
+      # 它的输入是消息文件而不是代码，所以不参与文件检查阶段。
+      - id: conventional-commit
+        name: conventional commit message
+        entry: python scripts/check_commit_msg.py
+        language: system
+        stages: [commit-msg]
