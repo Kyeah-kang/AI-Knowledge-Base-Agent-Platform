@@ -1,0 +1,36 @@
+# ═══════════════════════════════════════════════════════════════
+# 统一行尾与文本/二进制识别
+#
+# 为什么需要这个文件：
+#   Windows 的 git 可能把 LF 存成 CRLF，导致 pre-commit 的
+#   trailing-whitespace / end-of-file-fixer 与 git 互相打架 ——
+#   钩子删掉 \r，git 又写回去，同一个文件永远有 diff。
+#   这里把「仓库内统一 LF」写成硬规则，从源头消除这类噪音。
+#
+# 修改原则：新增文件类型时再补，不要一次性写满。
+# ═══════════════════════════════════════════════════════════════
+
+# ── 默认：仓库里统一存 LF，checkout 时也不做转换 ──
+* text=auto eol=lf
+
+# ── Windows 脚本必须保持 CRLF，否则 cmd 解析会出错 ──
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# ── 二进制：禁止行尾转换与文本 diff ──
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.svg   text eol=lf
+*.pdf   binary
+*.docx  binary
+*.xlsx  binary
+*.zip   binary
+*.woff  binary
+*.woff2 binary
+
+# ── 锁文件不参与 diff，避免 PR 页面被几百行版本号刷屏 ──
+package-lock.json -diff
