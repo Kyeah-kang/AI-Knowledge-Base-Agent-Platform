@@ -21,3 +21,8 @@ coverage==7.17.0
 # ─── 代码质量门禁 ───
 ruff==0.17.4
 mypy==2.4.1
+
+# ─── 本地提交门禁 ───
+# 与 CI 里的 ruff/mypy 一样属于工具链，必须落清单：
+# 少写一个，CI 就是 command not found。
+pre-commit==4.7.0
