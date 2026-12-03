@@ -50,8 +50,10 @@ test-all:  ## 全量测试（含集成，需要真实数据库）
 cov:  ## 覆盖率检查（低于门禁直接失败）
 	cd backend && python -m pytest --cov=app
 
-check:  ## 提交前自检（lint + 快测 + 配置契约）
+# 注意：pytest 那行与 test 目标保持一致，改一处需同步另一处
+check:  ## 提交前自检（前后端 lint + 快测 + 配置契约）
 	cd backend && python -m ruff check .
+	cd frontend && npm run lint
 	cd backend && python -m pytest -q --no-cov -m "not integration"
 	cd backend && python scripts/dev/check_env_example.py
 
