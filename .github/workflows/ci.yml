@@ -92,6 +92,10 @@ jobs:
       - name: 静态检查（ruff）
         run: ruff check .
 
+      - name: 配置契约一致性检查
+        # 防止加了配置字段却忘了更新 .env.example —— 新人看不到的开关等于不存在
+        run: python scripts/dev/check_env_example.py
+
       - name: 类型检查（mypy）
         run: mypy app
 
