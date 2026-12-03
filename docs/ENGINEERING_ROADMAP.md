@@ -388,16 +388,20 @@ git commit -m "test: verify hook"                 # 应被拦
 
 > 完成一项就把 `[ ]` 改成 `[x]`，并在后面写上日期。
 
-### 阶段一 · A 可写可协作
-- [ ] `.editorconfig`
-- [ ] `pre-commit`（ruff / ruff-format / mypy / 通用钩子）
-- [ ] 存量清洗
-- [ ] `Makefile` 统一命令入口
-- [ ] `.env.example` 与 config 字段对齐
-- [ ] commit-msg 规范校验
-- [ ] PR 模板 + `CONTRIBUTING.md`
-- [ ] 走一次真实 PR
-- [ ] **阶段验收通过**
+### 阶段一 · A 可写可协作 —— 已完成（2026-12-03）
+- [x] `.editorconfig`
+- [x] `pre-commit`（ruff / ruff-format / 通用钩子；mypy 按判断留在 CI）
+- [x] 存量清洗（113 文件格式化 + 行尾归一化，独立 commit）
+- [x] `Makefile` 统一命令入口（15 个目标，含 `check` 自检）
+- [x] `.env.example` 与 config 字段对齐（131 字段，脚本校验 + 挂 CI）
+- [x] commit-msg 规范校验
+- [x] PR 模板 + `CONTRIBUTING.md`
+- [x] 走一次真实 PR（含自审 → 修正 → squash merge）
+- [x] **阶段验收通过**
+
+> 实际执行中的两处偏离计划，均属合理调整：
+> 1. **mypy 未进 pre-commit**：隔离环境看不到项目依赖会误报，且耗时；留在 CI。
+> 2. **评测类测试改为环境变量开关**：`test_agent_eval` 需要真实 LLM 与人工审批，pytest 环境必然失败；阶段二会改为 `eval` marker。
 
 ### 阶段二 · B 可验证
 - [ ] 读懂 `ci.yml` 每一步
