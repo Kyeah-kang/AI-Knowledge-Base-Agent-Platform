@@ -11,7 +11,7 @@
 SHELL := /usr/bin/sh
 .DEFAULT_GOAL := help
 
-.PHONY: help doctor setup lint format test test-all cov migrate up down logs ps clean
+.PHONY: help doctor setup lint format test test-all cov check migrate up down logs ps clean
 
 help:  ## 列出所有可用命令
 	@grep -hE '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -49,6 +49,13 @@ test-all:  ## 全量测试（含集成，需要真实数据库）
 
 cov:  ## 覆盖率检查（低于门禁直接失败）
 	cd backend && python -m pytest --cov=app
+
+# 注意：pytest 那行与 test 目标保持一致，改一处需同步另一处
+check:  ## 提交前自检（前后端 lint + 快测 + 配置契约）
+	cd backend && python -m ruff check .
+	cd frontend && npm run lint
+	cd backend && python -m pytest -q --no-cov -m "not integration"
+	cd backend && python scripts/dev/check_env_example.py
 
 migrate:  ## 双库迁移到最新版本
 	cd backend && python -m alembic upgrade head
