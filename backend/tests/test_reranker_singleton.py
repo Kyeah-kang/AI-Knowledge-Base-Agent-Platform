@@ -13,6 +13,7 @@ import types
 import pytest
 
 from app.core import metrics
+from app.core.config import settings
 from app.core.exceptions import RetrievalError
 from app.rag import reranker as reranker_module
 from app.rag.reranker import get_reranker, reset_shared_reranker
@@ -43,8 +44,17 @@ def test_get_reranker_is_singleton():
     assert first is second
 
 
-def test_retrievers_share_one_reranker():
-    """两个 Retriever（等价于两次请求）必须复用同一个 reranker。"""
+def test_retrievers_share_one_reranker(monkeypatch):
+    """两个 Retriever（等价于两次请求）必须复用同一个 reranker。
+
+    CI 里 RERANK_ENABLED=false（避免下载 2.2GB 权重），此时 Retriever.reranker
+    按设计就是 None，单例逻辑根本不参与。这里显式打开开关，测的是
+    「开启时复用同一实例」这个契约，而不是「关闭时是什么」。
+
+    注意 get_reranker() 只构造对象、不加载权重（懒加载在 _load() 里），
+    所以打开开关不会真的去读模型文件。
+    """
+    monkeypatch.setattr(settings, "RERANK_ENABLED", True)
     a = Retriever(FakeEmbedder(), FakeVectorStore())
     b = Retriever(FakeEmbedder(), FakeVectorStore())
     assert a.reranker is not None
