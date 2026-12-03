@@ -1,0 +1,45 @@
+# 本地提交门禁
+#
+# 设计原则：只放「快（<5 秒）+ 零依赖 + 确定性高」的检查。
+# 慢的（mypy）、需要完整环境的（集成测试）留给 CI。
+#
+# 修改原则：新增钩子前先问三个问题 ——
+#   1. 它防的是哪一类问题？
+#   2. 跑一次要多久？（超过 5 秒就不该在这里）
+#   3. 它会不会误报？（误报会让人习惯性 --no-verify）
+
+repos:
+  # ── 通用文件卫生 ──
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace          # 删行尾空白
+        exclude: \.(md|markdown)$        # Markdown 行尾两空格是硬换行
+      - id: end-of-file-fixer            # 文件末尾恰好一个换行
+      - id: check-yaml                   # YAML 语法
+      - id: check-json                   # JSON 语法
+      - id: check-toml                   # TOML 语法
+      - id: check-merge-conflict         # 禁止提交冲突标记
+      - id: check-added-large-files      # 禁止误提交大文件
+        args: [--maxkb=1024]
+      - id: detect-private-key           # 检测 PEM 私钥
+      - id: mixed-line-ending            # 混用行尾直接修正
+        args: [--fix=lf]
+
+  # ── Python 静态检查 ──
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.4                          # 与 requirements-dev.txt 保持一致
+    hooks:
+      - id: ruff                          # 检查 + 自动修可修的
+        args: [--fix, --exit-non-zero-on-fix]
+      - id: ruff-format                   # 格式化
+
+  # ── 前端 ──
+  - repo: local
+    hooks:
+      - id: oxlint
+        name: oxlint (frontend)
+        entry: bash -c 'cd frontend && npx oxlint'
+        language: system
+        files: ^frontend/src/.*\.(ts|tsx)$
+        pass_filenames: false
