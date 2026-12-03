@@ -9,8 +9,10 @@ Document 和 DocumentChunk 分别在两个数据库中，
 
 import logging
 import time
+from typing import cast
 
 from sqlalchemy import delete, func, or_, select, text, update
+from sqlalchemy.engine import CursorResult
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import metrics
@@ -172,7 +174,13 @@ class DocumentRepository(BaseRepository[Document]):
             )
         )
         await self.db.flush()
-        return (exhausted.rowcount or 0, requeued.rowcount or 0)
+        # SQLAlchemy 2.0 的 Session.execute() 对 DML 返回 CursorResult（有 rowcount），
+        # 但类型标注写的是宽泛的 Result[Any]。这里显式收窄类型，
+        # 而不是用 type: ignore 掩盖——ignore 会把未来真正的类型错误一起吞掉。
+        return (
+            cast(CursorResult, exhausted).rowcount or 0,
+            cast(CursorResult, requeued).rowcount or 0,
+        )
 
     async def get_filenames(self, document_ids: list[int]) -> dict[int, str]:
         """
