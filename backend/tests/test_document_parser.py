@@ -5,6 +5,8 @@ from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
 from app.rag.document_parser import (
     DocumentParser,
     DocxParserAdapter,
@@ -13,6 +15,8 @@ from app.rag.document_parser import (
 )
 from app.rag.text_splitter import TextSplitter
 from app.services.document_service import DocumentService
+
+pytestmark = pytest.mark.unit
 
 
 def _make_text_pdf(path: Path) -> None:

@@ -29,6 +29,8 @@ from scripts.evaluate_retrieval_comparison import (
     visible_context,
 )
 
+pytestmark = pytest.mark.unit
+
 # ─────────────────── 数据集完整性 ───────────────────
 
 

@@ -22,6 +22,8 @@ from app.core.config import settings
 from app.rag.embeddings import EmbeddingService
 from app.services.llm_service import LLMService
 
+pytestmark = pytest.mark.unit
+
 REQ = httpx.Request("POST", "https://api.test/v1/chat/completions")
 
 

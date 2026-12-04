@@ -13,6 +13,8 @@ import pytest
 from app.core.config import settings
 from app.main import app
 
+pytestmark = pytest.mark.contract
+
 # ─────────────────── 文档开关 ───────────────────
 
 

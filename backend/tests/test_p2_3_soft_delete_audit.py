@@ -53,6 +53,7 @@ class FakeAuditDb:
             raise RuntimeError("audit table is gone")
 
 
+@pytest.mark.unit
 @pytest.mark.asyncio
 async def test_audit_record_writes_row_in_savepoint():
     db = FakeAuditDb()
@@ -75,6 +76,7 @@ async def test_audit_record_writes_row_in_savepoint():
     assert db.savepoints == 1
 
 
+@pytest.mark.unit
 @pytest.mark.asyncio
 async def test_audit_failure_never_breaks_business():
     db = FakeAuditDb(fail=True)
@@ -83,6 +85,7 @@ async def test_audit_failure_never_breaks_business():
     await AuditService(db).record("kb.delete", user_id=1)
 
 
+@pytest.mark.unit
 @pytest.mark.asyncio
 async def test_audit_records_ip_and_request_id_from_context():
     db = FakeAuditDb()
@@ -152,6 +155,7 @@ class RecordingChunkRepo:
         return 2
 
 
+@pytest.mark.unit
 @pytest.mark.asyncio
 async def test_kb_soft_delete_order_and_audit():
     db = FakeAuditDb()
@@ -178,6 +182,7 @@ async def test_kb_soft_delete_order_and_audit():
     assert row.detail["deactivated_chunks"] == 4
 
 
+@pytest.mark.unit
 @pytest.mark.asyncio
 async def test_kb_soft_delete_refuses_without_vector_session():
     """PG 不可用时宁可失败，也不留下"能检索到的已删除文档"（沿用 P1-3 的不变量）"""
@@ -195,6 +200,7 @@ async def test_kb_soft_delete_refuses_without_vector_session():
     assert db.rows == []
 
 
+@pytest.mark.unit
 @pytest.mark.asyncio
 async def test_document_soft_delete_deactivates_chunks_and_audits(tmp_path):
     db = FakeAuditDb()
@@ -232,18 +238,21 @@ async def test_document_soft_delete_deactivates_chunks_and_audits(tmp_path):
 # ─────────────────── 接口级：管理端鉴权 ───────────────────
 
 
+@pytest.mark.contract
 @pytest.mark.asyncio
 async def test_audit_logs_requires_admin(anon_client):
     resp = await anon_client.get("/api/v1/admin/audit-logs")
     assert resp.status_code == 401
 
 
+@pytest.mark.contract
 @pytest.mark.asyncio
 async def test_restore_requires_admin(anon_client):
     resp = await anon_client.post("/api/v1/admin/knowledge-bases/1/restore")
     assert resp.status_code == 401
 
 
+@pytest.mark.contract
 @pytest.mark.asyncio
 async def test_non_admin_gets_403(auth_client):
     """已登录但非管理员 → 403（不是 401：身份已知，权限不够）"""

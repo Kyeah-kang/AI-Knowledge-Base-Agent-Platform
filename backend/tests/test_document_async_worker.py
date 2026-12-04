@@ -12,6 +12,8 @@ from app.models.document import Document
 from app.repositories.document_repo import DocumentRepository
 from app.utils.datetime_utils import utc_now
 
+pytestmark = pytest.mark.unit
+
 
 class _Result:
     def __init__(self, scalar=None, rowcount: int = 0):

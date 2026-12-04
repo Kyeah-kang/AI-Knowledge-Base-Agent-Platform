@@ -27,6 +27,8 @@ from app.services.chat_service import ChatService
 from app.services.document_service import DocumentService
 from app.services.knowledge_base_service import KnowledgeBaseService
 
+pytestmark = pytest.mark.unit
+
 # ─────────────────── P0-3：检索范围（越权） ───────────────────
 
 

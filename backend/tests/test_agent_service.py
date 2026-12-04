@@ -1,8 +1,12 @@
 import asyncio
 from types import SimpleNamespace
 
+import pytest
+
 from app.agent.tools import get_tool_definitions
 from app.services.agent_service import AgentService
+
+pytestmark = pytest.mark.unit
 
 
 class FakeLLM:

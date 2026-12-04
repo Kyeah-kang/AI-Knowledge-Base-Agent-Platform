@@ -17,6 +17,8 @@ from app.core.config import settings
 from app.services.llm_service import LLMService
 from app.services.stats_service import StatsService
 
+pytestmark = pytest.mark.unit
+
 # ─────────────────── resolve_model ───────────────────
 
 

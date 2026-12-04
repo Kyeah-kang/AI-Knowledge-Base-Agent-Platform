@@ -22,6 +22,8 @@ from app.services.agent_service import AgentService
 from app.services.chat_service import ChatService
 from app.services.message_context import load_history
 
+pytestmark = pytest.mark.unit
+
 # ─────────────────────── 通用 Fake ───────────────────────
 
 

@@ -6,6 +6,8 @@ from app.core.config import settings
 from app.mcp.contracts import MCPToolDescriptor
 from app.mcp.mock_adapter import MockMCPAdapter, execute_local_mcp
 
+pytestmark = pytest.mark.unit
+
 
 def test_agent_eval_dataset_is_versioned_and_loadable():
     from scripts.evaluate_agent import load_tasks

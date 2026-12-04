@@ -20,6 +20,8 @@ from app.core.exceptions import AppException
 from app.repositories.document_repo import DocumentChunkRepository
 from app.services.document_service import DocumentService
 
+pytestmark = pytest.mark.unit
+
 # ─────────────────── 通用 Fake ───────────────────
 
 

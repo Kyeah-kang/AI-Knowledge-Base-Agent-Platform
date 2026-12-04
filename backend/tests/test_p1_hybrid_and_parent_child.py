@@ -18,6 +18,8 @@ from app.rag.text_splitter import TextSplitter
 from app.repositories.document_repo import DocumentChunkRepository
 from app.services.document_service import DocumentService
 
+pytestmark = pytest.mark.integration
+
 
 def test_parent_child_splitter_preserves_source_metadata_and_levels():
     splitter = TextSplitter(chunk_size=100, chunk_overlap=10)

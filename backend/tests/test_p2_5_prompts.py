@@ -19,6 +19,8 @@ from app.prompts import (
 from app.services.agent_service import AgentService
 from app.services.chat_service import ChatService
 
+pytestmark = pytest.mark.unit
+
 # ─────────────────── 注册表：版本管理 ───────────────────
 
 

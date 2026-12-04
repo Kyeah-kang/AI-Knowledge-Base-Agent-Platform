@@ -37,6 +37,7 @@ class FakeFeedbackRepo:
         }
 
 
+@pytest.mark.unit
 @pytest.mark.asyncio
 async def test_service_records_feedback_fields():
     svc = FeedbackService.__new__(FeedbackService)
@@ -50,6 +51,7 @@ async def test_service_records_feedback_fields():
     assert svc.repo.rows[0]["session_id"] == 3
 
 
+@pytest.mark.unit
 @pytest.mark.asyncio
 async def test_service_summary_and_low_rating_filter():
     svc = FeedbackService.__new__(FeedbackService)
@@ -68,12 +70,14 @@ async def test_service_summary_and_low_rating_filter():
     assert all(item["rating"] <= 2 for item in bad_only)
 
 
+@pytest.mark.contract
 @pytest.mark.asyncio
 async def test_feedback_requires_login(anon_client):
     resp = await anon_client.post("/api/v1/feedbacks", json={"rating": 5})
     assert resp.status_code == 401
 
 
+@pytest.mark.contract
 @pytest.mark.asyncio
 async def test_feedback_rating_out_of_range_is_rejected(auth_client):
     resp = await auth_client.post("/api/v1/feedbacks", json={"rating": 0})
@@ -82,12 +86,14 @@ async def test_feedback_rating_out_of_range_is_rejected(auth_client):
     assert resp.status_code == 422
 
 
+@pytest.mark.contract
 @pytest.mark.asyncio
 async def test_feedback_comment_too_long_is_rejected(auth_client):
     resp = await auth_client.post("/api/v1/feedbacks", json={"rating": 5, "comment": "x" * 2001})
     assert resp.status_code == 422
 
 
+@pytest.mark.contract
 @pytest.mark.asyncio
 async def test_admin_feedback_endpoints_require_admin(auth_client):
     """普通用户访问管理端反馈视图 → 403"""

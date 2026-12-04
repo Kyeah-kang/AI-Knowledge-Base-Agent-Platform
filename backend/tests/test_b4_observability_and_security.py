@@ -27,6 +27,8 @@ from app.core.security import create_refresh_token, verify_token
 from app.services import auth_service as auth_mod
 from app.services.auth_service import AuthService
 
+pytestmark = pytest.mark.unit
+
 # ─────────────────── P1-9：request_id 与日志 ───────────────────
 
 

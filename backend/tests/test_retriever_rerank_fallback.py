@@ -9,6 +9,8 @@ import pytest
 from app.core import metrics
 from app.rag.retriever import Retriever
 
+pytestmark = pytest.mark.unit
+
 
 class FakeEmbedder:
     is_available = True

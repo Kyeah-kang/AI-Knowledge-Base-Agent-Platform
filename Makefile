@@ -11,7 +11,7 @@
 SHELL := /usr/bin/sh
 .DEFAULT_GOAL := help
 
-.PHONY: help doctor setup lint format test test-all cov check migrate up down logs ps clean
+.PHONY: help doctor setup lint format test test-contract test-integration test-all cov check migrate up down logs ps clean
 
 help:  ## 列出所有可用命令
 	@grep -hE '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -41,10 +41,16 @@ format:  ## 自动格式化
 	cd backend && python -m ruff format .
 	cd backend && python -m ruff check . --fix
 
-test:  ## 快速测试（排除集成测试）
-	cd backend && python -m pytest -q --no-cov -m "not integration"
+test:  ## 快速测试（unit + contract，无需任何外部依赖）
+	cd backend && python -m pytest -q --no-cov -m "unit or contract"
 
-test-all:  ## 全量测试（含集成，需要真实数据库）
+test-contract:  ## 只跑契约测试（真实 ASGI 栈，依赖用替身）
+	cd backend && python -m pytest -q --no-cov -m contract
+
+test-integration:  ## 只跑集成测试（需要真实 MySQL/PG/Redis）
+	cd backend && python -m pytest -q -m integration
+
+test-all:  ## 全量测试（含集成；eval 默认跳过）
 	cd backend && python -m pytest -q
 
 cov:  ## 覆盖率检查（低于门禁直接失败）
@@ -54,7 +60,7 @@ cov:  ## 覆盖率检查（低于门禁直接失败）
 check:  ## 提交前自检（前后端 lint + 快测 + 配置契约）
 	cd backend && python -m ruff check .
 	cd frontend && npm run lint
-	cd backend && python -m pytest -q --no-cov -m "not integration"
+	cd backend && python -m pytest -q --no-cov -m "unit or contract"
 	cd backend && python scripts/dev/check_env_example.py
 
 migrate:  ## 双库迁移到最新版本

@@ -5,6 +5,8 @@ import pytest
 from app.rag.citations import citations_for_prompt, number_citations, validate_citations
 from app.rag.reranker import CrossEncoderReranker
 
+pytestmark = pytest.mark.unit
+
 
 def test_citation_numbering_and_validation():
     citations = number_citations([{"document_name": "a.pdf", "snippet": "事实"}])

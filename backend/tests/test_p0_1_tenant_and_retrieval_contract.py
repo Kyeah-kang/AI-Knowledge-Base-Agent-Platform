@@ -12,6 +12,8 @@ from app.rag.retriever import Retriever
 from app.repositories.document_repo import DocumentChunkRepository
 from app.services.chat_service import ChatService
 
+pytestmark = pytest.mark.unit
+
 
 class FakeEmbedder:
     is_available = True

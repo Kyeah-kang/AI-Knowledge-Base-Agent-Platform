@@ -24,6 +24,8 @@ from app.repositories.document_repo import DocumentChunkRepository
 from app.services.chat_service import ChatService
 from app.services.document_service import DocumentService
 
+pytestmark = pytest.mark.unit
+
 # ─────────────────────────── 通用 Fake ───────────────────────────
 
 
