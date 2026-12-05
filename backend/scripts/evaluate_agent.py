@@ -189,13 +189,19 @@ def summarize(rows):
 
 async def evaluate(path, output, *, baseline=None, judge=False):
     rows = [await run_case(case) for case in load_tasks(path)]
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    # Git checkouts can use LF or CRLF. Keep old raw baselines readable while
+    # making new report hashes independent of the checkout platform.
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    digest = hashlib.sha256(raw).hexdigest()
+    compatible_digests = {digest, hashlib.sha256(raw.replace(b"\n", b"\r\n")).hexdigest()}
     metrics = summarize(rows)
     passed = all(row["passed"] for row in rows)
     if baseline:
         reference = json.loads(baseline.read_text(encoding="utf-8"))
         passed = (
-            passed and reference["version"] == VERSION and reference["dataset_sha256"] == digest
+            passed
+            and reference["version"] == VERSION
+            and reference["dataset_sha256"] in compatible_digests
         )
         passed = passed and all(
             metrics[key] >= reference["metrics"][key]

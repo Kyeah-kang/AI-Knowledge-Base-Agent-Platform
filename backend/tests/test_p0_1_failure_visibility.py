@@ -348,41 +348,33 @@ async def test_upload_returns_pending_when_worker_enabled(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_upload_marks_failed_when_embedding_fails():
-    """核心用例：向量生成失败时，文档必须是 failed，且原因出现在响应里"""
+async def test_preparation_marks_failed_when_embedding_fails():
     metrics.reset()
     svc = make_document_service()
-    result = await svc.upload(1, 1, FakeUpload())
-
-    assert result.document.status == "failed"
-    assert "向量生成失败" in result.message
-    assert result.chunk_count == 2  # 切片已落库，保留以便后续补向量
-    counters = metrics.snapshot()["counters"]
-    assert counters.get("document_upload_total{status=failed}") == 1
+    result = await svc.prepare_document(Path("fixture.txt"), "txt")
+    assert result.status == "failed"
+    assert "向量生成失败" in result.error_message
+    assert sum(len(group["children"]) for group in result.groups) == 2
+    # Preparation cannot claim a persisted terminal result before publication.
+    assert metrics.snapshot()["counters"].get("document_upload_total{status=failed}", 0) == 0
 
 
 @pytest.mark.asyncio
-async def test_upload_marks_completed_when_embedding_succeeds():
-    metrics.reset()
+async def test_preparation_marks_completed_when_embedding_succeeds():
     svc = make_document_service(embedder=OkEmbedder())
-    result = await svc.upload(1, 1, FakeUpload())
-
-    assert result.document.status == "completed"
-    assert result.chunk_count == 2
-    counters = metrics.snapshot()["counters"]
-    assert counters.get("document_upload_total{status=completed}") == 1
+    result = await svc.prepare_document(Path("fixture.txt"), "txt")
+    assert result.status == "completed"
+    assert len(result.embeddings) == 2
 
 
 @pytest.mark.asyncio
-async def test_upload_marks_failed_when_vector_store_write_fails():
+async def test_preparation_defers_all_vector_writes_to_publication():
     svc = make_document_service(
-        embedder=OkEmbedder(),
-        vector_store=RecordingVectorStore(error=RuntimeError("列类型不匹配")),
+        embedder=OkEmbedder(), vector_store=RecordingVectorStore(error=RuntimeError("列类型不匹配"))
     )
-    result = await svc.upload(1, 1, FakeUpload())
-
-    assert result.document.status == "failed"
-    assert "向量写入向量库失败" in result.message
+    result = await svc.prepare_document(Path("fixture.txt"), "txt")
+    assert result.status == "completed"
+    assert svc.vector_store.stored == []
 
 
 @pytest.mark.asyncio

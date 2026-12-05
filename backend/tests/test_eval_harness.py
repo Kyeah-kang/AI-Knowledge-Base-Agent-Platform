@@ -11,8 +11,12 @@
 不依赖数据库与网络。
 """
 
+import hashlib
+import json
+
 import pytest
 
+from scripts.evaluate_agent import BASELINE, DATA, evaluate
 from scripts.evaluate_rag import (
     CORPUS_DIR,
     QA_PATH,
@@ -153,3 +157,25 @@ def test_comparison_counts_evidence_only_if_visible_in_correct_source():
     assert evidence_rank(question, visible_context(text, chunks, len(text))) == 1
     assert evidence_rank(question, visible_context(text, chunks, len(text) - 1)) is None
     assert evidence_rank(question, [{"source": "other", "content": "上限 600 元"}]) is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("newline", [b"\n", b"\r\n"])
+async def test_agent_baseline_accepts_lf_and_historical_crlf_hashes(tmp_path, newline):
+    raw = DATA.read_bytes().replace(b"\r\n", b"\n")
+    dataset = tmp_path / "tasks.jsonl"
+    dataset.write_bytes(raw.replace(b"\n", newline))
+    report = await evaluate(dataset, tmp_path / "agent.json", baseline=BASELINE)
+    assert report["status"] == "passed"
+    assert report["dataset_sha256"] == hashlib.sha256(raw).hexdigest()
+
+
+@pytest.mark.asyncio
+async def test_agent_baseline_still_rejects_changed_dataset(tmp_path):
+    tasks = [json.loads(line) for line in DATA.read_text(encoding="utf-8").splitlines()]
+    tasks[0]["question"] += "（变更）"
+    dataset = tmp_path / "tasks.jsonl"
+    dataset.write_text("\n".join(json.dumps(task) for task in tasks), encoding="utf-8")
+    report = await evaluate(dataset, tmp_path / "agent.json", baseline=BASELINE)
+    assert all(task["passed"] for task in report["tasks"])
+    assert report["status"] == "failed"

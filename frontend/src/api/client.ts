@@ -1,7 +1,8 @@
 // Axios 实例 — 自动携带 Token + 自动刷新
 
 import axios from "axios";
-import { getAccessToken, getRefreshToken, setAccessToken, clearAuth } from "../utils/token";
+import type { InternalAxiosRequestConfig } from "axios";
+import { getAccessToken, getRefreshToken, getAuthGeneration, rotateTokens, setUserInfo, clearAuth } from "../utils/token";
 
 /**
  * 后端 API 前缀（唯一来源）。
@@ -21,8 +22,48 @@ const client = axios.create({
   headers: { "Content-Type": "application/json" },
 });
 
+type AuthRequest = InternalAxiosRequestConfig & { _retry?: boolean; _authGeneration?: number };
+let refreshing: { generation: number; token: string; promise: Promise<string> } | null = null;
+const isAuthEndpoint = (url = "") => /\/auth\/(login|register|refresh|logout)(?:[/?#]|$)/.test(url);
+
+function refreshAccess(generation: number, token: string): Promise<string> {
+  if (refreshing?.generation === generation && refreshing.token === token) return refreshing.promise;
+  const promise = (async () => {
+    try {
+      const res = await axios.post(`${API_BASE}/auth/refresh`, { refresh_token: token });
+      if (getAuthGeneration() !== generation || getRefreshToken() !== token) {
+        throw new Error("登录状态已变更，请重新发送请求");
+      }
+      const data = res.data.data;
+      if (typeof data?.access_token !== "string" || !data.access_token ||
+          typeof data?.refresh_token !== "string" || !data.refresh_token) {
+        throw new Error("刷新令牌响应不完整");
+      }
+      rotateTokens(data.access_token, data.refresh_token);
+      if (data.user) setUserInfo(data.user);
+      return data.access_token as string;
+    } catch (error) {
+      if (getAuthGeneration() === generation && getRefreshToken() === token &&
+          axios.isAxiosError(error) && [401, 403].includes(error.response?.status ?? 0)) {
+        clearAuth();
+        window.location.href = "/login";
+      }
+      throw error;
+    }
+  })().finally(() => {
+    if (refreshing?.promise === promise) refreshing = null;
+  });
+  refreshing = { generation, token, promise };
+  return promise;
+}
+
 // 请求拦截器：自动带 Token
 client.interceptors.request.use((config) => {
+  const request = config as AuthRequest;
+  if (request._retry && request._authGeneration !== getAuthGeneration()) {
+    throw new Error("登录状态已变更，请重新发送请求");
+  }
+  request._authGeneration = getAuthGeneration();
   const token = getAccessToken();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
@@ -34,33 +75,28 @@ client.interceptors.request.use((config) => {
 client.interceptors.response.use(
   (response) => response,
   async (error) => {
-    const originalRequest = error.config;
+    const originalRequest = error.config as AuthRequest | undefined;
     if (
       error.response?.status === 401 &&
+      originalRequest &&
       !originalRequest._retry &&
-      !originalRequest.url?.includes("/auth/refresh")
+      !isAuthEndpoint(originalRequest.url) &&
+      originalRequest._authGeneration === getAuthGeneration()
     ) {
       originalRequest._retry = true;
-      const refreshToken = getRefreshToken();
-      if (refreshToken) {
-        try {
-          const res = await axios.post(`${API_BASE}/auth/refresh`, {
-            refresh_token: refreshToken,
-          });
-          const newToken = res.data.data?.access_token;
-          if (newToken) {
-            setAccessToken(newToken);
-            originalRequest.headers.Authorization = `Bearer ${newToken}`;
-            return client(originalRequest);
-          }
-        } catch {
-          clearAuth();
-          window.location.href = "/login";
-        }
-      } else {
+      const generation = getAuthGeneration();
+      const current = getAccessToken();
+      const token = getRefreshToken();
+      if (!token) {
         clearAuth();
         window.location.href = "/login";
+        throw error;
       }
+      const access = current && originalRequest.headers.Authorization !== `Bearer ${current}`
+        ? current : await refreshAccess(generation, token);
+      if (getAuthGeneration() !== generation) throw new Error("登录状态已变更");
+      originalRequest.headers.Authorization = `Bearer ${access}`;
+      return client(originalRequest);
     }
     return Promise.reject(error);
   }

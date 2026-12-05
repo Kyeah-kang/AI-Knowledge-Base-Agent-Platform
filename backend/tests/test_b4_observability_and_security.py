@@ -368,11 +368,8 @@ async def test_consume_refresh_is_single_use():
         async def get_client(self):
             return self
 
-        async def get(self, key):
-            return self.store.get(key)
-
-        async def delete(self, key):
-            return self.store.pop(key, None) is not None
+        async def getdel(self, key):
+            return self.store.pop(key, None)
 
     original = token_store.redis_manager
     token_store.redis_manager = OneShotRedis()

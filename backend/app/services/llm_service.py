@@ -483,6 +483,16 @@ class LLMService:
         return cjk + other // 4 + 1
 
 
+def require_allowed_model(model: str | None) -> str:
+    """Resume a frozen primary model, rejecting policy changes rather than switching it."""
+    model = model or settings.LLM_MODEL_NAME
+    allowed = set(settings.LLM_ALLOWED_MODELS or [settings.LLM_MODEL_NAME])
+    allowed.add(settings.LLM_MODEL_NAME)
+    if model not in allowed:
+        raise AppException(403, "本次运行绑定的模型已不再允许使用", http_status_code=403)
+    return model
+
+
 def resolve_model_name(requested: str | None) -> str:
     """
     把"请求里写的模型名"解析成"真正可用的模型名"（P2-4）。

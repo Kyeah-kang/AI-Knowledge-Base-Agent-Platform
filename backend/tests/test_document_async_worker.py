@@ -6,10 +6,14 @@
 
 from __future__ import annotations
 
+import asyncio
+
 import pytest
 
+from app.core.config import settings
 from app.models.document import Document
 from app.repositories.document_repo import DocumentRepository
+from app.services import document_task_worker
 from app.utils.datetime_utils import utc_now
 
 pytestmark = pytest.mark.unit
@@ -59,7 +63,9 @@ async def test_claim_pending_document_sets_lease():
     claimed = await repo.claim_pending_document("worker-1", lease_seconds=60)
 
     assert claimed is doc
-    assert doc.lease_owner == "worker-1"
+    assert doc.lease_owner.startswith("worker-1:")
+    assert doc.status == "processing"
+    assert doc.worker_attempts == 1
     assert doc.lease_expires_at is not None
     assert doc.queued_at is not None
     assert session.flushes == 1
@@ -93,3 +99,46 @@ async def test_release_lease_executes_update():
     await repo.release_lease(1, "worker-1")
 
     assert session.flushes == 1
+
+
+@pytest.mark.asyncio
+async def test_periodic_recovery_runs_while_all_workers_are_busy(monkeypatch):
+    monkeypatch.setattr(settings, "DOCUMENT_TASK_WORKER_ENABLED", True)
+    monkeypatch.setattr(document_task_worker, "RECOVERY_INTERVAL_SECONDS", 0.01)
+    worker = document_task_worker.DocumentTaskWorker()
+    busy, scanned = asyncio.Event(), asyncio.Event()
+    scans = 0
+
+    async def process(owner):
+        busy.set()
+        await worker.stop_event.wait()
+
+    async def recover():
+        nonlocal scans
+        scans += 1
+        if scans > 1:
+            await busy.wait()
+            scanned.set()
+
+    monkeypatch.setattr(worker, "_worker", process)
+    monkeypatch.setattr(worker, "_recover_stale", recover)
+    running = asyncio.create_task(worker.run())
+    try:
+        async with asyncio.timeout(2):
+            await scanned.wait()
+            await worker.stop()
+            await running
+    finally:
+        running.cancel()
+        await asyncio.gather(running, return_exceptions=True)
+    assert scans >= 2
+
+
+@pytest.mark.parametrize("renewal", [-1, 0, 300, 301])
+def test_invalid_renewal_interval_fails_at_startup(monkeypatch, renewal):
+    from app.main import _validate_runtime_config
+
+    monkeypatch.setattr(settings, "DOCUMENT_TASK_LEASE_SECONDS", 300)
+    monkeypatch.setattr(settings, "DOCUMENT_TASK_LEASE_RENEW_SECONDS", renewal)
+    with pytest.raises(RuntimeError, match="DOCUMENT_TASK_LEASE_RENEW_SECONDS"):
+        _validate_runtime_config()

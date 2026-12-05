@@ -83,7 +83,7 @@
 
 图例：✅ 可用 · 🟡 可用但有已知缺陷（见 [项目状态](#项目状态与已知限制)）· ⚪ 未实现
 
-当前版本已经包含 Docker Compose、双库迁移、RAG 评测、引用与反馈、Markdown 渲染、停止生成、CI 和质量门禁。剩余工作主要集中在生产部署的安全与运维细节，见[项目状态](#项目状态与已知限制)。
+当前版本已经包含 Docker Compose、双库迁移、RAG 评测、引用与反馈、Markdown 渲染、停止生成、CI 和质量门禁。剩余工作包括断连资源释放、RAG/Agent 统一评测、权限系统验收及交付运维加固，见[项目状态](#项目状态与已知限制)。
 
 ---
 
@@ -404,7 +404,7 @@ cd backend
 | `retrieve` | 纯向量检索（不套阈值），看检索本身好不好 |
 | `pipeline` | 走生产链路（含相似度阈值），看用户实际拿到的上下文 |
 
-当前基线（`chunk=500/50`, `top_k=5`）：
+历史评测基线（当时语料与模型；`chunk=500/50`, `top_k=5`，不代表当前重跑结果）：
 
 | 指标 | 纯检索 | 生产链路（阈值 0.55） |
 |---|---|---|
@@ -492,8 +492,9 @@ cd backend
 | `LLM_API_KEY / LLM_API_BASE / LLM_MODEL_NAME` | — / `api.deepseek.com/v1` / `deepseek-chat` | 任意 OpenAI 兼容服务 |
 | `LLM_MAX_TOKENS / LLM_TEMPERATURE` | `4096` / `0.7` | 生成参数 |
 | `EMBEDDING_API_KEY / EMBEDDING_API_BASE / EMBEDDING_MODEL_NAME` | — / — / `text-embedding-ada-002` | key/base 为空时回落到 LLM 的配置；本项目 `.env` 用 `BAAI/bge-m3` + SiliconFlow |
-| `EMBEDDING_DIMENSION` | `1536`（代码默认） | **必须与模型输出维度、DB 列维度三者一致**；bge-m3 为 `1024`，当前库列也是 `1024`，务必显式设置 |
+| `EMBEDDING_DIMENSION` | `1024`（代码与示例默认） | **必须与模型输出维度、DB 列维度三者一致**；bge-m3 为 `1024`，当前库列也是 `1024`，务必显式设置 |
 | `UPLOAD_DIR / MAX_UPLOAD_SIZE_MB / ALLOWED_EXTENSIONS` | `uploads` / `50` / pdf,docx,md,txt,html | 上传限制 |
+| `DOCUMENT_TASK_LEASE_SECONDS / DOCUMENT_TASK_LEASE_RENEW_SECONDS` | `300` / `30` | 文档任务租期与续租间隔；必须 `0 < 续租间隔 < 租期`，不符合时拒绝启动 |
 | `VECTOR_CHUNK_SIZE / VECTOR_CHUNK_OVERLAP` | `500` / `50` | 切片参数（尚无实验数据支撑，见 P2-6） |
 | `VECTOR_SIMILARITY_THRESHOLD` | `0.55` | 检索相似度阈值，**实测值**（0.7 会把 recall@1 压到 24%）；换 embedding 模型需重测 |
 | `VECTOR_TOP_K` | `5` | 检索返回条数 |
@@ -510,7 +511,7 @@ cd backend
 | `RATE_LIMIT_USER/IP/GLOBAL_PER_MINUTE` | 30 / 60 / 1000 | 三级限流 |
 | `DB_POOL_SIZE / DB_MAX_OVERFLOW / DB_POOL_PRE_PING` | 10 / 20 / True | 连接池 |
 
-> ⚠️ 已知配置陷阱：`config.py` 默认值与 `.env.example` 都写着 `EMBEDDING_DIMENSION=1536`，而当前数据库列是 `vector(1024)`。用 1024 维模型（如 bge-m3）时必须显式设为 `1024`，否则写入报维度不匹配。这一"默认值 / 示例 / 库列"三处不一致已登记为 [P0-9](docs/ENTERPRISE_GAP_REVIEW.md#p0-9-环境不可复现依赖与切片路径)。
+> 当前代码与示例均默认 1024 维。实际模型输出、EMBEDDING_DIMENSION 和数据库列维度必须一致；旧的 1536 默认值问题属于历史记录。
 
 ---
 
@@ -530,7 +531,7 @@ Base URL：`http://localhost:8000/api/v1` · 交互文档：`/docs` · 鉴权：
 |---|---|---|
 | 认证 | `POST /auth/register` | 注册并直接返回 token 对 |
 | | `POST /auth/login` | 登录 |
-| | `POST /auth/refresh` | 刷新（**轮换**：旧 refresh 用一次即失效） |
+| | `POST /auth/refresh` | 刷新并轮换；Redis 正常时旧 refresh 仅能消费一次，故障放行期间无法保证 |
 | | `POST /auth/logout` | 登出：吊销 refresh token |
 | 聊天 | `GET /chat/models` | 可用模型列表（前端下拉框的数据源） |
 | 统计 | `GET /stats/overview` | 当前用户的知识库/文档/失败文档/会话/消息数 |
@@ -563,7 +564,7 @@ Base URL：`http://localhost:8000/api/v1` · 交互文档：`/docs` · 鉴权：
 
 - 帧以**空行**分隔；一帧内允许多个 `data:` 行，客户端用 `\n` 拼接后整体 `JSON.parse`
 - 行尾可为 `\n` 或 `\r\n`；`:` 开头是心跳注释，忽略
-- 流在没有 `done` / `error` 的情况下结束 = **连接中断**，客户端必须报错（前端仅在还没吐出 token 时自动重试 1 次）
+- 流在没有 `done` / `error` 的情况下结束 = **连接中断**，客户端必须报错（POST 不自动重发；只读 GET 仅显式配置时重试，默认 0 次）
 - 用户点「停止生成」会中断请求，已收到的内容保留并标注「已停止生成」，不算失败
 
 ### 普通聊天
@@ -600,6 +601,8 @@ event: error        data: {"message": "..."}
 ```
 
 前端用 `fetch` + `ReadableStream` 解析（`frontend/src/hooks/useSSE.ts`），而不是 `EventSource`——后者无法携带 `Authorization` 请求头。
+
+流式 POST 不自动重发，包括 HTTP 401、网络故障、已经收到会话或工具事件但尚未收到 token 的情况。断流会保留已收到内容，提示先检查历史记录或任务状态；手动重试会产生一次新请求。只读 GET 可显式指定重试次数，默认不重试。普通 Axios 请求的并发 401 在同一页面共用一次刷新，同时保存轮换后的 access/refresh；流式请求不会经过该自动刷新重放流程。
 
 ---
 
@@ -638,7 +641,7 @@ cd backend
 ```powershell
 cd backend
 ..\.venv\Scripts\python.exe -m pip install pytest pytest-asyncio
-..\.venv\Scripts\python.exe -m pytest -v          # 当前 207 passed（本机依赖可用时含集成测试）
+..\.venv\Scripts\python.exe -m pytest -m "not eval" --cov=app -q  # 仅在显式配置的隔离测试环境运行
 ```
 
 当前测试覆盖：
@@ -665,9 +668,10 @@ cd backend
 | `test_exceptions.py` | 业务异常字段保留 |
 | `test_resource_lifecycle.py` | 正常/异常退出、启动失败、Redis 连接失败与取消、重复关闭、真实连接池释放 |
 
-> 当前基线：后端 **207 个用例**，覆盖率 **71.49%**，`ruff` 与 `mypy` 均通过（2026-11-19）；前端沿用阶段 1 的 **19 个单测**与 lint/build 通过记录。集成测试在本机依赖不可用时会自动跳过，在 CI 中使用 MySQL、PostgreSQL/pgvector 和 Redis 服务执行。
+> 当前验收状态与最新证据统一见 [项目闭环清单](docs/PROJECT_CLOSURE.md)。
+> 历史基线（2026-11-19）：后端 **207 个用例**、覆盖率 **71.49%**，前端 **19 个单测**。2026-12-04 正确性与安全基线的当前结果、运行环境和日志见 [阶段 1 报告](docs/STAGE1_CORRECTNESS_SECURITY.md)。新增阶段 1 必要集成测试要求真实 MySQL、PostgreSQL/pgvector、Redis，依赖不可用时不能视作完成验收。
 
-资源释放回归：pytest 已把 `ResourceWarning` 和 `PytestUnraisableExceptionWarning` 设为错误；本机全量测试通过。修复原因、验收命令和学习练习见 [阶段 2：异步资源释放](docs/STAGE2_RESOURCE_LIFECYCLE.md)。
+资源释放回归已将 `ResourceWarning` 和 `PytestUnraisableExceptionWarning` 设为错误。2026-11-19 的应用/测试退出清理见[历史资源阶段](docs/STAGE2_RESOURCE_LIFECYCLE.md)；2026-12-04 页面断连连接告警仍待 DC 专项定位，单测通过不能代替真实 HTTP 断连验收。
 
 前端检查：
 
@@ -685,6 +689,8 @@ npm run build     # tsc -b && vite build
 > 完整 35 项（含文件行号、影响、修复方案、验收标准）见 [docs/ENTERPRISE_GAP_REVIEW.md](docs/ENTERPRISE_GAP_REVIEW.md)。
 
 ### 最近更新
+
+当前状态见[项目闭环清单](docs/PROJECT_CLOSURE.md)；以下按日期保留历史结果，旧阶段编号不对应当前工程路线 A–E。
 
 | 日期 | 内容 | 证据 |
 |---|---|---|
@@ -709,9 +715,9 @@ npm run build     # tsc -b && vite build
 
 | 限制 | 现象 | 影响 |
 |---|---|---|
-| **上传仍同步处理** | 解析/切片/向量化都在请求内完成（已不阻塞事件循环、不爆内存，但没有任务队列） | 大文档上传耗时较长，接口会一直占着连接（B6 之后引入后台任务） |
+| **文档任务存在恢复边界** | 默认 202 + pending，后台租约 Worker 准备并发布；关闭 Worker 才同步回退 | 失租旧结果不可发布，但恢复可能重复 Embedding，双库提交仍有窗口 |
 | **动态工具只能展示** | 管理端"新增工具"只存 schema；没有 executor 的工具已不再交给 LLM | 想真正新增工具仍需在 `_TOOL_EXECUTORS` 登记实现（P1-7 的过滤方案已落地） |
-| **仅 3000 端口可用** | CORS 默认只放行 3000 | 用 5173 会被浏览器拦截 |
+| **前端地址需要匹配 CORS** | 按实际前端 origin 配置 CORS_ORIGINS | 自定义端口需显式配置 |
 | **登出后 access token 仍有效** | 只吊销 refresh；access 是无状态短票 | 最坏情况有 ≤30 分钟窗口（access 无法吊销是因为没做黑名单） |
 | **token 仍在 localStorage** | 已修 SSE 走 POST，但 token 存储方式未变 | XSS 可窃取；需配合 refresh-on-boot 与 CSRF 策略 |
 | **断线不能续传** | 断流会报错并可重试，但没有 `Last-Event-ID` 断点续传（重试是整轮重发） | 超长回答在弱网下要重新生成；续传需后端支持按事件 ID 回放 |
@@ -720,7 +726,7 @@ npm run build     # tsc -b && vite build
 
 ### 仍需继续加固的企业能力
 
-- 上传处理需要持久化任务队列，进一步降低大文档对请求连接的占用。
+- 上传已有持久化租约任务与独立续租；后续继续验证长期恢复及运维边界。
 - access token 的浏览器存储仍需迁移到更严格的 Cookie/CSRF 策略。
 - 动态工具需要按租户管理 executor 和权限，管理端 schema 不能自动生成执行代码。
 - 生产部署需要 HTTPS、多副本、独立迁移任务、指标告警、镜像 digest 和异地加密备份。
@@ -737,8 +743,8 @@ npm run build     # tsc -b && vite build
 | **B4 可观测** ✅ | 问题能被发现 | ~~结构化日志 + request_id（P1-9）~~、~~真实健康检查（P1-10）~~、~~SSE 安全（P1-12）~~、~~限流修正（P1-13）~~ — **已完成** |
 | **B5 可评测** ✅ | 效果能被证明 | ~~HNSW（P1-1）~~、~~迁移（P1-2）~~、~~评测集 + recall@k（P2-6）~~、~~测试体系（P2-7）~~ — **已完成** |
 | **B6 可交付** ✅ | 别人能跑起来 | ~~备份恢复（D-3）~~、~~Docker Compose（D-1）~~、~~ruff/mypy（P2-8）~~、~~CI（D-2）~~、~~脚本归位（P2-1）~~ 全部完成 |
-| **B7 产品化** 🟨 | 用户愿意用 | ~~前端数据修正（P2-9）~~、~~API 契约（P2-2）~~、~~Markdown/引用/停止/重试（P2-10）~~、~~SSE 解析与断流（P2-11）~~ ✅ — 剩软删除与审计（P2-3） |
-| **B8 收尾** 🟨 | 多模型、prompt 治理、压测与许可 | ~~模型切换与 fallback（P2-4）~~ ✅ — 剩 prompt 版本与注入防护（P2-5）、压测/反馈/License（P2-12） |
+| **B7 历史产品化批次** ✅ | 基础功能 | 前端交互、API 契约、SSE、软删除及审计已有实现；不代表当前权限矩阵与断连专项已验收 |
+| **B8 历史收尾批次** ✅ | 基础功能 | 多模型、Prompt 治理、压测脚本、反馈和 License 已有；真实模型质量、业务压测及安全系统验收仍待完善 |
 
 > 逐条的"改哪个文件哪一行、怎么验收"见 [docs/FIX_PLAN.md](docs/FIX_PLAN.md)。
 
@@ -763,7 +769,7 @@ Agent 本质是状态机（LLM 节点 → 条件边 → 工具节点 → 回边�
 <details>
 <summary><b>切片为什么是 500 字符 / 50 重叠？</b></summary>
 
-切片参数先用评测集验证，再根据真实语料重新校准。当前仓库已经提供 36 条问题、8 篇语料和网格实验脚本，参数变化必须记录 before/after 指标。
+切片参数先用评测集验证，再根据真实语料重新校准。默认 QA 有 36 条，当前 corpus 目录有 10 个文件，并提供网格实验脚本；历史指标基于当时的 8 篇语料，参数变化必须记录 before/after 指标。
 </details>
 
 <details>
@@ -793,6 +799,7 @@ Agent 本质是状态机（LLM 节点 → 条件边 → 工具节点 → 回边�
 | 文档 | 内容 |
 |---|---|
 | [docs/API_ERRORS.md](docs/API_ERRORS.md) | 错误码表与 SSE 错误约定 |
+| [docs/STAGE1_CORRECTNESS_SECURITY.md](docs/STAGE1_CORRECTNESS_SECURITY.md) | 阶段 1 六组修复、专项验收、实际测试结果与剩余边界 |
 | [docs/BACKUP_RESTORE.md](docs/BACKUP_RESTORE.md) | 备份、恢复演练、恢复后冒烟清单 |
 | [docs/DOCKER_DEPLOY.md](docs/DOCKER_DEPLOY.md) | Docker 一键启动、常用命令、踩坑记录、与生产的差距 |
 | [docs/CODE_QUALITY.md](docs/CODE_QUALITY.md) | ruff/mypy 门禁、白名单理由、抓到的真 bug |

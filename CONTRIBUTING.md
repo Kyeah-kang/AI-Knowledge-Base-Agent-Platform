@@ -8,11 +8,12 @@
 |---|---|---|
 | Python | 3.13 | 后端运行时 |
 | Node | 24 | 前端构建 |
-| Git Bash | 任意 | **Windows 用户的唯一 shell**，CMD / PowerShell 跑不了本文的命令 |
+| Git Bash / PowerShell | 任意 | 本文 bash 示例及 Makefile 使用 Git Bash；PowerShell 可直接调用虚拟环境 Python 和 npm.cmd |
 | Docker | 任意 | 需要跑数据库或全套服务时 |
 
-> Windows 用户注意：`source .venv/Scripts/activate`、`find`、`$(...)` 这些只有 bash 支持。
-> 用 CMD 会报「命令语法不正确」，用 PowerShell 会遇到执行策略限制。
+> `source` 等 bash 示例请在 Git Bash 执行。PowerShell 无需激活虚拟环境，使用
+> `& .\.venv\Scripts\python.exe ...` 即可，避免激活脚本执行策略影响。
+> 集成测试只连接显式配置的隔离 MySQL/PG/Redis；不得直接对业务库运行。
 
 ## 2. 三步跑起来
 
@@ -120,6 +121,9 @@ git commit -m "..."
 ```
 
 ## 7. PR 流程
+
+当前 DC 专项按工作包验收后本地提交，暂不 push、开 PR 或部署；后续推送另行授权。
+每笔工作包提交同时更新项目当前状态与证据，历史结果明确标注日期。
 
 1. 从 `main` 切分支：`git checkout -b feat/xxx`
 2. 小步提交（一个 commit 一件事）

@@ -135,6 +135,7 @@ class Settings(BaseSettings):
     DOCUMENT_TASK_WORKER_ENABLED: bool = True
     DOCUMENT_TASK_WORKER_CONCURRENCY: int = 2  # 并发处理文档数
     DOCUMENT_TASK_LEASE_SECONDS: int = 300  # 租约时长；超时未续期视为 Worker 崩溃可回收
+    DOCUMENT_TASK_LEASE_RENEW_SECONDS: float = 30.0
     DOCUMENT_TASK_MAX_ATTEMPTS: int = 3  # 最多重试次数，超过标 failed
     DOCUMENT_TASK_POLL_SECONDS: float = 1.0  # 空闲轮询间隔
 

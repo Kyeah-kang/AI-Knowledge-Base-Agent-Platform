@@ -195,7 +195,10 @@ async def test_upload_rejects_duplicate_content(tmp_path):
 
 
 @pytest.mark.asyncio
-async def test_upload_records_file_hash(tmp_path):
+async def test_upload_records_file_hash(tmp_path, monkeypatch):
+    from app.core.config import settings
+
+    monkeypatch.setattr(settings, "DOCUMENT_TASK_WORKER_ENABLED", True)
     repo = FakeDocRepo()
     svc = make_service(tmp_path, doc_repo=repo)
 
@@ -209,31 +212,22 @@ async def test_upload_records_file_hash(tmp_path):
 
 
 @pytest.mark.asyncio
-async def test_failed_upload_persists_error_message(tmp_path):
-    repo = FakeDocRepo()
-    svc = make_service(tmp_path, doc_repo=repo, embedder=FailingEmbedder())
-
-    result = await svc.upload(1, 1, FakeUpload())
-
-    assert result.document.status == "failed"
-    assert "向量生成失败" in result.message
-    failed_call = next(c for c in repo.calls if c.get("status") == "failed")
-    assert failed_call["error_message"], "失败原因必须落库，而不是只写日志"
-    assert "向量生成失败" in failed_call["error_message"]
-    # 响应里也要带上原因，前端可直接展示
-    assert result.document.error_message
+async def test_preparation_retains_embedding_failure_diagnostics(tmp_path):
+    svc = make_service(tmp_path, embedder=FailingEmbedder())
+    prepared = await svc.prepare_document(tmp_path / "saved.txt", "txt")
+    assert prepared.status == "failed"
+    assert "向量生成失败" in prepared.error_message
+    assert prepared.embeddings is None
+    assert prepared.groups  # Text can still be published inactive for backfill.
 
 
 @pytest.mark.asyncio
-async def test_successful_upload_clears_previous_error(tmp_path):
-    repo = FakeDocRepo()
-    svc = make_service(tmp_path, doc_repo=repo)
-
-    result = await svc.upload(1, 1, FakeUpload())
-
-    assert result.document.status == "completed"
-    completed_call = next(c for c in repo.calls if c.get("status") == "completed")
-    assert completed_call["clear_error"] is True
+async def test_successful_preparation_has_no_error(tmp_path):
+    svc = make_service(tmp_path)
+    prepared = await svc.prepare_document(tmp_path / "saved.txt", "txt")
+    assert prepared.status == "completed"
+    assert prepared.error_message is None
+    assert len(prepared.embeddings) == 2
 
 
 # ─────────────────── HNSW 查询参数 ───────────────────

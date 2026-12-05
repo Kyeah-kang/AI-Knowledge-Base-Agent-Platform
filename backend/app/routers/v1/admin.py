@@ -99,6 +99,10 @@ async def restore_knowledge_base(
     chunk_repo = DocumentChunkRepository(pg_db) if pg_db is not None else None
 
     doc_ids = await doc_repo.get_deleted_document_ids_by_kb(kb_id)
+    # Match document publication's PG -> MySQL lock order.
+    if chunk_repo is not None:
+        for document_id in sorted(doc_ids):
+            await chunk_repo.lock_document(document_id)
     restored_kb = await kb_repo.restore(kb_id)
     restored_docs = await doc_repo.restore_by_kb(kb_id)
     if chunk_repo is not None and doc_ids:
@@ -137,6 +141,8 @@ async def restore_document(
     doc_repo = DocumentRepository(db)
     chunk_repo = DocumentChunkRepository(pg_db) if pg_db is not None else None
 
+    if chunk_repo is not None:
+        await chunk_repo.lock_document(doc_id)
     restored = await doc_repo.restore(doc_id)
     if restored and chunk_repo is not None:
         await chunk_repo.activate_by_document(doc_id)

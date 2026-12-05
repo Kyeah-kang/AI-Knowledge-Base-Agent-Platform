@@ -183,6 +183,18 @@ export default function AgentChat() {
           streamContentRef.current = "";
           toolCallsRef.current = [];
         },
+        onAborted: () => {
+          setMessages((prev) => [...prev, {
+            id: nextId(), role: "assistant",
+            content: `${streamContentRef.current}\n\n（已停止生成）`,
+            toolCalls: toolCallsRef.current.map((tc) => tc.status === "running" ? { ...tc, status: "error" as const } : tc),
+          }]);
+          setIsStreaming(false);
+          setStreamContent("");
+          setCurrentToolCalls([]);
+          streamContentRef.current = "";
+          toolCallsRef.current = [];
+        },
         onError: (msg) => {
           message.error(msg);
           // 已经收到的部分回答不要丢：追加一条带中断说明的消息

@@ -12,7 +12,7 @@ export type SSEOptions = {
   method?: "GET" | "POST";
   /** POST 时的 JSON 请求体 */
   body?: unknown;
-  /** 网络失败且尚未输出任何 token 时的重试次数（默认 1） */
+  /** 仅只读 GET 支持显式重试；POST 不自动重发。 */
   retries?: number;
 };
 
@@ -39,7 +39,6 @@ export function useSSE() {
 
       const accessToken = localStorage.getItem("access_token");
       let donePayload: any = null;
-      let doneSeen = false;
 
       const outcome = await streamSSE({
         url,
@@ -49,6 +48,7 @@ export function useSSE() {
         retries: options.retries,
         signal: controller.signal,
         onFrame: (frame) => {
+          if (abortRef.current !== controller) return;
           const payload = parseSSEData(frame.data) as Record<string, any>;
 
           switch (frame.event) {
@@ -68,10 +68,9 @@ export function useSSE() {
               handlers.onSession?.(payload);
               break;
             case "error":
-              handlers.onError?.(payload?.message ?? String(frame.data));
+              // The final outcome invokes onError exactly once.
               break;
             case "done":
-              doneSeen = true;
               donePayload = payload;
               break;
             default:
@@ -80,7 +79,6 @@ export function useSSE() {
                 handlers.onToken?.(payload.token);
               }
               if (payload?.done === true) {
-                doneSeen = true;
                 donePayload = payload;
               }
               break;
@@ -88,6 +86,8 @@ export function useSSE() {
         },
       });
 
+      if (abortRef.current !== controller) return outcome;
+      abortRef.current = null;
       if (outcome.status === "aborted") {
         handlers.onAborted?.();
         return outcome;
@@ -97,8 +97,7 @@ export function useSSE() {
         return outcome;
       }
       if (outcome.status === "error" || outcome.status === "http_error") {
-        // 服务端已经发过 event: error 时错误提示已经给过了，这里避免重复弹
-        if (!doneSeen) handlers.onError?.(outcome.message ?? "请求失败");
+        handlers.onError?.(outcome.message ?? "请求失败");
       }
       return outcome;
     },

@@ -62,7 +62,7 @@ from app.services.agent_lock_service import (
     AgentSessionUnavailable,
 )
 from app.services.agent_run_service import AgentRunService
-from app.services.llm_service import LLMService, resolve_model_name
+from app.services.llm_service import LLMService, require_allowed_model, resolve_model_name
 from app.services.message_context import load_history
 from app.utils.datetime_utils import utc_now
 
@@ -366,6 +366,7 @@ class AgentService:
             session_id = session.id
         tenant_id = await self._resolve_tenant_id(user_id)
         await self._identity(user_id, tenant_id)
+        model_name = resolve_model_name(model_name or getattr(session, "model_name", None))
         if knowledge_base_ids:
             await self._resolve_document_ids(knowledge_base_ids, user_id)
         user_message = await self.message_repo.create(
@@ -466,6 +467,11 @@ class AgentService:
             session_id = session.id
 
         # 3. 保存用户消息
+        model_name = (
+            require_allowed_model(existing_run.model_name)
+            if existing_run is not None
+            else resolve_model_name(model_name or getattr(session, "model_name", None))
+        )
         if existing_user_message_id is None:
             user_msg = await self.message_repo.create(
                 session_id=session_id,
@@ -584,6 +590,7 @@ class AgentService:
         )
         agent_result = await run_agent(
             messages=messages,
+            model_name=model_name,
             pg_db=self.pg_db,
             knowledge_base_ids=knowledge_base_ids,
             document_ids=document_ids,
@@ -625,6 +632,7 @@ class AgentService:
             messages = self.llm.build_messages(content, history, retry_prompt)
             agent_result = await run_agent(
                 messages=messages,
+                model_name=model_name,
                 pg_db=self.pg_db,
                 knowledge_base_ids=knowledge_base_ids,
                 document_ids=document_ids,
@@ -901,6 +909,7 @@ class AgentService:
             yield f'event: session\ndata: {{"session_id": {session_id}}}\n\n'
 
         # 3. 保存用户消息
+        model_name = resolve_model_name(model_name or getattr(session, "model_name", None))
         user_msg = await self.message_repo.create(
             session_id=session_id,
             role="user",
@@ -975,6 +984,8 @@ class AgentService:
         policies = getattr(self, "_policies", None)
         state = get_default_state(
             status="running",
+            started_at=time.monotonic(),
+            model_name=model_name,
             session_id=session_id,
             tenant_id=tenant_id,
             user_id=user_id,
@@ -1004,10 +1015,10 @@ class AgentService:
         )
         budget = state["budget"]
         stream_status = "running"
-        stream_started = time.perf_counter()
+        stream_started = state["started_at"]
 
         for iteration in range(1, max_iterations + 1):
-            if time.perf_counter() - stream_started > settings.AGENT_MAX_TOTAL_SECONDS:
+            if time.monotonic() - stream_started > settings.AGENT_MAX_TOTAL_SECONDS:
                 stream_status = "failed"
                 break
             definitions = get_tool_definitions(state)
@@ -1142,7 +1153,9 @@ class AgentService:
         if not full_reply and stream_status == "running":
             metrics.incr("agent_max_iterations_total")
             logger.warning("Agent 达到最大迭代次数（%s），触发兜底总结", max_iterations)
-            full_reply = await summarize_without_tools(current_messages, max_iterations)
+            full_reply = await summarize_without_tools(
+                current_messages, max_iterations, model_name=model_name
+            )
             yield (
                 f"event: token\ndata: {json.dumps({'token': full_reply}, ensure_ascii=False)}\n\n"
             )
@@ -1212,6 +1225,7 @@ class AgentService:
     ) -> AgentApproval:
         if run.session_id is None or run.user_id is None:
             raise AppException(409, "运行缺少会话上下文")
+        model_name = require_allowed_model(run.model_name)
         async with self._session_guard(run.session_id, run.user_id), self._track_run():
             current = await self.run_service.runs.get_approval(approval.approval_id, lock=True)
             if current is None or current.status != "waiting_approval":
@@ -1312,6 +1326,7 @@ class AgentService:
             await self.db.commit()
             outcome = await run_agent(
                 messages=messages,
+                model_name=model_name,
                 pg_db=self.pg_db,
                 knowledge_base_ids=saved["knowledge_base_ids"],
                 document_ids=document_ids,

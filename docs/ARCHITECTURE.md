@@ -1,7 +1,7 @@
 # 架构设计文档 — 企业级 AI 知识库 Agent 平台
 
 > 配套文档：[差距审计](GAP_ANALYSIS.md) · [企业级复核](ENTERPRISE_GAP_REVIEW.md) · [根 README](../README.md) · [学习课程](CURRICULUM.md) · [面试题库](INTERVIEW.md)
-> **⚠️ 状态声明（2026-12-01，以 `backend/app/` 代码为准核验）**：本文是 2026-10-28 前的架构快照。此后经 B1–B6 批次 + Agent P0/P1/P2 三轮专项，原 35 个 GAP 已全部关闭，并新增租户与 ACL、操作审计、HITL 审批、LangGraph 检查点加密持久化、后台任务 Worker、混合检索（RRF + CrossEncoder 重排 + 父子切片）、引用编号与校验、软删除恢复、结构化日志/指标/真实探活、双库 Alembic 迁移等能力。**阅读当前实现状态请以 [README.md](../README.md) 与 [PROJECT_CLOSURE.md](PROJECT_CLOSURE.md) 为准**；本文 §4/§5/§6/§7/§10/§12/§14 中"已知偏差/问题/GAP/API 数量"等表述多数已过时，相关条目已在下方就地标注【已修复】或改写为当前状态。
+> **⚠️ 状态声明（2026-12-01，以 `backend/app/` 代码为准核验）**：本文是 2026-10-28 前的架构快照。此后经 B1–B6 批次 + Agent P0/P1/P2 三轮专项，原 35 个 GAP 已全部关闭，并新增租户与 ACL、操作审计、HITL 审批、LangGraph 检查点加密持久化、后台任务 Worker、混合检索（RRF + CrossEncoder 重排 + 父子切片）、引用编号与校验、软删除恢复、结构化日志/指标/真实探活、双库 Alembic 迁移等能力。**当前状态统一以 [PROJECT_CLOSURE.md](PROJECT_CLOSURE.md) 为准；README 提供功能与运行入口**；本文 §4/§5/§6/§7/§10/§12/§14 中"已知偏差/问题/GAP/API 数量"等表述多数已过时，相关条目已在下方就地标注【已修复】或改写为当前状态。
 
 ---
 
@@ -243,8 +243,9 @@ sequenceDiagram
 
 - 密码只存 bcrypt 哈希；登录失败统一提示“用户名或密码错误”。
 - Access 30 分钟、Refresh 7 天；payload 含 `sub` 与 `type`，校验时防混用。
-- 前端 `Authorization: Bearer <access>`；401 时用 refresh 换新 access。
+- 前端 `Authorization: Bearer <access>`；普通 Axios 请求的同页并发 401 共用刷新 Promise，保存新 access 与 refresh，最多重放一次；登录状态变化会丢弃旧刷新及旧请求重放。
 - 已实现：refresh jti 轮换 + 登出吊销（`core/token_store.py`）、登录失败锁定（5 次/15 分钟）；access token 暂无黑名单（30 分钟短票，有意取舍）。
+- Redis 正常时通过 `GETDEL` 原子消费 refresh jti；空值/格式错误视为无效。Redis 故障沿用放行策略，此时无法保证单次消费。流式 POST 的 401 不自动刷新重发。
 
 ### 6.2 普通聊天（非流式 / SSE）
 
@@ -307,7 +308,7 @@ sequenceDiagram
 
 **历史问题与当前状态**（2026-12-01 核验）：
 
-- ~~请求内同步阻塞事件循环（GAP-014）~~ → 阻塞 IO 已下线程池（`asyncio.to_thread`）；**仍整条流水线在请求内完成、无队列/进度**（剩余项，见 PROJECT_CLOSURE）。
+- ~~请求内同步阻塞事件循环（GAP-014）~~ → 阻塞 IO 已下线程池（`asyncio.to_thread`）；默认已改为 202 + 持久化租约 Worker；解析/切片/Embedding 准备不持有业务事务，前端轮询状态；仅关闭 Worker 时同步回退。
 - ~~embedding 失败仍 completed（GAP-003）~~ → 失败落 `failed` 并写 `error_message`。
 - ~~维度/客户端缺失导致向量写入失败（GAP-001/002）~~ → ORM `Vector(1024)` + 写前维度校验 + 启动探测 DB 列维度；向量库缺失直接 503。
 - ~~删除 KB 不清 PG（GAP-015）~~ → 先 PG 置 `is_active=false` 再软删 MySQL，PG 不可用时拒绝删除。
@@ -620,7 +621,9 @@ event: done        data: {"iterations":2,"tool_calls_count":1,"model":"...","sta
 event: error       data: {"message":"..."}
 ```
 
-前端 `useSSE` 按行解析；当前不支持多行 `data:`、无事件 ID/断线重连。审批状态另有端点 `/agent/runs/{id}/approvals/{id}/events`。
+前端 `sseParser` 按空行分帧并支持多行 `data:`。POST 不自动重发，缺少结束信号视为连接中断；GET 仅在显式配置时重试。`useSSE` 对完成、错误、主动停止只调用一次终止回调，保留部分内容；仍无事件 ID/断点续传。审批状态另有端点 `/agent/runs/{id}/approvals/{id}/events`。
+
+2026-12-04 文档处理改为短事务领取、独立 Session 续租、无业务事务准备、事务发布。每次领取使用独立 `lease_owner`；每 30 秒由独立任务扫描过期租约。发布先取 PostgreSQL 文档事务锁，再锁 MySQL 文档行验证租约及删除状态；PG 单事务替换父子切片，PG 提交后再提交 MySQL 终态。两库间仍有崩溃窗口，由租约恢复与替换发布收敛，不提供跨库原子性。详见 [阶段 1 报告](STAGE1_CORRECTNESS_SECURITY.md)。
 
 ---
 
@@ -651,7 +654,7 @@ event: error       data: {"message":"..."}
 | D5 | LangGraph（而非纯 while） | 状态/节点/边/checkpoint 可扩展、可视化 | 版本演进快、学习成本 | 固定版本 + checkpointer；默认图缓存复用 |
 | D6 | JWT 双 token | 无状态、跨端友好 | 吊销难、需 refresh 轮换 | 加 jti/黑名单/短 access |
 | D7 | Redis 降级 fail-open | 缓存/限流不是核心链路，宁可放行 | 故障时限流失效 | 核心检索 fail-fast，缓存 fail-open |
-| D8 | 同步上传（当前） | 实现简单、Demo 够用 | 大文件阻塞、无进度 | 后台任务 + 队列（W5） |
+| D8 | 异步文档租约 Worker | 复用现有 MySQL 任务与状态 | 恢复可能重复 Embedding、双库有提交窗口 | 独立续租与过期扫描；关闭 Worker 可同步回退 |
 | D9 | 统一响应包装 | 前端解析简单、错误格式一致 | 与标准 REST 略有偏差 | 保持，补错误码 |
 | D10 | 双库无 FK 由应用保证 | 跨库无法建 FK | 孤儿风险 | 删除编排 + 清扫任务 |
 | D11 | 工具注册表（DB + 内置） | 可运营、可开关 | 动态工具无 executor | 执行器白名单/插件化 |

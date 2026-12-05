@@ -8,7 +8,9 @@ Document 和 DocumentChunk 分别在两个数据库中，
 """
 
 import logging
+import secrets
 import time
+from datetime import timedelta
 from typing import cast
 
 from sqlalchemy import delete, func, or_, select, text, update
@@ -23,6 +25,10 @@ from app.models.tenant import TenantMembership
 from app.repositories.base import BaseRepository
 
 logger = logging.getLogger(__name__)
+
+
+class LostDocumentLease(RuntimeError):
+    """The current attempt must not publish, renew or overwrite another attempt."""
 
 
 # 操作 MySQL 的 documents 表
@@ -93,14 +99,14 @@ class DocumentRepository(BaseRepository[Document]):
 
     # ─── 异步处理租约（A1）───
 
-    async def claim_pending_document(self, owner: str, lease_seconds: int) -> Document | None:
+    async def claim_pending_document(
+        self, owner: str, lease_seconds: int, *, document_id: int | None = None
+    ) -> Document | None:
         """领取一条待处理文档并加租约（SELECT ... FOR UPDATE SKIP LOCKED）。
 
         多个 Worker 并发时互不抢同一条；租约过期（Worker 崩溃）的记录可被重新领取。
         没有可领取的返回 None。
         """
-        from datetime import timedelta
-
         from app.utils.datetime_utils import utc_now
 
         now = utc_now()
@@ -109,6 +115,7 @@ class DocumentRepository(BaseRepository[Document]):
             .where(
                 self.model.status == "pending",
                 self.model.deleted_at.is_(None),
+                self.model.worker_attempts < settings.DOCUMENT_TASK_MAX_ATTEMPTS,
                 or_(
                     self.model.lease_owner.is_(None),
                     self.model.lease_expires_at.is_(None),
@@ -119,14 +126,58 @@ class DocumentRepository(BaseRepository[Document]):
             .limit(1)
             .with_for_update(skip_locked=True)
         )
+        if document_id is not None:
+            stmt = stmt.where(self.model.id == document_id)
         doc = (await self.db.execute(stmt)).scalar_one_or_none()
         if doc is None:
             return None
-        doc.lease_owner = owner
+        doc.status = "processing"
+        doc.worker_attempts = (doc.worker_attempts or 0) + 1
+        doc.lease_owner = f"{owner[:16]}:{secrets.token_urlsafe(20)}"
         doc.lease_expires_at = now + timedelta(seconds=lease_seconds)
         if doc.queued_at is None:
             doc.queued_at = now
         await self.db.flush()
+        return doc
+
+    async def renew_lease(self, doc_id: int, owner: str, lease_seconds: int) -> bool:
+        from app.utils.datetime_utils import utc_now
+
+        now = utc_now()
+        result = await self.db.execute(
+            update(Document)
+            .where(
+                Document.id == doc_id,
+                Document.status == "processing",
+                Document.deleted_at.is_(None),
+                Document.lease_owner == owner,
+                Document.lease_expires_at > now,
+            )
+            .values(lease_expires_at=now + timedelta(seconds=lease_seconds))
+        )
+        return getattr(result, "rowcount", 0) == 1
+
+    async def assert_lease(self, doc_id: int, owner: str) -> Document:
+        from app.utils.datetime_utils import utc_now
+
+        doc = await self.db.scalar(
+            select(Document)
+            .where(Document.id == doc_id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        if (
+            doc is None
+            or doc.status != "processing"
+            or doc.deleted_at is not None
+            or doc.lease_owner != owner
+            or doc.lease_expires_at is None
+            or doc.lease_expires_at <= utc_now()
+        ):
+            raise LostDocumentLease(f"document {doc_id} lease is no longer valid")
+        kb = await self.db.get(KnowledgeBase, doc.knowledge_base_id, populate_existing=True)
+        if kb is None or kb.deleted_at is not None:
+            raise LostDocumentLease(f"document {doc_id} knowledge base was deleted")
         return doc
 
     async def release_lease(self, doc_id: int, owner: str) -> None:
@@ -139,7 +190,7 @@ class DocumentRepository(BaseRepository[Document]):
         await self.db.flush()
 
     async def recover_stale_processing(self, now, max_attempts: int) -> tuple[int, int]:
-        """回收过期 processing：超次数标 failed，其余重置 pending 并 +1 次。
+        """回收过期 processing：超次数标 failed，其余重置 pending；次数在领取时增加。
 
         返回 (标记失败数, 重新排队数)。
         """
@@ -147,8 +198,8 @@ class DocumentRepository(BaseRepository[Document]):
             update(self.model)
             .where(
                 self.model.status == "processing",
-                self.model.lease_expires_at.is_not(None),
-                self.model.lease_expires_at < now,
+                self.model.deleted_at.is_(None),
+                or_(self.model.lease_expires_at.is_(None), self.model.lease_expires_at < now),
                 self.model.worker_attempts >= max_attempts,
             )
             .values(
@@ -163,15 +214,14 @@ class DocumentRepository(BaseRepository[Document]):
             update(self.model)
             .where(
                 self.model.status == "processing",
-                self.model.lease_expires_at.is_not(None),
-                self.model.lease_expires_at < now,
+                self.model.deleted_at.is_(None),
+                or_(self.model.lease_expires_at.is_(None), self.model.lease_expires_at < now),
                 self.model.worker_attempts < max_attempts,
             )
             .values(
                 status="pending",
                 lease_owner=None,
                 lease_expires_at=None,
-                worker_attempts=self.model.worker_attempts + 1,
             )
         )
         await self.db.flush()
@@ -219,6 +269,7 @@ class DocumentRepository(BaseRepository[Document]):
                 Document.tenant_id == tenant_id,
                 Document.deleted_at.is_(None),
                 KnowledgeBase.tenant_id == tenant_id,
+                Document.status == "completed",
                 KnowledgeBase.deleted_at.is_(None),
                 (
                     (KnowledgeBase.owner_id == user_id)
@@ -406,6 +457,12 @@ class DocumentChunkRepository:
 
     def __init__(self, db: AsyncSession):
         self.db = db
+
+    async def lock_document(self, document_id: int) -> None:
+        # Fixed namespace + document ID; transaction-scoped and shared by publish/delete/restore.
+        await self.db.execute(
+            text("SELECT pg_advisory_xact_lock(73101, :doc_id)"), {"doc_id": document_id}
+        )
 
     async def create(self, **kwargs) -> DocumentChunk:
         """创建一条切片记录"""
@@ -757,6 +814,8 @@ class DocumentChunkRepository:
         """批量更新 is_active，返回影响行数（空列表直接返回，避免全表更新）"""
         if not document_ids:
             return 0
+        for document_id in sorted(set(document_ids)):
+            await self.lock_document(document_id)
         from sqlalchemy import update
 
         result = await self.db.execute(

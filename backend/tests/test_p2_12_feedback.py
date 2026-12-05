@@ -42,6 +42,11 @@ class FakeFeedbackRepo:
 async def test_service_records_feedback_fields():
     svc = FeedbackService.__new__(FeedbackService)
     svc.repo = FakeFeedbackRepo()
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+
+    svc.session_repo = SimpleNamespace(verify_owner=AsyncMock(return_value=object()))
+    svc.message_repo = SimpleNamespace(get=AsyncMock(return_value=SimpleNamespace(session_id=3)))
 
     feedback = await svc.create(user_id=7, rating=5, comment="很有用", session_id=3, message_id=11)
 
