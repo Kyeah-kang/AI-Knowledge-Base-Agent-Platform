@@ -5,8 +5,7 @@
 ## 当前状态（2026-12-05，Asia/Shanghai）
 
 统一当前状态入口；历史文档中的旧数字与空复选框不作为现状依据。
-参考提交 `a72aa3c` 加阶段 1 工作区实现；分支 `fix/http-disconnect-lifecycle`。
-DC-0 复验通过，阶段 1 将随本工作包本地提交；不 push。后续实际 commit 见 `git log`。
+阶段 1 基线提交 `6b10e9c`；当前分支 `fix/http-disconnect-lifecycle`，DC-1 改动待提交。DC-0 复验已通过。每个工作包独立本地提交，当前尚未 push。
 
 | 项目 | 当前状态与验证边界 |
 |---|---|
@@ -14,7 +13,7 @@ DC-0 复验通过，阶段 1 将随本工作包本地提交；不 push。后续�
 | 后端全量非 eval | **343 passed、1 deselected、0 skipped；80.73%** |
 | 前端 | **42 passed / 4 文件**；lint/build 通过，6 条既有 Hooks 警告和 bundle 提示保留 |
 | 静态/配置/固定回复评测 | Ruff、mypy（103 源文件）、132 字段契约通过；Agent 13/13，judge disabled |
-| DC 真实 HTTP 断连专项 | 已批准，DC-0 基线完成；DC-1 复现/修复及 DC-2 整体验收待完成 |
+| DC 真实 HTTP 断连专项 | DC-1 专项回归通过：真实 TCP 集成 8 passed、单元/资源 18 passed、Ruff/mypy 通过；DC-2 全量与页面验收待完成 |
 | 当前页面与真实模型 | 本轮未操作页面、未测真实模型质量或性能；历史页面操作见阶段 1 归档 |
 | 工程路线 A / B–E | A 已完成；B–E 各有基础机制，均未完成对应整体验收 |
 | RAG/Agent 后续工作包 | 统一评测、权限矩阵、实际模型归因、OTel、业务压测与转人工闭环仍待分项推进 |
@@ -22,9 +21,9 @@ DC-0 复验通过，阶段 1 将随本工作包本地提交；不 push。后续�
 证据：[DC 归档](evidence/dc-2026-12-05/README.md)、[阶段 1 报告](STAGE1_CORRECTNESS_SECURITY.md)。
 测试只操作新建的 MySQL/PG/Redis 实例，没有迁移、清理或故障操作业务服务。
 现有健康容器不等于已部署工作区源码。
+DC-1 实现和复现证据见 [专项报告](STAGE_DC_HTTP_DISCONNECT.md) 与 [DC-1 原始日志](evidence/dc-2026-12-05/dc1/README.md)。
 
-最新遗留：2026-12-04 页面停止及导航后出现一次 MySQL non-checked-in 告警，尚未定位。
-历史退出清理测试通过不能替代网络断连验收。Redis 刷新故障放行、跨标签刷新、请求幂等、
+最新遗留：2026-12-04 页面停止及导航后出现一次 MySQL non-checked-in 告警。DC-1 在真实 TCP 下复现并修复流关闭链的资源缺口；新隔离环境断连矩阵未再出现该告警。原始日志没有 request_id，不能把历史单条告警与这次复现确定关联；DC-2 页面验收待完成。Redis 刷新故障放行、跨标签刷新、请求幂等、
 解析线程不可强杀、Embedding 重复调用和跨库提交窗口等边界仍保留。
 扫描现状：pip-audit/Trivy 只报告、不阻断；Trivy 当前仅扫后端。
 CI 无输入的生成 Judge 会 skipped，退出 0 不代表回答质量通过。

@@ -692,6 +692,8 @@ npm run build     # tsc -b && vite build
 
 当前状态见[项目闭环清单](docs/PROJECT_CLOSURE.md)；以下按日期保留历史结果，旧阶段编号不对应当前工程路线 A–E。
 
+| 2026-12-05 | DC-1：真实 TCP 断连下显式关闭 SSE/LLM 流与隔离数据库会话，Agent 取消清理完成；专项 18 单元/资源用例与 8 个 HTTP 集成用例通过。DC-2 全量及页面验收待完成，历史告警未能 request_id 归因 | [DC-1 报告](docs/STAGE_DC_HTTP_DISCONNECT.md) |
+
 | 日期 | 内容 | 证据 |
 |---|---|---|
 | 2026-11-18 | 完成项目收尾基线：根目录 `.env.example`、配置路径固定、移除错误的 asyncpg codec 注册；后端 199 个测试、ruff、mypy，前端测试/lint/build 和 Compose 配置校验均通过。收尾验收清单见 [docs/PROJECT_CLOSURE.md](docs/PROJECT_CLOSURE.md) | — |

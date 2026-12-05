@@ -4,6 +4,7 @@
 
 import logging
 
+import anyio
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import metrics
@@ -15,10 +16,9 @@ logger = logging.getLogger(__name__)
 # 把数据库依赖重新导出到同一个位置
 # 这样所有路由统一从 app.core.deps 导入，而不是从多个地方
 # 如果将来要换数据库或改会话策略，只改这一个文件
-async def get_db() -> AsyncSession:
-    """获取 MySQL 业务数据库会话（别名，最常用）"""
-    async for session in get_mysql_db():
-        yield session
+# Preserve the public dependency name and overrides while avoiding an async-generator
+# forwarding layer: closing a suspended async-for wrapper does not close its child.
+get_db = get_mysql_db
 
 
 async def get_vector_db() -> AsyncSession | None:
@@ -50,8 +50,10 @@ async def get_vector_db() -> AsyncSession | None:
     try:
         yield session
         await session.commit()
-    except Exception:
-        await session.rollback()
+    except BaseException:
+        with anyio.CancelScope(shield=True):
+            await session.rollback()
         raise
     finally:
-        await session.close()
+        with anyio.CancelScope(shield=True):
+            await session.close()

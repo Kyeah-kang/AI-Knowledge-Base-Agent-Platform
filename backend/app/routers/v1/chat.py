@@ -12,11 +12,13 @@ POST   /api/v1/chat/sessions/{id}/messages            → 发送消息（非流�
 POST   /api/v1/chat/sessions/{id}/messages/stream     → 发送消息（SSE 流式，消息走 body）
 """
 
+from contextlib import aclosing
+
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
-from starlette.responses import StreamingResponse
 
 from app.core.deps import get_db, get_vector_db
+from app.core.streaming import ClosingStreamingResponse
 from app.models.user import User
 from app.routers.v1 import get_current_user
 from app.schemas.chat import (
@@ -180,7 +182,7 @@ async def send_message(
 @router.post(
     "/sessions/{session_id}/messages/stream",
     summary="发送消息（SSE 流式）",
-    response_class=StreamingResponse,
+    response_class=ClosingStreamingResponse,
 )
 async def send_message_stream(
     session_id: int,
@@ -207,17 +209,20 @@ async def send_message_stream(
     """
 
     async def event_generator():
-        async for event in service.send_message_stream(
-            session_id=session_id,
-            user_id=current_user.id,
-            content=request.content,
-            system_prompt=request.system_prompt,
-            knowledge_base_ids=request.knowledge_base_ids,
-            model_name=request.model_name,
-        ):
-            yield event
+        async with aclosing(
+            service.send_message_stream(
+                session_id=session_id,
+                user_id=current_user.id,
+                content=request.content,
+                system_prompt=request.system_prompt,
+                knowledge_base_ids=request.knowledge_base_ids,
+                model_name=request.model_name,
+            )
+        ) as events:
+            async for event in events:
+                yield event
 
-    return StreamingResponse(
+    return ClosingStreamingResponse(
         event_generator(),
         media_type="text/event-stream",
         headers={

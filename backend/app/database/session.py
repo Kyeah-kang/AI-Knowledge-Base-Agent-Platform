@@ -4,6 +4,7 @@
 
 import logging
 
+import anyio
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
     async_sessionmaker,
@@ -72,11 +73,13 @@ async def get_mysql_db() -> AsyncSession:
         try:
             yield session  # 把会话交给路由函数
             await session.commit()  # 成功后提交事务
-        except Exception:
-            await session.rollback()  # 失败后回滚事务
+        except BaseException:
+            with anyio.CancelScope(shield=True):
+                await session.rollback()  # 失败或取消后回滚事务
             raise
         finally:
-            await session.close()  # 释放连接回连接池
+            with anyio.CancelScope(shield=True):
+                await session.close()  # 释放连接回连接池
 
 
 async def get_pg_db() -> AsyncSession:
@@ -91,8 +94,10 @@ async def get_pg_db() -> AsyncSession:
         try:
             yield session
             await session.commit()
-        except Exception:
-            await session.rollback()
+        except BaseException:
+            with anyio.CancelScope(shield=True):
+                await session.rollback()
             raise
         finally:
-            await session.close()
+            with anyio.CancelScope(shield=True):
+                await session.close()

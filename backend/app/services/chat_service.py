@@ -16,6 +16,7 @@
 import json
 import logging
 from collections.abc import AsyncGenerator
+from contextlib import aclosing
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -510,15 +511,18 @@ class ChatService:
           保证"失败"一定以事件形式送达客户端。
         """
         try:
-            async for event in self._stream_events(
-                session_id=session_id,
-                user_id=user_id,
-                content=content,
-                system_prompt=system_prompt,
-                knowledge_base_ids=knowledge_base_ids,
-                model_name=model_name,
-            ):
-                yield event
+            async with aclosing(
+                self._stream_events(
+                    session_id=session_id,
+                    user_id=user_id,
+                    content=content,
+                    system_prompt=system_prompt,
+                    knowledge_base_ids=knowledge_base_ids,
+                    model_name=model_name,
+                )
+            ) as events:
+                async for event in events:
+                    yield event
             metrics.incr("chat_stream_total", status="ok")
         except AppException as exc:
             # 业务异常（如检索不可用、会话不存在）——消息可以直接给用户看

@@ -117,3 +117,9 @@ python scripts/evaluate_agent.py --output <report.json> --baseline data/eval/age
 覆盖率 80.73%；前端 42 passed；静态、配置、固定回复 Agent 13/13 和前端 lint/build 通过。
 本次未重新操作页面。历史 HTTP 断连告警仍待 DC 专项定位。
 新日志独立保存于 [DC 归档](evidence/dc-2026-12-05/README.md)，不覆盖本报告原始证据。
+
+
+## 9. DC-1 后续复现（2026-12-05）
+
+原第 7 项中记录的断连资源风险已在独立单元与真实 TCP/Uvicorn 路径复现；async-for 资源转发、StreamingResponse body iterator、OpenAI SDK 流和 Agent 取消清理均补齐关闭与 shielded cleanup。隔离网络矩阵 8 passed，DB 池借出归零，受控日志无 non-checked-in 警告。实现与修改前/后原始日志见 [DC-1 归档](evidence/dc-2026-12-05/dc1/README.md)。
+原始页面告警缺少 request_id，无法证明它与本次受控复现是同一个触发点；故保留归因边界。DC-2 页面停止/导航 smoke 与完整回归尚待完成。

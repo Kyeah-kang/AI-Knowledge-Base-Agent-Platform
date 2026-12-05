@@ -23,6 +23,7 @@ from collections.abc import AsyncGenerator
 from contextlib import aclosing, asynccontextmanager
 from typing import Any
 
+import anyio
 from cryptography.fernet import InvalidToken
 from sqlalchemy import String, literal_column, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -200,33 +201,34 @@ class AgentService:
             yield
             await self.db.commit()
         except (asyncio.CancelledError, GeneratorExit, Exception) as exc:
-            run_id = self._active_run_id
-            if run_id is not None and not self._lease_lost:
-                await self.db.rollback()
-                persisted = await self.run_service.runs.get_run(run_id)
-                if persisted is not None and persisted.status == "running":
-                    status = (
-                        "cancelled"
-                        if cancelled
-                        else "stopped"
-                        if isinstance(exc, asyncio.CancelledError | GeneratorExit)
-                        else "failed"
-                    )
-                    error = (
-                        "cancelled"
-                        if status != "failed"
-                        else (
-                            "timeout_error"
-                            if isinstance(exc, TimeoutError)
-                            else "upstream_error"
-                            if getattr(exc, "code", 0) == 502
-                            else "state_error"
+            with anyio.CancelScope(shield=True):
+                run_id = self._active_run_id
+                if run_id is not None and not self._lease_lost:
+                    await self.db.rollback()
+                    persisted = await self.run_service.runs.get_run(run_id)
+                    if persisted is not None and persisted.status == "running":
+                        status = (
+                            "cancelled"
+                            if cancelled
+                            else "stopped"
+                            if isinstance(exc, asyncio.CancelledError | GeneratorExit)
+                            else "failed"
                         )
-                    )
-                    await self.run_service.finish_run(
-                        persisted, status=status, budget={}, failure_type=error
-                    )
-                    await self.db.commit()
+                        error = (
+                            "cancelled"
+                            if status != "failed"
+                            else (
+                                "timeout_error"
+                                if isinstance(exc, TimeoutError)
+                                else "upstream_error"
+                                if getattr(exc, "code", 0) == 502
+                                else "state_error"
+                            )
+                        )
+                        await self.run_service.finish_run(
+                            persisted, status=status, budget={}, failure_type=error
+                        )
+                        await self.db.commit()
             if cancelled:
                 parent.uncancel()
                 raise AppException(409, "Agent 运行已取消", http_status_code=409) from exc
@@ -235,7 +237,8 @@ class AgentService:
             self._active_run_id = None
             self._lease_lost = False
             watcher.cancel()
-            await asyncio.gather(watcher, return_exceptions=True)
+            with anyio.CancelScope(shield=True):
+                await asyncio.gather(watcher, return_exceptions=True)
 
     @asynccontextmanager
     async def _session_guard(
@@ -266,7 +269,8 @@ class AgentService:
         except TimeoutError as exc:
             raise AppException(504, "Agent 运行超时", http_status_code=504) from exc
         finally:
-            await lock.release()
+            with anyio.CancelScope(shield=True):
+                await lock.release()
 
     # ─── 工具管理 ───
 

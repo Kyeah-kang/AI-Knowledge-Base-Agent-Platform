@@ -623,6 +623,8 @@ event: error       data: {"message":"..."}
 
 前端 `sseParser` 按空行分帧并支持多行 `data:`。POST 不自动重发，缺少结束信号视为连接中断；GET 仅在显式配置时重试。`useSSE` 对完成、错误、主动停止只调用一次终止回调，保留部分内容；仍无事件 ID/断点续传。审批状态另有端点 `/agent/runs/{id}/approvals/{id}/events`。
 
+2026-12-05 SSE 的路由/service/响应体拥有显式异步关闭链；LLM SDK 流在正常读完、异常及提前关闭时释放，数据库取消清理使用 shield。DC-1 真实 HTTP 隔离验证见 [专项报告](STAGE_DC_HTTP_DISCONNECT.md)，DC-2 最终页面/全量验收仍待完成。
+
 2026-12-04 文档处理改为短事务领取、独立 Session 续租、无业务事务准备、事务发布。每次领取使用独立 `lease_owner`；每 30 秒由独立任务扫描过期租约。发布先取 PostgreSQL 文档事务锁，再锁 MySQL 文档行验证租约及删除状态；PG 单事务替换父子切片，PG 提交后再提交 MySQL 终态。两库间仍有崩溃窗口，由租约恢复与替换发布收敛，不提供跨库原子性。详见 [阶段 1 报告](STAGE1_CORRECTNESS_SECURITY.md)。
 
 ---
