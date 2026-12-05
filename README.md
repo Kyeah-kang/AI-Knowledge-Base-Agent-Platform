@@ -83,7 +83,7 @@
 
 图例：✅ 可用 · 🟡 可用但有已知缺陷（见 [项目状态](#项目状态与已知限制)）· ⚪ 未实现
 
-当前版本已经包含 Docker Compose、双库迁移、RAG 评测、引用与反馈、Markdown 渲染、停止生成、CI 和质量门禁。DC-2 的真实 HTTP 与生命周期专项已通过，但最终后端全量仍有一个既有文档崩溃恢复测试因 30 秒子进程时限失败，页面复核已完成；专项收尾保持未完成，见[项目闭环清单](docs/PROJECT_CLOSURE.md)。
+当前版本已经包含 Docker Compose、双库迁移、RAG 评测、引用与反馈、Markdown 渲染、停止生成、CI 和质量门禁。DC-2 的真实 HTTP、生命周期和最终后端全量专项已通过，见[项目闭环清单](docs/PROJECT_CLOSURE.md)。
 
 ---
 
@@ -672,7 +672,7 @@ cd backend
 | `test_dc_lifecycle.py` / `test_dc_http.py` | SSE/依赖/上游流关闭、查询中断与取消清理、完成帧关闭、审批订阅边界、50 次断连及 10 路混合并发 |
 
 > 当前验收状态与最新证据统一见 [项目闭环清单](docs/PROJECT_CLOSURE.md)。
-> 2026-12-05 DC-2：生命周期 **24 passed**，HTTP **12 passed（11 TCP + 1 ASGI）**；两次独占后端全量均为 **378 passed、1 failed、1 deselected、0 skipped**，覆盖率 82.00% / 82.28%，唯一失败是既有文档崩溃恢复测试的 30 秒子进程超时。前端 **42 passed**，页面复核记录在 [DC-2 证据](docs/evidence/dc-2026-12-05/dc2/README.md)。历史基线（2026-11-19）与阶段 1（2026-12-04）数字保留在历史报告中。
+> 2026-12-05 DC-2：生命周期 **24 passed**，HTTP **12 passed（11 TCP + 1 ASGI）**；最终后端全量 **379 passed、1 deselected、0 skipped、81.87% coverage**。验收入口自动执行两库迁移并检查 schema；前端 **42 passed**，页面复核记录在 [DC-2 证据](docs/evidence/dc-2026-12-05/dc2/README.md)。历史基线（2026-11-19）与阶段 1（2026-12-04）数字保留在历史报告中。
 
 资源释放回归已将 `ResourceWarning` 和 `PytestUnraisableExceptionWarning` 设为错误。2026-11-19 的应用/测试退出清理见[历史资源阶段](docs/STAGE2_RESOURCE_LIFECYCLE.md)；DC-2 的真实 HTTP、生命周期和隔离页面复核已完成，但全量门禁仍未通过。2026-12-04 单条历史告警缺少 request_id，仍不能精确归因。前端保留 6 条 Hooks lint 警告、bundle 提示和页面 Ant Design List 弃用提示。
 
@@ -697,7 +697,7 @@ npm run build     # tsc -b && vite build
 
 | 日期 | 内容 | 证据 |
 |---|---|---|
-| 2026-12-05 | DC-2 专项收尾进行中：生命周期 24 项、HTTP 12 项（11 TCP + 1 ASGI）和页面停止/导航/再发送/历史回看通过；两次后端全量均有同一个 30 秒子进程超时失败。修复提交 `937aa5d` 及文档证据均本地、未 push；历史告警仍无 request_id 精确归因 | [DC 报告](docs/STAGE_DC_HTTP_DISCONNECT.md) |
+| 2026-12-05 | DC-2 专项收尾已通过：生命周期 24 项、HTTP 12 项（11 TCP + 1 ASGI）、后端全量 379 项和页面停止/导航/再发送/历史回看通过；验收入口自动迁移两库并检查 schema。修复提交 `937aa5d` 及文档证据均本地、未 push；历史告警仍无 request_id 精确归因 | [DC 报告](docs/STAGE_DC_HTTP_DISCONNECT.md) |
 | 2026-11-18 | 完成项目收尾基线：根目录 `.env.example`、配置路径固定、移除错误的 asyncpg codec 注册；后端 199 个测试、ruff、mypy，前端测试/lint/build 和 Compose 配置校验均通过。收尾验收清单见 [docs/PROJECT_CLOSURE.md](docs/PROJECT_CLOSURE.md) | — |
 | 2026-11-09 | **P2 全部关闭**：软删除 + 操作审计（`audit_logs` + `/admin/audit-logs` + 恢复接口）、Prompt 模板化与注入防护（`app/prompts/` + 版本切换）、压测脚本与基线、反馈闭环、MIT License；散落脚本归位 `scripts/dev/`。见 [docs/LOAD_TEST_BASELINE.md](docs/LOAD_TEST_BASELINE.md) | — |
 | 2026-11-09 | 完成 **D-2 CI 门禁**：GitHub Actions 三 job（backend/frontend/docker），推 PR 即跑 `ruff + mypy + pytest(158) + 迁移 + 前端 lint/test/build + 双镜像构建`，**已全绿**。过程中修掉 2 个真问题：`LLM_API_KEY` 缺失时 `LLMService` 构造即崩（N-22）、compose 的 `env_file` 必需导致无 `.env` 环境校验失败（N-23）。 | — |

@@ -112,11 +112,102 @@ containers = json.loads(
 )
 for container, port in zip(containers, (54891, 54892, 54893), strict=True):
     assert container["State"]["Running"]
+    assert container["Config"].get("Labels", {}).get("codex.task") == "dc-20261205"
     bindings = container["NetworkSettings"]["Ports"].values()
     assert any(
         b and b[0]["HostIp"] == "127.0.0.1" and int(b[0]["HostPort"]) == port
         for b in bindings
     )
+
+
+def _run_setup_check(name: str, command: list[str], cwd: Path | None = None) -> str:
+    """Run an isolated-environment prerequisite and retain its output."""
+    log_path = out / f"{name}.txt"
+    with log_path.open("x", encoding="utf-8") as log:
+        log.write("command=" + repr(command) + "\n")
+        log.write("cwd=" + str(cwd or ROOT) + "\n")
+        log.flush()
+        result = subprocess.run(
+            command,
+            cwd=cwd,
+            env=env,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            check=False,
+        )
+        log.write(f"\nexit_code={result.returncode}\n")
+    if result.returncode != 0:
+        raise SystemExit(f"{name} failed (exit {result.returncode}); see {log_path}")
+    return log_path.name
+
+
+backend_root = source_root / "backend"
+_run_setup_check(
+    "migrations", [sys.executable, "-m", "alembic", "upgrade", "head"], backend_root
+)
+_run_setup_check(
+    "migrations-postgres",
+    [sys.executable, "-m", "alembic", "-n", "postgres", "upgrade", "head"],
+    backend_root,
+)
+
+schema_checks = [
+    (
+        "mysql-schema",
+        [
+            "docker",
+            "exec",
+            "kb-dc-20261205-mysql",
+            "mysql",
+            "-uroot",
+            "-pstage1-test-only",
+            "-Nse",
+            (
+                "SELECT COUNT(*) FROM information_schema.tables "
+                "WHERE table_schema='stage1_test' AND table_name IN ('users', 'documents')"
+            ),
+        ],
+        "2",
+    ),
+    (
+        "postgres-schema",
+        [
+            "docker",
+            "exec",
+            "kb-dc-20261205-pg",
+            "psql",
+            "-U",
+            "postgres",
+            "-d",
+            "stage1_test",
+            "-At",
+            "-c",
+            (
+                "SELECT CASE WHEN to_regclass('public.document_chunks') IS NOT NULL "
+                "THEN 1 ELSE 0 END"
+            ),
+        ],
+        "1",
+    ),
+    (
+        "redis-schema",
+        ["docker", "exec", "kb-dc-20261205-redis", "redis-cli", "ping"],
+        "PONG",
+    ),
+]
+schema_log = out / "schema-checks.txt"
+with schema_log.open("x", encoding="utf-8") as log:
+    for name, command, expected in schema_checks:
+        log.write("command=" + repr(command) + "\n")
+        result = subprocess.run(command, capture_output=True, text=True, check=False)
+        output = result.stdout.strip()
+        log.write(
+            output + ("\n" if output else "") + f"exit_code={result.returncode}\n"
+        )
+        if result.returncode != 0 or output != expected:
+            raise SystemExit(
+                f"{name} failed: expected {expected!r}, got {output!r}; see {schema_log}"
+            )
 
 metadata = {
     "source_ref": args.source_ref or "working-tree",

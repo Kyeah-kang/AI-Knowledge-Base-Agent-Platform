@@ -1,0 +1,9 @@
+command=['docker', 'exec', 'kb-dc-20261205-mysql', 'mysql', '-uroot', '-pstage1-test-only', '-Nse', "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='stage1_test' AND table_name IN ('users', 'documents')"]
+2
+exit_code=0
+command=['docker', 'exec', 'kb-dc-20261205-pg', 'psql', '-U', 'postgres', '-d', 'stage1_test', '-At', '-c', "SELECT CASE WHEN to_regclass('public.document_chunks') IS NOT NULL THEN 1 ELSE 0 END"]
+1
+exit_code=0
+command=['docker', 'exec', 'kb-dc-20261205-redis', 'redis-cli', 'ping']
+PONG
+exit_code=0

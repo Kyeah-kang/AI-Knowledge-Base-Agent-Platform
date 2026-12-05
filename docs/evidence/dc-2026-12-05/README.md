@@ -1,8 +1,8 @@
 # DC 专项证据（2026-12-05，Asia/Shanghai）
 
-## 当前验收结论：DC-2 收尾未完成
+## 当前验收结论：DC-2 收尾已通过
 
-代码：DC-0 `6b10e9c`、DC-1 `6bfe98e`、补充后端修复 `1f9bffe`、前端修复 `a55d44d`、重复取消修复 `937aa5d`；全部本地提交，未 push。生命周期 **24 passed**、HTTP **12 passed（11 TCP + 1 ASGI）**，静态/配置/固定回复评测和页面复核通过；两次独占后端全量均为 **378 passed、1 failed、1 deselected、0 skipped**，唯一失败是既有文档崩溃恢复测试的 30 秒子进程超时。历史告警仍无 request_id 精确归因。
+代码：DC-0 `6b10e9c`、DC-1 `6bfe98e`、补充后端修复 `1f9bffe`、前端修复 `a55d44d`、重复取消修复 `937aa5d`；全部本地提交，未 push。生命周期 **24 passed**、HTTP **12 passed（11 TCP + 1 ASGI）**，后端全量 **379 passed、1 deselected、0 skipped、81.87% coverage**，静态/配置/固定回复评测和页面复核通过。验收入口已加入两库迁移和 schema 前置检查；历史告警仍无 request_id 精确归因。
 
 完整有效性说明、前后失败证据、复现命令、源码和环境映射、页面记录及清理结果见 [DC-2](dc2/README.md)。`dc2/backend-final.txt` 与 `after-rate-limit-fix` 等旧文件有失败，不能当作最终通过证据；当前全量失败日志也按实际结果保留。下述 DC-0 与 [DC-1](dc1/README.md) 是保留原始指标的历史阶段记录；其中“DC-2 待执行”反映当时状态。
 

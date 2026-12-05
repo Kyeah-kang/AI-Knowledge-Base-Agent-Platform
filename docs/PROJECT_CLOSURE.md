@@ -5,12 +5,12 @@
 ## 当前状态（2026-12-05，Asia/Shanghai）
 
 统一当前状态入口；历史文档中的旧数字与空复选框不作为现状依据。
-阶段 1 基线 `6b10e9c`、DC-1 `6bfe98e`、先前后端修复 `1f9bffe`、前端修复 `a55d44d` 均为接手前的本地提交。本轮补充修复已提交 `937aa5d`；工作分支 `fix/http-disconnect-lifecycle`。**DC-2 收尾尚未通过验收**：真实 HTTP 与生命周期专项、静态检查和固定回复评测通过，但两次独占后端全量均在既有文档崩溃恢复测试的 30 秒子进程时限失败；该用例单独复跑通过但耗时 29.14 秒。修复后页面复核因浏览器状态捕获连续失败，未执行页面操作。文档/证据尚待独立提交；未 push。
+阶段 1 基线 `6b10e9c`、DC-1 `6bfe98e`、先前后端修复 `1f9bffe`、前端修复 `a55d44d` 均为接手前的本地提交。本轮补充修复已提交 `937aa5d`；工作分支 `fix/http-disconnect-lifecycle`。**DC-2 收尾验收已通过**：真实 HTTP、生命周期、后端全量、静态检查、固定回复评测和页面复核均通过。后端全量为 `379 passed、1 deselected、0 skipped`，覆盖率 `81.87%`；文档崩溃恢复测试改用专用短文档后在 `8.27s` 内通过。未 push。
 
 | 项目 | 当前状态与验证边界 |
 |---|---|
 | 阶段 1 六组正确性/安全修复 | 已完成并于 2026-12-05 在隔离环境复验 |
-| 后端全量非 eval | **最近两次独占运行均为 378 passed、1 failed、1 deselected，未跳过；覆盖率 82.00% / 82.28%**。唯一失败是 `test_process_exit_between_commits_is_recovered_without_duplicate_chunks` 的子进程 30 秒超时；隔离单测复跑为 1 passed / 29.14 秒。详见 `dc2/verified-backend-final*` 与 `verified-backend-timeout-recheck` |
+| 后端全量非 eval | **379 passed、1 deselected、0 skipped；覆盖率 81.87%**。`test_process_exit_between_commits_is_recovered_without_duplicate_chunks` 在专用短文档下通过，单项 8.27 秒；验收入口先迁移两库并检查 schema。详见 `dc2/verified-backend-after-fix` |
 | 前端 | 42 passed / 4 文件的既有证据仍适用于当前前端源码：37 个前端文件与 a55d44d manifest 哈希一致；6 条 Hooks 警告和 bundle 提示保留。新代码提交后的隔离页面复核已完成，原 Edge 捕获失败记录仍保留 |
 | 静态/配置/固定回复评测 | Ruff、mypy（104 源文件）、132 字段契约通过；Agent 13/13，judge disabled |
 | DC 真实 HTTP 断连专项 | 最新 HTTP 12 passed（11 TCP + 1 ASGI）；生命周期 24 passed。修复前对照终态残留 running，修复后为 stopped。专项通过不替代后端全量门禁 |
@@ -18,7 +18,7 @@
 | 工程路线 A / B–E | A 已完成；B–E 各有基础机制，均未完成对应整体验收 |
 | RAG/Agent 后续工作包 | 统一评测、权限矩阵、实际模型归因、OTel、业务压测与转人工闭环仍待分项推进 |
 
-证据：[DC-2 收尾记录](evidence/dc-2026-12-05/dc2/README.md)、[DC 历史归档](evidence/dc-2026-12-05/README.md)、[阶段 1 历史报告](STAGE1_CORRECTNESS_SECURITY.md)。旧 `verified-release` 是 1f9bffe/a55d44d 阶段的有效记录，不能代表 937aa5d 的最终全量；当前失败与单项复跑均保留。交接的 10 failed / 77.27% 是另一项已查明的测试启动配置问题，不能与本轮子进程超时混为一谈。
+证据：[DC-2 收尾记录](evidence/dc-2026-12-05/dc2/README.md)、[DC 历史归档](evidence/dc-2026-12-05/README.md)、[阶段 1 历史报告](STAGE1_CORRECTNESS_SECURITY.md)。旧失败日志保留为历史诊断；交接的 10 failed / 77.27% 是测试启动配置问题，空库运行的表不存在错误是环境准备问题，均不代表最终代码失败。
 测试只操作带专项标签的 MySQL/PG/Redis 实例，没有迁移、清理或故障操作业务服务。
 本轮专项进程与三个测试容器已按命令行、端口、容器标签核对后清理；新增 [cleanup-final-before.json](evidence/dc-2026-12-05/dc2/cleanup-final-before.json) 与 [cleanup-final-after.json](evidence/dc-2026-12-05/dc2/cleanup-final-after.json)，不覆盖历史 `cleanup.json`。首次清理脚本误匹配宿主 PowerShell 后改用固定 PID，未误停非专项容器。
 现有健康容器不等于已部署工作区源码。

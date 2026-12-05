@@ -4,7 +4,7 @@
 > 规则：**没有证据 = 没完成。** 每天结束更新本文件；每周 Gate 后做一次复盘。
 > 状态：⬜ 未开始 · 🟨 进行中 · ✅ 完成 · ⛔ 阻塞
 
-> 当前状态（2026-12-05）：DC-2 的生命周期 24 项、HTTP 12 项和页面复核通过；最终代码为 `937aa5d`，但两次后端全量均有同一个 30 秒子进程超时失败，专项收尾尚未完成。统一现状以 [PROJECT_CLOSURE](PROJECT_CLOSURE.md) 顶部为准；下文按日期保留历史记录，路线 B–E 未整体完成。
+> 当前状态（2026-12-05）：DC-2 的生命周期 24 项、HTTP 12 项、后端全量和页面复核通过；最终代码为 `937aa5d`，专项收尾已完成。统一现状以 [PROJECT_CLOSURE](PROJECT_CLOSURE.md) 顶部为准；下文按日期保留历史记录，路线 B–E 未整体完成。
 
 ---
 
@@ -362,10 +362,10 @@ MySQL/PG checkedout 归零、Agent stopped/锁释放通过；静态与 mypy 通�
 
 ## 15. DC-2 整体验收与归档（2026-12-05）
 
-🟨 专项收尾进行中。接手前提交：`1f9bffe fix(stream): 完成查询取消与事务收尾隔离`、`a55d44d fix(frontend): 导航时关闭流并保留停止内容`；本轮源码提交：`937aa5d fix(stream): 避免重复取消打断终态清理`。文档/证据待独立本地提交，不 push。
+🟩 专项收尾已完成。接手前提交：`1f9bffe fix(stream): 完成查询取消与事务收尾隔离`、`a55d44d fix(frontend): 导航时关闭流并保留停止内容`；本轮源码提交：`937aa5d fix(stream): 避免重复取消打断终态清理`，并补充验收入口迁移/schema 前置检查及文档崩溃恢复测试的轻量专用输入。文档/证据均为本地提交，不 push。
 
 交接的 10 failed / 360 passed / 77.27% 由 UI 的长任务关闭、LLM 重试 0 配置重现；显式测试配置下相关 26 项通过。另复现查询中断的真实缺陷：纯 ASGI + commit shield 单独不足，新增原生流任务取消/汇合和中断事务回滚后，查询中取消两项由 fail 转 pass。
 
-最终源码专项 **生命周期 24 passed、HTTP 12 passed（11 TCP + 1 ASGI）**，覆盖 50 次断连和 10 路混合并发。两次后端全量均为 **378 passed、1 failed、1 deselected、0 skipped**，覆盖率 82.00% / 82.28%；唯一失败是既有文档崩溃恢复测试的 30 秒子进程超时。Ruff、mypy 104 文件、132 字段契约、固定回复 Agent 13/13（judge disabled）通过；前端 42 passed，lint/build exit 0，保留 6 条 Hooks、bundle 与页面 List 弃用提示。
+最终源码专项 **生命周期 24 passed、HTTP 12 passed（11 TCP + 1 ASGI）**，覆盖 50 次断连和 10 路混合并发。后端全量为 **379 passed、1 deselected、0 skipped**，覆盖率 81.87%；验收入口自动迁移两库并检查 schema，文档崩溃恢复测试专用输入耗时 8.27 秒。Ruff、mypy 104 文件、132 字段契约、固定回复 Agent 13/13（judge disabled）通过；前端 42 passed，lint/build exit 0，保留 6 条 Hooks、bundle 与页面 List 弃用提示。
 
 隔离页面复核中 Chat/Agent 部分回复停止、停止后再发送完成、Agent 生成中导航后返回和 Chat 历史回看通过；最终成功的 Agent/Chat 提示均已关闭，首次 Chat 诊断提示累计 2 次请求且均关闭。数据库检查无 MySQL/PG 活跃事务、无 Agent 会话锁，Agent 终态为 stopped/completed。首次页面尝试的失败记录与 HMR/历史告警保留，不能将页面复核写成全量通过。证据有效性、源码/环境映射和清理结果见 [DC-2](evidence/dc-2026-12-05/dc2/README.md)。路线 B–E 未整体完成。

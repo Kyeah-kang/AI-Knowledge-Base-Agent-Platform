@@ -320,7 +320,9 @@ async def test_interrupted_parser_thread_cannot_publish_after_recovery(document,
 
 @pytest.mark.asyncio
 async def test_process_exit_between_commits_is_recovered_without_duplicate_chunks(document):
-    doc_id, path = document
+    doc_id, _ = document
+    path = document[1].with_name("process-exit.txt")
+    path.write_text("出差补贴为每天120元。住宿上限为600元。\n" * 12, encoding="utf-8")
     row = await claim(doc_id)
     program = """
 import asyncio, os

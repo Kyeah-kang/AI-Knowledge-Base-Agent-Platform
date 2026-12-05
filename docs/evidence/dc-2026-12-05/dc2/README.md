@@ -2,13 +2,13 @@
 
 日期：2026-12-05（Asia/Shanghai）。源码修复提交为 `937aa5d`；`1f9bffe` 与 `a55d44d` 是接手前提交。旧 `source-manifest.json` 保留为历史记录；`source-manifest-937aa5d.json` 对照最终代码提交的 Git blob 与文件 SHA256。测试环境 JSON 中的 HEAD 记录测试启动时的工作树状态，不能单独替代最终源码映射。
 
-当前结论：**DC-2 收尾未完成**。生命周期、HTTP、静态检查、固定回复评测和页面复核通过；两次独占后端全量均有同一个既有测试超时失败。统一现状见 [PROJECT_CLOSURE](../../../PROJECT_CLOSURE.md)。历史阶段 1、DC-0、DC-1 原始目录保持不变；所有新提交仅在本地，未 push。路线 B–E 未因此完成。
+当前结论：**DC-2 收尾验收通过**。生命周期、HTTP、后端全量、静态检查、固定回复评测和页面复核均通过。统一现状见 [PROJECT_CLOSURE](../../../PROJECT_CLOSURE.md)。历史阶段 1、DC-0、DC-1 原始目录保持不变；所有新提交仅在本地，未 push。路线 B–E 未因此完成。
 
 ## 有效的最终证据
 
 | 检查 | 实际结果 | 文件 |
 |---|---|---|
-| 后端全量非 eval | 两次独占运行均为 **378 passed、1 failed、1 deselected、0 skipped**；覆盖率 **82.00% / 82.28%**。唯一失败是 `test_process_exit_between_commits_is_recovered_without_duplicate_chunks` 的子进程 30 秒超时；单独复跑 1 passed / 29.14 秒 | `verified-backend-final/backend.txt`、`verified-backend-final-rerun/backend.txt`、`verified-backend-timeout-recheck/test.txt` |
+| 后端全量非 eval | **379 passed、1 deselected、0 skipped，exit 0**；覆盖率 **81.87%**。崩溃恢复测试改用专用短文档后通过，单项耗时 **8.27 秒**；运行前自动执行 MySQL/PG 迁移并检查关键 schema | `verified-backend-after-fix/backend.txt`、`migrations.txt`、`migrations-postgres.txt`、`schema-checks.txt` |
 | 真实 TCP/Uvicorn 专项 | **12 passed（11 TCP + 1 ASGI）**，包含查询中取消、首 token 前/部分输出/done、工具中断、50 次断连、10 路混合并发、后续成功；池借出归零 | `verified-http-final/http.txt`、`verified-lifecycle-final/` |
 | 生命周期回归 | 最终 **24 passed**；修复前对照仍保留终态 `running` 的失败记录 | `verified-lifecycle-final/`、`verified-overlap-final-before/`、`verified-overlap-final-after/` |
 | 固定回复 Agent eval | **13/13，judge disabled，exit 0** | `verified-release/agent-eval.txt`、`agent-eval.json` |
@@ -27,7 +27,7 @@
 
 交接的 `backend-final.txt` 为 **10 failed、360 passed、1 deselected，77.27%**，不是通过证据。`verified-ui-config/ui-config.txt` 在同样两项配置（`AGENT_TASK_WORKER_ENABLED=false`、`LLM_MAX_RETRIES=0`）下重现同样 10 项失败（另 16 passed）；改为长任务启用、重试 2 次，`verified-diagnosis/diagnosis.txt` **26 passed**。说明这 10 项失败源于测试启动配置，无须修改产品重试或长任务逻辑。
 
-最终全量由 `run_checks.py` 在子进程导入应用前显式注入隔离设置，不继承 UI 的测试开关。旧日志保留原名，不将文件名中的 `final` 视为成功标记。
+最终全量由 `run_checks.py` 在子进程导入应用前显式注入隔离设置，先执行两套 Alembic migration，再检查 MySQL/PG/Redis 关键资源，不继承 UI 的测试开关。旧日志保留原名，不将文件名中的 `final` 视为成功标记。此前空库运行产生的表不存在错误不作为验收结果。
 
 ## 修复证据与归因边界
 
@@ -49,7 +49,7 @@
 
 ## 复现与清理
 
-先按父目录 `environment.json` 新建、迁移专用隔离三库；以下命令不创建或迁移服务，执行前会检查容器身份、端口和运行状态。每次输出目录必须新建，日志采用独占创建。
+先按父目录 `environment.json` 新建专用隔离三库；`run_checks.py backend` 会执行迁移并检查 schema，执行前会检查容器身份、端口和运行状态。每次输出目录必须新建，日志采用独占创建。
 
 ```powershell
 .\.venv\Scripts\python.exe docs/evidence/dc-2026-12-05/dc2/run_checks.py backend --output <新目录>
