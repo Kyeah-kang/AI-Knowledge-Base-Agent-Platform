@@ -13,11 +13,13 @@
   7. 返回回复内容
 """
 
+import asyncio
 import json
 import logging
 from collections.abc import AsyncGenerator
 from contextlib import aclosing
 
+import anyio
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import metrics
@@ -524,6 +526,14 @@ class ChatService:
                 async for event in events:
                     yield event
             metrics.incr("chat_stream_total", status="ok")
+        except asyncio.CancelledError:
+            # StreamingResponse consumes disconnect cancellation before dependency
+            # exit. End interrupted transactions here; already committed work stays.
+            with anyio.CancelScope(shield=True):
+                await self.session_repo.db.rollback()
+                if self.pg_db is not None:
+                    await self.pg_db.rollback()
+            raise
         except AppException as exc:
             # 业务异常（如检索不可用、会话不存在）——消息可以直接给用户看
             metrics.incr("chat_stream_total", status="error")

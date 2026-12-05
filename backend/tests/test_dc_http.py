@@ -9,17 +9,22 @@ from uuid import uuid4
 import pytest
 import pytest_asyncio
 from dc_http_support import LocalModel, http_client, open_stream, read_until, serve, wait_until
+from fastapi import Depends, FastAPI
 from sqlalchemy import select, text
+from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.agent import tools as agent_tools
 from app.core.config import settings
+from app.core.rate_limiter import RateLimitMiddleware
 from app.core.redis_client import redis_manager
 from app.core.security import create_access_token
-from app.database.session import MySQLAsyncSessionLocal, mysql_engine, pg_engine
+from app.core.streaming import ClosingStreamingResponse
+from app.database.session import MySQLAsyncSessionLocal, get_mysql_db, mysql_engine, pg_engine
 from app.main import app
 from app.models.agent_run import AgentRun
 from app.models.chat import ChatMessage, ChatSession
 from app.models.user import User
+from app.repositories.chat_repo import ChatSessionRepository
 from app.repositories.tenant_repo import TenantRepository
 from app.services.agent_service import AgentService
 from app.services.chat_service import ChatService
@@ -166,6 +171,31 @@ async def test_agent_disconnect_during_tool_execution_cancels_tool_and_releases_
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("kind", ["chat", "agent"])
+async def test_disconnect_during_database_query_rolls_back_before_dependency_exit(
+    network, monkeypatch, caplog, kind
+):
+    entered = asyncio.Event()
+    original = ChatSessionRepository.verify_owner
+
+    async def verify(self, *args, **kwargs):
+        entered.set()
+        await self.db.execute(text("SELECT SLEEP(1)"))
+        return await original(self, *args, **kwargs)
+
+    monkeypatch.setattr(ChatSessionRepository, "verify_owner", verify)
+    user = network.users[0]
+    key, case = network.local.case("before")
+    response = await open_stream(network.client, kind, user.session_id, key, user.headers)
+    await asyncio.wait_for(entered.wait(), 10)
+    await response.aclose()
+    await resources_returned()
+    assert case.requests == 0
+    errors = [record.getMessage() for record in caplog.records if record.levelno >= logging.ERROR]
+    assert not errors, errors
+
+
+@pytest.mark.asyncio
 async def test_fifty_disconnects_and_ten_concurrent_users(network):
     async def request(user, kind, mode):
         key, case = network.local.case(mode)
@@ -198,3 +228,92 @@ async def test_fifty_disconnects_and_ten_concurrent_users(network):
     for kind in ("chat", "agent"):
         await request(network.users[0], kind, "normal")
     await resources_returned()
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_middleware_disconnect_does_not_cancel_db_cleanup(
+    network, monkeypatch, caplog
+):
+    """The production rate limiter must not cancel a streaming DB dependency at EOF."""
+    import app.core.rate_limiter as rate_limit_module
+
+    class AllowRequests:
+        async def check_global_rate(self, **kwargs):
+            return True, 1000
+
+        async def check_ip_rate(self, **kwargs):
+            return True, 60
+
+    monkeypatch.setattr(rate_limit_module, "RateLimiter", AllowRequests)
+    started, closed = asyncio.Event(), asyncio.Event()
+    stream_app = FastAPI()
+
+    @stream_app.get("/stream")
+    async def stream(_db=Depends(get_mysql_db)):
+        await _db.execute(text("SELECT 1"))
+
+        async def events():
+            try:
+                started.set()
+                yield b"data: ready\n\n"
+                await asyncio.Future()
+            finally:
+                closed.set()
+
+        return ClosingStreamingResponse(events(), media_type="text/event-stream")
+
+    app_with_rate_limit = RateLimitMiddleware(
+        stream_app,
+        user_limit=30,
+        ip_limit=60,
+        global_limit=1000,
+        window=60,
+    )
+    assert not isinstance(app_with_rate_limit, BaseHTTPMiddleware)
+    request_sent, body_sent = False, asyncio.Event()
+    response_headers = {}
+
+    async def receive():
+        nonlocal request_sent
+        if not request_sent:
+            request_sent = True
+            return {"type": "http.request", "body": b"", "more_body": False}
+        await body_sent.wait()
+        return {"type": "http.disconnect"}
+
+    async def send(message):
+        if message["type"] == "http.response.start":
+            response_headers.update(
+                {key.decode(): value.decode() for key, value in message.get("headers", [])}
+            )
+        if message["type"] == "http.response.body" and message.get("body"):
+            body_sent.set()
+
+    scope = {
+        "type": "http",
+        "asgi": {"version": "3.0", "spec_version": "2.3"},
+        "http_version": "1.1",
+        "method": "GET",
+        "scheme": "http",
+        "path": "/stream",
+        "raw_path": b"/stream",
+        "query_string": b"",
+        "headers": [(b"host", b"testserver")],
+        "client": ("127.0.0.1", 54321),
+        "server": ("127.0.0.1", 8000),
+        "root_path": "",
+    }
+    await asyncio.wait_for(app_with_rate_limit(scope, receive, send), 10)
+    assert started.is_set()
+    assert closed.is_set()
+    assert response_headers["x-ratelimit-remaining"] == "60"
+    assert response_headers["x-ratelimit-limit"] == "60"
+
+    await resources_returned()
+    errors = [record.getMessage() for record in caplog.records if record.levelno >= logging.ERROR]
+    assert not any(
+        "Exception terminating connection" in message
+        or "Exception during reset" in message
+        or "Cancelled during execution" in message
+        for message in errors
+    ), errors

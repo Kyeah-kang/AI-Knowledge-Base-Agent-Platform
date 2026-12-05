@@ -49,7 +49,8 @@ async def get_vector_db() -> AsyncSession | None:
 
     try:
         yield session
-        await session.commit()
+        with anyio.CancelScope(shield=True):
+            await session.commit()
     except BaseException:
         with anyio.CancelScope(shield=True):
             await session.rollback()

@@ -855,6 +855,13 @@ class AgentService:
                 async for event in events:
                     yield event
             metrics.incr("agent_stream_total", status="ok")
+        except asyncio.CancelledError:
+            # Includes cancellation in _session_guard, before _track_run exists.
+            with anyio.CancelScope(shield=True):
+                await self.db.rollback()
+                if self.pg_db is not None:
+                    await self.pg_db.rollback()
+            raise
         except AppException as exc:
             metrics.incr("agent_stream_total", status="error")
             logger.warning("Agent 流式对话失败：%s", exc.message)

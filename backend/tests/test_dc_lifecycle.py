@@ -10,6 +10,8 @@ from starlette.requests import ClientDisconnect
 
 import app.routers.v1.agent as agent_router
 from app.core import deps
+from app.core.rate_limiter import RateLimitMiddleware
+from app.core.streaming import ClosingStreamingResponse
 from app.routers.v1.agent import agent_chat_stream
 from app.routers.v1.chat import send_message_stream
 from app.schemas.agent import AgentChatRequest
@@ -18,6 +20,118 @@ from app.services.agent_service import AgentService
 from app.services.llm_service import LLMService
 
 pytestmark = pytest.mark.unit
+
+
+@pytest.mark.asyncio
+async def test_disconnect_joins_async_cleanup_without_repeated_cancellation():
+    sent = asyncio.Event()
+    cleaned = asyncio.Event()
+
+    async def events():
+        try:
+            yield b"partial"
+            await asyncio.Future()
+        finally:
+            # Driver invalidation and generator cleanup can themselves suspend.
+            await anyio.lowlevel.checkpoint()
+            cleaned.set()
+
+    async def send(message):
+        if message["type"] == "http.response.body":
+            sent.set()
+
+    async def receive():
+        await sent.wait()
+        return {"type": "http.disconnect"}
+
+    response = ClosingStreamingResponse(events())
+    await response({"type": "http", "asgi": {"spec_version": "2.3"}}, receive, send)
+    assert cleaned.is_set()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("dependency_name", ["mysql", "pg", "vector"])
+async def test_successful_db_exit_finishes_commit_in_cancelled_scope(monkeypatch, dependency_name):
+    """A response may swallow disconnect cancellation before dependencies exit normally."""
+    import app.database.session as database_module
+
+    events = []
+
+    class Session:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+        async def commit(self):
+            await anyio.lowlevel.checkpoint()
+            events.append("commit")
+
+        async def rollback(self):
+            await anyio.lowlevel.checkpoint()
+            events.append("rollback")
+
+        async def close(self):
+            await anyio.lowlevel.checkpoint()
+            events.append("close")
+
+    monkeypatch.setattr(database_module, "MySQLAsyncSessionLocal", Session)
+    monkeypatch.setattr(database_module, "PostgreSQLAsyncSessionLocal", Session)
+    monkeypatch.setattr(deps, "PostgreSQLAsyncSessionLocal", Session)
+    factory = {
+        "mysql": database_module.get_mysql_db,
+        "pg": database_module.get_pg_db,
+        "vector": deps.get_vector_db,
+    }[dependency_name]
+    dependency = factory()
+    await anext(dependency)
+    with anyio.CancelScope() as scope:
+        scope.cancel()
+        with pytest.raises(StopAsyncIteration):
+            await anext(dependency)
+    assert events == ["commit", "close"]
+
+
+@pytest.mark.asyncio
+async def test_rate_limiter_finishes_request_cleanup_after_last_body(monkeypatch):
+    """Sending the final body must not cancel the application's remaining cleanup."""
+    import app.core.rate_limiter as rate_limit_module
+
+    limiter = SimpleNamespace(
+        check_global_rate=AsyncMock(return_value=(True, 1000)),
+        check_ip_rate=AsyncMock(return_value=(True, 59)),
+    )
+    monkeypatch.setattr(rate_limit_module, "RateLimiter", lambda: limiter)
+    sent = asyncio.Event()
+    cleaned = asyncio.Event()
+
+    async def downstream(scope, receive, send):
+        try:
+            await send({"type": "http.response.start", "status": 200, "headers": []})
+            await send({"type": "http.response.body", "body": b"done", "more_body": False})
+        finally:
+            await sent.wait()
+            await anyio.lowlevel.checkpoint()
+            cleaned.set()
+
+    async def receive():
+        await asyncio.Future()
+
+    async def send(message):
+        if message["type"] == "http.response.body" and not message.get("more_body", False):
+            sent.set()
+
+    scope = {
+        "type": "http",
+        "method": "GET",
+        "path": "/stream",
+        "headers": [],
+        "asgi": {"spec_version": "2.3"},
+        "client": ("127.0.0.1", 12345),
+    }
+    await asyncio.wait_for(RateLimitMiddleware(downstream)(scope, receive, send), 10)
+    assert cleaned.is_set(), "application cleanup was cancelled after the response body"
 
 
 @pytest.mark.asyncio
