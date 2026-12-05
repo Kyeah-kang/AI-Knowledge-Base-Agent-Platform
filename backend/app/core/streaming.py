@@ -17,7 +17,11 @@ class ClosingStreamingResponse(StreamingResponse):
         try:
             await asyncio.shield(task)
         except asyncio.CancelledError:
-            task.cancel()
+            # A deadline or explicit cancellation may already be unwinding this
+            # task. A second cancel would interrupt its terminal DB cleanup even
+            # inside an AnyIO shield. Join that cleanup without cancelling again.
+            if not task.cancelling():
+                task.cancel()
             with anyio.CancelScope(shield=True):
                 try:
                     await task

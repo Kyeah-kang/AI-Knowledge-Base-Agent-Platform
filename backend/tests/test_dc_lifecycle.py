@@ -23,6 +23,32 @@ pytestmark = pytest.mark.unit
 
 
 @pytest.mark.asyncio
+async def test_disconnect_during_timeout_cleanup_does_not_cancel_cleanup_again():
+    cleaned = asyncio.Event()
+    response_task = None
+
+    async def events():
+        async with asyncio.timeout(0):
+            try:
+                await asyncio.Future()
+            finally:
+                # A deadline has already cancelled the streaming task. Disconnect
+                # can reach the response owner while terminal DB cleanup suspends.
+                response_task.cancel()
+                await anyio.lowlevel.checkpoint()
+                cleaned.set()
+        yield b"unreachable"
+
+    async def send(message):
+        pass
+
+    response_task = asyncio.create_task(ClosingStreamingResponse(events()).stream_response(send))
+    with pytest.raises((TimeoutError, asyncio.CancelledError)):
+        await response_task
+    assert cleaned.is_set(), "disconnect interrupted cleanup already started by a deadline"
+
+
+@pytest.mark.asyncio
 async def test_disconnect_joins_async_cleanup_without_repeated_cancellation():
     sent = asyncio.Event()
     cleaned = asyncio.Event()

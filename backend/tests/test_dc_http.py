@@ -3,6 +3,7 @@
 import asyncio
 import gc
 import logging
+from contextlib import asynccontextmanager
 from types import SimpleNamespace
 from uuid import uuid4
 
@@ -24,6 +25,7 @@ from app.main import app
 from app.models.agent_run import AgentRun
 from app.models.chat import ChatMessage, ChatSession
 from app.models.user import User
+from app.repositories.agent_run_repo import AgentRunRepository
 from app.repositories.chat_repo import ChatSessionRepository
 from app.repositories.tenant_repo import TenantRepository
 from app.services.agent_service import AgentService
@@ -193,6 +195,74 @@ async def test_disconnect_during_database_query_rolls_back_before_dependency_exi
     assert case.requests == 0
     errors = [record.getMessage() for record in caplog.records if record.levelno >= logging.ERROR]
     assert not errors, errors
+
+
+@pytest.mark.asyncio
+async def test_disconnect_during_deadline_cleanup_preserves_stopped_run(network, monkeypatch):
+    cleanup_started, disconnected, release_cleanup, response_finished = (
+        asyncio.Event(),
+        asyncio.Event(),
+        asyncio.Event(),
+        asyncio.Event(),
+    )
+    get_run = AgentRunRepository.get_run
+    listen = ClosingStreamingResponse.listen_for_disconnect
+    stream_response = ClosingStreamingResponse.stream_response
+    session_guard = AgentService._session_guard
+    deadlines = []
+
+    @asynccontextmanager
+    async def controlled_deadline(self, *args, **kwargs):
+        async with session_guard(self, *args, **kwargs) as session:
+            async with asyncio.timeout(None) as deadline:
+                deadlines.append(deadline)
+                yield session
+
+    async def get_run_during_cleanup(self, run_id):
+        cleanup_started.set()
+        await release_cleanup.wait()
+        return await get_run(self, run_id)
+
+    async def observe_disconnect(self, receive):
+        await listen(self, receive)
+        disconnected.set()
+
+    async def observe_response(self, send):
+        try:
+            await stream_response(self, send)
+        finally:
+            response_finished.set()
+
+    monkeypatch.setattr(AgentService, "_session_guard", controlled_deadline)
+    monkeypatch.setattr(AgentRunRepository, "get_run", get_run_during_cleanup)
+    monkeypatch.setattr(ClosingStreamingResponse, "listen_for_disconnect", observe_disconnect)
+    monkeypatch.setattr(ClosingStreamingResponse, "stream_response", observe_response)
+    user = network.users[0]
+    key, case = network.local.case("partial")
+    response = await open_stream(network.client, "agent", user.session_id, key, user.headers)
+    lines = response.aiter_lines()
+    try:
+        # Keep the reader alive until the controlled disconnect. Abandoning a
+        # temporary aiter_lines generator can close the HTTP stream during GC.
+        async with asyncio.timeout(10):
+            while "event: token" not in await anext(lines):
+                pass
+        deadlines[0].reschedule(asyncio.get_running_loop().time())
+        await asyncio.wait_for(cleanup_started.wait(), 10)
+        await response.aclose()
+        await asyncio.wait_for(disconnected.wait(), 10)
+        # Let the response owner process disconnect while terminal DB lookup waits.
+        await asyncio.sleep(0)
+        release_cleanup.set()
+        await asyncio.wait_for(response_finished.wait(), 10)
+        await resources_returned()
+        await check_run(user, "stopped")
+        assert case.requests == 1
+        await asyncio.wait_for(case.closed.wait(), 10)
+    finally:
+        release_cleanup.set()
+        await response.aclose()
+        await lines.aclose()
 
 
 @pytest.mark.asyncio
