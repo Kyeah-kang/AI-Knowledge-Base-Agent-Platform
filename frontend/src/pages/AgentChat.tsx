@@ -184,10 +184,14 @@ export default function AgentChat() {
           toolCallsRef.current = [];
         },
         onAborted: () => {
+          const partialContent = streamContentRef.current;
+          const stoppedToolCalls = toolCallsRef.current.map((tc) =>
+            tc.status === "running" ? { ...tc, status: "error" as const } : tc
+          );
           setMessages((prev) => [...prev, {
             id: nextId(), role: "assistant",
-            content: `${streamContentRef.current}\n\n（已停止生成）`,
-            toolCalls: toolCallsRef.current.map((tc) => tc.status === "running" ? { ...tc, status: "error" as const } : tc),
+            content: `${partialContent}\n\n（已停止生成）`,
+            toolCalls: stoppedToolCalls,
           }]);
           setIsStreaming(false);
           setStreamContent("");

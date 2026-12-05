@@ -3,7 +3,7 @@
 // 真正的解析与断流/重试逻辑在 `lib/sseParser.ts` 与 `lib/sseClient.ts`（已单测）。
 // 这里只做三件事：拿 token、把帧翻译成业务回调、把最终结果翻译成 onDone/onError/onAborted。
 
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { parseSSEData } from "../lib/sseParser";
 import { streamSSE } from "../lib/sseClient";
 
@@ -30,6 +30,11 @@ type SSEEventHandler = {
 
 export function useSSE() {
   const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+  }, []);
 
   const connect = useCallback(
     async (url: string, handlers: SSEEventHandler, options: SSEOptions = {}) => {
