@@ -1,0 +1,365 @@
+13:25:38 INFO    [-] app.core.logging - 日志系统就绪 | level=INFO json=False
+13:25:55 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:25:56 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #1，历史 0 条）
+13:25:56 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:25:56 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 4）
+13:25:56 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 5）
+13:25:57 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #2，历史 0 条）
+13:25:57 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:25:58 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #3，历史 0 条）
+13:25:58 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:25:58 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:25:58 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:25:59 INFO    [-] app.services.agent_service - Agent stream 开始（会话 #4）
+13:25:59 INFO    [-] app.services.agent_service - Agent stream 完成（会话 #4，1 轮迭代，1 次工具调用）
+13:25:59 INFO    [-] app.services.agent_service - Agent stream 开始（会话 #5）
+13:25:59 WARNING [-] app.services.agent_service - Agent 流式对话失败：Agent 运行已取消
+13:25:59 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:26:00 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:26:00 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #6，历史 0 条）
+13:26:01 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:26:01 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #6，历史 0 条）
+13:26:02 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 4）
+13:26:02 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 5）
+13:26:02 INFO    [-] app.services.agent_service - Agent chat 完成（会话 #6，2 轮迭代，1 次工具调用）
+13:26:02 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:26:03 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:26:03 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #7，历史 0 条）
+13:26:03 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:26:03 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 4）
+13:26:04 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #7，历史 0 条）
+13:26:04 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 4）
+13:26:04 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 5）
+13:26:04 INFO    [-] app.services.agent_service - Agent chat 完成（会话 #7，2 轮迭代，1 次工具调用）
+13:26:04 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:26:05 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:26:05 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #8，历史 0 条）
+13:26:05 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:26:05 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:26:27 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:26:27 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #686，历史 0 条）
+13:26:27 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:26:27 INFO    [-] app.agent.graph - Agent 第 1 轮结束，LLM 直接回答（长度: 6）
+13:26:28 INFO    [-] app.services.agent_service - Agent chat 完成（会话 #686，1 轮迭代，0 次工具调用）
+13:26:28 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:26:28 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:26:28 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:26:28 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:26:28 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:26:28 INFO    [-] app.services.agent_service - Agent stream 开始（会话 #1）
+13:26:28 INFO    [-] app.services.agent_service - Agent stream 完成（会话 #1，1 轮迭代，0 次工具调用）
+13:26:28 WARNING [cee1c1ec3e66490c] app.core.health - 依赖探活失败: mysql -> RuntimeError: mysql down
+13:26:28 ERROR   [cee1c1ec3e66490c] app.main - 健康检查失败 | dependencies={'mysql': {'status': 'down', 'latency_ms': 0.49, 'error': 'RuntimeError: mysql down'}, 'postgres': {'status': 'up', 'latency_ms': 0.03}, 'redis': {'status': 'up', 'latency_ms': 0.01}}
+13:26:28 WARNING [58522975cee24f38] app.core.health - 依赖探活失败: redis -> RuntimeError: redis down
+13:26:28 INFO    [e947f1a9260a4b62] app.http - GET /api/v1/users/me -> 401 | http_method=GET http_path=/api/v1/users/me http_status=401 duration_ms=1.11
+13:26:28 INFO    [5f32425597d34e1c] app.http - GET /api/v1/users/me -> 401 | http_method=GET http_path=/api/v1/users/me http_status=401 duration_ms=0.91
+13:26:28 INFO    [9eddb078527d45b8] app.http - GET /api/v1/definitely-not-here -> 404 | http_method=GET http_path=/api/v1/definitely-not-here http_status=404 duration_ms=0.3
+13:26:28 INFO    [ff9b90e0f32f4140] app.http - POST /api/v1/auth/register -> 422 | http_method=POST http_path=/api/v1/auth/register http_status=422 duration_ms=5.37
+13:26:28 INFO    [0b291ec8afe746c6] app.http - GET /api/v1/users/me -> 200 | http_method=GET http_path=/api/v1/users/me http_status=200 duration_ms=2.96
+13:26:29 WARNING [-] app.services.llm_service - 模型 test-model 不在允许列表 ['deepseek-chat'] 中，改用默认模型 deepseek-chat
+13:26:29 WARNING [-] app.services.llm_service - 模型 test-model 不在允许列表 ['deepseek-chat'] 中，改用默认模型 deepseek-chat
+13:26:29 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #1，历史 2 条）
+13:26:29 INFO    [-] app.services.agent_service - Agent chat 完成（会话 #1，1 轮迭代，0 次工具调用）
+13:26:29 WARNING [-] app.agent.graph - Agent 达到最大迭代次数（3），强制结束
+13:26:29 WARNING [-] app.agent.graph - LangGraph failed. Using the manual loop.
+13:26:29 WARNING [-] app.agent.graph - Agent 达到最大迭代次数（2），强制结束
+13:26:29 WARNING [-] app.agent.graph - Agent 未产出回答（已用 2 轮迭代），触发兜底总结
+13:26:29 WARNING [-] app.agent.graph - Agent 总结调用失败，使用兜底文案: upstream 500
+13:26:29 INFO    [-] app.agent.tools - 已注册 4 个动态工具
+13:26:29 WARNING [-] app.agent.tools - 忽略同名动态工具 'web_search'（已由系统工具提供）
+13:26:29 WARNING [-] app.agent.tools - 忽略同名动态工具 'calculator'（已由系统工具提供）
+13:26:29 WARNING [-] app.agent.tools - 忽略同名动态工具 'knowledge_retrieval'（已由系统工具提供）
+13:26:29 INFO    [-] app.agent.tools - 动态工具 'extra_tool' 没有 executor 实现，不暴露给 LLM（仅管理端可见）
+13:26:29 INFO    [-] app.agent.tools - 已注册 0 个动态工具
+13:26:29 INFO    [-] app.agent.graph - Agent 没有文档范围（未选知识库），知识库检索工具不可用
+13:26:29 INFO    [-] app.services.knowledge_base_service - 软删除知识库 #1：停用 2 个文档的 3 条切片
+13:26:29 ERROR   [-] app.services.knowledge_base_service - 拒绝删除知识库 #1：PostgreSQL 会话不可用，删除会留下 2 个文档的孤儿切片
+13:26:29 INFO    [-] app.services.message_context - 会话 #1 历史超预算（已用 202 / 预算 250 token），丢弃 4 条更早的消息
+13:26:29 INFO    [-] app.services.message_context - 会话 #1 历史超预算（已用 201 / 预算 100 token），丢弃 4 条更早的消息
+13:26:30 INFO    [-] app.services.agent_service - Agent stream 开始（会话 #1）
+13:26:30 INFO    [-] app.services.agent_service - Agent stream 完成（会话 #1，1 轮迭代，0 次工具调用）
+13:26:30 INFO    [-] app.agent.tools - 已注册 1 个动态工具
+13:26:30 INFO    [-] app.agent.tools - 动态工具 'http_ping' 没有 executor 实现，不暴露给 LLM（仅管理端可见）
+13:26:30 INFO    [-] app.agent.tools - 已注册 0 个动态工具
+13:26:30 INFO    [abc123] app.http - GET /x -> 200 | http_method=GET http_path=/x http_status=200 duration_ms=0.02
+13:26:30 INFO    [8f9ff83662b5422e] app.http - GET /y -> 500 | http_method=GET http_path=/y http_status=500 duration_ms=0.02
+13:26:30 WARNING [-] app.core.health - 依赖探活失败: mysql -> RuntimeError: mysql down
+13:26:30 WARNING [-] app.core.health - 依赖探活失败: redis -> RuntimeError: redis down
+13:26:30 WARNING [-] app.core.rate_limiter - 速率限制触发: k (estimated=14.8, limit=10)
+13:26:30 WARNING [-] passlib.handlers.bcrypt - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+13:26:31 INFO    [-] app.services.document_service - 文档内容重复，已拒绝上传 | kb_id=1 duplicate_of=99
+13:26:34 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:26:36 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:26:37 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:26:39 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:26:40 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:26:42 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:26:44 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:27:17 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:27:19 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:27:20 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:20 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:20 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 88）
+13:27:20 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:20 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:20 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 90）
+13:27:21 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:21 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:21 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 157）
+13:27:21 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:21 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:21 INFO    [-] app.agent.graph - Agent 第 3 轮调用 LLM（消息数: 5）
+13:27:22 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:22 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:22 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 158）
+13:27:22 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:22 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:23 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:23 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 3）
+13:27:23 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:23 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:23 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 151）
+13:27:23 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:24 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:24 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 88）
+13:27:24 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:24 INFO    [-] app.agent.graph - Agent 第 1 轮结束，LLM 直接回答（长度: 4）
+13:27:24 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:24 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:24 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:24 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 4）
+13:27:25 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:25 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:25 INFO    [-] app.agent.graph - Agent 第 3 轮调用 LLM（消息数: 5）
+13:27:25 INFO    [-] app.agent.graph - Agent 第 3 轮结束，LLM 直接回答（长度: 85）
+13:27:26 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:26 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:26 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 164）
+13:27:26 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:26 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:26 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 88）
+13:27:27 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:27 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:27 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 90）
+13:27:27 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:27 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:27 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 157）
+13:27:28 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:28 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:28 INFO    [-] app.agent.graph - Agent 第 3 轮调用 LLM（消息数: 5）
+13:27:28 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:29 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:29 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 158）
+13:27:29 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:29 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:29 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:29 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 3）
+13:27:29 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:30 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:30 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 151）
+13:27:30 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:30 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:30 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 88）
+13:27:30 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:30 INFO    [-] app.agent.graph - Agent 第 1 轮结束，LLM 直接回答（长度: 4）
+13:27:31 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:31 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:31 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:31 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 4）
+13:27:31 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:32 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:32 INFO    [-] app.agent.graph - Agent 第 3 轮调用 LLM（消息数: 5）
+13:27:32 INFO    [-] app.agent.graph - Agent 第 3 轮结束，LLM 直接回答（长度: 85）
+13:27:32 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:32 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:32 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 164）
+13:27:32 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:33 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:33 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 88）
+13:27:33 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:33 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:33 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 90）
+13:27:33 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:34 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:34 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 157）
+13:27:34 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:34 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:34 INFO    [-] app.agent.graph - Agent 第 3 轮调用 LLM（消息数: 5）
+13:27:35 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:35 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:35 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 158）
+13:27:35 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:35 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:36 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:36 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 3）
+13:27:36 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:36 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:36 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 151）
+13:27:36 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:37 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:37 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 88）
+13:27:37 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:37 INFO    [-] app.agent.graph - Agent 第 1 轮结束，LLM 直接回答（长度: 4）
+13:27:37 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:37 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:38 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:38 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 4）
+13:27:38 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:38 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:38 INFO    [-] app.agent.graph - Agent 第 3 轮调用 LLM（消息数: 5）
+13:27:38 INFO    [-] app.agent.graph - Agent 第 3 轮结束，LLM 直接回答（长度: 85）
+13:27:38 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:39 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 3）
+13:27:39 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 164）
+13:27:39 INFO    [0874feee775540b2] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:27:39 INFO    [0874feee775540b2] app.http - POST /api/v1/auth/register -> 200 | http_method=POST http_path=/api/v1/auth/register http_status=200 duration_ms=275.93
+13:27:39 INFO    [b6eafe98c53a49c5] app.http - GET /api/v1/users/me -> 200 | http_method=GET http_path=/api/v1/users/me http_status=200 duration_ms=21.35
+13:27:39 INFO    [a39beec86c254eb5] app.http - POST /api/v1/auth/login -> 200 | http_method=POST http_path=/api/v1/auth/login http_status=200 duration_ms=212.43
+13:27:39 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:27:39 INFO    [9525a69abdf54830] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:27:39 INFO    [9525a69abdf54830] app.http - POST /api/v1/auth/register -> 200 | http_method=POST http_path=/api/v1/auth/register http_status=200 duration_ms=253.57
+13:27:40 INFO    [8c81247a7a9e44d5] app.http - POST /api/v1/auth/register -> 200 | http_method=POST http_path=/api/v1/auth/register http_status=200 duration_ms=228.46
+13:27:40 INFO    [f7cc9fafc1e543bb] app.http - POST /api/v1/knowledge-bases -> 200 | http_method=POST http_path=/api/v1/knowledge-bases http_status=200 duration_ms=27.43
+13:27:40 INFO    [1dd0374c8b924a14] app.http - GET /api/v1/knowledge-bases -> 200 | http_method=GET http_path=/api/v1/knowledge-bases http_status=200 duration_ms=26.38
+13:27:40 INFO    [d2e9565df1214d69] app.http - GET /api/v1/knowledge-bases/46 -> 404 | http_method=GET http_path=/api/v1/knowledge-bases/46 http_status=404 duration_ms=16.3
+13:27:40 INFO    [a8163f16d8524236] app.http - PUT /api/v1/knowledge-bases/46 -> 404 | http_method=PUT http_path=/api/v1/knowledge-bases/46 http_status=404 duration_ms=18.0
+13:27:40 INFO    [3803202622f947b8] app.http - DELETE /api/v1/knowledge-bases/46 -> 200 | http_method=DELETE http_path=/api/v1/knowledge-bases/46 http_status=200 duration_ms=42.4
+13:27:40 INFO    [064d17097d9f499e] app.http - GET /api/v1/knowledge-bases/46 -> 404 | http_method=GET http_path=/api/v1/knowledge-bases/46 http_status=404 duration_ms=16.12
+13:27:40 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:27:40 INFO    [d837ca0ed03f4a8d] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:27:40 INFO    [d837ca0ed03f4a8d] app.http - POST /api/v1/auth/register -> 200 | http_method=POST http_path=/api/v1/auth/register http_status=200 duration_ms=240.69
+13:27:41 INFO    [5d98862364fa41fa] app.http - POST /api/v1/chat/sessions -> 200 | http_method=POST http_path=/api/v1/chat/sessions http_status=200 duration_ms=478.89
+13:27:41 INFO    [63a624c6d2de4b77] app.http - GET /api/v1/chat/sessions -> 200 | http_method=GET http_path=/api/v1/chat/sessions http_status=200 duration_ms=465.96
+13:27:42 INFO    [6d5af52bc25c47c6] app.http - GET /api/v1/chat/sessions/779 -> 200 | http_method=GET http_path=/api/v1/chat/sessions/779 http_status=200 duration_ms=480.05
+13:27:42 INFO    [4818bbe5c59942d9] app.http - DELETE /api/v1/chat/sessions/779 -> 200 | http_method=DELETE http_path=/api/v1/chat/sessions/779 http_status=200 duration_ms=479.55
+13:27:42 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:27:42 INFO    [564db9e7eb3f4827] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:27:42 INFO    [564db9e7eb3f4827] app.http - POST /api/v1/auth/register -> 200 | http_method=POST http_path=/api/v1/auth/register http_status=200 duration_ms=237.57
+13:27:42 INFO    [12b4ace25f854c27] app.http - POST /api/v1/auth/logout -> 200 | http_method=POST http_path=/api/v1/auth/logout http_status=200 duration_ms=2.9
+13:27:42 INFO    [09353748fa314458] app.http - POST /api/v1/auth/refresh -> 401 | http_method=POST http_path=/api/v1/auth/refresh http_status=401 duration_ms=2.94
+13:27:42 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:27:42 ERROR   [-] app.rag.embeddings - Embedding 调用失败: Embedding 维度不匹配（embed）：模型 fake-embedding-model 返回 8 维，但 EMBEDDING_DIMENSION=1024。请统一 模型维度 / EMBEDDING_DIMENSION / document_chunks.embedding 列维度 三者。
+13:27:42 ERROR   [-] app.rag.embeddings - 批量 Embedding 调用失败: Embedding 维度不匹配（embed_batch）：模型 fake-embedding-model 返回 8 维，但 EMBEDDING_DIMENSION=1024。请统一 模型维度 / EMBEDDING_DIMENSION / document_chunks.embedding 列维度 三者。
+13:27:42 ERROR   [-] app.rag.retriever - RAG 检索不可用：Embedding 服务未配置（EMBEDDING_API_KEY 为空）
+13:27:42 ERROR   [-] app.rag.retriever - RAG 检索失败：向量检索出错: connection refused
+13:27:42 ERROR   [-] app.rag.retriever - RAG 检索失败：查询向量生成失败: 401 Unauthorized
+13:27:42 INFO    [-] app.rag.retriever - RAG 检索未找到相关内容（top_k=50）
+13:27:42 ERROR   [-] app.services.document_service - 文档上传被拒绝：向量库未连接
+13:27:42 ERROR   [-] app.services.chat_service - RAG 检索不可用：向量库会话缺失，但请求指定了知识库
+13:27:42 WARNING [-] app.services.chat_service - 流式问答失败（会话 #1）：知识库检索不可用：向量库未连接
+13:27:42 ERROR   [-] app.rag.retriever - RAG 检索失败：向量检索出错: FakeVectorStore.similarity_search() got an unexpected keyword argument 'tenant_id'
+13:27:42 WARNING [-] app.services.chat_service - 流式问答失败（会话 #1）：知识库检索失败：向量检索出错
+13:27:42 WARNING [-] app.core.retry - t 调用失败（第 1/2 次尝试），0.56s 后重试：429 rate limited
+13:27:42 WARNING [-] app.core.retry - t 调用失败（第 1/1 次尝试），0.65s 后重试：Connection error.
+13:27:42 WARNING [-] app.core.retry - t 调用失败（第 1/2 次尝试），0.59s 后重试：500 internal
+13:27:42 WARNING [-] app.core.retry - t 调用失败（第 2/2 次尝试），1.14s 后重试：500 internal
+13:27:43 WARNING [-] app.core.retry - llm_chat 调用失败（第 1/2 次尝试），0.57s 后重试：500 internal
+13:27:43 WARNING [-] app.core.retry - llm_stream 调用失败（第 1/2 次尝试），0.52s 后重试：500 internal
+13:27:43 INFO    [-] app.rag.embeddings - Embedding 完成：5 条 / 3 批（batch_size=2）
+13:27:43 INFO    [-] app.rag.embeddings - Embedding 完成：2 条 / 1 批（batch_size=2）
+13:27:43 WARNING [-] app.core.retry - embedding_batch 调用失败（第 1/2 次尝试），0.62s 后重试：500 internal
+13:27:43 INFO    [-] app.rag.embeddings - Embedding 完成：2 条 / 1 批（batch_size=2）
+13:27:43 ERROR   [-] app.rag.embeddings - 批量 Embedding 调用失败: 500 internal
+13:27:43 INFO    [523cacbf0aac4fb0] app.http - GET /metrics -> 200 | http_method=GET http_path=/metrics http_status=200 duration_ms=0.5
+13:27:43 INFO    [7378f635c4894025] app.http - POST /api/v1/feedbacks -> 401 | http_method=POST http_path=/api/v1/feedbacks http_status=401 duration_ms=1.8
+13:27:43 INFO    [ba350902f6c04e14] app.http - POST /api/v1/feedbacks -> 422 | http_method=POST http_path=/api/v1/feedbacks http_status=422 duration_ms=7.6
+13:27:43 INFO    [9fa7e96be89e4927] app.http - POST /api/v1/feedbacks -> 422 | http_method=POST http_path=/api/v1/feedbacks http_status=422 duration_ms=5.51
+13:27:43 INFO    [1b958593c1774dce] app.http - POST /api/v1/feedbacks -> 422 | http_method=POST http_path=/api/v1/feedbacks http_status=422 duration_ms=3.56
+13:27:43 INFO    [3f07e61294e6491a] app.http - GET /api/v1/admin/feedbacks -> 403 | http_method=GET http_path=/api/v1/admin/feedbacks http_status=403 duration_ms=4.19
+13:27:43 INFO    [7d37d0fcf5d24f1c] app.http - GET /api/v1/admin/feedbacks/summary -> 403 | http_method=GET http_path=/api/v1/admin/feedbacks/summary http_status=403 duration_ms=1.32
+13:27:44 WARNING [-] app.services.audit_service - 审计写入失败（不影响业务）: audit table is gone
+13:27:44 INFO    [-] app.services.knowledge_base_service - 软删除知识库 #1：停用 2 个文档的 4 条切片
+13:27:44 ERROR   [-] app.services.knowledge_base_service - 拒绝删除知识库 #1：PostgreSQL 会话不可用，删除会留下 2 个文档的孤儿切片
+13:27:44 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:27:44 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:27:44 INFO    [57a697df46f74edc] app.http - GET /api/v1/admin/audit-logs -> 401 | http_method=GET http_path=/api/v1/admin/audit-logs http_status=401 duration_ms=2.49
+13:27:44 INFO    [797a8754c5eb4357] app.http - POST /api/v1/admin/knowledge-bases/1/restore -> 401 | http_method=POST http_path=/api/v1/admin/knowledge-bases/1/restore http_status=401 duration_ms=0.74
+13:27:44 INFO    [474865ead18d4f7d] app.http - GET /api/v1/admin/audit-logs -> 403 | http_method=GET http_path=/api/v1/admin/audit-logs http_status=403 duration_ms=2.12
+13:27:44 WARNING [-] app.services.chat_service - 检索内容中已过滤 1 行疑似提示词注入
+13:27:44 INFO    [b00a04a89ee0463e] app.http - GET /api/v1/no-such-endpoint -> 404 | http_method=GET http_path=/api/v1/no-such-endpoint http_status=404 duration_ms=0.3
+13:27:44 INFO    [9ec0e4e617f64e75] app.http - POST /api/v1/auth/login -> 422 | http_method=POST http_path=/api/v1/auth/login http_status=422 duration_ms=1.72
+13:27:44 ERROR   [-] app.services.chat_service - RAG 检索不可用：向量库会话缺失，但请求指定了知识库
+13:27:44 INFO    [-] app.services.chat_service - RAG: 找到相关上下文（会话 #1）
+13:27:44 WARNING [-] app.services.llm_service - 模型 test-model 不在允许列表 ['deepseek-chat'] 中，改用默认模型 deepseek-chat
+13:27:44 WARNING [-] app.services.llm_service - 模型 gpt-5-turbo 不在允许列表 ['deepseek-chat'] 中，改用默认模型 deepseek-chat
+13:27:44 WARNING [-] app.services.llm_service - 模型 other-model 不在允许列表 ['deepseek-chat'] 中，改用默认模型 deepseek-chat
+13:27:44 WARNING [-] app.services.llm_service - 模型 primary 调用失败（upstream 503），切换到 backup
+13:27:44 INFO    [-] app.main - AI Knowledge Base Agent Platform 已关闭
+13:27:44 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:27:44 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:27:44 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:27:44 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:27:44 WARNING [-] app.core.redis_client - Redis 连接失败，缓存功能降级: ping failed
+13:27:44 INFO    [-] app.main - AI Knowledge Base Agent Platform v0.1.0 启动中 | mysql=127.0.0.1:54891 postgres=127.0.0.1:54892 llm_model=deepseek-chat debug=False
+13:27:44 INFO    [-] app.main - 向量链路配置 | model=BAAI/bge-m3 dimension=1024 orm_column=VECTOR(1024)
+13:27:44 INFO    [-] app.main - 向量列维度校验通过 | column=vector(1024)
+13:27:44 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:27:44 INFO    [-] app.main - Redis 已连接 | redis=127.0.0.1:54893
+13:27:44 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:27:45 INFO    [-] app.main - AI Knowledge Base Agent Platform 已关闭
+13:27:45 WARNING [-] app.rag.retriever - 重排失败，降级为 RRF 顺序继续：重排模型加载失败
+13:27:45 INFO    [-] app.services.agent_service - Agent stream 开始（会话 #1）
+13:27:45 INFO    [-] app.services.agent_service - Agent stream 完成（会话 #1，2 轮迭代，1 次工具调用）
+13:27:45 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:45 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:45 INFO    [-] app.agent.graph - Agent 第 1 轮结束，LLM 直接回答（长度: 7）
+13:27:45 INFO    [-] app.agent.graph - Agent 第 1 轮结束，LLM 直接回答（长度: 7）
+13:27:45 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:46 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 1）
+13:27:46 INFO    [-] app.agent.graph - Agent 第 1 轮结束，LLM 直接回答（长度: 7）
+13:27:46 INFO    [-] app.agent.graph - Agent 第 1 轮结束，LLM 直接回答（长度: 7）
+13:27:46 INFO    [-] app.services.agent_service - Agent stream 开始（会话 #1）
+13:27:46 INFO    [-] app.services.agent_service - Agent stream 完成（会话 #1，1 轮迭代，0 次工具调用）
+13:27:46 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 0）
+13:27:46 INFO    [-] app.agent.graph - Agent 第 1 轮结束，LLM 直接回答（长度: 7）
+13:27:46 INFO    [-] app.agent.graph - Agent 达到迭代上限，已通过一次额外总结调用给出回答
+13:27:46 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:27:46 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:27:47 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:27:47 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:27:47 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:27:48 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:27:48 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:27:48 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:27:50 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:27:50 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:27:50 INFO    [-] app.services.document_task_worker - Document attempt discarded after lease loss doc_id=47
+13:27:51 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:27:51 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:28:01 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:28:01 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:28:02 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:28:02 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:28:03 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:28:03 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:28:03 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:28:03 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #780，历史 0 条）
+13:28:03 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:28:03 INFO    [-] app.agent.graph - Agent 第 1 轮结束，LLM 直接回答（长度: 7）
+13:28:03 INFO    [-] app.services.agent_service - Agent chat 完成（会话 #780，1 轮迭代，0 次工具调用）
+13:28:04 INFO    [-] app.services.agent_service - Agent stream 开始（会话 #780）
+13:28:04 INFO    [-] app.services.agent_service - Agent stream 完成（会话 #780，1 轮迭代，0 次工具调用）
+13:28:04 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:28:04 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:28:04 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #781，历史 0 条）
+13:28:05 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:28:05 INFO    [-] app.agent.graph - Agent 第 1 轮结束，LLM 直接回答（长度: 7）
+13:28:05 INFO    [-] app.services.agent_service - Agent chat 完成（会话 #781，1 轮迭代，0 次工具调用）
+13:28:05 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:28:06 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:28:06 WARNING [-] app.services.agent_task_worker - Agent task interrupted run_id=iJQ3wLmfBFR1TUhAx0ZBh6Y_Knwzsb3n error=AppException
+13:28:06 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:28:06 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:28:06 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #783，历史 0 条）
+13:28:06 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:28:07 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 4）
+13:28:07 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 1）
+13:28:07 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:28:07 INFO    [3e9331dd57a34917] app.http - POST /api/v1/feedbacks -> 404 | http_method=POST http_path=/api/v1/feedbacks http_status=404 duration_ms=8.75
+13:28:07 INFO    [c5e1ba0e350d497b] app.http - POST /api/v1/feedbacks -> 422 | http_method=POST http_path=/api/v1/feedbacks http_status=422 duration_ms=12.88
+13:28:07 INFO    [3861adad57f8467f] app.http - POST /api/v1/feedbacks -> 200 | http_method=POST http_path=/api/v1/feedbacks http_status=200 duration_ms=23.77

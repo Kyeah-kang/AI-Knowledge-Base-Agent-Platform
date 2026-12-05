@@ -1,0 +1,85 @@
+13:21:20 INFO    [-] app.core.logging - 日志系统就绪 | level=INFO json=False
+13:21:32 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:21:33 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #1，历史 0 条）
+13:21:33 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:21:34 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 4）
+13:21:34 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 5）
+13:21:34 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #2，历史 0 条）
+13:21:35 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:21:35 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #3，历史 0 条）
+13:21:35 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:21:35 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:21:35 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:21:36 INFO    [-] app.services.agent_service - Agent stream 开始（会话 #4）
+13:21:36 INFO    [-] app.services.agent_service - Agent stream 完成（会话 #4，1 轮迭代，1 次工具调用）
+13:21:36 INFO    [-] app.services.agent_service - Agent stream 开始（会话 #5）
+13:21:36 WARNING [-] app.services.agent_service - Agent 流式对话失败：Agent 运行已取消
+13:21:36 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:21:37 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:21:37 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #6，历史 0 条）
+13:21:38 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:21:39 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #6，历史 0 条）
+13:21:39 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 4）
+13:21:39 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 5）
+13:21:39 INFO    [-] app.services.agent_service - Agent chat 完成（会话 #6，2 轮迭代，1 次工具调用）
+13:21:39 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:21:40 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:21:40 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #7，历史 0 条）
+13:21:40 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:21:40 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 4）
+13:21:41 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #7，历史 0 条）
+13:21:41 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 4）
+13:21:41 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 5）
+13:21:41 INFO    [-] app.services.agent_service - Agent chat 完成（会话 #7，2 轮迭代，1 次工具调用）
+13:21:41 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:21:42 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:21:42 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #8，历史 0 条）
+13:21:42 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:21:42 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:22:05 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:22:06 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #669，历史 0 条）
+13:22:06 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:22:06 INFO    [-] app.agent.graph - Agent 第 1 轮结束，LLM 直接回答（长度: 6）
+13:22:07 INFO    [-] app.services.agent_service - Agent chat 完成（会话 #669，1 轮迭代，0 次工具调用）
+13:22:07 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:22:07 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:22:07 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:22:07 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:22:08 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:22:08 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:22:08 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #672，历史 0 条）
+13:22:09 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:22:09 INFO    [-] app.agent.graph - Agent 第 1 轮结束，LLM 直接回答（长度: 7）
+13:22:09 INFO    [-] app.services.agent_service - Agent chat 完成（会话 #672，1 轮迭代，0 次工具调用）
+13:22:09 INFO    [-] app.services.agent_service - Agent stream 开始（会话 #672）
+13:22:09 INFO    [-] app.services.agent_service - Agent stream 完成（会话 #672，1 轮迭代，0 次工具调用）
+13:22:09 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:22:10 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:22:10 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #673，历史 0 条）
+13:22:10 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:22:11 INFO    [-] app.agent.graph - Agent 第 1 轮结束，LLM 直接回答（长度: 7）
+13:22:11 INFO    [-] app.services.agent_service - Agent chat 完成（会话 #673，1 轮迭代，0 次工具调用）
+13:22:11 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:22:12 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:22:12 WARNING [-] app.services.agent_task_worker - Agent task interrupted run_id=R8shx1VsB_rIsN4dHrXkLB_cL7HSq8Wc error=AppException
+13:22:12 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:22:12 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+13:22:12 INFO    [-] app.services.agent_service - Agent chat 开始（会话 #675，历史 0 条）
+13:22:12 INFO    [-] app.agent.graph - Agent 第 1 轮调用 LLM（消息数: 2）
+13:22:13 INFO    [-] app.agent.graph - Agent 第 2 轮调用 LLM（消息数: 4）
+13:22:13 INFO    [-] app.agent.graph - Agent 第 2 轮结束，LLM 直接回答（长度: 1）
+13:22:13 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:22:13 INFO    [8dda696e79fd4603] app.http - POST /api/v1/feedbacks -> 404 | http_method=POST http_path=/api/v1/feedbacks http_status=404 duration_ms=9.56
+13:22:13 INFO    [e621be5043674984] app.http - POST /api/v1/feedbacks -> 422 | http_method=POST http_path=/api/v1/feedbacks http_status=422 duration_ms=9.41
+13:22:13 INFO    [35d9d98ea2364d49] app.http - POST /api/v1/feedbacks -> 200 | http_method=POST http_path=/api/v1/feedbacks http_status=200 duration_ms=27.63
+13:22:13 WARNING [-] app.core.retry - t 调用失败（第 1/2 次尝试），0.61s 后重试：429 rate limited
+13:22:13 WARNING [-] app.core.retry - t 调用失败（第 1/1 次尝试），0.62s 后重试：Connection error.
+13:22:13 WARNING [-] app.core.retry - t 调用失败（第 1/2 次尝试），0.61s 后重试：500 internal
+13:22:13 WARNING [-] app.core.retry - t 调用失败（第 2/2 次尝试），1.08s 后重试：500 internal
+13:22:14 WARNING [-] app.core.retry - llm_chat 调用失败（第 1/2 次尝试），0.56s 后重试：500 internal
+13:22:14 WARNING [-] app.core.retry - llm_stream 调用失败（第 1/2 次尝试），0.54s 后重试：500 internal
+13:22:14 INFO    [-] app.rag.embeddings - Embedding 完成：5 条 / 3 批（batch_size=2）
+13:22:14 INFO    [-] app.rag.embeddings - Embedding 完成：2 条 / 1 批（batch_size=2）
+13:22:14 WARNING [-] app.core.retry - embedding_batch 调用失败（第 1/2 次尝试），0.52s 后重试：500 internal
+13:22:14 INFO    [-] app.rag.embeddings - Embedding 完成：2 条 / 1 批（batch_size=2）
+13:22:14 ERROR   [-] app.rag.embeddings - 批量 Embedding 调用失败: 500 internal
