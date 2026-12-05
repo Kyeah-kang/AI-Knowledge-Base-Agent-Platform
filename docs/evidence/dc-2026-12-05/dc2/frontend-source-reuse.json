@@ -1,0 +1,13 @@
+{
+  "basis_commit": "a55d44d",
+  "verified_commit": "937aa5d16929f19abf41264adc1aca15e6b46733",
+  "manifest": "source-manifest.json",
+  "frontend_files_compared": 37,
+  "mismatches": [],
+  "reused_evidence": {
+    "tests": "verified-final/frontend-tests.txt",
+    "lint": "verified-final/frontend-lint.txt",
+    "build": "verified-final/frontend-build.txt"
+  },
+  "result": "unchanged"
+}

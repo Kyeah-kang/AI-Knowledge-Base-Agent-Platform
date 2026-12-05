@@ -1,0 +1,46 @@
+{
+  "source_ref": "working-tree",
+  "python": "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+  "version": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "head": "6bfe98eb03e8792f57256f5c041963c5d9e1d271",
+  "source_diff": " backend/app/core/deps.py              |   3 +-\n backend/app/core/rate_limiter.py      |  66 +++++++++++--------\n backend/app/core/streaming.py         |  23 ++++++-\n backend/app/database/session.py       |   9 ++-\n backend/app/services/agent_service.py |   7 ++\n backend/app/services/chat_service.py  |  10 +++\n backend/tests/test_dc_http.py         | 121 +++++++++++++++++++++++++++++++++-\n backend/tests/test_dc_lifecycle.py    | 114 ++++++++++++++++++++++++++++++++\n frontend/src/hooks/useSSE.ts          |   7 +-\n frontend/src/pages/AgentChat.tsx      |   8 ++-\n frontend/src/store/chatStore.ts       |   2 +-\n 11 files changed, 334 insertions(+), 36 deletions(-)\n",
+  "packages": {
+    "fastapi": "0.136.3",
+    "starlette": "1.2.1",
+    "uvicorn": "0.49.0",
+    "anyio": "4.13.0",
+    "sqlalchemy": "2.0.50",
+    "pytest": "9.2.0",
+    "openai": "2.41.1"
+  },
+  "settings": {
+    "MYSQL_HOST": "127.0.0.1",
+    "MYSQL_PORT": "54891",
+    "MYSQL_DATABASE": "stage1_test",
+    "POSTGRES_PORT": "54892",
+    "POSTGRES_DATABASE": "stage1_test",
+    "REDIS_PORT": "54893",
+    "LLM_API_BASE": "http://127.0.0.1:1/v1",
+    "EMBEDDING_API_BASE": "http://127.0.0.1:1/v1",
+    "LLM_MAX_RETRIES": "2",
+    "RATE_LIMIT_ENABLED": "false",
+    "AGENT_TASK_WORKER_ENABLED": "true"
+  },
+  "containers": [
+    {
+      "id": "d61d812a107e2bd9658fb0d347eb3075a9ca2b92691f1a64d17aa34ed74f98e8",
+      "name": "/kb-dc-20261205-mysql",
+      "image": "mysql:8.2"
+    },
+    {
+      "id": "fface3277f2d97f3e00d4c125c3c06608c04e4e04a0a255474dad07a3238553d",
+      "name": "/kb-dc-20261205-pg",
+      "image": "ai-kb-postgres-pgvector:16-0.8.3"
+    },
+    {
+      "id": "c51f92c36ca53fb0577fbc41027d8764819605836f92ef3a60f62eb07edc218e",
+      "name": "/kb-dc-20261205-redis",
+      "image": "redis:7-alpine"
+    }
+  ]
+}

@@ -4,6 +4,8 @@
 > 规则：**没有证据 = 没完成。** 每天结束更新本文件；每周 Gate 后做一次复盘。
 > 状态：⬜ 未开始 · 🟨 进行中 · ✅ 完成 · ⛔ 阻塞
 
+> 当前状态（2026-12-05）：DC-2 的生命周期 24 项、HTTP 12 项和页面复核通过；最终代码为 `937aa5d`，但两次后端全量均有同一个 30 秒子进程超时失败，专项收尾尚未完成。统一现状以 [PROJECT_CLOSURE](PROJECT_CLOSURE.md) 顶部为准；下文按日期保留历史记录，路线 B–E 未整体完成。
+
 ---
 
 ## 1. 基线快照（2026-10-23，只读审计）
@@ -347,7 +349,7 @@ docs/evidence/
 阶段 1 已有改动完成隔离复验：后端 343 passed、1 deselected、0 skipped，80.73%；前端 42 passed。
 Ruff/mypy/132 字段配置契约、固定回复 Agent 13/13、前端 lint/build 均通过。
 新证据见 [DC 归档](evidence/dc-2026-12-05/README.md)。当前状态统一见 [PROJECT_CLOSURE](PROJECT_CLOSURE.md)。
-本工作包本地提交，不 push；DC-1 断连复现修复及 DC-2 整体验收尚未执行。
+当时状态：本工作包本地提交 `6b10e9c`，不 push；DC-1/DC-2 尚未执行。后续完成状态见第 14/15 节。
 历史原始日志保留；已校正 README、架构、前端与工程路线中的过期现状说明。
 
 
@@ -356,4 +358,14 @@ Ruff/mypy/132 字段配置契约、固定回复 Agent 13/13、前端 lint/build 
 修改前独立流生命周期单测 15 fail / 2 pass；问题覆盖 yield dependency forwarding、ASGI 响应暂停的 body iterator、LLM SDK response close 与 Agent 取消清理。
 完成 explicit response/body/LLM stream ownership、shielded DB/Agent cleanup 与 direct `get_db` dependency。修改后单元/资源回归 18 passed；真实 TCP + 本机 OpenAI-compatible 上游 8 passed，含 50 次连续断连、10 路混合并发、工具执行中断及后续成功请求。
 MySQL/PG checkedout 归零、Agent stopped/锁释放通过；静态与 mypy 通过。全部新证据见 [DC-1](evidence/dc-2026-12-05/dc1/README.md)。首次压力方案触发了既有用户限流，后改用隔离用户池并在最终日志中全绿。
-专项代码测试通过；完整 pytest、UI 页面 smoke 和最终当前状态归档尚待 DC-2。历史单条无 request_id 的 UI 告警仍不可确定归因，不宣称其已被确定修复。
+当时专项代码测试通过，提交 `6bfe98e`；完整 pytest、UI 页面 smoke 和最终归档转 DC-2。历史单条无 request_id 的 UI 告警仍不可确定归因。
+
+## 15. DC-2 整体验收与归档（2026-12-05）
+
+🟨 专项收尾进行中。接手前提交：`1f9bffe fix(stream): 完成查询取消与事务收尾隔离`、`a55d44d fix(frontend): 导航时关闭流并保留停止内容`；本轮源码提交：`937aa5d fix(stream): 避免重复取消打断终态清理`。文档/证据待独立本地提交，不 push。
+
+交接的 10 failed / 360 passed / 77.27% 由 UI 的长任务关闭、LLM 重试 0 配置重现；显式测试配置下相关 26 项通过。另复现查询中断的真实缺陷：纯 ASGI + commit shield 单独不足，新增原生流任务取消/汇合和中断事务回滚后，查询中取消两项由 fail 转 pass。
+
+最终源码专项 **生命周期 24 passed、HTTP 12 passed（11 TCP + 1 ASGI）**，覆盖 50 次断连和 10 路混合并发。两次后端全量均为 **378 passed、1 failed、1 deselected、0 skipped**，覆盖率 82.00% / 82.28%；唯一失败是既有文档崩溃恢复测试的 30 秒子进程超时。Ruff、mypy 104 文件、132 字段契约、固定回复 Agent 13/13（judge disabled）通过；前端 42 passed，lint/build exit 0，保留 6 条 Hooks、bundle 与页面 List 弃用提示。
+
+隔离页面复核中 Chat/Agent 部分回复停止、停止后再发送完成、Agent 生成中导航后返回和 Chat 历史回看通过；最终成功的 Agent/Chat 提示均已关闭，首次 Chat 诊断提示累计 2 次请求且均关闭。数据库检查无 MySQL/PG 活跃事务、无 Agent 会话锁，Agent 终态为 stopped/completed。首次页面尝试的失败记录与 HMR/历史告警保留，不能将页面复核写成全量通过。证据有效性、源码/环境映射和清理结果见 [DC-2](evidence/dc-2026-12-05/dc2/README.md)。路线 B–E 未整体完成。

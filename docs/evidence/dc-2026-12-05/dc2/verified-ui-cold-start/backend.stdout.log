@@ -1,0 +1,75 @@
+15:48:03 INFO    [-] app.core.logging - 日志系统就绪 | level=INFO json=False
+15:48:03 INFO    [-] app.database.session - pgvector SQLAlchemy 类型已加载
+15:48:13 INFO    [-] app.main - AI Knowledge Base Agent Platform v0.1.0 启动中 | mysql=127.0.0.1:54891 postgres=127.0.0.1:54892 llm_model=deepseek-chat debug=True
+15:48:13 INFO    [-] app.main - 向量链路配置 | model=BAAI/bge-m3 dimension=1024 orm_column=VECTOR(1024)
+15:48:13 INFO    [-] app.main - 向量列维度校验通过 | column=vector(1024)
+15:48:13 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+15:48:13 INFO    [-] app.main - Redis 已连接 | redis=127.0.0.1:54893
+15:49:07 WARNING [964e95327b2045ca] passlib.handlers.bcrypt - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+15:49:08 INFO    [964e95327b2045ca] app.http - POST /api/v1/auth/register -> 200 | http_method=POST http_path=/api/v1/auth/register http_status=200 duration_ms=394.74
+15:50:00 INFO    [396790a50c9c4958] app.http - OPTIONS /api/v1/stats/overview -> 200 | http_method=OPTIONS http_path=/api/v1/stats/overview http_status=200 duration_ms=7.52
+15:50:00 INFO    [c6bbfa66ec9046cc] app.http - OPTIONS /api/v1/chat/sessions -> 200 | http_method=OPTIONS http_path=/api/v1/chat/sessions http_status=200 duration_ms=8.0
+15:50:00 INFO    [a69a41adb20a4964] app.http - GET /api/v1/stats/overview -> 401 | http_method=GET http_path=/api/v1/stats/overview http_status=401 duration_ms=6.77
+15:50:00 INFO    [afd12f819f6548ab] app.http - GET /api/v1/chat/sessions -> 401 | http_method=GET http_path=/api/v1/chat/sessions http_status=401 duration_ms=6.62
+15:50:00 INFO    [2a875d351dce4953] app.http - OPTIONS /api/v1/auth/refresh -> 200 | http_method=OPTIONS http_path=/api/v1/auth/refresh http_status=200 duration_ms=4.52
+15:50:00 INFO    [d168e44c4c4e49a2] app.http - POST /api/v1/auth/refresh -> 401 | http_method=POST http_path=/api/v1/auth/refresh http_status=401 duration_ms=7.77
+15:50:09 INFO    [642cfe79d4db4673] app.http - OPTIONS /api/v1/auth/login -> 200 | http_method=OPTIONS http_path=/api/v1/auth/login http_status=200 duration_ms=8.87
+15:50:09 INFO    [6eda18814c2e4e11] app.http - POST /api/v1/auth/login -> 200 | http_method=POST http_path=/api/v1/auth/login http_status=200 duration_ms=237.02
+15:50:10 INFO    [8ef2b894ab1d4715] app.http - GET /api/v1/stats/overview -> 200 | http_method=GET http_path=/api/v1/stats/overview http_status=200 duration_ms=71.82
+15:50:10 INFO    [3b6f07950dad47cd] app.http - GET /api/v1/chat/sessions -> 200 | http_method=GET http_path=/api/v1/chat/sessions http_status=200 duration_ms=655.66
+15:50:46 INFO    [1bf9f17e24754f89] app.http - OPTIONS /api/v1/knowledge-bases -> 200 | http_method=OPTIONS http_path=/api/v1/knowledge-bases http_status=200 duration_ms=12.77
+15:50:46 INFO    [1b93590ba6824d70] app.http - OPTIONS /api/v1/chat/sessions -> 200 | http_method=OPTIONS http_path=/api/v1/chat/sessions http_status=200 duration_ms=14.13
+15:50:46 INFO    [1b040bba96f04eb4] app.http - OPTIONS /api/v1/chat/models -> 200 | http_method=OPTIONS http_path=/api/v1/chat/models http_status=200 duration_ms=17.28
+15:50:46 INFO    [3136eed1efab4c67] app.http - GET /api/v1/knowledge-bases -> 200 | http_method=GET http_path=/api/v1/knowledge-bases http_status=200 duration_ms=33.16
+15:50:46 INFO    [9e34752c06184c82] app.http - GET /api/v1/chat/models -> 200 | http_method=GET http_path=/api/v1/chat/models http_status=200 duration_ms=31.69
+15:50:47 INFO    [563b5b0feaed48cc] app.http - GET /api/v1/chat/sessions -> 200 | http_method=GET http_path=/api/v1/chat/sessions http_status=200 duration_ms=501.13
+15:51:17 INFO    [0465dae69f9d4ad1] app.http - OPTIONS /api/v1/chat/sessions -> 200 | http_method=OPTIONS http_path=/api/v1/chat/sessions http_status=200 duration_ms=21.44
+15:51:17 INFO    [9e77acdc2d6f40ca] app.http - POST /api/v1/chat/sessions -> 200 | http_method=POST http_path=/api/v1/chat/sessions http_status=200 duration_ms=459.33
+15:52:01 INFO    [33e08baf3ccf45a6] app.http - OPTIONS /api/v1/chat/sessions/1/messages/stream -> 200 | http_method=OPTIONS http_path=/api/v1/chat/sessions/1/messages/stream http_status=200 duration_ms=17.7
+15:52:31 INFO    [8c2f8fe3149e42fd] app.http - POST /api/v1/chat/sessions/1/messages/stream -> 200 | http_method=POST http_path=/api/v1/chat/sessions/1/messages/stream http_status=200 duration_ms=30905.57
+15:52:47 INFO    [e75e7582f5884e68] app.http - POST /api/v1/chat/sessions/1/messages/stream -> 200 | http_method=POST http_path=/api/v1/chat/sessions/1/messages/stream http_status=200 duration_ms=512.82
+15:52:48 INFO    [44e211a0b10c4f53] app.http - GET /api/v1/chat/sessions -> 200 | http_method=GET http_path=/api/v1/chat/sessions http_status=200 duration_ms=442.56
+15:53:48 INFO    [f38387013d4e4f34] app.http - OPTIONS /api/v1/agent/tools -> 200 | http_method=OPTIONS http_path=/api/v1/agent/tools http_status=200 duration_ms=7.24
+15:53:48 INFO    [4e7831265630436a] app.http - POST /api/v1/chat/sessions/1/messages/stream -> 200 | http_method=POST http_path=/api/v1/chat/sessions/1/messages/stream http_status=200 duration_ms=26299.11
+15:53:48 INFO    [691de98c30ec4ebb] app.http - GET /api/v1/knowledge-bases -> 200 | http_method=GET http_path=/api/v1/knowledge-bases http_status=200 duration_ms=32.9
+15:53:48 INFO    [af81a4a35cc44eab] app.http - GET /api/v1/agent/tools -> 200 | http_method=GET http_path=/api/v1/agent/tools http_status=200 duration_ms=484.9
+15:54:11 INFO    [03aa953d205548ba] app.http - OPTIONS /api/v1/agent/chat/stream -> 200 | http_method=OPTIONS http_path=/api/v1/agent/chat/stream http_status=200 duration_ms=7.61
+15:54:12 INFO    [5f99553fcb044dc5] app.services.agent_service - Agent stream 开始（会话 #2）
+15:54:44 INFO    [5f99553fcb044dc5] app.http - POST /api/v1/agent/chat/stream -> 200 | http_method=POST http_path=/api/v1/agent/chat/stream http_status=200 duration_ms=33072.59
+15:55:01 INFO    [c1a39c6c844c40bc] app.services.agent_service - Agent stream 开始（会话 #2）
+15:55:01 INFO    [c1a39c6c844c40bc] app.services.agent_service - Agent stream 完成（会话 #2，1 轮迭代，0 次工具调用）
+15:55:01 INFO    [c1a39c6c844c40bc] app.http - POST /api/v1/agent/chat/stream -> 200 | http_method=POST http_path=/api/v1/agent/chat/stream http_status=200 duration_ms=555.54
+15:55:33 INFO    [d74d0f9c80244ba2] app.services.agent_service - Agent stream 开始（会话 #2）
+16:07:33 INFO    [d74d0f9c80244ba2] app.http - POST /api/v1/agent/chat/stream -> 200 | http_method=POST http_path=/api/v1/agent/chat/stream http_status=200 duration_ms=720442.59
+16:08:42 INFO    [9e2eddbcbb784bec] app.http - OPTIONS /api/v1/agent/tools -> 200 | http_method=OPTIONS http_path=/api/v1/agent/tools http_status=200 duration_ms=50.35
+16:08:42 INFO    [7f33fdf84c6f4b8b] app.http - OPTIONS /api/v1/knowledge-bases -> 200 | http_method=OPTIONS http_path=/api/v1/knowledge-bases http_status=200 duration_ms=55.39
+16:08:42 INFO    [57cd1b9f9f3c4387] app.http - GET /api/v1/knowledge-bases -> 200 | http_method=GET http_path=/api/v1/knowledge-bases http_status=200 duration_ms=47.97
+16:08:44 INFO    [b11040f2cfd54e4d] app.http - GET /api/v1/agent/tools -> 200 | http_method=GET http_path=/api/v1/agent/tools http_status=200 duration_ms=1947.94
+16:10:37 INFO    [2efd608524ae4772] app.http - OPTIONS /api/v1/chat/sessions -> 200 | http_method=OPTIONS http_path=/api/v1/chat/sessions http_status=200 duration_ms=50.26
+16:10:37 INFO    [c15e88ef24754a7e] app.http - OPTIONS /api/v1/chat/models -> 200 | http_method=OPTIONS http_path=/api/v1/chat/models http_status=200 duration_ms=35.01
+16:10:37 INFO    [fa280dd059c34f7a] app.http - GET /api/v1/knowledge-bases -> 200 | http_method=GET http_path=/api/v1/knowledge-bases http_status=200 duration_ms=75.46
+16:10:37 INFO    [469ef94c10614d34] app.http - GET /api/v1/chat/models -> 200 | http_method=GET http_path=/api/v1/chat/models http_status=200 duration_ms=57.57
+16:10:39 INFO    [6e5acbe256e445a0] app.http - GET /api/v1/chat/sessions -> 200 | http_method=GET http_path=/api/v1/chat/sessions http_status=200 duration_ms=2027.13
+16:11:27 INFO    [97a13a0becdc494f] app.http - OPTIONS /api/v1/chat/sessions/1 -> 200 | http_method=OPTIONS http_path=/api/v1/chat/sessions/1 http_status=200 duration_ms=20.18
+16:11:29 INFO    [4222c737c78b4989] app.http - GET /api/v1/chat/sessions/1 -> 200 | http_method=GET http_path=/api/v1/chat/sessions/1 http_status=200 duration_ms=1780.17
+16:12:13 INFO    [205dd2d2cf4e4cf0] app.http - OPTIONS /api/v1/chat/sessions/1/messages/stream -> 200 | http_method=OPTIONS http_path=/api/v1/chat/sessions/1/messages/stream http_status=200 duration_ms=16.2
+16:12:15 INFO    [997966b002c84910] app.http - POST /api/v1/chat/sessions/1/messages/stream -> 200 | http_method=POST http_path=/api/v1/chat/sessions/1/messages/stream http_status=200 duration_ms=2150.91
+16:12:17 INFO    [049d9243c77c4a1f] app.http - GET /api/v1/chat/sessions -> 200 | http_method=GET http_path=/api/v1/chat/sessions http_status=200 duration_ms=2099.25
+16:13:19 INFO    [ba1f209266b54da3] app.http - GET /api/v1/knowledge-bases -> 200 | http_method=GET http_path=/api/v1/knowledge-bases http_status=200 duration_ms=35.13
+16:13:20 INFO    [243d1ae385344c83] app.http - GET /api/v1/agent/tools -> 200 | http_method=GET http_path=/api/v1/agent/tools http_status=200 duration_ms=1800.33
+16:13:47 INFO    [c03e446c8d654313] app.http - OPTIONS /api/v1/agent/chat/stream -> 200 | http_method=OPTIONS http_path=/api/v1/agent/chat/stream http_status=200 duration_ms=4.83
+16:13:47 INFO    [df66be52952049ae] app.services.agent_service - Agent stream 开始（会话 #3）
+16:14:08 INFO    [de5856b802734f18] app.http - GET /api/v1/chat/models -> 200 | http_method=GET http_path=/api/v1/chat/models http_status=200 duration_ms=44.12
+16:14:08 INFO    [df66be52952049ae] app.http - POST /api/v1/agent/chat/stream -> 200 | http_method=POST http_path=/api/v1/agent/chat/stream http_status=200 duration_ms=21476.65
+16:14:08 INFO    [78602e2098f94816] app.http - GET /api/v1/knowledge-bases -> 200 | http_method=GET http_path=/api/v1/knowledge-bases http_status=200 duration_ms=68.16
+16:14:09 INFO    [788aac4d630e43fd] app.http - GET /api/v1/chat/sessions -> 200 | http_method=GET http_path=/api/v1/chat/sessions http_status=200 duration_ms=525.05
+16:14:52 INFO    [e740a5c7115b4968] app.http - GET /api/v1/knowledge-bases -> 200 | http_method=GET http_path=/api/v1/knowledge-bases http_status=200 duration_ms=26.14
+16:14:52 INFO    [2564870cace74297] app.http - GET /api/v1/agent/tools -> 200 | http_method=GET http_path=/api/v1/agent/tools http_status=200 duration_ms=473.8
+16:15:20 INFO    [6056145d93e1400f] app.services.agent_service - Agent stream 开始（会话 #4）
+16:15:20 INFO    [6056145d93e1400f] app.services.agent_service - Agent stream 完成（会话 #4，1 轮迭代，0 次工具调用）
+16:15:20 INFO    [6056145d93e1400f] app.http - POST /api/v1/agent/chat/stream -> 200 | http_method=POST http_path=/api/v1/agent/chat/stream http_status=200 duration_ms=536.42

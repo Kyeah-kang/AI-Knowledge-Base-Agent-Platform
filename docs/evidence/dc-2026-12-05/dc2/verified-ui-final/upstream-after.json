@@ -1,0 +1,50 @@
+{
+  "DC2验收Agent慢速停止": {
+    "mode": "partial",
+    "requests": 1,
+    "entered": true,
+    "closed": true
+  },
+  "DC2验收Agent停止后完成": {
+    "mode": "normal",
+    "requests": 1,
+    "entered": true,
+    "closed": true
+  },
+  "DC2验收Agent慢速导航": {
+    "mode": "partial",
+    "requests": 1,
+    "entered": true,
+    "closed": true
+  },
+  "DC2验收Agent导航后完成": {
+    "mode": "normal",
+    "requests": 1,
+    "entered": true,
+    "closed": true
+  },
+  "DC2验收Chat慢速停止": {
+    "mode": "partial",
+    "requests": 1,
+    "entered": true,
+    "closed": true
+  },
+  "DC2验收Chat停止后完成": {
+    "mode": "normal",
+    "requests": 1,
+    "entered": true,
+    "closed": true
+  },
+  "DC2验收Chat慢速导航": {
+    "mode": "partial",
+    "requests": 1,
+    "entered": true,
+    "closed": true
+  },
+  "DC2验收Chat导航后完成": {
+    "mode": "normal",
+    "requests": 1,
+    "entered": true,
+    "closed": true
+  }
+}

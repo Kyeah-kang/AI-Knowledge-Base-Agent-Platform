@@ -83,7 +83,7 @@
 
 图例：✅ 可用 · 🟡 可用但有已知缺陷（见 [项目状态](#项目状态与已知限制)）· ⚪ 未实现
 
-当前版本已经包含 Docker Compose、双库迁移、RAG 评测、引用与反馈、Markdown 渲染、停止生成、CI 和质量门禁。剩余工作包括断连资源释放、RAG/Agent 统一评测、权限系统验收及交付运维加固，见[项目状态](#项目状态与已知限制)。
+当前版本已经包含 Docker Compose、双库迁移、RAG 评测、引用与反馈、Markdown 渲染、停止生成、CI 和质量门禁。DC-2 的真实 HTTP 与生命周期专项已通过，但最终后端全量仍有一个既有文档崩溃恢复测试因 30 秒子进程时限失败，页面复核已完成；专项收尾保持未完成，见[项目闭环清单](docs/PROJECT_CLOSURE.md)。
 
 ---
 
@@ -626,13 +626,15 @@ start http://127.0.0.1:8000/docs
 cd backend
 ..\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt   # 含测试与 lint 工具
 ..\.venv\Scripts\python.exe -m ruff check .        # 静态检查：0 问题
-..\.venv\Scripts\python.exe -m mypy app            # 类型检查：0 问题（85 文件）
+..\.venv\Scripts\python.exe -m mypy app            # 类型检查：104 源文件通过（2026-12-05）
 ..\.venv\Scripts\python.exe -m pytest --cov=app    # 测试 + 覆盖率门禁（65%）
 ```
 
 同样三道门禁也跑在 CI 里（`.github/workflows/ci.yml`），推 PR 或合并到 `main` 自动执行；CI 还会额外用**全新的空数据库**跑一次迁移 + 全量测试，并构建两个 Docker 镜像。
 
 规则集、白名单理由、这一轮抓到的真 bug 清单见 [docs/CODE_QUALITY.md](docs/CODE_QUALITY.md)。
+
+当前 pip-audit 与 Trivy 扫描均只报告、不阻断；Trivy 仅扫描后端镜像。不能将它们描述为已收紧的安全门禁。
 
 ---
 
@@ -667,11 +669,12 @@ cd backend
 | `test_config.py` | 配置默认值（CORS 等） |
 | `test_exceptions.py` | 业务异常字段保留 |
 | `test_resource_lifecycle.py` | 正常/异常退出、启动失败、Redis 连接失败与取消、重复关闭、真实连接池释放 |
+| `test_dc_lifecycle.py` / `test_dc_http.py` | SSE/依赖/上游流关闭、查询中断与取消清理、完成帧关闭、审批订阅边界、50 次断连及 10 路混合并发 |
 
 > 当前验收状态与最新证据统一见 [项目闭环清单](docs/PROJECT_CLOSURE.md)。
-> 历史基线（2026-11-19）：后端 **207 个用例**、覆盖率 **71.49%**，前端 **19 个单测**。2026-12-04 正确性与安全基线的当前结果、运行环境和日志见 [阶段 1 报告](docs/STAGE1_CORRECTNESS_SECURITY.md)。新增阶段 1 必要集成测试要求真实 MySQL、PostgreSQL/pgvector、Redis，依赖不可用时不能视作完成验收。
+> 2026-12-05 DC-2：生命周期 **24 passed**，HTTP **12 passed（11 TCP + 1 ASGI）**；两次独占后端全量均为 **378 passed、1 failed、1 deselected、0 skipped**，覆盖率 82.00% / 82.28%，唯一失败是既有文档崩溃恢复测试的 30 秒子进程超时。前端 **42 passed**，页面复核记录在 [DC-2 证据](docs/evidence/dc-2026-12-05/dc2/README.md)。历史基线（2026-11-19）与阶段 1（2026-12-04）数字保留在历史报告中。
 
-资源释放回归已将 `ResourceWarning` 和 `PytestUnraisableExceptionWarning` 设为错误。2026-11-19 的应用/测试退出清理见[历史资源阶段](docs/STAGE2_RESOURCE_LIFECYCLE.md)；2026-12-04 页面断连连接告警仍待 DC 专项定位，单测通过不能代替真实 HTTP 断连验收。
+资源释放回归已将 `ResourceWarning` 和 `PytestUnraisableExceptionWarning` 设为错误。2026-11-19 的应用/测试退出清理见[历史资源阶段](docs/STAGE2_RESOURCE_LIFECYCLE.md)；DC-2 的真实 HTTP、生命周期和隔离页面复核已完成，但全量门禁仍未通过。2026-12-04 单条历史告警缺少 request_id，仍不能精确归因。前端保留 6 条 Hooks lint 警告、bundle 提示和页面 Ant Design List 弃用提示。
 
 前端检查：
 
@@ -692,10 +695,9 @@ npm run build     # tsc -b && vite build
 
 当前状态见[项目闭环清单](docs/PROJECT_CLOSURE.md)；以下按日期保留历史结果，旧阶段编号不对应当前工程路线 A–E。
 
-| 2026-12-05 | DC-1：真实 TCP 断连下显式关闭 SSE/LLM 流与隔离数据库会话，Agent 取消清理完成；专项 18 单元/资源用例与 8 个 HTTP 集成用例通过。DC-2 全量及页面验收待完成，历史告警未能 request_id 归因 | [DC-1 报告](docs/STAGE_DC_HTTP_DISCONNECT.md) |
-
 | 日期 | 内容 | 证据 |
 |---|---|---|
+| 2026-12-05 | DC-2 专项收尾进行中：生命周期 24 项、HTTP 12 项（11 TCP + 1 ASGI）和页面停止/导航/再发送/历史回看通过；两次后端全量均有同一个 30 秒子进程超时失败。修复提交 `937aa5d` 及文档证据均本地、未 push；历史告警仍无 request_id 精确归因 | [DC 报告](docs/STAGE_DC_HTTP_DISCONNECT.md) |
 | 2026-11-18 | 完成项目收尾基线：根目录 `.env.example`、配置路径固定、移除错误的 asyncpg codec 注册；后端 199 个测试、ruff、mypy，前端测试/lint/build 和 Compose 配置校验均通过。收尾验收清单见 [docs/PROJECT_CLOSURE.md](docs/PROJECT_CLOSURE.md) | — |
 | 2026-11-09 | **P2 全部关闭**：软删除 + 操作审计（`audit_logs` + `/admin/audit-logs` + 恢复接口）、Prompt 模板化与注入防护（`app/prompts/` + 版本切换）、压测脚本与基线、反馈闭环、MIT License；散落脚本归位 `scripts/dev/`。见 [docs/LOAD_TEST_BASELINE.md](docs/LOAD_TEST_BASELINE.md) | — |
 | 2026-11-09 | 完成 **D-2 CI 门禁**：GitHub Actions 三 job（backend/frontend/docker），推 PR 即跑 `ruff + mypy + pytest(158) + 迁移 + 前端 lint/test/build + 双镜像构建`，**已全绿**。过程中修掉 2 个真问题：`LLM_API_KEY` 缺失时 `LLMService` 构造即崩（N-22）、compose 的 `env_file` 必需导致无 `.env` 环境校验失败（N-23）。 | — |
@@ -745,7 +747,7 @@ npm run build     # tsc -b && vite build
 | **B4 可观测** ✅ | 问题能被发现 | ~~结构化日志 + request_id（P1-9）~~、~~真实健康检查（P1-10）~~、~~SSE 安全（P1-12）~~、~~限流修正（P1-13）~~ — **已完成** |
 | **B5 可评测** ✅ | 效果能被证明 | ~~HNSW（P1-1）~~、~~迁移（P1-2）~~、~~评测集 + recall@k（P2-6）~~、~~测试体系（P2-7）~~ — **已完成** |
 | **B6 可交付** ✅ | 别人能跑起来 | ~~备份恢复（D-3）~~、~~Docker Compose（D-1）~~、~~ruff/mypy（P2-8）~~、~~CI（D-2）~~、~~脚本归位（P2-1）~~ 全部完成 |
-| **B7 历史产品化批次** ✅ | 基础功能 | 前端交互、API 契约、SSE、软删除及审计已有实现；不代表当前权限矩阵与断连专项已验收 |
+| **B7 历史产品化批次** ✅ | 基础功能 | 前端交互、API 契约、SSE、软删除及审计已有实现；DC 专项已单独验收，当前权限矩阵与路线 B–E 整体验收仍未完成 |
 | **B8 历史收尾批次** ✅ | 基础功能 | 多模型、Prompt 治理、压测脚本、反馈和 License 已有；真实模型质量、业务压测及安全系统验收仍待完善 |
 
 > 逐条的"改哪个文件哪一行、怎么验收"见 [docs/FIX_PLAN.md](docs/FIX_PLAN.md)。

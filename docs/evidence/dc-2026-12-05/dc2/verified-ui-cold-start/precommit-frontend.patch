@@ -1,0 +1,57 @@
+diff --git a/frontend/src/hooks/useSSE.ts b/frontend/src/hooks/useSSE.ts
+index 92910db..0b2bcc8 100644
+--- a/frontend/src/hooks/useSSE.ts
++++ b/frontend/src/hooks/useSSE.ts
+@@ -3,7 +3,7 @@
+ // 真正的解析与断流/重试逻辑在 `lib/sseParser.ts` 与 `lib/sseClient.ts`（已单测）。
+ // 这里只做三件事：拿 token、把帧翻译成业务回调、把最终结果翻译成 onDone/onError/onAborted。
+ 
+-import { useCallback, useRef } from "react";
++import { useCallback, useEffect, useRef } from "react";
+ import { parseSSEData } from "../lib/sseParser";
+ import { streamSSE } from "../lib/sseClient";
+ 
+@@ -31,6 +31,11 @@ type SSEEventHandler = {
+ export function useSSE() {
+   const abortRef = useRef<AbortController | null>(null);
+ 
++  useEffect(() => () => {
++    abortRef.current?.abort();
++    abortRef.current = null;
++  }, []);
++
+   const connect = useCallback(
+     async (url: string, handlers: SSEEventHandler, options: SSEOptions = {}) => {
+       abortRef.current?.abort();
+diff --git a/frontend/src/pages/AgentChat.tsx b/frontend/src/pages/AgentChat.tsx
+index 0de2209..6e9a2ed 100644
+--- a/frontend/src/pages/AgentChat.tsx
++++ b/frontend/src/pages/AgentChat.tsx
+@@ -184,10 +184,14 @@ export default function AgentChat() {
+           toolCallsRef.current = [];
+         },
+         onAborted: () => {
++          const partialContent = streamContentRef.current;
++          const stoppedToolCalls = toolCallsRef.current.map((tc) =>
++            tc.status === "running" ? { ...tc, status: "error" as const } : tc
++          );
+           setMessages((prev) => [...prev, {
+             id: nextId(), role: "assistant",
+-            content: `${streamContentRef.current}\n\n（已停止生成）`,
+-            toolCalls: toolCallsRef.current.map((tc) => tc.status === "running" ? { ...tc, status: "error" as const } : tc),
++            content: `${partialContent}\n\n（已停止生成）`,
++            toolCalls: stoppedToolCalls,
+           }]);
+           setIsStreaming(false);
+           setStreamContent("");
+diff --git a/frontend/src/store/chatStore.ts b/frontend/src/store/chatStore.ts
+index 1fddafd..16ee2a7 100644
+--- a/frontend/src/store/chatStore.ts
++++ b/frontend/src/store/chatStore.ts
+@@ -60,5 +60,5 @@ export const useChatStore = create<ChatState>((set, get) => ({
+     set({ messages: messages.slice(0, -1) });
+   },
+ 
+-  reset: () => set({ messages: [], currentSessionId: null }),
++  reset: () => set({ messages: [], currentSessionId: null, isStreaming: false }),
+ }));

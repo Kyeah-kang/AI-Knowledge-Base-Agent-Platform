@@ -1,0 +1,44 @@
+[
+  {
+    "ProcessId": 28224,
+    "ParentProcessId": 25568,
+    "Name": "python.exe",
+    "CommandLine": "\"D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe\" \"D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_verified.py\" upstream --log-directory verified-ui-final"
+  },
+  {
+    "ProcessId": 3404,
+    "ParentProcessId": 25568,
+    "Name": "python.exe",
+    "CommandLine": "\"D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe\" \"D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_verified.py\" backend --log-directory verified-ui-final"
+  },
+  {
+    "ProcessId": 1388,
+    "ParentProcessId": 25568,
+    "Name": "python.exe",
+    "CommandLine": "\"D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe\" \"D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_verified.py\" frontend --log-directory verified-ui-final"
+  },
+  {
+    "ProcessId": 23476,
+    "ParentProcessId": 28224,
+    "Name": "python.exe",
+    "CommandLine": "\"D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe\" \"D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_verified.py\" upstream --log-directory verified-ui-final"
+  },
+  {
+    "ProcessId": 28316,
+    "ParentProcessId": 3404,
+    "Name": "python.exe",
+    "CommandLine": "\"D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe\" \"D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_verified.py\" backend --log-directory verified-ui-final"
+  },
+  {
+    "ProcessId": 35052,
+    "ParentProcessId": 1388,
+    "Name": "python.exe",
+    "CommandLine": "\"D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe\" \"D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_verified.py\" frontend --log-directory verified-ui-final"
+  },
+  {
+    "ProcessId": 37164,
+    "ParentProcessId": 35052,
+    "Name": "node.exe",
+    "CommandLine": "D:/node/node.exe node_modules/vite/bin/vite.js --host 127.0.0.1 --port 3000 --strictPort"
+  }
+]

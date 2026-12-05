@@ -1,0 +1,5 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', '-m', 'ruff', 'check', '.']
+cwd=D:\python\AI Knowledge Base Agent Platform\backend
+All checks passed!
+
+exit_code=0

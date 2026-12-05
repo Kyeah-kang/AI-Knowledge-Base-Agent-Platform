@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "removed_containers": [
+    {
+      "Command": "\"docker-entrypoint.s…\"",
+      "CreatedAt": "2026-12-05 10:04:25 +0800 CST",
+      "ID": "c51f92c36ca5",
+      "Image": "redis:7-alpine",
+      "Labels": "codex.task=dc-20261205,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/6379/tcp=127.0.0.1:",
+      "LocalVolumes": "1",
+      "Mounts": "0fa12d79086ad1…",
+      "Names": "kb-dc-20261205-redis",
+      "Networks": "bridge",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54893->6379/tcp",
+      "RunningFor": "4 hours ago",
+      "Size": "4.1kB (virtual 41.1MB)",
+      "State": "running",
+      "Status": "Up 4 hours"
+    },
+    {
+      "Command": "\"docker-entrypoint.s…\"",
+      "CreatedAt": "2026-12-05 10:04:25 +0800 CST",
+      "ID": "fface3277f2d",
+      "Image": "ai-kb-postgres-pgvector:16-0.8.3",
+      "Labels": "codex.task=dc-20261205,desktop.docker.io/binds/0/Source=D:/PostgreSQL,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/0/Target=/var/lib/postgresql/data,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/5432/tcp=127.0.0.1:",
+      "LocalVolumes": "1",
+      "Mounts": "7267870f991936…",
+      "Names": "kb-dc-20261205-pg",
+      "Networks": "bridge",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54892->5432/tcp",
+      "RunningFor": "4 hours ago",
+      "Size": "20.5kB (virtual 501MB)",
+      "State": "running",
+      "Status": "Up 4 hours"
+    },
+    {
+      "Command": "\"docker-entrypoint.s…\"",
+      "CreatedAt": "2026-12-05 10:04:23 +0800 CST",
+      "ID": "d61d812a107e",
+      "Image": "mysql:8.2",
+      "Labels": "codex.task=dc-20261205,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3306/tcp=127.0.0.1:",
+      "LocalVolumes": "1",
+      "Mounts": "555c11641ca784…",
+      "Names": "kb-dc-20261205-mysql",
+      "Networks": "bridge",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "127.0.0.1:54891->3306/tcp",
+      "RunningFor": "4 hours ago",
+      "Size": "32.8kB (virtual 664MB)",
+      "State": "running",
+      "Status": "Up 4 hours"
+    }
+  ],
+  "verified_process_inventory": "verified-ui-final/cleanup-processes-before.json",
+  "remaining_task_processes": [],
+  "remaining_task_containers": [],
+  "non_target_containers_preserved": {
+    "81c4843fa18b": "ai-kb-backend-1",
+    "74dc358834da": "ai-kb-frontend-1",
+    "a62107386291": "mq-learn-redis",
+    "932b0f5d822e": "ai-kb-redis-1",
+    "84845c26927f": "ai-kb-postgres-1",
+    "56281a654371": "ai-kb-mysql-1",
+    "ee1cee362097": "ai-recruitment-redis",
+    "56cdcbcad7f5": "kb-redis",
+    "fecf9a490529": "kb-postgres-published",
+    "77d62b4ef210": "ai-recruitment-mysql",
+    "a44efde53c0c": "ai-recruitment-minio",
+    "6548010f50bc": "citong-postgres",
+    "5ddcae10f07e": "citong-mysql",
+    "9095919ab69d": "kb-postgres",
+    "8c0014569a43": "angry_nobel"
+  },
+  "evidence_retained": true,
+  "business_services_modified": false,
+  "temporary_baseline_extracts_remaining": [],
+  "notes": [
+    "Original handoff UI processes were verified by command line before stopping; see verified-old-processes.json.",
+    "Only verified task PIDs and the three named disposable containers were stopped/removed.",
+    "The first combined stop command was automatically rejected; no action occurred. Retried using explicit, separately verified PIDs."
+  ]
+}

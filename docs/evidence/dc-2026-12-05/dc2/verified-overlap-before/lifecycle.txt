@@ -1,0 +1,20 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', '-m', 'pytest', 'tests/test_dc_lifecycle.py', '-q', '--tb=short']
+cwd=D:\python\AI Knowledge Base Agent Platform\backend
+F.......................                                                 [100%]
+================================== FAILURES ===================================
+____ test_disconnect_during_timeout_cleanup_does_not_cancel_cleanup_again _____
+tests\test_dc_lifecycle.py:46: in test_disconnect_during_timeout_cleanup_does_not_cancel_cleanup_again
+    with pytest.raises(TimeoutError | asyncio.CancelledError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\_pytest\raises.py:624: in __init__
+    self.expected_exceptions = tuple(
+..\.venv\Lib\site-packages\_pytest\raises.py:625: in <genexpr>
+    self._parse_exc(e, expected="a BaseException type")
+..\.venv\Lib\site-packages\_pytest\raises.py:454: in _parse_exc
+    raise TypeError(msg + repr(type(exc).__name__))
+E   TypeError: Expected a BaseException type, but got 'UnionType'
+=========================== short test summary info ===========================
+FAILED tests/test_dc_lifecycle.py::test_disconnect_during_timeout_cleanup_does_not_cancel_cleanup_again
+1 failed, 23 passed in 0.32s
+
+exit_code=1

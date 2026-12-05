@@ -1,0 +1,4 @@
+15:50:00 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.
+15:50:00 [vite] (client) [console.error] Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+15:50:09 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.
+16:10:37 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.

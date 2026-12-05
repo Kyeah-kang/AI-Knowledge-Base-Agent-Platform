@@ -1,0 +1,68 @@
+{
+  "timestamp": "2026-12-05T11:29:00.8209627Z",
+  "processes": [
+    {
+      "pid": 3688,
+      "parent_pid": 18756,
+      "name": "node.exe",
+      "command_line": "D:/node/node.exe node_modules/vite/bin/vite.js --host 127.0.0.1 --port 3000 --strictPort"
+    }
+  ],
+  "ports": [
+    {
+      "local_address": "127.0.0.1",
+      "local_port": 3000,
+      "owning_pid": 3688
+    }
+  ],
+  "containers": [
+    {
+      "id": "c7ae3ae3a3a719c7a6a0237de2782a0a903ea5527891a8e255a9e01d214f13aa",
+      "name": "/kb-dc-20261205-mysql",
+      "running": true,
+      "labels": {
+        "codex.task": "dc-20261205"
+      },
+      "ports": {
+        "3306/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "54891"
+          }
+        ]
+      }
+    },
+    {
+      "id": "91c521dc1f8ba4af076f63c4cc77584ef4a073bdf83e2607a0e73f3a6b7c6000",
+      "name": "/kb-dc-20261205-pg",
+      "running": true,
+      "labels": {
+        "codex.task": "dc-20261205"
+      },
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "54892"
+          }
+        ]
+      }
+    },
+    {
+      "id": "177ca4a2c93c459a4379ffd02a17ebf58e66579b0e6e87d6a3e4817e866937e7",
+      "name": "/kb-dc-20261205-redis",
+      "running": true,
+      "labels": {
+        "codex.task": "dc-20261205"
+      },
+      "ports": {
+        "6379/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "54893"
+          }
+        ]
+      }
+    }
+  ]
+}

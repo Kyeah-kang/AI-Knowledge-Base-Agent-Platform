@@ -1,0 +1,17 @@
+command=['npm.cmd', 'test', '--', '--run']
+cwd=D:\python\AI Knowledge Base Agent Platform\frontend
+
+> frontend@0.0.0 test
+> vitest run --run
+
+
+ RUN  v5.1.0 D:/python/AI Knowledge Base Agent Platform/frontend
+
+
+ Test Files  4 passed (4)
+      Tests  42 passed (42)
+   Start at  13:25:37
+   Duration  531ms (import 45%, tests 40%, transform 10%, worker 4%)
+
+
+exit_code=0

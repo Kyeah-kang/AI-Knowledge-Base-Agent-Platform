@@ -1,0 +1,6 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', '-m', 'mypy', 'app']
+cwd=D:\python\AI Knowledge Base Agent Platform\backend
+app\rag\document_parser.py:364: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+Success: no issues found in 104 source files
+
+exit_code=0

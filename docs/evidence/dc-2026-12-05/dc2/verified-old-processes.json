@@ -1,0 +1,37 @@
+[
+  {
+    "ProcessId": 36492,
+    "ParentProcessId": 37416,
+    "CommandLine": "\"C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe\" -NoProfile -ExecutionPolicy Bypass -File \"D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_smoke_frontend.ps1\""
+  },
+  {
+    "ProcessId": 37424,
+    "ParentProcessId": 37416,
+    "CommandLine": "\"D:\\python\\AI Knowledge Base Agent Platform\\backend\\.venv\\Scripts\\python.exe\" \"D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_upstream.py\""
+  },
+  {
+    "ProcessId": 36144,
+    "ParentProcessId": 37424,
+    "CommandLine": "\"D:\\python\\AI Knowledge Base Agent Platform\\backend\\.venv\\Scripts\\python.exe\" \"D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_upstream.py\""
+  },
+  {
+    "ProcessId": 36592,
+    "ParentProcessId": 36492,
+    "CommandLine": "\"D:\\node\\node.exe\" node_modules/vite/bin/vite.js --host 127.0.0.1 --port 3000 --strictPort"
+  },
+  {
+    "ProcessId": 32680,
+    "ParentProcessId": 36060,
+    "CommandLine": "\"C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe\" -NoProfile -ExecutionPolicy Bypass -File \"D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_smoke_backend_after_rate_limit_fix.ps1\""
+  },
+  {
+    "ProcessId": 34856,
+    "ParentProcessId": 32680,
+    "CommandLine": "\"D:\\python\\AI Knowledge Base Agent Platform\\backend\\.venv\\Scripts\\python.exe\" -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --log-level info"
+  },
+  {
+    "ProcessId": 28460,
+    "ParentProcessId": 34856,
+    "CommandLine": "\"D:\\python\\AI Knowledge Base Agent Platform\\backend\\.venv\\Scripts\\python.exe\" -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --log-level info"
+  }
+]

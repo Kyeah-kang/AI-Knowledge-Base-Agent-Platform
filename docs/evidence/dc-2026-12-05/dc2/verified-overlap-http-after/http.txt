@@ -1,0 +1,154 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', '-m', 'pytest', 'tests/test_dc_http.py', '-v', '--tb=short']
+cwd=D:\python\AI Knowledge Base Agent Platform\backend
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- D:\python\AI Knowledge Base Agent Platform\.venv\Scripts\python.exe
+rootdir: D:\python\AI Knowledge Base Agent Platform\backend
+configfile: pytest.ini
+plugins: anyio-4.13.0, langsmith-0.8.14, platformdirs-4.14.9, asyncio-1.4.1, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 12 items
+
+tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[before-chat] PASSED [  8%]
+tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[before-agent] PASSED [ 16%]
+tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[partial-chat] PASSED [ 25%]
+tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[partial-agent] PASSED [ 33%]
+tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[normal-chat] PASSED [ 41%]
+tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[normal-agent] PASSED [ 50%]
+tests/test_dc_http.py::test_agent_disconnect_during_tool_execution_cancels_tool_and_releases_lock PASSED [ 58%]
+tests/test_dc_http.py::test_disconnect_during_database_query_rolls_back_before_dependency_exit[chat] PASSED [ 66%]
+tests/test_dc_http.py::test_disconnect_during_database_query_rolls_back_before_dependency_exit[agent] PASSED [ 75%]
+tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run PASSED [ 83%]
+tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run ERROR [ 83%]
+tests/test_dc_http.py::test_fifty_disconnects_and_ten_concurrent_users PASSED [ 91%]
+tests/test_dc_http.py::test_fifty_disconnects_and_ten_concurrent_users ERROR [ 91%]
+tests/test_dc_http.py::test_rate_limit_middleware_disconnect_does_not_cancel_db_cleanup PASSED [100%]
+
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_disconnect_during_deadline_cleanup_preserves_stopped_run _
+tests\dc_http_support.py:40: in serve
+    await task
+..\.venv\Lib\site-packages\uvicorn\server.py:79: in serve
+    await self._serve(sockets)
+..\.venv\Lib\site-packages\uvicorn\server.py:98: in _serve
+    await self.shutdown(sockets=sockets)
+..\.venv\Lib\site-packages\uvicorn\server.py:287: in shutdown
+    await asyncio.wait_for(
+C:\Users\10767\AppData\Local\Programs\Python\Python313\Lib\asyncio\tasks.py:507: in wait_for
+    return await fut
+           ^^^^^^^^^
+..\.venv\Lib\site-packages\uvicorn\server.py:319: in _wait_tasks_to_complete
+    await server.wait_closed()
+C:\Users\10767\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:414: in wait_closed
+    await waiter
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+tests\test_dc_http.py:86: in network
+    async with serve(app) as base:
+               ^^^^^^^^^^
+C:\Users\10767\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:221: in __aexit__
+    await anext(self.gen)
+tests\dc_http_support.py:39: in serve
+    async with asyncio.timeout(10):
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\10767\AppData\Local\Programs\Python\Python313\Lib\asyncio\timeouts.py:116: in __aexit__
+    raise TimeoutError from exc_val
+E   TimeoutError
+---------------------------- Captured stdout call -----------------------------
+16:40:26 ERROR   [-] asyncio - Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\10767\AppData\Local\Programs\Python\Python313\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10767\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+------------------------------ Captured log call ------------------------------
+ERROR    asyncio:base_events.py:1871 Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\10767\AppData\Local\Programs\Python\Python313\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10767\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+-------------------------- Captured stdout teardown ---------------------------
+16:40:36 INFO    [-] app.core.redis_client - Redis 连接已关闭
+---------------------------- Captured log teardown ----------------------------
+INFO     app.core.redis_client:redis_client.py:108 Redis 连接已关闭
+____ ERROR at teardown of test_fifty_disconnects_and_ten_concurrent_users _____
+  + Exception Group Traceback (most recent call last):
+  |   File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\_pytest\runner.py", line 361, in from_call
+  |     result: TResult | None = func()
+  |                              ~~~~^^
+  |   File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\_pytest\runner.py", line 250, in <lambda>
+  |     lambda: runtest_hook(item=item, **kwds),
+  |             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  |   File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\pluggy\_caller.py", line 197, in __call__
+  |     return self._hookexec(
+  |            ~~~~~~~~~~~~~~^
+  |         self.name, self._hookimpls.copy(), call_kwargs, firstresult
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |     )
+  |     ^
+  |   File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\pluggy\_manager.py", line 183, in _hookexec
+  |     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  |            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\_pytest\logging.py", line 886, in pytest_runtest_teardown
+  |     yield
+  |   File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\_pytest\capture.py", line 911, in pytest_runtest_teardown
+  |     return (yield)
+  |             ^^^^^
+  |   File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\_pytest\unraisableexception.py", line 184, in pytest_runtest_teardown
+  |     collect_unraisable(item.config)
+  |     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  |   File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\_pytest\unraisableexception.py", line 77, in collect_unraisable
+  |     raise ExceptionGroup("multiple unraisable exception warnings", errors)
+  | ExceptionGroup: multiple unraisable exception warnings (2 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "D:\python\AI Knowledge Base Agent Platform\backend\tests\test_dc_http.py", line 94, in network
+    |     gc.collect()
+    |     ~~~~~~~~~~^^
+    | ResourceWarning: unclosed <socket.socket fd=1044, family=2, type=1, proto=0, laddr=('127.0.0.1', 55659), raddr=('127.0.0.1', 55660)>
+    | 
+    | The above exception was the direct cause of the following exception:
+    | 
+    | Traceback (most recent call last):
+    |   File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\_pytest\unraisableexception.py", line 63, in collect_unraisable
+    |     warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+    |     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    | pytest.PytestUnraisableExceptionWarning: Exception ignored in: <socket.socket fd=1044, family=2, type=1, proto=0, laddr=('127.0.0.1', 55659), raddr=('127.0.0.1', 55660)>
+    | Enable tracemalloc to get traceback where the object was allocated.
+    | See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    +---------------- 2 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\10767\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 116, in __del__
+    |     _warn(f"unclosed transport {self!r}", ResourceWarning, source=self)
+    |     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    | ResourceWarning: unclosed transport <_ProactorSocketTransport closing fd=1044>
+    | 
+    | The above exception was the direct cause of the following exception:
+    | 
+    | Traceback (most recent call last):
+    |   File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\_pytest\unraisableexception.py", line 63, in collect_unraisable
+    |     warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+    |     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    | pytest.PytestUnraisableExceptionWarning: Exception ignored in: <function _ProactorBasePipeTransport.__del__ at 0x000002CAF47877E0>
+    | Enable tracemalloc to get traceback where the object was allocated.
+    | See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    +------------------------------------
+-------------------------- Captured stdout teardown ---------------------------
+16:41:09 INFO    [-] app.core.redis_client - Redis 连接已关闭
+---------------------------- Captured log teardown ----------------------------
+INFO     app.core.redis_client:redis_client.py:108 Redis 连接已关闭
+=========================== short test summary info ===========================
+ERROR tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run
+ERROR tests/test_dc_http.py::test_fifty_disconnects_and_ten_concurrent_users
+=================== 12 passed, 2 errors in 61.22s (0:01:01) ===================
+
+exit_code=1

@@ -1,0 +1,14 @@
+{
+  "identity_source": "cleanup-processes-before.json",
+  "containers_retained_for_tests": true,
+  "purpose": "Stop original cold-start services before testing and fixed-code restart",
+  "stopped_task_pids": [
+    13024,
+    36452,
+    27256,
+    3488,
+    36696,
+    37884,
+    34976
+  ]
+}

@@ -1,0 +1,25 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', '-m', 'pytest', 'tests/test_dc_http.py', '-v', '--tb=short']
+cwd=D:\python\AI Knowledge Base Agent Platform\backend
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- D:\python\AI Knowledge Base Agent Platform\.venv\Scripts\python.exe
+rootdir: D:\python\AI Knowledge Base Agent Platform\backend
+configfile: pytest.ini
+plugins: anyio-4.13.0, langsmith-0.8.14, platformdirs-4.14.9, asyncio-1.4.1, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 11 items
+
+tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[before-chat] PASSED [  9%]
+tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[before-agent] PASSED [ 18%]
+tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[partial-chat] PASSED [ 27%]
+tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[partial-agent] PASSED [ 36%]
+tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[normal-chat] PASSED [ 45%]
+tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[normal-agent] PASSED [ 54%]
+tests/test_dc_http.py::test_agent_disconnect_during_tool_execution_cancels_tool_and_releases_lock PASSED [ 63%]
+tests/test_dc_http.py::test_disconnect_during_database_query_rolls_back_before_dependency_exit[chat] PASSED [ 72%]
+tests/test_dc_http.py::test_disconnect_during_database_query_rolls_back_before_dependency_exit[agent] PASSED [ 81%]
+tests/test_dc_http.py::test_fifty_disconnects_and_ten_concurrent_users PASSED [ 90%]
+tests/test_dc_http.py::test_rate_limit_middleware_disconnect_does_not_cancel_db_cleanup PASSED [100%]
+
+============================= 11 passed in 50.65s =============================
+
+exit_code=0

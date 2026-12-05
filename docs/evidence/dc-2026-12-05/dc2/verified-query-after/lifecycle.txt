@@ -1,0 +1,6 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', '-m', 'pytest', 'tests/test_dc_lifecycle.py', '-q', '--tb=short']
+cwd=D:\python\AI Knowledge Base Agent Platform\backend
+......................                                                   [100%]
+22 passed in 0.18s
+
+exit_code=0

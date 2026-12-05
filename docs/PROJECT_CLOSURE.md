@@ -5,25 +5,26 @@
 ## 当前状态（2026-12-05，Asia/Shanghai）
 
 统一当前状态入口；历史文档中的旧数字与空复选框不作为现状依据。
-阶段 1 基线提交 `6b10e9c`；当前分支 `fix/http-disconnect-lifecycle`，DC-1 改动待提交。DC-0 复验已通过。每个工作包独立本地提交，当前尚未 push。
+阶段 1 基线 `6b10e9c`、DC-1 `6bfe98e`、先前后端修复 `1f9bffe`、前端修复 `a55d44d` 均为接手前的本地提交。本轮补充修复已提交 `937aa5d`；工作分支 `fix/http-disconnect-lifecycle`。**DC-2 收尾尚未通过验收**：真实 HTTP 与生命周期专项、静态检查和固定回复评测通过，但两次独占后端全量均在既有文档崩溃恢复测试的 30 秒子进程时限失败；该用例单独复跑通过但耗时 29.14 秒。修复后页面复核因浏览器状态捕获连续失败，未执行页面操作。文档/证据尚待独立提交；未 push。
 
 | 项目 | 当前状态与验证边界 |
 |---|---|
 | 阶段 1 六组正确性/安全修复 | 已完成并于 2026-12-05 在隔离环境复验 |
-| 后端全量非 eval | **343 passed、1 deselected、0 skipped；80.73%** |
-| 前端 | **42 passed / 4 文件**；lint/build 通过，6 条既有 Hooks 警告和 bundle 提示保留 |
-| 静态/配置/固定回复评测 | Ruff、mypy（103 源文件）、132 字段契约通过；Agent 13/13，judge disabled |
-| DC 真实 HTTP 断连专项 | DC-1 专项回归通过：真实 TCP 集成 8 passed、单元/资源 18 passed、Ruff/mypy 通过；DC-2 全量与页面验收待完成 |
-| 当前页面与真实模型 | 本轮未操作页面、未测真实模型质量或性能；历史页面操作见阶段 1 归档 |
+| 后端全量非 eval | **最近两次独占运行均为 378 passed、1 failed、1 deselected，未跳过；覆盖率 82.00% / 82.28%**。唯一失败是 `test_process_exit_between_commits_is_recovered_without_duplicate_chunks` 的子进程 30 秒超时；隔离单测复跑为 1 passed / 29.14 秒。详见 `dc2/verified-backend-final*` 与 `verified-backend-timeout-recheck` |
+| 前端 | 42 passed / 4 文件的既有证据仍适用于当前前端源码：37 个前端文件与 a55d44d manifest 哈希一致；6 条 Hooks 警告和 bundle 提示保留。新代码提交后的隔离页面复核已完成，原 Edge 捕获失败记录仍保留 |
+| 静态/配置/固定回复评测 | Ruff、mypy（104 源文件）、132 字段契约通过；Agent 13/13，judge disabled |
+| DC 真实 HTTP 断连专项 | 最新 HTTP 12 passed（11 TCP + 1 ASGI）；生命周期 24 passed。修复前对照终态残留 running，修复后为 stopped。专项通过不替代后端全量门禁 |
+| 当前页面与真实模型 | `verified-ui-overlap-fixed-final` 在 937aa5d 上复验 Chat/Agent 停止、停止后再发送、Agent 导航返回和 Chat 历史回看；确定性上游与数据库检查结果保留。未测真实模型质量或性能 |
 | 工程路线 A / B–E | A 已完成；B–E 各有基础机制，均未完成对应整体验收 |
 | RAG/Agent 后续工作包 | 统一评测、权限矩阵、实际模型归因、OTel、业务压测与转人工闭环仍待分项推进 |
 
-证据：[DC 归档](evidence/dc-2026-12-05/README.md)、[阶段 1 报告](STAGE1_CORRECTNESS_SECURITY.md)。
-测试只操作新建的 MySQL/PG/Redis 实例，没有迁移、清理或故障操作业务服务。
+证据：[DC-2 收尾记录](evidence/dc-2026-12-05/dc2/README.md)、[DC 历史归档](evidence/dc-2026-12-05/README.md)、[阶段 1 历史报告](STAGE1_CORRECTNESS_SECURITY.md)。旧 `verified-release` 是 1f9bffe/a55d44d 阶段的有效记录，不能代表 937aa5d 的最终全量；当前失败与单项复跑均保留。交接的 10 failed / 77.27% 是另一项已查明的测试启动配置问题，不能与本轮子进程超时混为一谈。
+测试只操作带专项标签的 MySQL/PG/Redis 实例，没有迁移、清理或故障操作业务服务。
+本轮专项进程与三个测试容器已按命令行、端口、容器标签核对后清理；新增 [cleanup-final-before.json](evidence/dc-2026-12-05/dc2/cleanup-final-before.json) 与 [cleanup-final-after.json](evidence/dc-2026-12-05/dc2/cleanup-final-after.json)，不覆盖历史 `cleanup.json`。首次清理脚本误匹配宿主 PowerShell 后改用固定 PID，未误停非专项容器。
 现有健康容器不等于已部署工作区源码。
 DC-1 实现和复现证据见 [专项报告](STAGE_DC_HTTP_DISCONNECT.md) 与 [DC-1 原始日志](evidence/dc-2026-12-05/dc1/README.md)。
 
-最新遗留：2026-12-04 页面停止及导航后出现一次 MySQL non-checked-in 告警。DC-1 在真实 TCP 下复现并修复流关闭链的资源缺口；新隔离环境断连矩阵未再出现该告警。原始日志没有 request_id，不能把历史单条告警与这次复现确定关联；DC-2 页面验收待完成。Redis 刷新故障放行、跨标签刷新、请求幂等、
+归因限制：2026-12-04 页面告警缺少 request_id，不能确定与本次受控缺陷为同一触发点。DC-2 复现查询中取消时驱动清理被重复取消的问题，`937aa5d` 以真实 TCP 前后失败/通过日志证明修复。纯 ASGI 限流与提交 shield 单独不足，旧重叠取消记录均按实际结果保留。旧页面证据有停止、导航、再发送和历史回看，但不是 937aa5d 的页面复核；本轮没有取得 HAR/Network 导出。保留前端 6 条 Hooks 警告、bundle 提示及页面 Ant Design List 弃用提示。Redis 刷新故障放行、跨标签刷新、请求幂等、
 解析线程不可强杀、Embedding 重复调用和跨库提交窗口等边界仍保留。
 扫描现状：pip-audit/Trivy 只报告、不阻断；Trivy 当前仅扫后端。
 CI 无输入的生成 Judge 会 skipped，退出 0 不代表回答质量通过。

@@ -1,6 +1,8 @@
 # 阶段 1：正确性与安全基线修复
 
-日期：2026-12-04（Asia/Shanghai）。参考提交：`a72aa3c`。开始时工作区干净；本阶段未提交 Git commit。
+历史阶段日期：2026-12-04（Asia/Shanghai）。实施参考 `a72aa3c`，当时开始时工作区干净、尚未提交；后于 DC-0 提交为 `6b10e9c`。以下保留阶段 1 原始结果与观察，不作为当前数字。
+
+当前状态（2026-12-05）：DC-1 `6bfe98e`、补充后端修复 `1f9bffe`、前端修复 `a55d44d` 和重复取消修复 `937aa5d` 均为本地提交，未 push。DC-2 的生命周期 24 项、HTTP 12 项（11 TCP + 1 ASGI）、静态检查和页面复核通过；两次独占后端全量均为 378 passed、1 failed、1 deselected、0 skipped，唯一失败是既有文档崩溃恢复测试的 30 秒子进程超时。详见 [PROJECT_CLOSURE](PROJECT_CLOSURE.md) 与 [DC-2 证据](evidence/dc-2026-12-05/dc2/README.md)。历史告警因缺少 request_id 仍不可精确归因。
 
 六组专项验收及整体回归已通过。后端最终 **343 passed、1 deselected、0 skipped**，覆盖率 **80.73%**；前端 **42 passed**。证据见 [归档目录](evidence/stage1-2026-12-04/README.md)。页面冒烟另观察到一次 MySQL 连接未归还告警，尚未定位，详见遗留问题；不能据单测通过宣称所有取消路径的资源释放都已验证。
 
@@ -122,4 +124,10 @@ python scripts/evaluate_agent.py --output <report.json> --baseline data/eval/age
 ## 9. DC-1 后续复现（2026-12-05）
 
 原第 7 项中记录的断连资源风险已在独立单元与真实 TCP/Uvicorn 路径复现；async-for 资源转发、StreamingResponse body iterator、OpenAI SDK 流和 Agent 取消清理均补齐关闭与 shielded cleanup。隔离网络矩阵 8 passed，DB 池借出归零，受控日志无 non-checked-in 警告。实现与修改前/后原始日志见 [DC-1 归档](evidence/dc-2026-12-05/dc1/README.md)。
-原始页面告警缺少 request_id，无法证明它与本次受控复现是同一个触发点；故保留归因边界。DC-2 页面停止/导航 smoke 与完整回归尚待完成。
+原始页面告警缺少 request_id，无法证明它与本次受控复现是同一个触发点；故保留归因边界。当时 DC-2 尚待执行，后续结果见下节。
+
+## 10. DC-2 后续验收（2026-12-05）
+
+最终使用与 DC-0 一致的根虚拟环境和专用隔离三库，生命周期 24 项、HTTP 12 项（11 TCP + 1 ASGI）通过；两次完整非 eval 回归均为 378 passed / 1 failed / 1 deselected / 0 skipped，覆盖率 82.00% / 82.28%，唯一失败是既有文档崩溃恢复测试的 30 秒子进程超时。静态、132 字段契约及固定回复 Agent 13/13 通过。前端 42 passed，lint/build 通过；页面 Chat/Agent 停止、导航、再发送和 Chat 历史回看在 `verified-ui-overlap-fixed-final` 复核通过。
+
+DC-2 区分了启动配置造成的 10 项失败，以及首 token 前查询中断时反复取消驱动清理的新缺陷，后者已由 `937aa5d` 修复并通过真实 TCP 前后回归。50 次断连、10 路混合并发随最终代码重新验证；全量门禁的既有 30 秒子进程时限问题仍保留，未增大时限、过滤测试或降低门槛。原阶段 1、DC-0、DC-1 原始证据保持不变；缺少 request_id 的历史告警仍不能确定归因。详情见 [DC 专项报告](STAGE_DC_HTTP_DISCONNECT.md)。

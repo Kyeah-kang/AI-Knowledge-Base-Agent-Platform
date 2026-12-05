@@ -1,6 +1,7 @@
 # 架构设计文档 — 企业级 AI 知识库 Agent 平台
 
 > 配套文档：[差距审计](GAP_ANALYSIS.md) · [企业级复核](ENTERPRISE_GAP_REVIEW.md) · [根 README](../README.md) · [学习课程](CURRICULUM.md) · [面试题库](INTERVIEW.md)
+> 2026-12-05 当前增量：DC-2 的真实 HTTP、生命周期和页面复核已完成，但全量后端两次均在既有文档崩溃恢复测试的 30 秒子进程时限失败；修复参考代码 `937aa5d`。统一状态见 [PROJECT_CLOSURE](PROJECT_CLOSURE.md)，不代表路线 B–E 整体验收完成。以下有日期的架构快照保留为历史。
 > **⚠️ 状态声明（2026-12-01，以 `backend/app/` 代码为准核验）**：本文是 2026-10-28 前的架构快照。此后经 B1–B6 批次 + Agent P0/P1/P2 三轮专项，原 35 个 GAP 已全部关闭，并新增租户与 ACL、操作审计、HITL 审批、LangGraph 检查点加密持久化、后台任务 Worker、混合检索（RRF + CrossEncoder 重排 + 父子切片）、引用编号与校验、软删除恢复、结构化日志/指标/真实探活、双库 Alembic 迁移等能力。**当前状态统一以 [PROJECT_CLOSURE.md](PROJECT_CLOSURE.md) 为准；README 提供功能与运行入口**；本文 §4/§5/§6/§7/§10/§12/§14 中"已知偏差/问题/GAP/API 数量"等表述多数已过时，相关条目已在下方就地标注【已修复】或改写为当前状态。
 
 ---
@@ -623,7 +624,7 @@ event: error       data: {"message":"..."}
 
 前端 `sseParser` 按空行分帧并支持多行 `data:`。POST 不自动重发，缺少结束信号视为连接中断；GET 仅在显式配置时重试。`useSSE` 对完成、错误、主动停止只调用一次终止回调，保留部分内容；仍无事件 ID/断点续传。审批状态另有端点 `/agent/runs/{id}/approvals/{id}/events`。
 
-2026-12-05 SSE 的路由/service/响应体拥有显式异步关闭链；LLM SDK 流在正常读完、异常及提前关闭时释放，数据库取消清理使用 shield。DC-1 真实 HTTP 隔离验证见 [专项报告](STAGE_DC_HTTP_DISCONNECT.md)，DC-2 最终页面/全量验收仍待完成。
+2026-12-05 SSE 的路由/service/响应体拥有显式异步关闭链；LLM SDK 流在正常读完、异常及提前关闭时释放。响应持有原生 asyncio 任务，断连只投递一次取消并等待异步清理，避免 AnyIO level cancellation 再次打断驱动失效连接的处理；Chat/Agent 中断事务在依赖退出前 shield rollback，依赖正常提交与 close 也受 shield 保护。限流采用纯 ASGI 转发。前端 Hook 卸载时 abort，Chat 重置加载状态，Agent 停止前取出部分回复和工具状态。生命周期 24 项、HTTP 12 项和页面复核通过；后端全量仍因既有文档测试 30 秒子进程超时未通过。历史单条无 request_id 告警仍无法精确归因。
 
 2026-12-04 文档处理改为短事务领取、独立 Session 续租、无业务事务准备、事务发布。每次领取使用独立 `lease_owner`；每 30 秒由独立任务扫描过期租约。发布先取 PostgreSQL 文档事务锁，再锁 MySQL 文档行验证租约及删除状态；PG 单事务替换父子切片，PG 提交后再提交 MySQL 终态。两库间仍有崩溃窗口，由租约恢复与替换发布收敛，不提供跨库原子性。详见 [阶段 1 报告](STAGE1_CORRECTNESS_SECURITY.md)。
 
@@ -781,7 +782,7 @@ event: error       data: {"message":"..."}
 | W2 | HNSW、阈值/引用、评测脚本、混合检索/rerank | 已完成 |
 | W3 | Agent 状态/工具执行/真流式、KB 范围下推 | 已完成 |
 | W4 | Alembic 双库、双库一致性、CORS/配置、前端修复 | 已完成 |
-| W5 | 日志/指标、超时重试、测试体系（异步上传仍在请求内，见 PROJECT_CLOSURE） | 基本完成 |
+| W5 | 日志/指标、超时重试、测试体系；上传当前默认 202 + 后台租约 Worker，关闭 Worker 才同步回退 | 历史批次基本完成；当前验收见 PROJECT_CLOSURE |
 | W6 | 安全/性能/质量门禁、API 契约 | 已完成 |
 | W7 | Docker Compose、Nginx、CI/CD、备份恢复 | 已完成 |
 | W8 | 文档定稿、面试叙事、证据链 | 已完成 |
