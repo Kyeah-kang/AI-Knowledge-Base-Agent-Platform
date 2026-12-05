@@ -60,5 +60,5 @@ export const useChatStore = create<ChatState>((set, get) => ({
     set({ messages: messages.slice(0, -1) });
   },
 
-  reset: () => set({ messages: [], currentSessionId: null }),
+  reset: () => set({ messages: [], currentSessionId: null, isStreaming: false }),
 }));

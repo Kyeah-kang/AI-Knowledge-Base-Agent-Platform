@@ -160,16 +160,17 @@ class RateLimiter:
             return True, limit
 
 
-# ─── FastAPI 中间件 ───
+# ─── FastAPI ASGI 中间件 ───
 # 这些 import 故意放在文件末尾：rate_limiter 顶层被 app.core 引用，
-# 而 starlette 的中间件基类会反向 import，放在顶部会形成循环依赖。
-from starlette.middleware.base import BaseHTTPMiddleware  # noqa: E402
-from starlette.requests import Request  # noqa: E402
+# 保持依赖加载次序简单。该中间件直接包装 ASGI scope/send，不能用
+# BaseHTTPMiddleware：它会将流式请求放入额外 task group，断连时取消请求任务，
+# 可能打断 FastAPI yield 依赖中的数据库事务收尾。
+from starlette.datastructures import MutableHeaders  # noqa: E402
 from starlette.responses import JSONResponse  # noqa: E402
-from starlette.types import ASGIApp  # noqa: E402
+from starlette.types import ASGIApp, Message, Receive, Scope, Send  # noqa: E402
 
 
-class RateLimitMiddleware(BaseHTTPMiddleware):
+class RateLimitMiddleware:
     """
     FastAPI 速率限制中间件。
 
@@ -195,7 +196,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         window: int = DEFAULT_WINDOW,
         exclude_paths: list[str] | None = None,
     ):
-        super().__init__(app)
+        self.app = app
         self.limiter = RateLimiter()
         self.user_limit = user_limit
         self.ip_limit = ip_limit
@@ -203,21 +204,28 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         self.window = window
         self.exclude_paths = exclude_paths or ["/health", "/docs", "/redoc", "/openapi.json"]
 
-    async def dispatch(self, request: Request, call_next):
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        path = scope.get("path", "")
         # 跳过不需要限流的路径
-        if request.url.path in self.exclude_paths:
-            return await call_next(request)
+        if path in self.exclude_paths:
+            await self.app(scope, receive, send)
+            return
 
         # 跳过静态文件和文档
-        if request.url.path.startswith("/static"):
-            return await call_next(request)
+        if path.startswith("/static"):
+            await self.app(scope, receive, send)
+            return
 
         # 1. 检查全局限流
         allowed, _ = await self.limiter.check_global_rate(
             limit=self.global_limit, window=self.window
         )
         if not allowed:
-            return JSONResponse(
+            response = JSONResponse(
                 status_code=429,
                 content={
                     "code": 429,
@@ -226,14 +234,17 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
                 },
                 headers={"Retry-After": str(self.window)},
             )
+            await response(scope, receive, send)
+            return
 
         # 2. 检查 IP 限流
-        client_ip = request.client.host if request.client else "unknown"
+        client = scope.get("client")
+        client_ip = client[0] if client else "unknown"
         allowed, remaining = await self.limiter.check_ip_rate(
             ip=client_ip, limit=self.ip_limit, window=self.window
         )
         if not allowed:
-            return JSONResponse(
+            response = JSONResponse(
                 status_code=429,
                 content={
                     "code": 429,
@@ -245,15 +256,16 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
                     "X-RateLimit-Remaining": "0",
                 },
             )
+            await response(scope, receive, send)
+            return
 
-        # 用户级限流在 get_current_user 依赖中执行（此处仅做全局/IP 限流）
+        async def send_with_limit_headers(message: Message) -> None:
+            if message["type"] == "http.response.start" and remaining is not None:
+                headers = MutableHeaders(scope=message)
+                headers["X-RateLimit-Remaining"] = str(remaining)
+                headers["X-RateLimit-Limit"] = str(self.ip_limit)
+            await send(message)
 
-        # 通过限流，继续处理请求
-        response = await call_next(request)
-
-        # 在响应头中加入剩余配额信息
-        if remaining is not None:
-            response.headers["X-RateLimit-Remaining"] = str(remaining)
-            response.headers["X-RateLimit-Limit"] = str(self.ip_limit)
-
-        return response
+        # 用户级限流在 get_current_user 依赖中执行（此处仅做全局/IP 限流）。
+        # 直接透传 ASGI，不为流式响应创建额外请求任务。
+        await self.app(scope, receive, send_with_limit_headers)

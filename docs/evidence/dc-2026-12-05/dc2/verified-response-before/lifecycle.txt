@@ -1,0 +1,39 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', '-m', 'pytest', 'tests/test_dc_lifecycle.py', '-q', '--tb=short']
+cwd=C:\Users\10767\AppData\Local\Temp\kb-dc2-before-hdoknpl6\backend
+FFFF...................                                                  [100%]
+================================== FAILURES ===================================
+______ test_disconnect_joins_async_cleanup_without_repeated_cancellation ______
+tests\test_dc_lifecycle.py:49: in test_disconnect_joins_async_cleanup_without_repeated_cancellation
+    assert cleaned.is_set()
+E   assert False
+E    +  where False = is_set()
+E    +    where is_set = <asyncio.locks.Event object at 0x000001720647DE50 [unset]>.is_set
+______ test_successful_db_exit_finishes_commit_in_cancelled_scope[mysql] ______
+tests\test_dc_lifecycle.py:93: in test_successful_db_exit_finishes_commit_in_cancelled_scope
+    assert events == ["commit", "close"]
+E   AssertionError: assert ['rollback', 'close'] == ['commit', 'close']
+E     
+E     At index 0 diff: 'rollback' != 'commit'
+E     Use -v to get more diff
+_______ test_successful_db_exit_finishes_commit_in_cancelled_scope[pg] ________
+tests\test_dc_lifecycle.py:93: in test_successful_db_exit_finishes_commit_in_cancelled_scope
+    assert events == ["commit", "close"]
+E   AssertionError: assert ['rollback', 'close'] == ['commit', 'close']
+E     
+E     At index 0 diff: 'rollback' != 'commit'
+E     Use -v to get more diff
+_____ test_successful_db_exit_finishes_commit_in_cancelled_scope[vector] ______
+tests\test_dc_lifecycle.py:93: in test_successful_db_exit_finishes_commit_in_cancelled_scope
+    assert events == ["commit", "close"]
+E   AssertionError: assert ['rollback', 'close'] == ['commit', 'close']
+E     
+E     At index 0 diff: 'rollback' != 'commit'
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_dc_lifecycle.py::test_disconnect_joins_async_cleanup_without_repeated_cancellation
+FAILED tests/test_dc_lifecycle.py::test_successful_db_exit_finishes_commit_in_cancelled_scope[mysql]
+FAILED tests/test_dc_lifecycle.py::test_successful_db_exit_finishes_commit_in_cancelled_scope[pg]
+FAILED tests/test_dc_lifecycle.py::test_successful_db_exit_finishes_commit_in_cancelled_scope[vector]
+4 failed, 19 passed in 0.30s
+
+exit_code=1

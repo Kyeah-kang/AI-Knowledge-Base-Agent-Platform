@@ -6,6 +6,8 @@ from app.agent import tools
 from app.agent.graph import execute_tool_node
 from app.agent.state import get_default_state
 
+pytestmark = pytest.mark.unit
+
 
 @pytest.mark.asyncio
 async def test_tool_timeout_is_structured(monkeypatch):

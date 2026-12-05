@@ -1,0 +1,5 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', 'scripts/evaluate_agent.py', '--output', 'D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\verified-overlap-release\\agent-eval.json', '--baseline', 'data/eval/agent_baseline_v1.json']
+cwd=D:\python\AI Knowledge Base Agent Platform\backend
+passed 13
+
+exit_code=0

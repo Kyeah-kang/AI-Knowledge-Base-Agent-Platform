@@ -5,6 +5,8 @@
 
 ---
 
+当前状态统一见 [PROJECT_CLOSURE.md](PROJECT_CLOSURE.md)。下文设计和面试表达是目标，未完成的事项不能写成现有生产能力；阶段编号与 DC/历史资源阶段独立。
+
 ## 0. 这份文档怎么用
 
 ### 0.1 三条原则
@@ -393,7 +395,7 @@ git commit -m "test: verify hook"                 # 应被拦
 - [x] `pre-commit`（ruff / ruff-format / 通用钩子；mypy 按判断留在 CI）
 - [x] 存量清洗（113 文件格式化 + 行尾归一化，独立 commit）
 - [x] `Makefile` 统一命令入口（15 个目标，含 `check` 自检）
-- [x] `.env.example` 与 config 字段对齐（131 字段，脚本校验 + 挂 CI）
+- [x] `.env.example` 与 config 字段对齐（2026-12-05 为 132 字段，脚本校验 + 挂 CI）
 - [x] commit-msg 规范校验
 - [x] PR 模板 + `CONTRIBUTING.md`
 - [x] 走一次真实 PR（含自审 → 修正 → squash merge）
@@ -401,16 +403,16 @@ git commit -m "test: verify hook"                 # 应被拦
 
 > 实际执行中的两处偏离计划，均属合理调整：
 > 1. **mypy 未进 pre-commit**：隔离环境看不到项目依赖会误报，且耗时；留在 CI。
-> 2. **评测类测试改为环境变量开关**：`test_agent_eval` 需要真实 LLM 与人工审批，pytest 环境必然失败；阶段二会改为 `eval` marker。
+> 2. **评测类测试改为环境变量开关**：`test_agent_eval` 需要真实 LLM 与人工审批，pytest 环境必然失败；现已改为 `eval` marker，真实模型评测仍需显式开启。
 
 ### 阶段二 · B 可验证
 - [ ] 读懂 `ci.yml` 每一步
-- [ ] 测试分层打标
-- [ ] `make test` / `make test-all` 快慢分离
+- [x] 测试分层打标（unit / contract / integration / eval）
+- [x] `make test` / `make test-all` 快慢分离（快测 unit or contract）
 - [ ] 覆盖率门禁规则化
-- [ ] 覆盖率上报
-- [ ] `pip-audit` 进 CI
-- [ ] `trivy` 扫镜像
+- [ ] 覆盖率 PR 变化展示（CI 已归档 coverage.xml，变化展示尚未完成）
+- [x] `pip-audit` 已进 CI（仅报告，continue-on-error；高危阻断未完成）
+- [ ] 双镜像扫描验收（当前仅扫后端且仅报告；前端和阻断待完成）
 - [ ] 检索三模式各有测试
 - [ ] **阶段验收通过**
 

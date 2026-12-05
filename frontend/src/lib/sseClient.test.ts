@@ -63,6 +63,7 @@ describe("streamSSE", () => {
     let calls = 0;
     const outcome = await streamSSE({
       url: "/x",
+      method: "GET",
       retries: 1,
       fetchImpl: async () => {
         calls += 1;
@@ -151,6 +152,7 @@ describe("streamSSE", () => {
     });
     const outcome = await streamSSE({
       url: "/x",
+      method: "GET",
       retries: 1,
       fetchImpl,
       onFrame: () => undefined,
@@ -160,5 +162,22 @@ describe("streamSSE", () => {
     expect(fetchImpl).toHaveBeenCalledTimes(2);
     expect(outcome.status).toBe("error");
     expect(outcome.message).toContain("network down");
+  });
+
+  it.each(["", 'event: session\ndata: {"session_id":1}\n\n',
+    'event: tool_call\ndata: {"name":"calculator"}\n\n', 'event: token\ndata: {"token":"片段"}\n\n'])
+  ("POST never retries after frames %s", async (frame) => {
+    const fetchImpl = vi.fn(async () => responseFromChunks(frame ? [frame] : []));
+    const result = await streamSSE({ url: "/x", retries: 3, fetchImpl, onFrame: () => {}, sleepImpl: noSleep });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(result.status).toBe("error");
+    expect(result.message).toContain("历史记录");
+  });
+
+  it("POST does not retry an ambiguous network failure", async () => {
+    const fetchImpl = vi.fn(async () => { throw new Error("network down"); });
+    const result = await streamSSE({ url: "/x", retries: 3, fetchImpl, onFrame: () => {} });
+    expect(result.attempts).toBe(1);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 });

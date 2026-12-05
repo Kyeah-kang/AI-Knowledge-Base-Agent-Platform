@@ -11,6 +11,7 @@ LLM 服务 — 对接 DeepSeek API（OpenAI 兼容）
 import logging
 import time
 from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
 from functools import partial
 from typing import Any
 
@@ -22,6 +23,21 @@ from app.core.exceptions import AppException
 from app.core.retry import call_with_retry
 
 logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def _manage_stream(stream):
+    """Close OpenAI streams on both complete reads and early consumer exit."""
+    if hasattr(stream, "__aenter__"):
+        async with stream as entered:
+            yield entered
+    else:
+        try:
+            yield stream
+        finally:
+            close = getattr(stream, "close", None) or getattr(stream, "aclose", None)
+            if close is not None:
+                await close()
 
 
 class LLMService:
@@ -317,16 +333,17 @@ class LLMService:
                 model=model or self.model,
             )
             # 循环逐块读取模型返回内容
-            async for chunk in stream:
-                # 只有当前 chunk 包含有效候选回答时，才继续处理。
-                if chunk.choices and len(chunk.choices) > 0:
-                    delta = chunk.choices[0].delta
-                    # 逐片段向外输出文本，实现打字机效果
-                    if delta.content:
-                        if first_token_ms is None:
-                            first_token_ms = (time.perf_counter() - started) * 1000
-                            metrics.observe_ms("llm_first_token_latency", first_token_ms)
-                        yield delta.content
+            async with _manage_stream(stream) as chunks:
+                async for chunk in chunks:
+                    # 只有当前 chunk 包含有效候选回答时，才继续处理。
+                    if chunk.choices and len(chunk.choices) > 0:
+                        delta = chunk.choices[0].delta
+                        # 逐片段向外输出，实现打字机效果
+                        if delta.content:
+                            if first_token_ms is None:
+                                first_token_ms = (time.perf_counter() - started) * 1000
+                                metrics.observe_ms("llm_first_token_latency", first_token_ms)
+                            yield delta.content
 
         except Exception as e:
             raise AppException(
@@ -386,29 +403,30 @@ class LLMService:
             # index → 工具调用片段累积（流式下 function.arguments 是分片到达的）
             buffers: dict[int, dict[str, Any]] = {}
 
-            async for chunk in stream:
-                if not chunk.choices:
-                    continue
-                delta = chunk.choices[0].delta
+            async with _manage_stream(stream) as chunks:
+                async for chunk in chunks:
+                    if not chunk.choices:
+                        continue
+                    delta = chunk.choices[0].delta
 
-                text = getattr(delta, "content", None)
-                if text:
-                    if first_token_ms is None:
-                        first_token_ms = (time.perf_counter() - started) * 1000
-                        metrics.observe_ms("llm_first_token_latency", first_token_ms)
-                    yield ("token", text)
+                    text = getattr(delta, "content", None)
+                    if text:
+                        if first_token_ms is None:
+                            first_token_ms = (time.perf_counter() - started) * 1000
+                            metrics.observe_ms("llm_first_token_latency", first_token_ms)
+                        yield ("token", text)
 
-                for tc in getattr(delta, "tool_calls", None) or []:
-                    index = getattr(tc, "index", 0) or 0
-                    slot = buffers.setdefault(index, {"id": None, "name": "", "arguments": ""})
-                    if getattr(tc, "id", None):
-                        slot["id"] = tc.id
-                    function = getattr(tc, "function", None)
-                    if function is not None:
-                        if getattr(function, "name", None):
-                            slot["name"] = function.name
-                        if getattr(function, "arguments", None):
-                            slot["arguments"] += function.arguments
+                    for tc in getattr(delta, "tool_calls", None) or []:
+                        index = getattr(tc, "index", 0) or 0
+                        slot = buffers.setdefault(index, {"id": None, "name": "", "arguments": ""})
+                        if getattr(tc, "id", None):
+                            slot["id"] = tc.id
+                        function = getattr(tc, "function", None)
+                        if function is not None:
+                            if getattr(function, "name", None):
+                                slot["name"] = function.name
+                            if getattr(function, "arguments", None):
+                                slot["arguments"] += function.arguments
 
             if buffers:
                 tool_calls = [
@@ -481,6 +499,16 @@ class LLMService:
         cjk = sum(1 for ch in text if "\u4e00" <= ch <= "\u9fff")
         other = len(text) - cjk
         return cjk + other // 4 + 1
+
+
+def require_allowed_model(model: str | None) -> str:
+    """Resume a frozen primary model, rejecting policy changes rather than switching it."""
+    model = model or settings.LLM_MODEL_NAME
+    allowed = set(settings.LLM_ALLOWED_MODELS or [settings.LLM_MODEL_NAME])
+    allowed.add(settings.LLM_MODEL_NAME)
+    if model not in allowed:
+        raise AppException(403, "本次运行绑定的模型已不再允许使用", http_status_code=403)
+    return model
 
 
 def resolve_model_name(requested: str | None) -> str:

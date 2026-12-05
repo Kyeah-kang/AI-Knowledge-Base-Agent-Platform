@@ -1,4 +1,8 @@
+import pytest
+
 from app.core.config import settings
+
+pytestmark = pytest.mark.unit
 
 
 def test_cors_origins_default_allow_local_frontend():

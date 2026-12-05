@@ -1,0 +1,2 @@
+17:30:13 INFO    [-] app.core.logging - 日志系统就绪 | level=INFO json=False
+17:30:39 INFO    [-] app.core.redis_client - Redis 连接已关闭

@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "url": "http://127.0.0.1:3000",
+  "source": "CUA real browser DOM snapshots; selected message/input/button lines transcribed from tool outputs, indentation normalized. No network interception or API-only substitute for UI actions.",
+  "window": "13:46–13:51 Asia/Shanghai",
+  "records": [
+    {
+      "case": "agent-partial",
+      "dom_excerpt": "- text: DC2验收Agent慢速停止\n- paragraph: 隔离测试回答。\n- textbox \"输入消息，Enter 发送，Shift+Enter 换行\" [disabled]\n- button \"stop 停止生成\" [active]"
+    },
+    {
+      "case": "agent-stopped",
+      "dom_excerpt": "- text: DC2验收Agent慢速停止\n- paragraph: 隔离测试回答。\n- paragraph: （已停止生成）\n- textbox \"输入消息，Enter 发送，Shift+Enter 换行\"\n- button \"send 发送\" [disabled]"
+    },
+    {
+      "case": "agent-resend-done",
+      "dom_excerpt": "- text: DC2验收Agent停止后完成\n- generic: AI\n- paragraph: 隔离测试回答。\n- textbox \"输入消息，Enter 发送，Shift+Enter 换行\"\n- button \"send 发送\" [disabled]"
+    },
+    {
+      "case": "agent-before-navigation",
+      "dom_excerpt": "- text: DC2验收Agent慢速导航\n- generic: AI\n- paragraph: 隔离测试回答。\n- textbox \"输入消息，Enter 发送，Shift+Enter 换行\" [disabled]\n- button \"stop 停止生成\" [active]"
+    },
+    {
+      "case": "agent-return",
+      "dom_excerpt": "- text: Agent 可以调用工具来回答你的问题\n- textbox \"输入消息，Enter 发送，Shift+Enter 换行\"\n- button \"send 发送\" [disabled]"
+    },
+    {
+      "case": "agent-navigation-resend-done",
+      "dom_excerpt": "- text: DC2验收Agent导航后完成\n- generic: AI\n- paragraph: 隔离测试回答。\n- textbox \"输入消息，Enter 发送，Shift+Enter 换行\"\n- button \"send 发送\" [disabled]"
+    },
+    {
+      "case": "chat-partial",
+      "dom_excerpt": "- text: DC2验收Chat慢速停止\n- paragraph: 隔离测试回答。\n- textbox \"输入消息，Enter 发送，Shift+Enter 换行\" [disabled]\n- generic: \"会话 #1133\"\n- button \"stop 停止生成\" [active]"
+    },
+    {
+      "case": "chat-stopped",
+      "dom_excerpt": "- text: DC2验收Chat慢速停止\n- paragraph: 隔离测试回答。\n- paragraph: （已停止生成）\n- textbox \"输入消息，Enter 发送，Shift+Enter 换行\"\n- generic: \"会话 #1133\"\n- button \"send 发送\" [disabled]"
+    },
+    {
+      "case": "chat-resend-done",
+      "dom_excerpt": "- text: DC2验收Chat停止后完成\n- generic: AI\n- paragraph: 隔离测试回答。\n- textbox \"输入消息，Enter 发送，Shift+Enter 换行\"\n- generic: \"会话 #1133\"\n- button \"send 发送\" [disabled]"
+    },
+    {
+      "case": "chat-before-navigation",
+      "dom_excerpt": "- text: DC2验收Chat慢速导航\n- generic: AI\n- paragraph: 隔离测试回答。\n- textbox \"输入消息，Enter 发送，Shift+Enter 换行\" [disabled]\n- generic: \"会话 #1133\"\n- button \"stop 停止生成\" [active]"
+    },
+    {
+      "case": "chat-return",
+      "dom_excerpt": "- generic: 选择左侧会话或创建新对话开始聊天\n- textbox \"输入消息，Enter 发送，Shift+Enter 换行\" [disabled]\n- generic: 请先选择或创建会话\n- button \"send 发送\" [disabled]"
+    },
+    {
+      "case": "chat-completed-history",
+      "dom_excerpt": "- text: DC2验收Chat停止后完成\n- generic: AI\n- paragraph: 隔离测试回答。\n- textbox \"输入消息，Enter 发送，Shift+Enter 换行\"\n- generic: \"会话 #1133\"\n- button \"send 发送\" [disabled]"
+    },
+    {
+      "case": "chat-navigation-resend-done",
+      "dom_excerpt": "- text: DC2验收Chat停止后完成\n- paragraph: 隔离测试回答。\n- text: DC2验收Chat导航后完成\n- paragraph: 隔离测试回答。\n- textbox \"输入消息，Enter 发送，Shift+Enter 换行\"\n- generic: \"会话 #1133\"\n- button \"send 发送\" [disabled]"
+    }
+  ],
+  "console": [
+    {
+      "level": "error",
+      "message": "Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.",
+      "timestamp": "2026-12-05T05:46:09.784Z",
+      "url": "http://127.0.0.1:3000/@vite/client"
+    }
+  ],
+  "notes": [
+    "Send is disabled with an empty input after completion; filling it enabled sending in the next verified action.",
+    "Chat returning without a selected session disables the input; selecting #1133 restored it. This is distinct from a stuck streaming state.",
+    "Agent navigation returns to a new page/session; same-session stopped→resend and server lock release are verified separately.",
+    "Browser console API supplied console logs, not HAR/network logs. HTTP request evidence is the matching server access log with request_id plus deterministic upstream counts.",
+    "The earlier 13:27 console List warning belongs to the previous, failing UI run; it is preserved in the handoff/tool record rather than attributed to the final run."
+  ]
+}
+

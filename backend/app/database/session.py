@@ -4,6 +4,7 @@
 
 import logging
 
+import anyio
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
     async_sessionmaker,
@@ -71,12 +72,18 @@ async def get_mysql_db() -> AsyncSession:
     async with MySQLAsyncSessionLocal() as session:
         try:
             yield session  # 把会话交给路由函数
-            await session.commit()  # 成功后提交事务
-        except Exception:
-            await session.rollback()  # 失败后回滚事务
+            # StreamingResponse 在客户端断开时可能取消请求任务；提交属于已进入
+            # 依赖收尾的事务边界，必须在 shield 中完成，避免取消打断 aiomysql
+            # 的 COMMIT 并让连接以半完成状态回到连接池。
+            with anyio.CancelScope(shield=True):
+                await session.commit()  # 成功后提交事务
+        except BaseException:
+            with anyio.CancelScope(shield=True):
+                await session.rollback()  # 失败或取消后回滚事务
             raise
         finally:
-            await session.close()  # 释放连接回连接池
+            with anyio.CancelScope(shield=True):
+                await session.close()  # 释放连接回连接池
 
 
 async def get_pg_db() -> AsyncSession:
@@ -90,9 +97,12 @@ async def get_pg_db() -> AsyncSession:
     async with PostgreSQLAsyncSessionLocal() as session:
         try:
             yield session
-            await session.commit()
-        except Exception:
-            await session.rollback()
+            with anyio.CancelScope(shield=True):
+                await session.commit()
+        except BaseException:
+            with anyio.CancelScope(shield=True):
+                await session.rollback()
             raise
         finally:
-            await session.close()
+            with anyio.CancelScope(shield=True):
+                await session.close()

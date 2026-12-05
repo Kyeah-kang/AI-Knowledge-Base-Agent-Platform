@@ -6,6 +6,8 @@ import pytest
 
 from scripts.evaluate_generation import run
 
+pytestmark = pytest.mark.unit
+
 
 @pytest.mark.asyncio
 async def test_judge_skips_without_input(tmp_path):

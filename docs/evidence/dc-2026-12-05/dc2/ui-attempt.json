@@ -1,0 +1,15 @@
+{
+  "timestamp_utc": "2026-12-05T10:21:34.535147+00:00",
+  "source_commit": "937aa5d16929f19abf41264adc1aca15e6b46733",
+  "log_directory": "verified-ui-overlap-fixed",
+  "service_start": "completed; isolated upstream/backend/frontend processes on localhost started",
+  "browser_state_capture": "failed twice for the selected Edge window",
+  "errors": [
+    "could not capture accessibility state for browser window 264520"
+  ],
+  "page_actions": "none; no navigation, login, or form submission was performed",
+  "result": "fresh page behavior not verified on 937aa5d; earlier verified-ui-final evidence is preserved but predates this source commit",
+  "limitations": [
+    "No browser HAR or Network export was captured."
+  ]
+}

@@ -1,0 +1,1 @@
+ruff_exit_code=0 mypy_exit_code=0 config_exit_code=0

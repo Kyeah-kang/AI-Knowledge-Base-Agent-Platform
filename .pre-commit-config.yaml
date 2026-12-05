@@ -14,8 +14,9 @@ repos:
     rev: v5.0.0
     hooks:
       - id: trailing-whitespace          # 删行尾空白
-        exclude: \.(md|markdown)$        # Markdown 行尾两空格是硬换行
+        exclude: \.(md|markdown)$|^docs/evidence/  # Markdown 硬换行和原始证据不改写
       - id: end-of-file-fixer            # 文件末尾恰好一个换行
+        exclude: ^docs/evidence/          # 原始日志按字节保留；其余语法/密钥检查仍执行
       - id: check-yaml                   # YAML 语法
       - id: check-json                   # JSON 语法
         # tsconfig*.json 是 JSONC（TypeScript 官方允许注释与尾逗号），
@@ -28,6 +29,7 @@ repos:
       - id: detect-private-key           # 检测 PEM 私钥
       - id: mixed-line-ending            # 混用行尾直接修正
         args: [--fix=lf]
+        exclude: ^docs/evidence/
 
   # ── Python 静态检查 ──
   - repo: https://github.com/astral-sh/ruff-pre-commit

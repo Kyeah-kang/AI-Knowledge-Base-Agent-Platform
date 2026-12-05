@@ -1,0 +1,15 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', '-m', 'pytest', 'tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run', '-v', '--tb=short']
+cwd=D:\python\AI Knowledge Base Agent Platform\backend
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- D:\python\AI Knowledge Base Agent Platform\.venv\Scripts\python.exe
+rootdir: D:\python\AI Knowledge Base Agent Platform\backend
+configfile: pytest.ini
+plugins: anyio-4.13.0, langsmith-0.8.14, platformdirs-4.14.9, asyncio-1.4.1, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 1 item
+
+tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run PASSED [100%]
+
+============================== 1 passed in 7.06s ==============================
+
+exit_code=0

@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "reference_commit": "6b10e9c",
+  "branch": "fix/http-disconnect-lifecycle",
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "fastapi": "0.136.3",
+    "starlette": "1.2.1",
+    "uvicorn": "0.49.0",
+    "anyio": "4.13.0",
+    "sqlalchemy": "2.0.50",
+    "pytest": "9.2.0",
+    "langgraph": "1.2.4"
+  },
+  "services": [
+    {
+      "name": "kb-dc-20261205-mysql",
+      "image": "mysql:8.2",
+      "port": 54891
+    },
+    {
+      "name": "kb-dc-20261205-pg",
+      "image": "ai-kb-postgres-pgvector:16-0.8.3",
+      "port": 54892
+    },
+    {
+      "name": "kb-dc-20261205-redis",
+      "image": "redis:7-alpine",
+      "port": 54893
+    }
+  ],
+  "database": "stage1_test",
+  "paid_model_calls": false,
+  "dc0": {
+    "backend_passed": 343,
+    "deselected": 1,
+    "skipped": 0,
+    "coverage_percent": 80.73,
+    "frontend_passed": 42,
+    "agent_fixed_cases_passed": 13
+  },
+  "note": "All database mutations target newly created disposable instances. No business services changed.",
+  "source_commit": "a72aa3c"
+}

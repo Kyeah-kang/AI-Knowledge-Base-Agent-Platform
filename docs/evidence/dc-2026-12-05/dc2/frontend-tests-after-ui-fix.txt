@@ -1,0 +1,14 @@
+
+> frontend@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 D:/python/AI Knowledge Base Agent Platform/frontend
+
+
+ Test Files  4 passed (4)
+      Tests  42 passed (42)
+   Start at  11:32:56
+   Duration  577ms (import 43%, tests 30%, transform 24%, worker 3%)
+
+exit_code=0

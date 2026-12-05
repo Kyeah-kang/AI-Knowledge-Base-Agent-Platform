@@ -4,7 +4,9 @@
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.exceptions import AppException
 from app.models.feedback import Feedback
+from app.repositories.chat_repo import ChatMessageRepository, ChatSessionRepository
 from app.repositories.feedback_repo import FeedbackRepository
 
 
@@ -13,6 +15,8 @@ class FeedbackService:
 
     def __init__(self, db: AsyncSession):
         self.repo = FeedbackRepository(db)
+        self.session_repo = ChatSessionRepository(db)
+        self.message_repo = ChatMessageRepository(db)
 
     async def create(
         self,
@@ -22,6 +26,16 @@ class FeedbackService:
         session_id: int | None = None,
         message_id: int | None = None,
     ) -> Feedback:
+        if session_id is not None and not await self.session_repo.verify_owner(session_id, user_id):
+            raise AppException(404, "关联会话不存在", http_status_code=404)
+        if message_id is not None:
+            message = await self.message_repo.get(message_id)
+            if message is None or not await self.session_repo.verify_owner(
+                message.session_id, user_id
+            ):
+                raise AppException(404, "关联消息不存在", http_status_code=404)
+            if session_id is not None and message.session_id != session_id:
+                raise AppException(422, "消息不属于所关联的会话", http_status_code=422)
         return await self.repo.create(
             user_id=user_id,
             rating=rating,

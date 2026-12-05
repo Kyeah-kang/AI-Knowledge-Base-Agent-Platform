@@ -11,6 +11,8 @@ import app.main as main_mod
 from app.core.redis_client import RedisManager, redis_manager
 from app.database.session import mysql_engine, pg_engine
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("failure_at", [None, "startup", "running"])

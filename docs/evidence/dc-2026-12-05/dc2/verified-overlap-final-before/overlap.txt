@@ -1,0 +1,31 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', '-m', 'pytest', 'tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run', '-v', '--tb=short']
+cwd=C:\Users\10767\AppData\Local\Temp\kb-dc2-before-f32lwq2q\backend
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- D:\python\AI Knowledge Base Agent Platform\.venv\Scripts\python.exe
+rootdir: C:\Users\10767\AppData\Local\Temp\kb-dc2-before-f32lwq2q\backend
+configfile: pytest.ini
+plugins: anyio-4.13.0, langsmith-0.8.14, platformdirs-4.14.9, asyncio-1.4.1, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 1 item
+
+tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run FAILED [100%]
+
+================================== FAILURES ===================================
+________ test_disconnect_during_deadline_cleanup_preserves_stopped_run ________
+tests\test_dc_http.py:259: in test_disconnect_during_deadline_cleanup_preserves_stopped_run
+    await check_run(user, "stopped")
+tests\test_dc_http.py:113: in check_run
+    assert run is not None and run.status == expected
+E   AssertionError: assert (<app.models.agent_run.AgentRun object at 0x00000284CE6FEE90> is not None and 'running' == 'stopped'
+E     
+E     - stopped
+E     + running)
+-------------------------- Captured stdout teardown ---------------------------
+17:28:45 INFO    [-] app.core.redis_client - Redis 连接已关闭
+---------------------------- Captured log teardown ----------------------------
+INFO     app.core.redis_client:redis_client.py:108 Redis 连接已关闭
+=========================== short test summary info ===========================
+FAILED tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run
+============================== 1 failed in 8.53s ==============================
+
+exit_code=1

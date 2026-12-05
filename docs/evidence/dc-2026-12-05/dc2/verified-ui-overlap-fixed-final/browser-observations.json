@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "source_commit": "937aa5d",
+  "url": "http://127.0.0.1:3000",
+  "source": "CUA DOM snapshots from an isolated in-app browser; no API-only substitute for page actions.",
+  "records": [
+    {"case":"chat-partial-stop","prompt":"DC2最终复核Chat慢速停止","observed":"assistant partial text shown; stop button active"},
+    {"case":"chat-stopped","observed":"partial text retained; （已停止生成） shown; input restored"},
+    {"case":"chat-resend-done","prompt":"DC2最终复核Chat停止后完成","observed":"fixed answer shown; input restored; no stop button"},
+    {"case":"agent-partial-stop","prompt":"DC2最终复核Agent慢速停止","observed":"assistant partial text shown; stop button active"},
+    {"case":"agent-stopped","observed":"partial text retained; （已停止生成） shown; input restored"},
+    {"case":"agent-resend-done","prompt":"DC2最终复核Agent停止后完成","observed":"fixed answer shown; input restored; no stop button"},
+    {"case":"agent-navigation-return","prompt":"DC2最终复核Agent慢速导航","observed":"navigated to dashboard during stream, returned to Agent page with idle input and no loading/stop state"},
+    {"case":"chat-history","observed":"selected the 2-message new chat and reloaded the completed assistant message from history"}
+  ],
+  "upstream": {
+    "DC2最终复核Chat慢速停止":{"requests":2,"closed":true,"note":"first diagnostic attempt and one successful retry"},
+    "DC2最终复核Chat停止后完成":{"requests":1,"closed":true},
+    "DC2最终复核Agent慢速停止":{"requests":1,"closed":true},
+    "DC2最终复核Agent停止后完成":{"requests":1,"closed":true}
+  },
+  "limitations":["Edge accessibility capture failed twice and is preserved in ui-attempt.json.","No HAR or browser Network export was captured.","The first Chat diagnostic attempt is retained as a failed/slow diagnostic; it is not counted as a clean single-request final run."]
+}

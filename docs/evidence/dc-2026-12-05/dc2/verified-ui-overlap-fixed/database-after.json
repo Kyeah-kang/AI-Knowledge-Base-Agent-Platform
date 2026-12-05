@@ -1,0 +1,21 @@
+{
+  "sessions": [
+    929
+  ],
+  "messages": [
+    {
+      "session_id": 929,
+      "role": "user",
+      "content": "DC2最终复核Chat慢速停止"
+    },
+    {
+      "session_id": 929,
+      "role": "assistant",
+      "content": "隔离测试回答。"
+    }
+  ],
+  "runs": [],
+  "mysql_active_transactions": [],
+  "pg_idle_transactions": [],
+  "ui_session_locks": []
+}

@@ -21,6 +21,8 @@ from app.services.agent_service import AgentService
 from app.services.llm_service import LLMService
 from app.services.message_context import load_history
 
+pytestmark = pytest.mark.unit
+
 # ─────────────────── P1-5：token 预算 ───────────────────
 
 

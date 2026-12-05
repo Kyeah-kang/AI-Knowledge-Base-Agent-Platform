@@ -15,15 +15,16 @@ PUT    /api/v1/agent/tools/{id}/toggle         → 切换工具启用/禁用（�
 import asyncio
 import json
 import time
+from contextlib import aclosing
 
 from cryptography.fernet import InvalidToken
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
-from starlette.responses import StreamingResponse
 
 from app.core.config import settings
 from app.core.deps import get_db, get_vector_db
 from app.core.redis_client import redis_manager
+from app.core.streaming import ClosingStreamingResponse
 from app.models.user import User
 from app.routers.v1 import get_current_admin, get_current_user
 from app.schemas.agent import (
@@ -236,17 +237,20 @@ async def agent_chat_stream(
     """
 
     async def event_generator():
-        async for event in service.chat_stream(
-            content=request.content,
-            user_id=current_user.id,
-            session_id=request.session_id,
-            system_prompt=request.system_prompt,
-            knowledge_base_ids=request.knowledge_base_ids,
-            model_name=request.model_name,
-        ):
-            yield event
+        async with aclosing(
+            service.chat_stream(
+                content=request.content,
+                user_id=current_user.id,
+                session_id=request.session_id,
+                system_prompt=request.system_prompt,
+                knowledge_base_ids=request.knowledge_base_ids,
+                model_name=request.model_name,
+            )
+        ) as events:
+            async for event in events:
+                yield event
 
-    return StreamingResponse(
+    return ClosingStreamingResponse(
         event_generator(),
         media_type="text/event-stream",
         headers={
@@ -598,7 +602,7 @@ async def stream_approval_status(
             yield ": waiting for approval\n\n"
             await asyncio.sleep(1)
 
-    return StreamingResponse(
+    return ClosingStreamingResponse(
         events(),
         media_type="text/event-stream",
         headers={

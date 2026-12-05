@@ -1,0 +1,44 @@
+[
+  {
+    "ProcessId": 36696,
+    "ParentProcessId": 36224,
+    "Name": "python.exe",
+    "CommandLine": "\"D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe\" \"D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_verified.py\" upstream --log-directory verified-ui-cold-start"
+  },
+  {
+    "ProcessId": 37884,
+    "ParentProcessId": 36224,
+    "Name": "python.exe",
+    "CommandLine": "\"D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe\" \"D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_verified.py\" backend --log-directory verified-ui-cold-start"
+  },
+  {
+    "ProcessId": 34976,
+    "ParentProcessId": 36224,
+    "Name": "python.exe",
+    "CommandLine": "\"D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe\" \"D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_verified.py\" frontend --log-directory verified-ui-cold-start"
+  },
+  {
+    "ProcessId": 27256,
+    "ParentProcessId": 36696,
+    "Name": "python.exe",
+    "CommandLine": "\"D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe\" \"D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_verified.py\" upstream --log-directory verified-ui-cold-start"
+  },
+  {
+    "ProcessId": 36452,
+    "ParentProcessId": 37884,
+    "Name": "python.exe",
+    "CommandLine": "\"D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe\" \"D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_verified.py\" backend --log-directory verified-ui-cold-start"
+  },
+  {
+    "ProcessId": 3488,
+    "ParentProcessId": 34976,
+    "Name": "python.exe",
+    "CommandLine": "\"D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe\" \"D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_verified.py\" frontend --log-directory verified-ui-cold-start"
+  },
+  {
+    "ProcessId": 13024,
+    "ParentProcessId": 3488,
+    "Name": "node.exe",
+    "CommandLine": "D:/node/node.exe node_modules/vite/bin/vite.js --host 127.0.0.1 --port 3000 --strictPort"
+  }
+]

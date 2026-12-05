@@ -1,0 +1,75 @@
+
+  VITE v8.1.0  ready in 453 ms
+
+  ➜  Local:   http://127.0.0.1:3000/
+11:23:01 [vite] (client) [console.error] Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+11:24:15 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.
+11:26:16 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.
+11:29:42 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.
+11:32:11 [vite] (client) hmr update /src/pages/AgentChat.tsx, /src/pages/Chat.tsx
+11:32:11 [vite] (client) hmr update /src/pages/Chat.tsx
+11:32:12 [vite] (client) [console.error] React has detected a change in the order of Hooks called by Chat. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
+
+   Previous render            Next render
+   ------------------------------------------------------
+1. useRef                     useRef
+2. useRef                     useRef
+3. useContext                 useContext
+4. useContext                 useContext
+5. useMemo                    useMemo
+6. useContext                 useContext
+7. useContext                 useContext
+8. useContext                 useContext
+9. useContext                 useContext
+10. useContext                useContext
+11. useContext                useContext
+12. useContext                useContext
+13. useRef                    useRef
+14. useContext                useContext
+15. useLayoutEffect           useLayoutEffect
+16. useCallback               useCallback
+17. useCallback               useCallback
+18. useCallback               useCallback
+19. useCallback               useCallback
+20. useSyncExternalStore      useSyncExternalStore
+21. useDebugValue             useDebugValue
+22. useState                  useState
+23. useState                  useState
+24. useState                  useState
+25. useState                  useState
+26. useState                  useState
+27. useState                  useState
+28. useState                  useState
+29. useRef                    useRef
+30. useRef                    useRef
+31. useCallback               useEffect
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+11:32:12 [vite] (client) [Unhandled error] Error: Rendered more hooks than during the previous render.
+ > updateWorkInProgressHook node_modules/react-dom/cjs/react-dom-client.development.js:7848:16
+ > updateEffectImpl node_modules/react-dom/cjs/react-dom-client.development.js:8642:17
+ > Object.useEffect node_modules/react-dom/cjs/react-dom-client.development.js:26461:8
+ > exports.useEffect node_modules/react/cjs/react.development.js:1225:33
+ > Chat src/pages/Chat.tsx:89:2
+    87 |  
+    88 |    // 自动滚动到底部
+    89 |    useEffect(() => {
+       |    ^
+    90 |      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    91 |    }, [messages]);
+ > Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:25904:19
+ > renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:7662:21
+ > updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10166:18
+ > beginWork node_modules/react-dom/cjs/react-dom-client.development.js:11778:17
+ > runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:871:29
+
+11:32:12 [vite] (client) [console.warn] An error occurred in the <Chat> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+11:33:31 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.
+11:34:59 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.
+11:46:56 [vite] (client) hmr update /src/pages/AgentChat.tsx
+11:49:02 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.
+12:04:41 [vite] (client) [console.error] Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.

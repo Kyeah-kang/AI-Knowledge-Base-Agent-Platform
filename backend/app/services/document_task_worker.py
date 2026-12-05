@@ -12,11 +12,49 @@ from pathlib import Path
 
 from app.core.config import settings
 from app.database.session import MySQLAsyncSessionLocal, PostgreSQLAsyncSessionLocal
-from app.repositories.document_repo import DocumentRepository
+from app.repositories.document_repo import DocumentRepository, LostDocumentLease
 from app.services.document_service import DocumentService
 from app.utils.datetime_utils import utc_now
 
 logger = logging.getLogger(__name__)
+RECOVERY_INTERVAL_SECONDS = 30
+
+
+async def execute_claimed_document(service, doc_id: int, path: Path, file_type: str, owner: str):
+    """Renew only during preparation; final publishing holds a short MySQL fencing lock."""
+
+    async def renew():
+        while True:
+            async with MySQLAsyncSessionLocal() as db:
+                valid = await DocumentRepository(db).renew_lease(
+                    doc_id, owner, settings.DOCUMENT_TASK_LEASE_SECONDS
+                )
+                await db.commit()
+            if not valid:
+                raise LostDocumentLease(f"document {doc_id} renewal lost ownership")
+            await asyncio.sleep(settings.DOCUMENT_TASK_LEASE_RENEW_SECONDS)
+
+    preparation = asyncio.create_task(service.prepare_document(path, file_type))
+    heartbeat = asyncio.create_task(renew())
+    try:
+        await asyncio.wait((preparation, heartbeat), return_when=asyncio.FIRST_COMPLETED)
+        if heartbeat.done():
+            await heartbeat
+        prepared = await preparation
+    finally:
+        for task in (preparation, heartbeat):
+            if not task.done():
+                task.cancel()
+        await asyncio.gather(preparation, heartbeat, return_exceptions=True)
+    try:
+        async with asyncio.timeout(settings.DOCUMENT_TASK_LEASE_SECONDS):
+            return await service.publish_document(doc_id, prepared, owner)
+    except LostDocumentLease:
+        raise
+    except Exception as exc:
+        await service.mysql_db.rollback()
+        await service.pg_db.rollback()
+        return await service.fail_claim(doc_id, owner, exc)
 
 
 class DocumentTaskWorker:
@@ -34,11 +72,22 @@ class DocumentTaskWorker:
         except Exception as exc:  # noqa: BLE001 - 回收失败不应阻断 Worker 启动
             logger.warning("Document worker 启动回收失败 error=%s", type(exc).__name__)
         async with asyncio.TaskGroup() as group:
+            group.create_task(self._recovery_loop())
             for worker_id in self.worker_ids:
                 group.create_task(self._worker(worker_id))
 
     async def stop(self) -> None:
         self.stop_event.set()
+
+    async def _recovery_loop(self) -> None:
+        while not self.stop_event.is_set():
+            try:
+                await asyncio.wait_for(self.stop_event.wait(), timeout=RECOVERY_INTERVAL_SECONDS)
+            except TimeoutError:
+                try:
+                    await self._recover_stale()
+                except Exception as exc:
+                    logger.warning("Document worker 定时回收失败 error=%s", type(exc).__name__)
 
     async def _recover_stale(self) -> None:
         async with MySQLAsyncSessionLocal() as db:
@@ -57,9 +106,14 @@ class DocumentTaskWorker:
                         owner, settings.DOCUMENT_TASK_LEASE_SECONDS
                     )
                     await db.commit()
-                    claimed = (doc.id, doc.file_path, doc.file_type) if doc is not None else None
+                    claimed = (
+                        (doc.id, doc.file_path, doc.file_type, doc.lease_owner)
+                        if doc is not None
+                        else None
+                    )
                 if claimed is not None:
-                    await self._execute(*claimed, owner=owner)
+                    assert claimed[3] is not None
+                    await self._execute(*claimed[:3], owner=claimed[3])
             except Exception as exc:  # noqa: BLE001 - 单个任务失败不应拖垮 Worker 循环
                 logger.warning("Document worker 异常 error=%s", type(exc).__name__)
             try:
@@ -71,25 +125,11 @@ class DocumentTaskWorker:
 
     async def _execute(self, doc_id: int, file_path: str, file_type: str, *, owner: str) -> None:
         async with MySQLAsyncSessionLocal() as db, PostgreSQLAsyncSessionLocal() as pg:
-            service = DocumentService(db, pg)
-            doc = await service.doc_repo.get(doc_id)
-            if doc is None:
-                return
             try:
-                # _process_document 内部把失败转成 failed + error_message，不向上抛；
-                # 完成后统一走 _commit_uploaded（先 PG 后 MySQL）。
-                await service._process_document(doc, Path(file_path), file_type)
-                await service._commit_uploaded()
-            except Exception as exc:  # noqa: BLE001 - 兜底：未预期异常也要落 failed
-                logger.warning("Document 处理异常 doc_id=%s error=%s", doc_id, type(exc).__name__)
-                try:
-                    await service._mark_failed(doc, f"后台处理异常：{exc}", 0)
-                    await db.commit()
-                except Exception:  # noqa: BLE001
-                    await db.rollback()
-            finally:
-                try:
-                    await service.doc_repo.release_lease(doc_id, owner)
-                    await db.commit()
-                except Exception:  # noqa: BLE001
-                    await db.rollback()
+                await execute_claimed_document(
+                    DocumentService(db, pg), doc_id, Path(file_path), file_type, owner
+                )
+            except LostDocumentLease:
+                logger.info("Document attempt discarded after lease loss doc_id=%s", doc_id)
+            # Cancellation/connection failure leaves processing for lease recovery.
+            # No unconditional cleanup can release a later attempt's lease.

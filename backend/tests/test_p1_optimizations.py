@@ -17,6 +17,8 @@ from app.models.knowledge_base import KnowledgeBase
 from app.repositories.document_repo import DocumentRepository
 from app.services.knowledge_base_service import KnowledgeBaseService
 
+pytestmark = pytest.mark.contract
+
 # ─────────────────── 测试替身 ───────────────────
 
 

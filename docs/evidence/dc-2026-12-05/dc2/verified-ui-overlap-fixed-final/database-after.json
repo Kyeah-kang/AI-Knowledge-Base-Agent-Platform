@@ -1,0 +1,59 @@
+{
+  "sessions": [
+    929,
+    930,
+    931
+  ],
+  "messages": [
+    {
+      "session_id": 929,
+      "role": "user",
+      "content": "DC2最终复核Chat慢速停止"
+    },
+    {
+      "session_id": 929,
+      "role": "assistant",
+      "content": "隔离测试回答。"
+    },
+    {
+      "session_id": 930,
+      "role": "user",
+      "content": "DC2最终复核Chat停止后完成"
+    },
+    {
+      "session_id": 930,
+      "role": "assistant",
+      "content": "隔离测试回答。"
+    },
+    {
+      "session_id": 931,
+      "role": "user",
+      "content": "DC2最终复核Agent慢速停止"
+    },
+    {
+      "session_id": 931,
+      "role": "user",
+      "content": "DC2最终复核Agent停止后完成"
+    },
+    {
+      "session_id": 931,
+      "role": "assistant",
+      "content": "隔离测试回答。"
+    }
+  ],
+  "runs": [
+    {
+      "session_id": 931,
+      "run_id": "2E-OHW8IcIcyQj0EVg8uDiG7EDhuyTzX",
+      "status": "stopped"
+    },
+    {
+      "session_id": 931,
+      "run_id": "W8mLDUdPrp7nu1epu6-4XWsyPjB-0-4c",
+      "status": "completed"
+    }
+  ],
+  "mysql_active_transactions": [],
+  "pg_idle_transactions": [],
+  "ui_session_locks": []
+}

@@ -1,3 +1,5 @@
+> 当前验收结果与遗留问题统一见 [项目闭环清单](../docs/PROJECT_CLOSURE.md)。2026-12-05 DC-1 后端已补真实 SSE 断连下的迭代器关闭与请求资源释放；前端协议和回调接口不变，历史记录不代表本次重跑。
+
 # 前端 — AI 知识库 Agent 平台
 
 > 根文档：[README](../README.md) · [架构](../docs/ARCHITECTURE.md) · [企业级差距复核](../docs/ENTERPRISE_GAP_REVIEW.md) · [首轮审计](../docs/GAP_ANALYSIS.md)
@@ -137,20 +139,23 @@ event: done        data: {"iterations":2,"tool_calls_count":1}
 event: error       data: {"message":"..."}
 ```
 
-`useSSE` 按行解析 `event:`/`data:`；当前不支持多行 `data:` 与断线重连，W4 改进。
+`sseParser` 按空行分帧并拼接多行 `data:`；`useSSE` 将帧与最终结果转换为业务回调。POST 始终不自动重试，即使调用者传入 `retries`；只读 GET 可显式配置重试，默认 0 次。缺少结束信号或网络异常会保留部分回答，并提示先检查历史记录/任务状态。完成、错误、主动停止各只触发一次终止回调；Agent 停止后标记“已停止生成”，可继续发送。
 
 ---
 
 ## 与后端的约定
 
 - 统一响应：`{ code, message, data }`；列表为 `{ items, total, page, page_size }`。
-- 鉴权：`Authorization: Bearer <access_token>`；401 时用 refresh 换新 access。
-- 流式接口是 GET + query（当前实现），消息内容会进 URL；W4 改 POST/SSE。
+- 鉴权：`Authorization: Bearer <access_token>`。普通 Axios 请求的同页并发 401 共用刷新 Promise，同时保存新 access 与 refresh；旧 token 的迟到 401 优先复用当前 token，每个原请求最多重放一次。登录、注册、刷新、登出接口不触发递归刷新。
+- 刷新返回 401/403 才清除凭据；网络/服务故障保留凭据并报错。登出或切换账号会使旧刷新及待重放请求失效；跨标签页刷新协调暂未实现。
+- 流式接口为 POST + JSON body；HTTP 401 显示认证失效，不自动重发业务 POST。手动重试是一次新请求，请先确认历史记录或运行状态。
 - 上传：`multipart/form-data`，字段名 `file`。
 
 ---
 
 ## 已知问题（详见根仓库差距审计）
+
+以下表格保留早期审计记录，其中闭包、停止/重试等问题已有后续修复；2026-12-04 本轮状态以 [阶段 1 报告](../docs/STAGE1_CORRECTNESS_SECURITY.md) 为准。
 
 | 问题 | 现象 | 计划 |
 |---|---|---|
@@ -183,7 +188,7 @@ npm run build
 ## 面试可讲点
 
 - 为什么用 Zustand 而不是 Redux？（轻量、样板少；大型项目需规范）
-- Axios 拦截器怎么实现自动刷新？并发 401 怎么只刷新一次？（当前未做并发去重，可改进）
+- Axios 如何用同页共享 Promise 合并并发刷新，并用登录代次防止切换账号后重放旧请求？
 - SSE 与 WebSocket 的选择？`fetch` 流式与 `EventSource` 的区别？（`EventSource` 不能带 Authorization 头）
 - React 闭包陷阱：为什么 `onDone` 读到旧 state？怎么用 `useRef` 解决？
 - 受保护路由/管理员路由怎么实现？前端隐藏不等于安全，后端仍要校验。

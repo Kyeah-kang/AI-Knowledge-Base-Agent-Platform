@@ -19,6 +19,8 @@ from app.rag import reranker as reranker_module
 from app.rag.reranker import get_reranker, reset_shared_reranker
 from app.rag.retriever import Retriever
 
+pytestmark = pytest.mark.unit
+
 
 class FakeEmbedder:
     is_available = True

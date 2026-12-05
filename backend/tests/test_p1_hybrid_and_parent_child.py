@@ -18,6 +18,8 @@ from app.rag.text_splitter import TextSplitter
 from app.repositories.document_repo import DocumentChunkRepository
 from app.services.document_service import DocumentService
 
+pytestmark = pytest.mark.integration
+
 
 def test_parent_child_splitter_preserves_source_metadata_and_levels():
     splitter = TextSplitter(chunk_size=100, chunk_overlap=10)
@@ -190,7 +192,7 @@ async def test_comparison_drops_unscored_hits_and_limits_after_parent_dedup(monk
     assert [chunk["parent_chunk_id"] for chunk in result.filtered_chunks] == [10, 5]
 
 
-def test_document_service_writes_parent_then_child_rows(tmp_path):
+def test_document_service_writes_parent_then_child_rows(tmp_path, monkeypatch):
     class Parser:
         def parse_document(self, *_):
             return ParsedDocument(
@@ -267,7 +269,25 @@ def test_document_service_writes_parent_then_child_rows(tmp_path):
     service.vector_store = VectorStore()
     service.pg_db = SimpleNamespace()
 
-    result = asyncio.run(service._process_document(doc, Path(tmp_path / "policy.txt"), "txt"))
+    from unittest.mock import AsyncMock
+
+    service.doc_repo.assert_lease = AsyncMock(return_value=doc)
+    service.chunk_repo.lock_document = AsyncMock()
+    service.chunk_repo.delete_by_document = AsyncMock()
+
+    async def create(**kwargs):
+        return (await service.chunk_repo.bulk_create([kwargs]))[0]
+
+    service.chunk_repo.create = create
+    service.mysql_db = SimpleNamespace(commit=AsyncMock(), rollback=AsyncMock(), flush=AsyncMock())
+    service.pg_db = SimpleNamespace(commit=AsyncMock(), rollback=AsyncMock())
+    monkeypatch.setattr("app.core.cache.invalidate_document_cache", AsyncMock())
+
+    async def process():
+        prepared = await service.prepare_document(Path(tmp_path / "policy.txt"), "txt")
+        return await service.publish_document(doc.id, prepared, "fixture-lease")
+
+    result = asyncio.run(process())
 
     assert result.document.status == "completed"
     assert service.chunk_repo.rows[0].chunk_level == "parent"

@@ -1,0 +1,4 @@
+10:35:15 INFO    [-] app.core.logging - 日志系统就绪 | level=INFO json=False
+.10:36:09 INFO    [-] app.core.redis_client - Redis 连接已关闭
+
+1 passed in 46.53s

@@ -22,6 +22,7 @@ import json
 import logging
 import math
 import socket
+import time
 from collections.abc import Mapping
 from typing import Any
 from urllib.parse import urlparse
@@ -394,6 +395,12 @@ async def execute_tool(tool_call: dict, context: dict | None = None) -> str:
     返回：
         工具执行结果的文本描述
     """
+    remaining = (context or {}).get("remaining_seconds")
+    run_deadline = (context or {}).get("deadline")
+    if run_deadline is None and remaining is not None:
+        run_deadline = time.monotonic() + remaining
+    if run_deadline is not None and run_deadline <= time.monotonic():
+        return _error_result("budget_exceeded", "Agent 运行时间预算已耗尽")
     function = tool_call.get("function") or {}
     func_name = function.get("name", "")
     raw_arguments = function.get("arguments", "{}")
@@ -472,8 +479,9 @@ async def execute_tool(tool_call: dict, context: dict | None = None) -> str:
             policy.get("timeout_seconds", settings.TOOL_DEFAULT_TIMEOUT_SECONDS),
         )
     )
-    if remaining := (context or {}).get("remaining_seconds"):
-        timeout = min(timeout, remaining)
+    deadline = time.monotonic() + timeout
+    if run_deadline is not None:
+        deadline = min(deadline, run_deadline)
     retry_policy = governance.get("retry_policy") or {}
     retries = int(
         retry_policy.get(
@@ -496,8 +504,16 @@ async def execute_tool(tool_call: dict, context: dict | None = None) -> str:
     ):
         return _error_result("policy_blocked", "写工具缺少已认领的执行编号")
     for attempt in range(retries + 1):
+        available = deadline - time.monotonic()
+        if available <= 0:
+            error = (
+                "budget_exceeded"
+                if run_deadline is not None and run_deadline <= time.monotonic()
+                else "timeout"
+            )
+            return _error_result(error, "工具执行时间预算已耗尽")
         try:
-            result = await asyncio.wait_for(executor(args, context), timeout=timeout)
+            result = await asyncio.wait_for(executor(args, context), timeout=available)
             result_text = _truncate_result(str(result), int(limit))
             try:
                 retryable = bool(json.loads(result_text).get("retryable"))
@@ -507,6 +523,8 @@ async def execute_tool(tool_call: dict, context: dict | None = None) -> str:
                 continue
             return result_text
         except TimeoutError:
+            if run_deadline is not None and run_deadline <= time.monotonic():
+                return _error_result("budget_exceeded", "Agent 运行时间预算已耗尽")
             if attempt < retries:
                 continue
             return _error_result("timeout", f"工具执行超过 {timeout:g} 秒", retryable=True)

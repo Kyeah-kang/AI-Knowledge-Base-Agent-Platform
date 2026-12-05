@@ -91,6 +91,7 @@ class AgentState(TypedDict):
     tool_call_fingerprints: dict[str, str]
     duplicate_call_count: int
     started_at: float
+    model_name: str | None
     tool_policies: dict[str, dict[str, Any]]
     user_role: str
     user_scopes: list[str]
@@ -140,6 +141,7 @@ def get_default_state(**kwargs) -> AgentState:
         "tool_call_fingerprints": {},
         "duplicate_call_count": 0,
         "started_at": 0.0,
+        "model_name": None,
         "tool_policies": {},
         "user_role": "user",
         "user_scopes": [],

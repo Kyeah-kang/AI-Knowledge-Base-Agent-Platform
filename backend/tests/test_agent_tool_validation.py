@@ -4,6 +4,8 @@ import pytest
 
 from app.agent.tools import execute_tool
 
+pytestmark = pytest.mark.unit
+
 
 def _error_type(result: str) -> str:
     return json.loads(result)["error_type"]

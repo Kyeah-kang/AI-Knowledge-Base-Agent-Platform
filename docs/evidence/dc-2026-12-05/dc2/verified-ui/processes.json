@@ -1,0 +1,29 @@
+[
+  {
+    "pid": 22440,
+    "role": "upstream",
+    "command": [
+      "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+      "D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_verified.py",
+      "upstream"
+    ]
+  },
+  {
+    "pid": 31128,
+    "role": "backend",
+    "command": [
+      "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+      "D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_verified.py",
+      "backend"
+    ]
+  },
+  {
+    "pid": 32444,
+    "role": "frontend",
+    "command": [
+      "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+      "D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\dc-2026-12-05\\dc2\\ui_verified.py",
+      "frontend"
+    ]
+  }
+]

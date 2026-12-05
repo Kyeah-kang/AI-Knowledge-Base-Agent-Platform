@@ -2,8 +2,7 @@
 //
 // 负责三件旧实现没做的事：
 //   1. 流结束但既没 done 也没 error → 判定为"连接中断"（以前安静地当成功）
-//   2. 网络失败且**尚未输出任何 token** → 自动重试（已经吐过就不能重试，
-//      否则用户会看到重复片段）
+//   2. POST 不自动重发；只有显式配置的只读 GET 可以重试
 //   3. 区分"用户主动停止"和"出错"（停止不该弹错误提示）
 
 import { createSSEParser, parseSSEData, type SSEFrame } from "./sseParser";
@@ -21,7 +20,7 @@ export interface StreamParams {
   method?: "GET" | "POST";
   headers?: Record<string, string>;
   body?: unknown;
-  /** 尚未输出 token 时的最大重试次数（默认 1） */
+  /** 仅 GET：尚未输出 token 时的最大重试次数（默认 0）；POST 始终不重试。 */
   retries?: number;
   signal?: AbortSignal;
   onFrame: (frame: SSEFrame) => void;
@@ -56,7 +55,8 @@ export async function streamSSE(params: StreamParams): Promise<StreamOutcome> {
   const fetchImpl = params.fetchImpl ?? globalThis.fetch;
   const sleep = params.sleepImpl ?? defaultSleep;
   const method = params.method ?? "POST";
-  const maxRetries = params.retries ?? 1;
+  const maxRetries = method === "GET" ? Math.max(0, params.retries ?? 0) : 0;
+  const interruption = "连接中断：请先检查历史记录或任务状态，再决定是否重试";
   const headers = { ...(params.headers ?? {}) };
   if (method === "POST") headers["Content-Type"] = "application/json";
 
@@ -71,6 +71,7 @@ export async function streamSSE(params: StreamParams): Promise<StreamOutcome> {
     let errorMessage: string | undefined;
 
     const handle = (frame: SSEFrame) => {
+      if (sawError || sawDone) return;
       if (frameHasToken(frame)) sawToken = true;
       if (frameIsDone(frame)) sawDone = true;
       if (frameIsError(frame)) {
@@ -90,7 +91,8 @@ export async function streamSSE(params: StreamParams): Promise<StreamOutcome> {
       });
 
       if (!response.ok) {
-        return { status: "http_error", message: `HTTP ${response.status}`, attempts: attempt };
+        return { status: "http_error", message: response.status === 401
+          ? "认证已失效，请重新登录（HTTP 401）" : `HTTP ${response.status}`, attempts: attempt };
       }
       if (!response.body) {
         return { status: "error", message: "响应没有数据流", attempts: attempt };
@@ -99,14 +101,18 @@ export async function streamSSE(params: StreamParams): Promise<StreamOutcome> {
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
 
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        for (const frame of parser.push(decoder.decode(value, { stream: true }))) {
-          handle(frame);
+      try {
+        while (!sawDone && !sawError) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          for (const frame of parser.push(decoder.decode(value, { stream: true }))) handle(frame);
         }
+        for (const frame of parser.push(decoder.decode())) handle(frame);
+        for (const frame of parser.flush()) handle(frame);
+      } finally {
+        try { await reader.cancel?.(); } catch { /* The connection may already be closed. */ }
+        reader.releaseLock?.();
       }
-      for (const frame of parser.flush()) handle(frame);
 
       if (params.signal?.aborted) {
         return { status: "aborted", attempts: attempt };
@@ -122,7 +128,7 @@ export async function streamSSE(params: StreamParams): Promise<StreamOutcome> {
         }
         return {
           status: "error",
-          message: "连接中断：没有收到结束信号",
+          message: interruption,
           attempts: attempt,
         };
       }
@@ -137,7 +143,7 @@ export async function streamSSE(params: StreamParams): Promise<StreamOutcome> {
       }
       return {
         status: "error",
-        message: err?.message ?? String(err),
+        message: `${interruption}（${err?.message ?? String(err)}）`,
         attempts: attempt,
       };
     }

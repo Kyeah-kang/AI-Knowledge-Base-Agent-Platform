@@ -1,0 +1,16 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', '-m', 'pytest', 'tests/test_dc_lifecycle.py', '-q', '--tb=short']
+cwd=D:\python\AI Knowledge Base Agent Platform\backend
+F.......................                                                 [100%]
+================================== FAILURES ===================================
+____ test_disconnect_during_timeout_cleanup_does_not_cancel_cleanup_again _____
+tests\test_dc_lifecycle.py:48: in test_disconnect_during_timeout_cleanup_does_not_cancel_cleanup_again
+    assert cleaned.is_set(), "disconnect interrupted cleanup already started by a deadline"
+E   AssertionError: disconnect interrupted cleanup already started by a deadline
+E   assert False
+E    +  where False = is_set()
+E    +    where is_set = <asyncio.locks.Event object at 0x00000193047AACF0 [unset]>.is_set
+=========================== short test summary info ===========================
+FAILED tests/test_dc_lifecycle.py::test_disconnect_during_timeout_cleanup_does_not_cancel_cleanup_again
+1 failed, 23 passed in 0.19s
+
+exit_code=1

@@ -14,6 +14,8 @@ import pytest
 
 from app.services.chat_service import ChatService
 
+pytestmark = pytest.mark.unit
+
 
 def _chunk(doc_id: int, text: str, similarity: float = 0.82, index: int = 0) -> dict:
     return {
