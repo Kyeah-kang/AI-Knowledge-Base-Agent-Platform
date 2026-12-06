@@ -1,0 +1,8 @@
+{
+  "migrate-mysql": 0,
+  "migrate-postgres": 0,
+  "http": 0,
+  "backend": 0,
+  "migration-drift": 0,
+  "judge-smoke": 0
+}

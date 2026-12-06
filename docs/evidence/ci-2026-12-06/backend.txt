@@ -1,0 +1,66 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', '-m', 'pytest', '--cov=app', '--cov-report=xml:D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\ci-2026-12-06\\coverage.xml']
+cwd=D:\python\AI Knowledge Base Agent Platform\backend
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\python\AI Knowledge Base Agent Platform\backend
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.13.0, langsmith-0.8.14, platformdirs-4.14.9, asyncio-1.4.1, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 380 items
+
+tests\test_agent_eval.py s                                               [  0%]
+tests\test_agent_graph_cache.py ..                                       [  0%]
+tests\test_agent_p0_remaining.py ......                                  [  2%]
+tests\test_agent_p1_governance.py ..............                         [  6%]
+tests\test_agent_p1_integration.py .......                               [  7%]
+tests\test_agent_p2.py ........                                          [ 10%]
+tests\test_agent_p2_integration.py ...                                   [ 10%]
+tests\test_agent_service.py .                                            [ 11%]
+tests\test_agent_tool_validation.py ....                                 [ 12%]
+tests\test_agent_tools.py .........                                      [ 14%]
+tests\test_api_contract.py ...........                                   [ 17%]
+tests\test_auth_rate_limit.py .                                          [ 17%]
+tests\test_b1_agent_and_context.py ........................              [ 23%]
+tests\test_b2_security_and_consistency.py ...................            [ 28%]
+tests\test_b3_context_streaming_tools.py ...........                     [ 31%]
+tests\test_b4_observability_and_security.py ................             [ 36%]
+tests\test_b5_migration_hooks.py .....                                   [ 37%]
+tests\test_config.py .                                                   [ 37%]
+tests\test_dc_http.py ............                                       [ 40%]
+tests\test_dc_lifecycle.py ........................                      [ 47%]
+tests\test_document_async_worker.py .........                            [ 49%]
+tests\test_document_parser.py .........                                  [ 51%]
+tests\test_eval_harness.py ............                                  [ 55%]
+tests\test_exceptions.py .                                               [ 55%]
+tests\test_generation_judge.py .                                         [ 55%]
+tests\test_integration_api.py ....                                       [ 56%]
+tests\test_p0_1_failure_visibility.py .................                  [ 61%]
+tests\test_p0_1_tenant_and_retrieval_contract.py .....                   [ 62%]
+tests\test_p1_14_reliability.py ...........                              [ 65%]
+tests\test_p1_hybrid_and_parent_child.py ......                          [ 66%]
+tests\test_p1_optimizations.py .......                                   [ 68%]
+tests\test_p2_12_feedback.py .......                                     [ 70%]
+tests\test_p2_3_soft_delete_audit.py ...........                         [ 73%]
+tests\test_p2_5_prompts.py .......................                       [ 79%]
+tests\test_p2_api_contract.py ......                                     [ 81%]
+tests\test_p2_citations_and_sse.py ........                              [ 83%]
+tests\test_p2_model_and_stats.py .......                                 [ 85%]
+tests\test_reranker_and_citations.py ..                                  [ 85%]
+tests\test_reranker_singleton.py ....                                    [ 86%]
+tests\test_resource_lifecycle.py ........                                [ 88%]
+tests\test_retriever_rerank_fallback.py ..                               [ 89%]
+tests\test_stage1_agent.py ...........                                   [ 92%]
+tests\test_stage1_auth.py ..                                             [ 92%]
+tests\test_stage1_documents.py .............                             [ 96%]
+tests\test_stage1_feedback.py ..........                                 [ 98%]
+tests\test_stage1_integration.py .....                                   [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.5-final-0 _______________
+
+Coverage XML written to file D:\python\AI Knowledge Base Agent Platform\docs\evidence\ci-2026-12-06\coverage.xml
+Required test coverage of 65.0% reached. Total coverage: 82.01%
+================= 379 passed, 1 skipped in 141.83s (0:02:21) ==================
+
+exit_code=0

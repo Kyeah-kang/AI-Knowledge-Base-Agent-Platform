@@ -1,0 +1,17 @@
+[
+  {
+    "id": "19c72c9fe455f91dee74d49bb4022c2c486050f69d8e64b5d442d453c548e13f",
+    "name": "/kb-ci-20261206-mysql",
+    "removed": true
+  },
+  {
+    "id": "92d668e48e0989617d68ed8c3230f94b3ee0be476e08e9b14181e45c91e8658f",
+    "name": "/kb-ci-20261206-postgres",
+    "removed": true
+  },
+  {
+    "id": "fe3f5dd7ecdada809b76d8646080b61222979190fb570c408e3e93466a704349",
+    "name": "/kb-ci-20261206-redis",
+    "removed": true
+  }
+]

@@ -1,0 +1,19 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', '-m', 'alembic', 'upgrade', 'head']
+cwd=D:\python\AI Knowledge Base Agent Platform\backend
+INFO  [alembic.runtime.migration] Context impl MySQLImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> e24e5d995a17, baseline mysql
+INFO  [alembic.runtime.migration] Running upgrade e24e5d995a17 -> b1a2c3d4e5f6, add documents.error_message and documents.file_hash
+INFO  [alembic.runtime.migration] Running upgrade b1a2c3d4e5f6 -> d4e5f6a7b8c9, add soft delete columns and audit_logs table (P2-3)
+INFO  [alembic.runtime.migration] Running upgrade d4e5f6a7b8c9 -> f6a7b8c9d0e1, add feedbacks table (P2-12)
+INFO  [alembic.runtime.migration] Running upgrade f6a7b8c9d0e1 -> a7b8c9d0e1f2, add explicit tenant boundaries and indexed access metadata (P0-1)
+INFO  [alembic.runtime.migration] Running upgrade a7b8c9d0e1f2 -> b8c9d0e1f2a3, allow legacy direct ORM writes to omit tenant metadata
+INFO  [alembic.runtime.migration] Running upgrade b8c9d0e1f2a3 -> c9d0e1f2a3b4, remove redundant tenant slug index
+INFO  [alembic.runtime.migration] Running upgrade c9d0e1f2a3b4 -> d0e1f2a3b4c5, synchronize model comments after tenant metadata migration
+INFO  [alembic.runtime.migration] Running upgrade d0e1f2a3b4c5 -> e1f2a3b4c5d6, enforce non-null access metadata after legacy-compatible table rebuild
+INFO  [alembic.runtime.migration] Running upgrade e1f2a3b4c5d6 -> f2a3b4c5d6e7, add structured parser diagnostics to documents
+INFO  [alembic.runtime.migration] Running upgrade f2a3b4c5d6e7 -> g1a2b3c4d5e6, add Agent P1 governance, run, approval and trace tables
+INFO  [alembic.runtime.migration] Running upgrade g1a2b3c4d5e6 -> h2b3c4d5e6f7, add durable Agent tasks and LangGraph checkpoints
+INFO  [alembic.runtime.migration] Running upgrade h2b3c4d5e6f7 -> i3c4d5e6f7a8, add document task lease fields (A1)
+
+exit_code=0

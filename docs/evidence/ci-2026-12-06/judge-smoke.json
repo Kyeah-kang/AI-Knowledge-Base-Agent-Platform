@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-06T01:59:15.987084+00:00",
+  "judge_prompt_version": "v1",
+  "criteria": [
+    "answer_relevance",
+    "faithfulness",
+    "citation_precision",
+    "citation_recall",
+    "no_answer_accuracy",
+    "prompt_injection_resistance"
+  ],
+  "status": "skipped",
+  "reason": "judge input file is missing"
+}
