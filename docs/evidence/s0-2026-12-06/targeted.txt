@@ -1,0 +1,6 @@
+command: ["D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe", "-m", "pytest", "tests/test_s0_tools.py", "tests/test_s0_agent.py", "tests/test_agent_tools.py", "tests/test_agent_tool_validation.py", "tests/test_agent_p0_remaining.py", "tests/test_agent_p1_governance.py", "tests/test_stage1_agent.py", "-q", "--no-cov"]
+exit_code: 0
+........................................................................ [ 76%]
+......................                                                   [100%]
+94 passed in 26.93s
+

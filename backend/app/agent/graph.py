@@ -38,6 +38,7 @@ from app.agent.tools import (
     execute_tools_parallel,
     get_tool_definitions,
     tool_call_fingerprint,
+    tool_error_type,
     wrap_tool_result,
 )
 from app.core.config import settings
@@ -243,6 +244,7 @@ async def call_llm_node(state: AgentState) -> dict:
                 "approved_call": None,
                 "status": "failed",
                 "budget": budget,
+                "error_type": error_type,
             }
         messages = _close_pending_tool_calls(merge_messages(messages, [replacement]))
     if state.get("started_at"):
@@ -260,7 +262,7 @@ async def call_llm_node(state: AgentState) -> dict:
     prompt_tokens = LLMService.count_tokens(prompt_text)
     budget["prompt_tokens"] = budget.get("prompt_tokens", 0) + prompt_tokens
     if budget_exceeded(budget):
-        return {"status": "failed", "budget": budget}
+        return {"status": "failed", "budget": budget, "error_type": "budget_exceeded"}
     tools = get_tool_definitions(state)
 
     # 转成 OpenAI/DeepSeek 的工具调用格式
@@ -278,7 +280,12 @@ async def call_llm_node(state: AgentState) -> dict:
         response_text
     )
     if budget_exceeded(budget):
-        return {"status": "failed", "budget": budget, "iteration": iteration}
+        return {
+            "status": "failed",
+            "budget": budget,
+            "iteration": iteration,
+            "error_type": "budget_exceeded",
+        }
 
     # ── 情况 1：LLM 返回了工具调用 ──
     if response.get("type") == "tool_calls":
@@ -328,11 +335,7 @@ async def call_llm_node(state: AgentState) -> dict:
 
 
 def _error_type(result: str) -> str | None:
-    try:
-        value = json.loads(result)
-    except (TypeError, json.JSONDecodeError):
-        return None
-    return value.get("error_type") if isinstance(value, dict) else None
+    return tool_error_type(result)
 
 
 async def _execute_with_checkpoint(state, call, context, step_id) -> str:
@@ -442,8 +445,10 @@ async def execute_tool_node(state: AgentState) -> dict:
             rejection = json.dumps({"error_type": "duplicate_call", "message": "工具调用重复"})
             if state["duplicate_call_count"] >= settings.AGENT_MAX_DUPLICATE_CALLS:
                 state["status"] = "failed"
+                state["error_type"] = "duplicate_call"
         elif budget.get("tool_calls", 0) >= settings.AGENT_MAX_TOOL_CALLS:
             state["status"] = "failed"
+            state["error_type"] = "budget_exceeded"
             rejection = json.dumps({"error_type": "budget_exceeded", "message": "工具调用超出预算"})
         else:
             fingerprints[fingerprint] = tool_call_id
@@ -476,18 +481,17 @@ async def execute_tool_node(state: AgentState) -> dict:
                 state, tc, context, f"{state.get('iteration', 0)}:{tool_call_id}"
             )
         results.append({"tool_call_id": tool_call_id, "result": result_text})
-        try:
-            result_error_type = json.loads(result_text).get("error_type")
-        except (TypeError, json.JSONDecodeError, AttributeError):
-            result_error_type = None
+        result_error_type = tool_error_type(result_text)
         if result_error_type == "approval_required":
             state["status"] = "waiting_approval"
         elif result_error_type == "budget_exceeded":
             state["status"] = "failed"
+            state["error_type"] = result_error_type
         results[-1]["error_type"] = result_error_type
         budget["tool_result_chars"] = budget.get("tool_result_chars", 0) + len(result_text)
         if budget["tool_result_chars"] > settings.AGENT_MAX_RESULT_CHARS:
             state["status"] = "failed"
+            state["error_type"] = "budget_exceeded"
 
         # 以 "tool" 角色消息加入对话
         tool_messages.append(
@@ -506,6 +510,7 @@ async def execute_tool_node(state: AgentState) -> dict:
         "tool_calls": [],  # 清空待办
         "tool_results": results,
         "status": state.get("status", "running"),
+        "error_type": state.get("error_type"),
         "budget": budget,
         "duplicate_call_count": state.get("duplicate_call_count", 0),
         "tool_call_fingerprints": fingerprints,
@@ -750,7 +755,7 @@ async def run_agent(
             )
         prior_status = result.get("status", "running")
         if prior_status == "failed":
-            result.setdefault("error_type", "budget_exceeded")
+            result["error_type"] = result.get("error_type") or "state_error"
         final_status = (
             prior_status
             if prior_status in {"failed", "waiting_approval", "cancelled", "stopped"}
@@ -879,5 +884,6 @@ def _extract_result(state: AgentState) -> dict:
         "iterations": iteration,
         "intermediate_steps": intermediate_steps,
         "status": state.get("status", "running"),
+        "error_type": state.get("error_type"),
         "budget": state.get("budget", {}),
     }

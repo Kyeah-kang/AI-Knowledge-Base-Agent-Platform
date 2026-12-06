@@ -11,7 +11,7 @@ Agent 的工作记忆，包含：
                                └─ "end"      → 返回最终回答
 """
 
-from typing import Annotated, Any
+from typing import Annotated, Any, NotRequired
 
 from typing_extensions import TypedDict
 
@@ -87,6 +87,7 @@ class AgentState(TypedDict):
     tenant_id: int | None
     pg_db: Any | None  # AsyncSession for PostgreSQL
     status: str
+    error_type: NotRequired[str | None]
     budget: dict[str, Any]
     tool_call_fingerprints: dict[str, str]
     duplicate_call_count: int

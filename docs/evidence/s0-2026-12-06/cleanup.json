@@ -1,0 +1,17 @@
+{
+  "removed_container_ids": [
+    "b5e53b71077392f1c155c58c66bc4eab500119c8b3e83183952d0e3e49a0d498",
+    "8b728ce52a6aef77b63644a00232ddcb185526782e3f99bd8c1d38f156909dbb",
+    "8277b90b178263f1adf7f29cfdba8a00e124fdd12c669f27f32617a5ed3ca735"
+  ],
+  "docker_remove_exit_code": 0,
+  "remaining_s0_container_ids": [],
+  "test_ports_not_listening": {
+    "54891": true,
+    "54892": true,
+    "54893": true,
+    "55473": true,
+    "55474": true
+  },
+  "business_containers_touched": false
+}

@@ -22,6 +22,9 @@ type SSEEventHandler = {
   onToolResult?: (data: any) => void;
   onRag?: (data: any) => void;
   onSession?: (data: any) => void;
+  onRun?: (data: { run_id?: string }) => void;
+  onRefusal?: (data: { message?: string; reason?: string }) => void;
+  onApprovalRequired?: (data: { name?: string; tool_call_id?: string; approval_id?: string; run_id?: string }) => void;
   onError?: (msg: string) => void;
   onDone?: (data: any) => void;
   /** 用户主动停止（与 onError 区分：停止不算失败） */
@@ -71,6 +74,15 @@ export function useSSE() {
               break;
             case "session":
               handlers.onSession?.(payload);
+              break;
+            case "run":
+              handlers.onRun?.(payload);
+              break;
+            case "refusal":
+              handlers.onRefusal?.(payload);
+              break;
+            case "approval_required":
+              handlers.onApprovalRequired?.(payload);
               break;
             case "error":
               // The final outcome invokes onError exactly once.

@@ -11,7 +11,7 @@ from uuid import uuid4
 
 import pytest
 from fastapi import HTTPException
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine, select, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
@@ -19,6 +19,7 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from app.core.config import settings
 from app.core.redis_client import redis_manager
 from app.models.agent import AgentTool
+from app.models.agent_run import AgentRun, AgentToolCall
 from app.models.user import User
 from app.repositories.tenant_repo import TenantRepository
 from app.routers.v1.agent import (
@@ -215,6 +216,18 @@ async def test_sse_p1_pause_and_live_cancel(p1_database, monkeypatch):
             )
             pending = json.loads(approval_event.splitlines()[1].removeprefix("data: "))
             assert pending["run_id"] and pending["approval_id"]
+            tool_result = json.loads(
+                next(event for event in events if event.startswith("event: tool_result"))
+                .splitlines()[1]
+                .removeprefix("data: ")
+            )
+            assert tool_result["tool_call_id"] == tool_call()["id"]
+            assert tool_result["status"] == "waiting_approval"
+            assert tool_result["error_type"] == "approval_required"
+            recorded = await db.scalar(
+                select(AgentToolCall).where(AgentToolCall.run_id == pending["run_id"])
+            )
+            assert recorded.status == "waiting_approval"
             assert '"status": "waiting_approval"' in events[-1]
             assert (await cancel_agent_run(pending["run_id"], user, db)).data.status == "cancelled"
             (approval,) = (await list_agent_approvals(pending["run_id"], user, db)).data
@@ -264,6 +277,66 @@ async def test_sse_p1_pause_and_live_cancel(p1_database, monkeypatch):
                 if not task.done():
                     task.cancel()
                     await asyncio.gather(task, return_exceptions=True)
+    finally:
+        await engine.dispose()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("expression,error_type", [("1/0", "invalid_arguments"), ("2+3", None)])
+async def test_s0_tool_status_is_persisted_independently_of_run_status(
+    p1_database, monkeypatch, expression, error_type
+):
+    from app.services.chat_service import ChatService
+
+    engine = create_async_engine(p1_database)
+    sessions = async_sessionmaker(engine, expire_on_commit=False)
+    try:
+        async with sessions() as db:
+            user = await seed(db)
+            await enable_approval(db)
+            service = AgentService(db)
+            await service._ensure_tools_synced()
+            calculator = await service.tool_repo.get_by_name("calculator")
+            previous_policy = calculator.risk_level, calculator.requires_confirmation
+            try:
+                calculator.risk_level = "low"
+                calculator.requires_confirmation = False
+                await db.commit()
+                # A request snapshots its policy once; a changed policy needs a new request.
+                service = AgentService(db)
+
+                async def stream(self, messages, tools, model=None):
+                    if messages[-1]["role"] == "tool":
+                        yield "token", "请提供有效的表达式。" if error_type else "答案是 5。"
+                    else:
+                        yield (
+                            "tool_calls",
+                            [
+                                {
+                                    "id": "s0-calc",
+                                    "function": {
+                                        "name": "calculator",
+                                        "arguments": json.dumps({"expression": expression}),
+                                    },
+                                }
+                            ],
+                        )
+
+                monkeypatch.setattr(LLMService, "chat_with_tools_stream", stream)
+                events = [event async for event in service.chat_stream("S0 status test", user.id)]
+                run_event = next(event for event in events if event.startswith("event: run"))
+                run_id = json.loads(run_event.splitlines()[1].removeprefix("data: "))["run_id"]
+                tool = await db.scalar(select(AgentToolCall).where(AgentToolCall.run_id == run_id))
+                run = await db.scalar(select(AgentRun).where(AgentRun.run_id == run_id))
+                # Recoverable tool failure may still produce a completed overall answer.
+                assert tool.status == ("failed" if error_type else "completed")
+                assert tool.error_type == error_type and tool.tool_call_id == "s0-calc"
+                assert run.status == "completed" and run.failure_type is None
+                history = await ChatService(db).get_session_detail(run.session_id, user.id)
+                assert history.messages[-1].extra_meta["tool_calls"][0]["status"] == tool.status
+            finally:
+                calculator.risk_level, calculator.requires_confirmation = previous_policy
+                await db.commit()
     finally:
         await engine.dispose()
 
