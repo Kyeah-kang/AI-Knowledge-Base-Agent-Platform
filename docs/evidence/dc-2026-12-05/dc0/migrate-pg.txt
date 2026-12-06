@@ -1,0 +1,9 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> a418d6370212, baseline postgres
+INFO  [alembic.runtime.migration] Running upgrade a418d6370212 -> c2b3d4e5f6a7, add HNSW index on document_chunks.embedding
+INFO  [alembic.runtime.migration] Running upgrade c2b3d4e5f6a7 -> e5f6a7b8c9d0, add is_active to document_chunks (P2-3)
+INFO  [alembic.runtime.migration] Running upgrade e5f6a7b8c9d0 -> f7a8b9c0d1e2, add tenant and source metadata to document chunks (P0-1)
+INFO  [alembic.runtime.migration] Running upgrade f7a8b9c0d1e2 -> a8b9c0d1e2f3, synchronize document chunk metadata comments
+INFO  [alembic.runtime.migration] Running upgrade a8b9c0d1e2f3 -> b9c0d1e2f3a4, add parent-child chunks and PostgreSQL full-text search
+INFO  [alembic.runtime.migration] Running upgrade b9c0d1e2f3a4 -> c0d1e2f3a4b5, enable pg_trgm for Chinese and substring keyword retrieval

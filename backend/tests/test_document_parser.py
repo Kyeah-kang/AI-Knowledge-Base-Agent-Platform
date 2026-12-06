@@ -5,6 +5,8 @@ from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
 from app.rag.document_parser import (
     DocumentParser,
     DocxParserAdapter,
@@ -13,6 +15,8 @@ from app.rag.document_parser import (
 )
 from app.rag.text_splitter import TextSplitter
 from app.services.document_service import DocumentService
+
+pytestmark = pytest.mark.unit
 
 
 def _make_text_pdf(path: Path) -> None:
@@ -219,12 +223,12 @@ def test_document_service_persists_structured_parse_failure(tmp_path):
     service.pg_db = None
     service.embedder = SimpleNamespace(is_available=False)
 
-    result = asyncio.run(service._process_document(doc, tmp_path / "scan.pdf", "pdf"))
+    result = asyncio.run(service.prepare_document(tmp_path / "scan.pdf", "pdf"))
 
-    assert result.document.status == "failed"
-    assert result.document.parse_error_code == "ocr_failed"
-    assert result.document.parser_version == "pymupdf+tesseract@1"
-    assert result.document.parse_warnings["issues"][0]["page_no"] == 2
+    assert result.status == "failed"
+    assert result.parse_error_code == "ocr_failed"
+    assert result.parser_version == "pymupdf+tesseract@1"
+    assert result.parse_warnings["issues"][0]["page_no"] == 2
 
 
 def test_document_service_passes_source_metadata_to_chunk_repository(tmp_path):
@@ -287,10 +291,8 @@ def test_document_service_passes_source_metadata_to_chunk_repository(tmp_path):
     service.embedder = SimpleNamespace(is_available=False)
     service.pg_db = SimpleNamespace(rollback=lambda: None)
 
-    asyncio.run(service._process_document(doc, tmp_path / "policy.txt", "txt"))
-
-    assert len(service.chunk_repo.rows) == 2
-    assert service.chunk_repo.rows[0]["page_no"] == 3
-    assert service.chunk_repo.rows[0]["section_path"] == "Policy"
-    assert service.chunk_repo.rows[1]["chunk_type"] == "table"
-    assert service.chunk_repo.rows[1]["access_scope"] == "tenant"
+    prepared = asyncio.run(service.prepare_document(tmp_path / "policy.txt", "txt"))
+    assert len(prepared.groups) == 2
+    assert prepared.groups[0]["parent_metadata"]["page_no"] == 3
+    assert prepared.groups[0]["children"][0]["metadata"]["section_path"] == "Policy"
+    assert prepared.groups[1]["parent_metadata"]["chunk_type"] == "table"

@@ -1,0 +1,5 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', 'scripts/dev/check_env_example.py']
+cwd=D:\python\AI Knowledge Base Agent Platform\backend
+OK: 132 个配置字段与 .env.example 完全一致
+
+exit_code=0

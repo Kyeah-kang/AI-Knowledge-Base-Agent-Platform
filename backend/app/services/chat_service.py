@@ -13,10 +13,13 @@
   7. 返回回复内容
 """
 
+import asyncio
 import json
 import logging
 from collections.abc import AsyncGenerator
+from contextlib import aclosing
 
+import anyio
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import metrics
@@ -510,16 +513,27 @@ class ChatService:
           保证"失败"一定以事件形式送达客户端。
         """
         try:
-            async for event in self._stream_events(
-                session_id=session_id,
-                user_id=user_id,
-                content=content,
-                system_prompt=system_prompt,
-                knowledge_base_ids=knowledge_base_ids,
-                model_name=model_name,
-            ):
-                yield event
+            async with aclosing(
+                self._stream_events(
+                    session_id=session_id,
+                    user_id=user_id,
+                    content=content,
+                    system_prompt=system_prompt,
+                    knowledge_base_ids=knowledge_base_ids,
+                    model_name=model_name,
+                )
+            ) as events:
+                async for event in events:
+                    yield event
             metrics.incr("chat_stream_total", status="ok")
+        except asyncio.CancelledError:
+            # StreamingResponse consumes disconnect cancellation before dependency
+            # exit. End interrupted transactions here; already committed work stays.
+            with anyio.CancelScope(shield=True):
+                await self.session_repo.db.rollback()
+                if self.pg_db is not None:
+                    await self.pg_db.rollback()
+            raise
         except AppException as exc:
             # 业务异常（如检索不可用、会话不存在）——消息可以直接给用户看
             metrics.incr("chat_stream_total", status="error")

@@ -1,0 +1,21 @@
+{
+  "patches": [
+    {
+      "name": "patch1796449975-21136",
+      "sha256": "61ff07d83e1d0d5477f500dc78c529cce3b36e92d371762501f0a3a12f282217",
+      "mtime_shanghai": "2026-12-05T13:52:55.789694+08:00"
+    },
+    {
+      "name": "patch1796450027-37016",
+      "sha256": "61ff07d83e1d0d5477f500dc78c529cce3b36e92d371762501f0a3a12f282217",
+      "mtime_shanghai": "2026-12-05T13:53:47.701587+08:00"
+    },
+    {
+      "name": "patch1796450030-20680",
+      "sha256": "61ff07d83e1d0d5477f500dc78c529cce3b36e92d371762501f0a3a12f282217",
+      "mtime_shanghai": "2026-12-05T13:53:50.713290+08:00"
+    }
+  ],
+  "archived_patch": "precommit-frontend.patch",
+  "note": "The same frontend patch temporarily removed/restored useSSE useEffect during backend-only commit hooks. Patch timestamps match the HMR updates and hook-order errors in verified-ui-final/frontend.stderr.log. Final-source cold-start run makes no frontend edits."
+}

@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "reference_commit": "a72aa3c",
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "node": "v24.14.0",
+  "npm": "11.9.0",
+  "packages": {
+    "fastapi": "0.136.3",
+    "langchain": "1.3.7",
+    "langgraph": "1.2.4",
+    "sqlalchemy": "2.0.50",
+    "pytest": "9.2.0",
+    "redis": "8.0.0",
+    "pgvector": "0.4.2"
+  },
+  "services": [
+    {
+      "name": "kb-stage1-mysql-1204185945",
+      "image": "mysql:8.2",
+      "port": 51244,
+      "database": "stage1_test"
+    },
+    {
+      "name": "kb-stage1-pg-1204185945",
+      "image": "ai-kb-postgres-pgvector:16-0.8.3",
+      "port": 51245,
+      "database": "stage1_test",
+      "vector_dimension": 1024
+    },
+    {
+      "name": "kb-stage1-redis-1204185945",
+      "image": "redis:7-alpine",
+      "port": 51246,
+      "database": 0
+    }
+  ],
+  "commands": {
+    "backend": "python -m pytest -m \"not eval\" --cov=app -q --tb=short",
+    "ruff": "python -m ruff check .",
+    "mypy": "python -m mypy app",
+    "config": "python scripts/dev/check_env_example.py",
+    "agent": "python scripts/evaluate_agent.py --output <report.json> --baseline data/eval/agent_baseline_v1.json",
+    "frontend": [
+      "npm test -- --run",
+      "npm run lint",
+      "npm run build"
+    ]
+  },
+  "results": {
+    "backend_passed": 343,
+    "deselected": 1,
+    "skipped": 0,
+    "coverage_percent": 80.73,
+    "frontend_passed": 42,
+    "offline_agent_cases_passed": 13
+  },
+  "paid_model_calls": false,
+  "database_migrations_changed": false,
+  "notes": [
+    "Temporary test services cleaned after evidence archival.",
+    "One live smoke MySQL non-checked-in connection warning remains unlocated; see report."
+  ]
+}

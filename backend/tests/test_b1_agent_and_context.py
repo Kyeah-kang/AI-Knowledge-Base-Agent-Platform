@@ -22,6 +22,8 @@ from app.services.agent_service import AgentService
 from app.services.chat_service import ChatService
 from app.services.message_context import load_history
 
+pytestmark = pytest.mark.unit
+
 # ─────────────────────── 通用 Fake ───────────────────────
 
 
@@ -290,7 +292,7 @@ async def test_manual_loop_falls_back_when_iterations_exhausted(monkeypatch):
             "tool_results": [],
         }
 
-    async def fake_summarize(messages, max_iterations):
+    async def fake_summarize(messages, max_iterations, model_name=None):
         return f"兜底总结（{max_iterations} 轮）"
 
     monkeypatch.setattr(graph, "call_llm_node", always_tool_calls)

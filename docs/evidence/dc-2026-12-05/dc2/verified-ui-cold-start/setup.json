@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-05",
+  "purpose": "Cold-start fixed-source UI verification after pre-commit HMR errors",
+  "code_commit": "a55d44d411dfcbe09dee2634c37402bb6c158f32",
+  "commands": [
+    [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "kb-dc-20261205-mysql",
+      "--label",
+      "codex.task=dc-20261205",
+      "-p",
+      "127.0.0.1:54891:3306",
+      "-e",
+      "MYSQL_ROOT_PASSWORD=stage1-test-only",
+      "-e",
+      "MYSQL_DATABASE=stage1_test",
+      "mysql:8.2"
+    ],
+    [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "kb-dc-20261205-pg",
+      "--label",
+      "codex.task=dc-20261205",
+      "-p",
+      "127.0.0.1:54892:5432",
+      "-e",
+      "POSTGRES_PASSWORD=stage1-test-only",
+      "-e",
+      "POSTGRES_DB=stage1_test",
+      "ai-kb-postgres-pgvector:16-0.8.3"
+    ],
+    [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "kb-dc-20261205-redis",
+      "--label",
+      "codex.task=dc-20261205",
+      "-p",
+      "127.0.0.1:54893:6379",
+      "redis:7-alpine"
+    ]
+  ],
+  "container_ids": [
+    "c7ae3ae3a3a719c7a6a0237de2782a0a903ea5527891a8e255a9e01d214f13aa",
+    "91c521dc1f8ba4af076f63c4cc77584ef4a073bdf83e2607a0e73f3a6b7c6000",
+    "177ca4a2c93c459a4379ffd02a17ebf58e66579b0e6e87d6a3e4817e866937e7"
+  ],
+  "python": "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe"
+}

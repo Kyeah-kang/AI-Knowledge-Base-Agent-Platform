@@ -1,0 +1,6 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', '-m', 'alembic', 'upgrade', 'head']
+cwd=D:\python\AI Knowledge Base Agent Platform\backend
+INFO  [alembic.runtime.migration] Context impl MySQLImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+
+exit_code=0

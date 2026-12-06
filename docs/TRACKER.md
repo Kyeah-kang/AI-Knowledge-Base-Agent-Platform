@@ -4,6 +4,8 @@
 > 规则：**没有证据 = 没完成。** 每天结束更新本文件；每周 Gate 后做一次复盘。
 > 状态：⬜ 未开始 · 🟨 进行中 · ✅ 完成 · ⛔ 阻塞
 
+> 当前状态（2026-12-05）：DC-2 的生命周期 24 项、HTTP 12 项、后端全量和页面复核通过；最终代码为 `937aa5d`，专项收尾已完成。统一现状以 [PROJECT_CLOSURE](PROJECT_CLOSURE.md) 顶部为准；下文按日期保留历史记录，路线 B–E 未整体完成。
+
 ---
 
 ## 1. 基线快照（2026-10-23，只读审计）
@@ -322,3 +324,48 @@ docs/evidence/
 ```
 
 > 截图/日志文件可以不入库（按需），但 `TRACKER` 要写清路径或命令，保证可复现。
+
+---
+
+## 12. 阶段 1 正确性与安全基线（2026-12-04）
+
+用户审核后实施，参考提交 `a72aa3c`，开始时工作区干净；无数据库迁移、API 形状变更或依赖升级。详细修改、测试命令、兼容性与遗留见 [阶段报告](STAGE1_CORRECTNESS_SECURITY.md)，原始结果见 [证据目录](evidence/stage1-2026-12-04/README.md)。
+
+| 项目 | 状态 | 已验证证据 | 遗留 |
+|---|---|---|---|
+| S1-1 认证轮换 | ✅ | Redis 20 并发一次成功；前端双票轮换、同页刷新合并、迟到 401、登出/切号及待重放竞态 | Redis 故障放行；跨标签页未协调 |
+| S1-2 SSE | ✅ | POST 不自动重发；终止只回调一次；页面停止后可再次发送 | 手动重发为新请求，服务端已完成操作不撤销 |
+| S1-3 时间预算 | ✅ | 慢工具、工具/运行超时区分、共享重试截止时间、并发预算隔离、恢复回归 | 保留既有 Checkpoint 恢复计时规则 |
+| S1-4 模型一致性 | ✅ | 请求/会话优先级、图/手写/SSE/总结、长任务/审批/旧 Checkpoint、撤销拒绝 | 主模型字段不代表实际备用模型归因 |
+| S1-5 反馈权限 | ✅ | 404/422 矩阵、管理员不绕过、真实 API 拒绝无新增行 | 不扩展为新 RBAC |
+| S1-6 文档 Worker | ✅ | 双库竞争/续租/替换；旧解析线程恢复不能发布；PG 提交后进程退出恢复；同步回退 | 双库非原子、Embedding 可能重复 |
+| 整体回归 | ✅ | 后端 294→343 passed，覆盖率 79.34%→80.73%，0 skipped；前端 19→42 passed；固定回复 Agent 13/13；Ruff/mypy/配置/lint/build 通过 | 1 个 eval 被明确 deselect 后已单独跑固定回复脚本；6 条原有前端 lint 警告及 bundle 提示保留 |
+| 页面资源取消观察 | 🟨 待定位 | 主动停止及导航后记录到一次 MySQL non-checked-in connection 告警；最终 pytest 资源门禁通过 | 后续补真实 HTTP 断连、依赖/生成器与连接池取消专项；不能声称现场告警已修复 |
+
+保留首轮心跳测试准备顺序导致的失败及 Agent LF/CRLF 摘要误判报告；修正后全部回归通过，没有覆盖失败证据。RAG 新评测、OpenTelemetry、性能压测、转人工闭环和语义缓存不属于本阶段，未标记完成。
+
+## 13. DC-0 基线复验（2026-12-05）
+
+阶段 1 已有改动完成隔离复验：后端 343 passed、1 deselected、0 skipped，80.73%；前端 42 passed。
+Ruff/mypy/132 字段配置契约、固定回复 Agent 13/13、前端 lint/build 均通过。
+新证据见 [DC 归档](evidence/dc-2026-12-05/README.md)。当前状态统一见 [PROJECT_CLOSURE](PROJECT_CLOSURE.md)。
+当时状态：本工作包本地提交 `6b10e9c`，不 push；DC-1/DC-2 尚未执行。后续完成状态见第 14/15 节。
+历史原始日志保留；已校正 README、架构、前端与工程路线中的过期现状说明。
+
+
+## 14. DC-1 断连资源释放修复（2026-12-05）
+
+修改前独立流生命周期单测 15 fail / 2 pass；问题覆盖 yield dependency forwarding、ASGI 响应暂停的 body iterator、LLM SDK response close 与 Agent 取消清理。
+完成 explicit response/body/LLM stream ownership、shielded DB/Agent cleanup 与 direct `get_db` dependency。修改后单元/资源回归 18 passed；真实 TCP + 本机 OpenAI-compatible 上游 8 passed，含 50 次连续断连、10 路混合并发、工具执行中断及后续成功请求。
+MySQL/PG checkedout 归零、Agent stopped/锁释放通过；静态与 mypy 通过。全部新证据见 [DC-1](evidence/dc-2026-12-05/dc1/README.md)。首次压力方案触发了既有用户限流，后改用隔离用户池并在最终日志中全绿。
+当时专项代码测试通过，提交 `6bfe98e`；完整 pytest、UI 页面 smoke 和最终归档转 DC-2。历史单条无 request_id 的 UI 告警仍不可确定归因。
+
+## 15. DC-2 整体验收与归档（2026-12-05）
+
+🟩 专项收尾已完成。接手前提交：`1f9bffe fix(stream): 完成查询取消与事务收尾隔离`、`a55d44d fix(frontend): 导航时关闭流并保留停止内容`；本轮源码提交：`937aa5d fix(stream): 避免重复取消打断终态清理`，并补充验收入口迁移/schema 前置检查及文档崩溃恢复测试的轻量专用输入。文档/证据均为本地提交，不 push。
+
+交接的 10 failed / 360 passed / 77.27% 由 UI 的长任务关闭、LLM 重试 0 配置重现；显式测试配置下相关 26 项通过。另复现查询中断的真实缺陷：纯 ASGI + commit shield 单独不足，新增原生流任务取消/汇合和中断事务回滚后，查询中取消两项由 fail 转 pass。
+
+最终源码专项 **生命周期 24 passed、HTTP 12 passed（11 TCP + 1 ASGI）**，覆盖 50 次断连和 10 路混合并发。后端全量为 **379 passed、1 deselected、0 skipped**，覆盖率 81.87%；验收入口自动迁移两库并检查 schema，文档崩溃恢复测试专用输入耗时 8.27 秒。Ruff、mypy 104 文件、132 字段契约、固定回复 Agent 13/13（judge disabled）通过；前端 42 passed，lint/build exit 0，保留 6 条 Hooks、bundle 与页面 List 弃用提示。
+
+隔离页面复核中 Chat/Agent 部分回复停止、停止后再发送完成、Agent 生成中导航后返回和 Chat 历史回看通过；最终成功的 Agent/Chat 提示均已关闭，首次 Chat 诊断提示累计 2 次请求且均关闭。数据库检查无 MySQL/PG 活跃事务、无 Agent 会话锁，Agent 终态为 stopped/completed。首次页面尝试的失败记录与 HMR/历史告警保留，不能将页面复核写成全量通过。证据有效性、源码/环境映射和清理结果见 [DC-2](evidence/dc-2026-12-05/dc2/README.md)。路线 B–E 未整体完成。

@@ -1,0 +1,56 @@
+{
+  "DC2最终Chat慢速停止": {
+    "mode": "partial",
+    "requests": 1,
+    "entered": true,
+    "closed": true
+  },
+  "DC2最终Chat停止后正常完成": {
+    "mode": "normal",
+    "requests": 1,
+    "entered": true,
+    "closed": true
+  },
+  "DC2最终Chat导航返回后完成": {
+    "mode": "normal",
+    "requests": 1,
+    "entered": true,
+    "closed": true
+  },
+  "DC2最终Chat慢速导航确认": {
+    "mode": "partial",
+    "requests": 1,
+    "entered": true,
+    "closed": true
+  },
+  "DC2最终Chat确认导航后完成": {
+    "mode": "normal",
+    "requests": 1,
+    "entered": true,
+    "closed": true
+  },
+  "DC2最终Agent慢速停止": {
+    "mode": "partial",
+    "requests": 1,
+    "entered": true,
+    "closed": true
+  },
+  "DC2最终Agent停止后完成": {
+    "mode": "normal",
+    "requests": 1,
+    "entered": true,
+    "closed": true
+  },
+  "DC2最终Agent慢速导航": {
+    "mode": "partial",
+    "requests": 1,
+    "entered": true,
+    "closed": true
+  },
+  "DC2最终Agent导航后完成": {
+    "mode": "normal",
+    "requests": 1,
+    "entered": true,
+    "closed": true
+  }
+}

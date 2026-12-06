@@ -17,13 +17,13 @@ jobs:
       run:
         working-directory: backend
 
-    # 真实依赖：与本地 docker compose 一致的三件套
+    # CI 专用隔离实例；库名及 Redis 主机端口须满足 test_dc_http.py 的安全断言
     services:
       mysql:
         image: mysql:8.2
         env:
           MYSQL_ROOT_PASSWORD: ci_root_pw
-          MYSQL_DATABASE: ai_kb_platform
+          MYSQL_DATABASE: stage1_test
         ports: ["3306:3306"]
         options: >-
           --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci_root_pw --silent"
@@ -32,14 +32,14 @@ jobs:
         image: pgvector/pgvector:pg16
         env:
           POSTGRES_PASSWORD: ci_pg_pw
-          POSTGRES_DB: ai_kb_vector
+          POSTGRES_DB: stage1_test
         ports: ["5432:5432"]
         options: >-
           --health-cmd="pg_isready -U postgres"
           --health-interval=10s --health-timeout=5s --health-retries=12
       redis:
         image: redis:7-alpine
-        ports: ["6379:6379"]
+        ports: ["54893:6379"]
         options: >-
           --health-cmd="redis-cli ping"
           --health-interval=10s --health-timeout=3s --health-retries=6
@@ -49,14 +49,14 @@ jobs:
       MYSQL_PORT: "3306"
       MYSQL_USER: root
       MYSQL_PASSWORD: ci_root_pw
-      MYSQL_DATABASE: ai_kb_platform
+      MYSQL_DATABASE: stage1_test
       POSTGRES_HOST: 127.0.0.1
       POSTGRES_PORT: "5432"
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ci_pg_pw
-      POSTGRES_DATABASE: ai_kb_vector
+      POSTGRES_DATABASE: stage1_test
       REDIS_HOST: 127.0.0.1
-      REDIS_PORT: "6379"
+      REDIS_PORT: "54893"
       DEBUG: "false"
       # CI 专用假密钥：DEBUG=false 时要求长度 >= 32 且不是默认占位符
       JWT_SECRET_KEY: ci-only-secret-0123456789abcdef0123456789abcdef
@@ -92,6 +92,14 @@ jobs:
       - name: 静态检查（ruff）
         run: ruff check .
 
+      - name: 依赖漏洞扫描（pip-audit）
+        # 当前有已知漏洞待修复，先只报告不阻断。
+        # 待漏洞清零或进入白名单后，去掉 continue-on-error 变成真门禁。
+        continue-on-error: true
+        run: |
+          pip install pip-audit
+          pip-audit -r requirements.txt --desc on
+
       - name: 配置契约一致性检查
         # 防止加了配置字段却忘了更新 .env.example —— 新人看不到的开关等于不存在
         run: python scripts/dev/check_env_example.py
@@ -106,7 +114,16 @@ jobs:
           alembic -n postgres upgrade head
 
       - name: 测试 + 覆盖率门禁
-        run: pytest --cov=app
+        run: pytest --cov=app --cov-report=xml
+
+      - name: 上传覆盖率报告
+        # 失败时也上传，便于排查是"测试挂了"还是"覆盖率不够"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: backend/coverage.xml
+          retention-days: 14
 
       - name: PostgreSQL migration drift check
         run: alembic -n postgres check
@@ -158,3 +175,15 @@ jobs:
 
       - name: 构建前端镜像
         run: docker build -t kb-frontend:ci ./frontend
+
+      - name: 镜像漏洞扫描（trivy）
+        # 扫的是"系统层 + 已安装包"的漏洞，与 pip-audit（依赖清单层）互补。
+        # 同样先只报告不阻断，待基线确立后再收紧。
+        continue-on-error: true
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:latest image \
+            --severity CRITICAL,HIGH \
+            --scanners vuln \
+            kb-backend:ci

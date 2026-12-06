@@ -6,6 +6,8 @@ from fastapi import HTTPException
 from app.core.rate_limiter import RateLimiter
 from app.routers.v1 import get_current_user
 
+pytestmark = pytest.mark.unit
+
 
 class FakeUser:
     id = 7

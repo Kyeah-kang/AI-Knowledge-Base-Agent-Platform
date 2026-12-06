@@ -1,0 +1,5 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', 'scripts/evaluate_generation.py', '--output', 'D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\ci-2026-12-06\\judge-smoke.json']
+cwd=D:\python\AI Knowledge Base Agent Platform\backend
+{"status": "skipped", "output": "D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\ci-2026-12-06\\judge-smoke.json"}
+
+exit_code=0

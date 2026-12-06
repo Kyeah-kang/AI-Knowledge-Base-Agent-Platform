@@ -27,6 +27,8 @@ logger = logging.getLogger(__name__)
 
 
 def _validate_runtime_config() -> None:
+    if not 0 < settings.DOCUMENT_TASK_LEASE_RENEW_SECONDS < settings.DOCUMENT_TASK_LEASE_SECONDS:
+        raise RuntimeError("DOCUMENT_TASK_LEASE_RENEW_SECONDS 必须大于 0 且小于租约时长")
     if settings.JWT_SECRET_KEY == "your-secret-key-change-in-production":
         message = (
             "JWT_SECRET_KEY 仍是默认占位符：任何知道该默认值的人都能伪造任意用户/管理员的 token。"

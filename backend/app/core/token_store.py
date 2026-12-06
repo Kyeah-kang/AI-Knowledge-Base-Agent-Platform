@@ -49,19 +49,22 @@ async def consume_refresh(jti: str) -> tuple[bool, int | None]:
         return False, None
 
     try:
-        raw = await client.get(_key(jti))
-        if raw is None:
-            metrics.incr("refresh_token_store_total", status="invalid")
-            return True, None
-
-        # 先删再返回：并发重放时只有一个请求能拿到值
-        await client.delete(_key(jti))
-        metrics.incr("refresh_token_store_total", status="rotated")
-        return True, int(raw)
+        # Redis 7 GETDEL is one atomic operation; GET followed by DELETE is not.
+        raw = await client.getdel(_key(jti))
     except Exception as e:
         logger.warning("消费 refresh jti 失败（放行）: %s", e)
         metrics.incr("refresh_token_store_total", status="error")
         return False, None
+
+    try:
+        user_id = int(raw) if raw is not None else 0
+    except (TypeError, ValueError):
+        user_id = 0
+    if user_id <= 0:
+        metrics.incr("refresh_token_store_total", status="invalid")
+        return True, None
+    metrics.incr("refresh_token_store_total", status="rotated")
+    return True, user_id
 
 
 async def revoke_refresh(jti: str) -> bool:

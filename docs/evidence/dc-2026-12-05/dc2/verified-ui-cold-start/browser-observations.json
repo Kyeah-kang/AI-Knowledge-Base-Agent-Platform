@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "code_commit": "a55d44d",
+  "url": "http://127.0.0.1:3000",
+  "source": "Selected actual CUA accessibility/DOM output excerpts transcribed from this review. These are excerpts, not HAR or a complete browser transcript.",
+  "records": [
+    {
+      "case": "chat-partial",
+      "excerpt": "DC2验收冷启动Chat慢速停止 / 隔离测试回答。 / button stop 停止生成"
+    },
+    {
+      "case": "chat-stopped",
+      "excerpt": "隔离测试回答。 / （已停止生成） / text entry area (settable) / button (disabled) send 发送"
+    },
+    {
+      "case": "chat-resend-completed",
+      "excerpt": "DC2验收冷启动Chat停止后完成 / 隔离测试回答。 / text entry area (settable) / button (disabled) send 发送"
+    },
+    {
+      "case": "chat-navigation",
+      "excerpt": "DC2验收冷启动Chat慢速导航 / button stop 停止生成; clicked Agent 对话 menu and observed Agent page"
+    },
+    {
+      "case": "agent-partial-stopped",
+      "excerpt": "DC2验收冷启动Agent慢速停止 / 隔离测试回答。 / （已停止生成） / text entry area (settable)"
+    },
+    {
+      "case": "agent-resend-completed",
+      "excerpt": "DC2验收冷启动Agent停止后完成 / 隔离测试回答。 / text entry area (settable) / button (disabled) send 发送"
+    },
+    {
+      "case": "chat-history",
+      "excerpt": "DC2验收冷启动Chat停止后完成 / paragraph: 隔离测试回答。 / textbox 输入消息，Enter 发送，Shift+Enter 换行 / 会话 #1"
+    },
+    {
+      "case": "chat-navigation-resend-completed",
+      "excerpt": "DC2验收冷启动Chat停止后完成 / 隔离测试回答。 / DC2验收冷启动Chat导航后完成 / 隔离测试回答。 / 会话 #1"
+    },
+    {
+      "case": "agent-navigation-repeat-partial",
+      "excerpt": "DC2验收冷启动Agent慢速导航复核 / paragraph: 隔离测试回答。 / textbox [disabled] / button stop 停止生成"
+    },
+    {
+      "case": "agent-navigation-return",
+      "excerpt": "Clicked 智能对话 then Agent 对话; observed Agent 可以调用工具来回答你的问题 / enabled textbox / button send 发送 [disabled] with empty input"
+    },
+    {
+      "case": "agent-navigation-resend-completed",
+      "excerpt": "DC2验收冷启动Agent导航后完成 / paragraph: 隔离测试回答。 / enabled textbox / button send 发送 [disabled] with empty input"
+    }
+  ],
+  "browser_recovery": {
+    "affected_prompt": "DC2验收冷启动Agent慢速导航",
+    "note": "The CUA session reset and a subsequent tab-binding attempt timed out. Restoring the same tab showed a fresh Agent page. That request is not counted as a verified menu-navigation case; the distinct 慢速导航复核 case repeated the navigation explicitly. Database inspection found the original request still running; this triggered separate overlap regression diagnosis."
+  },
+  "console_after_recovery": [
+    {
+      "level": "error",
+      "message": "Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.",
+      "timestamp": "2026-12-05T08:10:37.606Z",
+      "url": "http://127.0.0.1:3000/@vite/client"
+    }
+  ],
+  "whole_service_console_notes": [
+    "frontend.stderr.log also preserves earlier List and Space direction deprecation warnings before recovery; no Hook-order or fewer-hooks errors occurred in this fixed-source run.",
+    "The browser console collector reset during recovery. Server-side frontend stderr covers the whole service lifetime."
+  ],
+  "verdict": "UI actions passed; overall cold-start acceptance failed due to one running Agent terminal state. Do not treat this directory as the final all-clear."
+}

@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "head": "fc51bfd24da205fa19367e96b0a3a9f035b05aea",
+  "workflow_sha256": "a067f570076c6b5af14b12547bb99972b32f2b9e1fdcce53ffeff3d8a1c8b8ab",
+  "platform": "win32",
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "packages": {
+    "fastapi": "0.136.3",
+    "starlette": "1.2.1",
+    "sqlalchemy": "2.0.50",
+    "pytest": "9.2.0"
+  },
+  "ci_settings": {
+    "MYSQL_DATABASE": "stage1_test",
+    "POSTGRES_DATABASE": "stage1_test",
+    "REDIS_PORT": "54893"
+  },
+  "local_validation_overrides": {
+    "MYSQL_PORT": 54891,
+    "POSTGRES_PORT": 54892,
+    "note": "Existing host services occupy normal ports. Other settings use class defaults plus CI env; conftest defaults document worker off. Local dotenv values are overridden. Model base URLs point to a closed local port; tests use local substitutes."
+  },
+  "containers": [
+    {
+      "id": "19c72c9fe455f91dee74d49bb4022c2c486050f69d8e64b5d442d453c548e13f",
+      "name": "/kb-ci-20261206-mysql",
+      "image": "mysql:8.2",
+      "ports": {
+        "3306/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "54891"
+          }
+        ]
+      },
+      "labels": {
+        "codex.task": "ci-20261206"
+      }
+    },
+    {
+      "id": "92d668e48e0989617d68ed8c3230f94b3ee0be476e08e9b14181e45c91e8658f",
+      "name": "/kb-ci-20261206-postgres",
+      "image": "pgvector/pgvector:pg16",
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "54892"
+          }
+        ]
+      },
+      "labels": {
+        "codex.task": "ci-20261206"
+      }
+    },
+    {
+      "id": "fe3f5dd7ecdada809b76d8646080b61222979190fb570c408e3e93466a704349",
+      "name": "/kb-ci-20261206-redis",
+      "image": "redis:7-alpine",
+      "ports": {
+        "6379/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "54893"
+          }
+        ]
+      },
+      "labels": {
+        "codex.task": "ci-20261206"
+      }
+    }
+  ]
+}

@@ -2,20 +2,36 @@
 
 这份清单用于把项目从“功能已经很多”整理成“可以由别人复现、可以由自己解释、可以拿去面试展示”的个人工程。
 
-## 当前判断
+## 当前状态（2026-12-05，Asia/Shanghai）
 
-项目已经具备完整主链路：认证、知识库、文档处理、向量检索、RAG 问答、Agent 工具、SSE、前端页面、双库迁移、Docker Compose、CI、评测集和测试体系。
+统一当前状态入口；历史文档中的旧数字与空复选框不作为现状依据。
+阶段 1 基线 `6b10e9c`、DC-1 `6bfe98e`、先前后端修复 `1f9bffe`、前端修复 `a55d44d` 均为接手前的本地提交。本轮补充修复已提交 `937aa5d`；工作分支 `fix/http-disconnect-lifecycle`。**DC-2 收尾验收已通过**：真实 HTTP、生命周期、后端全量、静态检查、固定回复评测和页面复核均通过。后端全量为 `379 passed、1 deselected、0 skipped`，覆盖率 `81.87%`；文档崩溃恢复测试改用专用短文档后在 `8.27s` 内通过。未 push。
 
-当前版本的验收基线：
+| 项目 | 当前状态与验证边界 |
+|---|---|
+| 阶段 1 六组正确性/安全修复 | 已完成并于 2026-12-05 在隔离环境复验 |
+| 后端全量非 eval | **379 passed、1 deselected、0 skipped；覆盖率 81.87%**。`test_process_exit_between_commits_is_recovered_without_duplicate_chunks` 在专用短文档下通过，单项 8.27 秒；验收入口先迁移两库并检查 schema。详见 `dc2/verified-backend-after-fix` |
+| 前端 | 42 passed / 4 文件的既有证据仍适用于当前前端源码：37 个前端文件与 a55d44d manifest 哈希一致；6 条 Hooks 警告和 bundle 提示保留。新代码提交后的隔离页面复核已完成，原 Edge 捕获失败记录仍保留 |
+| 静态/配置/固定回复评测 | Ruff、mypy（104 源文件）、132 字段契约通过；Agent 13/13，judge disabled |
+| DC 真实 HTTP 断连专项 | 最新 HTTP 12 passed（11 TCP + 1 ASGI）；生命周期 24 passed。修复前对照终态残留 running，修复后为 stopped。专项通过不替代后端全量门禁 |
+| 当前页面与真实模型 | `verified-ui-overlap-fixed-final` 在 937aa5d 上复验 Chat/Agent 停止、停止后再发送、Agent 导航返回和 Chat 历史回看；确定性上游与数据库检查结果保留。未测真实模型质量或性能 |
+| 工程路线 A / B–E | A 已完成；B–E 各有基础机制，均未完成对应整体验收 |
+| RAG/Agent 后续工作包 | 统一评测、权限矩阵、实际模型归因、OTel、业务压测与转人工闭环仍待分项推进 |
 
-- 后端（2026-11-19）：`pytest --cov=app -q --tb=short` 通过 207 个用例，覆盖率 71.49%；`ruff check .` 和 `mypy app` 通过。资源警告已设为错误，未出现本阶段目标资源警告。
-- 前端：`npm test` 通过 19 个用例；`npm run lint` 和 `npm run build` 通过。
-- 配置：根目录提供 `.env.example`，后端配置从项目路径加载，不依赖启动命令的当前目录。
-- 部署：`docker compose config --quiet` 通过；完整启动仍需要有效的数据库口令和模型服务密钥。
+证据：[DC-2 收尾记录](evidence/dc-2026-12-05/dc2/README.md)、[DC 历史归档](evidence/dc-2026-12-05/README.md)、[阶段 1 历史报告](STAGE1_CORRECTNESS_SECURITY.md)。旧失败日志保留为历史诊断；交接的 10 failed / 77.27% 是测试启动配置问题，空库运行的表不存在错误是环境准备问题，均不代表最终代码失败。
+测试只操作带专项标签的 MySQL/PG/Redis 实例，没有迁移、清理或故障操作业务服务。
+本轮专项进程与三个测试容器已按命令行、端口、容器标签核对后清理；新增 [cleanup-final-before.json](evidence/dc-2026-12-05/dc2/cleanup-final-before.json) 与 [cleanup-final-after.json](evidence/dc-2026-12-05/dc2/cleanup-final-after.json)，不覆盖历史 `cleanup.json`。首次清理脚本误匹配宿主 PowerShell 后改用固定 PID，未误停非专项容器。
+现有健康容器不等于已部署工作区源码。
+DC-1 实现和复现证据见 [专项报告](STAGE_DC_HTTP_DISCONNECT.md) 与 [DC-1 原始日志](evidence/dc-2026-12-05/dc1/README.md)。
+
+归因限制：2026-12-04 页面告警缺少 request_id，不能确定与本次受控缺陷为同一触发点。DC-2 复现查询中取消时驱动清理被重复取消的问题，`937aa5d` 以真实 TCP 前后失败/通过日志证明修复。纯 ASGI 限流与提交 shield 单独不足，旧重叠取消记录均按实际结果保留。旧页面证据有停止、导航、再发送和历史回看，但不是 937aa5d 的页面复核；本轮没有取得 HAR/Network 导出。保留前端 6 条 Hooks 警告、bundle 提示及页面 Ant Design List 弃用提示。Redis 刷新故障放行、跨标签刷新、请求幂等、
+解析线程不可强杀、Embedding 重复调用和跨库提交窗口等边界仍保留。
+扫描现状：pip-audit/Trivy 只报告、不阻断；Trivy 当前仅扫后端。
+CI 无输入的生成 Judge 会 skipped，退出 0 不代表回答质量通过。
 
 ## 四个闭环验收门
 
-阶段 2 已完成异步资源清理：应用关闭时释放 Redis/MySQL/PostgreSQL；公共测试夹具在每个测试的事件循环结束前清理同样的资源，HTTP 测试客户端也显式关闭。新增 8 个回归用例，包含真实连接池退出验证。详见 [阶段 2 记录与练习](STAGE2_RESOURCE_LIFECYCLE.md)。这不代表已经完成干净环境 Docker 部署或真实模型问答验收。
+历史阶段 2（2026-11-19）已完成应用/测试退出清理：应用关闭时释放 Redis/MySQL/PostgreSQL；公共测试夹具在每个测试的事件循环结束前清理同样的资源，HTTP 测试客户端也显式关闭。新增 8 个回归用例，包含真实连接池退出验证。详见 [阶段 2 记录与练习](STAGE2_RESOURCE_LIFECYCLE.md)。这不代表已经完成干净环境 Docker 部署或真实模型问答验收。
 
 ### 1. 可复现
 

@@ -1,0 +1,576 @@
+13:40:18 INFO    [-] app.core.logging - 日志系统就绪 | level=INFO json=False
+13:40:30 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:40:31 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:40:33 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:40:34 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:40:36 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:40:37 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:40:39 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:40:40 ERROR   [b08d9c497aab4792] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception terminating connection <AdaptedConnection <aiomysql.connection.Connection object at 0x0000026C956C5090>>
+Traceback (most recent call last):
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 373, in _close_connection
+    self._dialect.do_terminate(connection)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\dialects\mysql\aiomysql.py", line 242, in do_terminate
+    dbapi_connection.terminate()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 402, in terminate
+    self.await_(asyncio.shield(self._terminate_graceful_close()))  # type: ignore[attr-defined] # noqa: E501
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+asyncio.exceptions.CancelledError: Cancelled via cancel scope 26c96243890 by <Task pending name='Task-242' coro=<RequestResponseCycle.run_asgi() running at D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\uvicorn\protocols\http\h11_impl.py:415> cb=[set.discard()]>
+13:40:40 ERROR   [b08d9c497aab4792] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception during reset or similar
+Traceback (most recent call last):
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1147, in _commit_impl
+    self.engine.dialect.do_commit(self.connection)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 715, in do_commit
+    dbapi_connection.commit()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 380, in commit
+    self._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 368, in _handle_exception
+    raise error.with_traceback(exc_info[2])
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 378, in commit
+    self.await_(self._connection.commit())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 393, in commit
+    await self._execute_command(COMMAND.COM_QUERY, "COMMIT")
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 706, in _execute_command
+    self._ensure_alive()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 1125, in _ensure_alive
+    raise InterfaceError(self._close_reason)
+pymysql.err.InterfaceError: Cancelled during execution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\python\AI Knowledge Base Agent Platform\backend\app\database\session.py", line 79, in get_mysql_db
+    await session.commit()  # 成功后提交事务
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 999, in commit
+    await greenlet_spawn(self.sync_session.commit)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2034, in commit
+    trans.commit(_to_root=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<string>", line 2, in commit
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1322, in commit
+    trans.commit()
+    ~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2642, in commit
+    self._do_commit()
+    ~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2747, in _do_commit
+    self._connection_commit_impl()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2718, in _connection_commit_impl
+    self.connection._commit_impl()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1149, in _commit_impl
+    self._handle_dbapi_exception(e, None, None, None, None)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2365, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1147, in _commit_impl
+    self.engine.dialect.do_commit(self.connection)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 715, in do_commit
+    dbapi_connection.commit()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 380, in commit
+    self._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 368, in _handle_exception
+    raise error.with_traceback(exc_info[2])
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 378, in commit
+    self.await_(self._connection.commit())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 393, in commit
+    await self._execute_command(COMMAND.COM_QUERY, "COMMIT")
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 706, in _execute_command
+    self._ensure_alive()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 1125, in _ensure_alive
+    raise InterfaceError(self._close_reason)
+sqlalchemy.exc.InterfaceError: (pymysql.err.InterfaceError) Cancelled during execution
+(Background on this error at: https://sqlalche.me/e/20/rvf5)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 986, in _finalize_fairy
+    fairy._reset(
+    ~~~~~~~~~~~~^
+        pool,
+        ^^^^^
+    ...<2 lines>...
+        asyncio_safe=can_manipulate_connection,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1441, in _reset
+    pool._dialect.do_rollback(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 712, in do_rollback
+    dbapi_connection.rollback()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 374, in rollback
+    self._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 368, in _handle_exception
+    raise error.with_traceback(exc_info[2])
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 372, in rollback
+    self.await_(self._connection.rollback())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 398, in rollback
+    await self._execute_command(COMMAND.COM_QUERY, "ROLLBACK")
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 706, in _execute_command
+    self._ensure_alive()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 1125, in _ensure_alive
+    raise InterfaceError(self._close_reason)
+pymysql.err.InterfaceError: Cancelled during execution
+13:40:40 ERROR   [-] app.core.exceptions - 未处理异常: POST /api/v1/chat/sessions/860/messages/stream
+Traceback (most recent call last):
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1147, in _commit_impl
+    self.engine.dialect.do_commit(self.connection)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 715, in do_commit
+    dbapi_connection.commit()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 380, in commit
+    self._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 368, in _handle_exception
+    raise error.with_traceback(exc_info[2])
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 378, in commit
+    self.await_(self._connection.commit())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 393, in commit
+    await self._execute_command(COMMAND.COM_QUERY, "COMMIT")
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 706, in _execute_command
+    self._ensure_alive()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 1125, in _ensure_alive
+    raise InterfaceError(self._close_reason)
+pymysql.err.InterfaceError: Cancelled during execution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\python\AI Knowledge Base Agent Platform\backend\app\core\middleware.py", line 55, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\middleware\cors.py", line 88, in __call__
+    await self.app(scope, receive, send)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\fastapi\routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\fastapi\routing.py", line 116, in app
+    async with AsyncExitStack() as request_stack:
+               ~~~~~~~~~~~~~~^^
+  File "C:\Users\10767\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 768, in __aexit__
+    raise exc
+  File "C:\Users\10767\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 751, in __aexit__
+    cb_suppress = await cb(*exc_details)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10767\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 221, in __aexit__
+    await anext(self.gen)
+  File "D:\python\AI Knowledge Base Agent Platform\backend\app\database\session.py", line 79, in get_mysql_db
+    await session.commit()  # 成功后提交事务
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 999, in commit
+    await greenlet_spawn(self.sync_session.commit)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2034, in commit
+    trans.commit(_to_root=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<string>", line 2, in commit
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1322, in commit
+    trans.commit()
+    ~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2642, in commit
+    self._do_commit()
+    ~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2747, in _do_commit
+    self._connection_commit_impl()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2718, in _connection_commit_impl
+    self.connection._commit_impl()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1149, in _commit_impl
+    self._handle_dbapi_exception(e, None, None, None, None)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2365, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1147, in _commit_impl
+    self.engine.dialect.do_commit(self.connection)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 715, in do_commit
+    dbapi_connection.commit()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 380, in commit
+    self._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 368, in _handle_exception
+    raise error.with_traceback(exc_info[2])
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 378, in commit
+    self.await_(self._connection.commit())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 393, in commit
+    await self._execute_command(COMMAND.COM_QUERY, "COMMIT")
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 706, in _execute_command
+    self._ensure_alive()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 1125, in _ensure_alive
+    raise InterfaceError(self._close_reason)
+sqlalchemy.exc.InterfaceError: (pymysql.err.InterfaceError) Cancelled during execution
+(Background on this error at: https://sqlalche.me/e/20/rvf5)
+13:40:41 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:40:42 ERROR   [e3866448d2bf44e0] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception terminating connection <AdaptedConnection <aiomysql.connection.Connection object at 0x0000026C95816D50>>
+Traceback (most recent call last):
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 373, in _close_connection
+    self._dialect.do_terminate(connection)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\dialects\mysql\aiomysql.py", line 242, in do_terminate
+    dbapi_connection.terminate()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 402, in terminate
+    self.await_(asyncio.shield(self._terminate_graceful_close()))  # type: ignore[attr-defined] # noqa: E501
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+asyncio.exceptions.CancelledError: Cancelled via cancel scope 26c9754cad0 by <Task pending name='Task-264' coro=<RequestResponseCycle.run_asgi() running at D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\uvicorn\protocols\http\h11_impl.py:415> cb=[set.discard()]>
+13:40:42 ERROR   [e3866448d2bf44e0] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception during reset or similar
+Traceback (most recent call last):
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1147, in _commit_impl
+    self.engine.dialect.do_commit(self.connection)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 715, in do_commit
+    dbapi_connection.commit()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 380, in commit
+    self._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 368, in _handle_exception
+    raise error.with_traceback(exc_info[2])
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 378, in commit
+    self.await_(self._connection.commit())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 393, in commit
+    await self._execute_command(COMMAND.COM_QUERY, "COMMIT")
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 706, in _execute_command
+    self._ensure_alive()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 1125, in _ensure_alive
+    raise InterfaceError(self._close_reason)
+pymysql.err.InterfaceError: Cancelled during execution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\python\AI Knowledge Base Agent Platform\backend\app\database\session.py", line 79, in get_mysql_db
+    await session.commit()  # 成功后提交事务
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 999, in commit
+    await greenlet_spawn(self.sync_session.commit)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2034, in commit
+    trans.commit(_to_root=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<string>", line 2, in commit
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1322, in commit
+    trans.commit()
+    ~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2642, in commit
+    self._do_commit()
+    ~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2747, in _do_commit
+    self._connection_commit_impl()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2718, in _connection_commit_impl
+    self.connection._commit_impl()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1149, in _commit_impl
+    self._handle_dbapi_exception(e, None, None, None, None)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2365, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1147, in _commit_impl
+    self.engine.dialect.do_commit(self.connection)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 715, in do_commit
+    dbapi_connection.commit()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 380, in commit
+    self._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 368, in _handle_exception
+    raise error.with_traceback(exc_info[2])
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 378, in commit
+    self.await_(self._connection.commit())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 393, in commit
+    await self._execute_command(COMMAND.COM_QUERY, "COMMIT")
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 706, in _execute_command
+    self._ensure_alive()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 1125, in _ensure_alive
+    raise InterfaceError(self._close_reason)
+sqlalchemy.exc.InterfaceError: (pymysql.err.InterfaceError) Cancelled during execution
+(Background on this error at: https://sqlalche.me/e/20/rvf5)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 986, in _finalize_fairy
+    fairy._reset(
+    ~~~~~~~~~~~~^
+        pool,
+        ^^^^^
+    ...<2 lines>...
+        asyncio_safe=can_manipulate_connection,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1441, in _reset
+    pool._dialect.do_rollback(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 712, in do_rollback
+    dbapi_connection.rollback()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 374, in rollback
+    self._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 368, in _handle_exception
+    raise error.with_traceback(exc_info[2])
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 372, in rollback
+    self.await_(self._connection.rollback())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 398, in rollback
+    await self._execute_command(COMMAND.COM_QUERY, "ROLLBACK")
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 706, in _execute_command
+    self._ensure_alive()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 1125, in _ensure_alive
+    raise InterfaceError(self._close_reason)
+pymysql.err.InterfaceError: Cancelled during execution
+13:40:42 ERROR   [-] app.core.exceptions - 未处理异常: POST /api/v1/agent/chat/stream
+Traceback (most recent call last):
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1147, in _commit_impl
+    self.engine.dialect.do_commit(self.connection)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 715, in do_commit
+    dbapi_connection.commit()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 380, in commit
+    self._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 368, in _handle_exception
+    raise error.with_traceback(exc_info[2])
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 378, in commit
+    self.await_(self._connection.commit())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 393, in commit
+    await self._execute_command(COMMAND.COM_QUERY, "COMMIT")
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 706, in _execute_command
+    self._ensure_alive()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 1125, in _ensure_alive
+    raise InterfaceError(self._close_reason)
+pymysql.err.InterfaceError: Cancelled during execution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\python\AI Knowledge Base Agent Platform\backend\app\core\middleware.py", line 55, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\middleware\cors.py", line 88, in __call__
+    await self.app(scope, receive, send)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\fastapi\routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\fastapi\routing.py", line 116, in app
+    async with AsyncExitStack() as request_stack:
+               ~~~~~~~~~~~~~~^^
+  File "C:\Users\10767\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 768, in __aexit__
+    raise exc
+  File "C:\Users\10767\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 751, in __aexit__
+    cb_suppress = await cb(*exc_details)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10767\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 221, in __aexit__
+    await anext(self.gen)
+  File "D:\python\AI Knowledge Base Agent Platform\backend\app\database\session.py", line 79, in get_mysql_db
+    await session.commit()  # 成功后提交事务
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 999, in commit
+    await greenlet_spawn(self.sync_session.commit)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2034, in commit
+    trans.commit(_to_root=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<string>", line 2, in commit
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1322, in commit
+    trans.commit()
+    ~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2642, in commit
+    self._do_commit()
+    ~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2747, in _do_commit
+    self._connection_commit_impl()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2718, in _connection_commit_impl
+    self.connection._commit_impl()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1149, in _commit_impl
+    self._handle_dbapi_exception(e, None, None, None, None)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2365, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1147, in _commit_impl
+    self.engine.dialect.do_commit(self.connection)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 715, in do_commit
+    dbapi_connection.commit()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 380, in commit
+    self._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 368, in _handle_exception
+    raise error.with_traceback(exc_info[2])
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 378, in commit
+    self.await_(self._connection.commit())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 393, in commit
+    await self._execute_command(COMMAND.COM_QUERY, "COMMIT")
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 706, in _execute_command
+    self._ensure_alive()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\aiomysql\connection.py", line 1125, in _ensure_alive
+    raise InterfaceError(self._close_reason)
+sqlalchemy.exc.InterfaceError: (pymysql.err.InterfaceError) Cancelled during execution
+(Background on this error at: https://sqlalche.me/e/20/rvf5)
+13:40:42 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:41:12 INFO    [-] app.core.redis_client - Redis 连接已关闭
+13:41:13 INFO    [-] app.core.redis_client - Redis 连接已关闭

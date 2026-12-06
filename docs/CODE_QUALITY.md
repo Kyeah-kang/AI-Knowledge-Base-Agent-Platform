@@ -25,14 +25,66 @@ cd backend
 ..\.venv\Scripts\python.exe -m pytest --cov=app      # 测试 + 覆盖率门禁
 ```
 
-## 当前基线（2026-11-09）
+## CI 隔离环境约定（2026-12-06）
+
+`backend/tests/test_dc_http.py` 会先检查连接目标，再执行真实 HTTP/数据库测试。
+CI 的 MySQL、PostgreSQL service 建库名及 backend job 连接库名都使用 `stage1_test`；
+三项服务的连接主机均为 `127.0.0.1`。Redis 映射为 `54893:6379`，job 使用
+`REDIS_PORT=54893`，满足测试禁止连接常用业务端口 `6379/51246` 的保护要求。
+Redis health check 在容器内部执行，仍使用内部端口 `6379`。
+
+修改 service 建库名或端口时，必须同步修改 job 环境变量，并在 pytest 前执行两套
+Alembic 迁移。不能修改安全断言或跳过 HTTP 测试来适配业务库配置。
+这些是 CI 专用配置，开发环境默认值与 `.env.example` 无需改成测试库。
+
+2026-12-06 在本机新建隔离三库后验证：HTTP 专项 **12 passed**，CI 同等全量命令
+**379 passed、1 skipped**，覆盖率 **82.01%**（门槛保持 **65%**），双库迁移及
+PostgreSQL migration drift check 均通过。唯一 skipped 为默认未开启的真实 LLM eval；
+Judge smoke 因缺少输入返回 `skipped`，不表示模型质量评测通过。
+
+本次为 Windows 本地验证，MySQL/PG 主机端口使用 `54891/54892`，Redis 与 CI 一致；
+不能代替 GitHub Ubuntu runner 的最终结果。Docker job 仍依赖 backend/frontend
+均成功，远端是否通过需推送后确认。原始结果见
+[本次验证记录](evidence/ci-2026-12-06/README.md)。
+
+## 历史基线（2026-12-04）
 
 | 门禁 | 命令 | 结果 |
 |---|---|---|
 | 静态检查 | `ruff check .` | **0 问题**（88 条历史问题已修） |
-| 类型检查 | `mypy app` | **0 问题**（71 个文件） |
-| 测试 | `pytest` | **158 passed** |
-| 覆盖率 | `pytest --cov=app` | **67.7%**（门禁 65%） |
+| 类型检查 | `mypy app` | **0 问题**（102 个文件） |
+| 快测 | `make test` | **263 passed**（约 8.6 秒，无外部依赖） |
+| 全量测试 | `pytest` | **295 个用例**（unit 232 / contract 31 / integration 31 / eval 1） |
+| 覆盖率 | `pytest --cov=app` | **约 67–68%**（CI 实测；门禁 65%） |
+
+> 本地跑 `--cov` 会得到 64% 左右并触发门禁失败，这是**预期**的：
+> 没有 MySQL/PG/Redis 时 integration 层不执行，那部分代码覆盖不到。
+> **覆盖率只在 CI 里作数。**
+
+## 测试分层
+
+| marker | 需要什么 | 用例数 | 命令 |
+|---|---|---|---|
+| `unit` | 无任何外部依赖 | 232 | `pytest -m unit` |
+| `contract` | 真实 ASGI 栈，依赖用替身 | 31 | `pytest -m contract` |
+| `integration` | 真实 MySQL / PG / Redis | 31 | `pytest -m integration` |
+| `eval` | 真实 LLM + 完整审批流程 | 1 | `RUN_AGENT_EVAL=1 pytest -m eval` |
+
+分层判据只有一条：**跑它需要什么**（不是按业务模块分）。
+
+## 覆盖率门禁怎么调
+
+固定数字会过期，所以**规则比数字重要**：
+
+1. **门禁 = CI 实测基线 − 3 个百分点**，留出正常波动空间
+2. **只升不降**：补了核心链路用例就上调；任何下调必须在本文件写明理由
+3. **每季度重测一次基线**：下载 CI 的 `coverage-report` artifact 看 `coverage.xml`
+4. **新增核心链路必须带测试**：检索三模式、鉴权、迁移、Agent 工具调用
+
+### 为什么不用「覆盖率不得低于 main」
+
+那需要 Codecov 之类的服务做基线比对。当前用「固定数字 + 季度人工校准」，
+成本为零，但足以拦住「删测试换速度」这类倒退——这正是门禁的目的。
 
 ## ruff 规则集：为什么只开这些
 

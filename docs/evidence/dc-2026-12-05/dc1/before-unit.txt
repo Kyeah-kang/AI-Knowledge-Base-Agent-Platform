@@ -1,0 +1,116 @@
+.FFFFFFFFFFFFFFF.                                                        [100%]
+================================== FAILURES ===================================
+____________ test_db_dependency_forwards_exit_before_return[error] ____________
+tests\test_dc_lifecycle.py:77: in test_db_dependency_forwards_exit_before_return
+    assert "rollback" in events
+E   AssertionError: assert 'rollback' in []
+___________ test_db_dependency_forwards_exit_before_return[cancel] ____________
+tests\test_dc_lifecycle.py:77: in test_db_dependency_forwards_exit_before_return
+    assert "rollback" in events
+E   AssertionError: assert 'rollback' in []
+____________ test_db_dependency_forwards_exit_before_return[close] ____________
+tests\test_dc_lifecycle.py:78: in test_db_dependency_forwards_exit_before_return
+    assert "close" in events, "inner database dependency is still suspended"
+E   AssertionError: inner database dependency is still suspended
+E   assert 'close' in []
+______ test_response_closes_suspended_service_on_send_failure[2.3-chat] _______
+tests\test_dc_lifecycle.py:120: in test_response_closes_suspended_service_on_send_failure
+    assert closed.is_set(), "response returned without closing service generator"
+E   AssertionError: response returned without closing service generator
+E   assert False
+E    +  where False = is_set()
+E    +    where is_set = <asyncio.locks.Event object at 0x00000151EF468A50 [unset]>.is_set
+______ test_response_closes_suspended_service_on_send_failure[2.3-agent] ______
+tests\test_dc_lifecycle.py:120: in test_response_closes_suspended_service_on_send_failure
+    assert closed.is_set(), "response returned without closing service generator"
+E   AssertionError: response returned without closing service generator
+E   assert False
+E    +  where False = is_set()
+E    +    where is_set = <asyncio.locks.Event object at 0x00000151EF450130 [unset]>.is_set
+______ test_response_closes_suspended_service_on_send_failure[2.4-chat] _______
+tests\test_dc_lifecycle.py:120: in test_response_closes_suspended_service_on_send_failure
+    assert closed.is_set(), "response returned without closing service generator"
+E   AssertionError: response returned without closing service generator
+E   assert False
+E    +  where False = is_set()
+E    +    where is_set = <asyncio.locks.Event object at 0x00000151EF0771D0 [unset]>.is_set
+______ test_response_closes_suspended_service_on_send_failure[2.4-agent] ______
+tests\test_dc_lifecycle.py:120: in test_response_closes_suspended_service_on_send_failure
+    assert closed.is_set(), "response returned without closing service generator"
+E   AssertionError: response returned without closing service generator
+E   assert False
+E    +  where False = is_set()
+E    +    where is_set = <asyncio.locks.Event object at 0x00000151EF3B2D50 [unset]>.is_set
+___________ test_llm_stream_closes_sdk_response[normal-chat_stream] ___________
+tests\test_dc_lifecycle.py:170: in test_llm_stream_closes_sdk_response
+    assert sdk.closed, "SDK response remained open after generator exit"
+E   AssertionError: SDK response remained open after generator exit
+E   assert False
+E    +  where False = <test_dc_lifecycle.test_llm_stream_closes_sdk_response.<locals>.SDKStream object at 0x00000151EF38A660>.closed
+_____ test_llm_stream_closes_sdk_response[normal-chat_with_tools_stream] ______
+tests\test_dc_lifecycle.py:170: in test_llm_stream_closes_sdk_response
+    assert sdk.closed, "SDK response remained open after generator exit"
+E   AssertionError: SDK response remained open after generator exit
+E   assert False
+E    +  where False = <test_dc_lifecycle.test_llm_stream_closes_sdk_response.<locals>.SDKStream object at 0x00000151EF38AF90>.closed
+___________ test_llm_stream_closes_sdk_response[close-chat_stream] ____________
+tests\test_dc_lifecycle.py:170: in test_llm_stream_closes_sdk_response
+    assert sdk.closed, "SDK response remained open after generator exit"
+E   AssertionError: SDK response remained open after generator exit
+E   assert False
+E    +  where False = <test_dc_lifecycle.test_llm_stream_closes_sdk_response.<locals>.SDKStream object at 0x00000151EF38B380>.closed
+______ test_llm_stream_closes_sdk_response[close-chat_with_tools_stream] ______
+tests\test_dc_lifecycle.py:170: in test_llm_stream_closes_sdk_response
+    assert sdk.closed, "SDK response remained open after generator exit"
+E   AssertionError: SDK response remained open after generator exit
+E   assert False
+E    +  where False = <test_dc_lifecycle.test_llm_stream_closes_sdk_response.<locals>.SDKStream object at 0x00000151EF38B770>.closed
+___________ test_llm_stream_closes_sdk_response[error-chat_stream] ____________
+tests\test_dc_lifecycle.py:170: in test_llm_stream_closes_sdk_response
+    assert sdk.closed, "SDK response remained open after generator exit"
+E   AssertionError: SDK response remained open after generator exit
+E   assert False
+E    +  where False = <test_dc_lifecycle.test_llm_stream_closes_sdk_response.<locals>.SDKStream object at 0x00000151EF38BB60>.closed
+______ test_llm_stream_closes_sdk_response[error-chat_with_tools_stream] ______
+tests\test_dc_lifecycle.py:170: in test_llm_stream_closes_sdk_response
+    assert sdk.closed, "SDK response remained open after generator exit"
+E   AssertionError: SDK response remained open after generator exit
+E   assert False
+E    +  where False = <test_dc_lifecycle.test_llm_stream_closes_sdk_response.<locals>.SDKStream object at 0x00000151EF480050>.closed
+___________ test_llm_stream_closes_sdk_response[cancel-chat_stream] ___________
+tests\test_dc_lifecycle.py:170: in test_llm_stream_closes_sdk_response
+    assert sdk.closed, "SDK response remained open after generator exit"
+E   AssertionError: SDK response remained open after generator exit
+E   assert False
+E    +  where False = <test_dc_lifecycle.test_llm_stream_closes_sdk_response.<locals>.SDKStream object at 0x00000151EF480440>.closed
+_____ test_llm_stream_closes_sdk_response[cancel-chat_with_tools_stream] ______
+tests\test_dc_lifecycle.py:170: in test_llm_stream_closes_sdk_response
+    assert sdk.closed, "SDK response remained open after generator exit"
+E   AssertionError: SDK response remained open after generator exit
+E   assert False
+E    +  where False = <test_dc_lifecycle.test_llm_stream_closes_sdk_response.<locals>.SDKStream object at 0x00000151EF480830>.closed
+============================== warnings summary ===============================
+tests/test_dc_lifecycle.py::test_agent_cancel_scope_does_not_interrupt_terminal_cleanup
+  D:\python\AI Knowledge Base Agent Platform\backend\app\services\agent_service.py:205: RuntimeWarning: coroutine 'sleep' was never awaited
+    await self.db.rollback()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_dc_lifecycle.py::test_db_dependency_forwards_exit_before_return[error]
+FAILED tests/test_dc_lifecycle.py::test_db_dependency_forwards_exit_before_return[cancel]
+FAILED tests/test_dc_lifecycle.py::test_db_dependency_forwards_exit_before_return[close]
+FAILED tests/test_dc_lifecycle.py::test_response_closes_suspended_service_on_send_failure[2.3-chat]
+FAILED tests/test_dc_lifecycle.py::test_response_closes_suspended_service_on_send_failure[2.3-agent]
+FAILED tests/test_dc_lifecycle.py::test_response_closes_suspended_service_on_send_failure[2.4-chat]
+FAILED tests/test_dc_lifecycle.py::test_response_closes_suspended_service_on_send_failure[2.4-agent]
+FAILED tests/test_dc_lifecycle.py::test_llm_stream_closes_sdk_response[normal-chat_stream]
+FAILED tests/test_dc_lifecycle.py::test_llm_stream_closes_sdk_response[normal-chat_with_tools_stream]
+FAILED tests/test_dc_lifecycle.py::test_llm_stream_closes_sdk_response[close-chat_stream]
+FAILED tests/test_dc_lifecycle.py::test_llm_stream_closes_sdk_response[close-chat_with_tools_stream]
+FAILED tests/test_dc_lifecycle.py::test_llm_stream_closes_sdk_response[error-chat_stream]
+FAILED tests/test_dc_lifecycle.py::test_llm_stream_closes_sdk_response[error-chat_with_tools_stream]
+FAILED tests/test_dc_lifecycle.py::test_llm_stream_closes_sdk_response[cancel-chat_stream]
+FAILED tests/test_dc_lifecycle.py::test_llm_stream_closes_sdk_response[cancel-chat_with_tools_stream]
+15 failed, 2 passed, 1 warning in 0.28s

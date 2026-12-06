@@ -1,0 +1,6 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', '-m', 'pytest', 'tests/test_agent_p1_integration.py', 'tests/test_agent_p2_integration.py', 'tests/test_stage1_integration.py', 'tests/test_p1_14_reliability.py', '-q', '--tb=short']
+cwd=D:\python\AI Knowledge Base Agent Platform\backend
+..........................                                               [100%]
+26 passed in 46.96s
+
+exit_code=0

@@ -1,0 +1,95 @@
+{
+  "sessions": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "messages": [
+    {
+      "session_id": 1,
+      "role": "user",
+      "content": "DC2验收冷启动Chat停止后完成"
+    },
+    {
+      "session_id": 1,
+      "role": "assistant",
+      "content": "隔离测试回答。"
+    },
+    {
+      "session_id": 2,
+      "role": "user",
+      "content": "DC2验收冷启动Agent慢速停止"
+    },
+    {
+      "session_id": 2,
+      "role": "user",
+      "content": "DC2验收冷启动Agent停止后完成"
+    },
+    {
+      "session_id": 2,
+      "role": "assistant",
+      "content": "隔离测试回答。"
+    },
+    {
+      "session_id": 2,
+      "role": "user",
+      "content": "DC2验收冷启动Agent慢速导航"
+    },
+    {
+      "session_id": 1,
+      "role": "user",
+      "content": "DC2验收冷启动Chat导航后完成"
+    },
+    {
+      "session_id": 1,
+      "role": "assistant",
+      "content": "隔离测试回答。"
+    },
+    {
+      "session_id": 3,
+      "role": "user",
+      "content": "DC2验收冷启动Agent慢速导航复核"
+    },
+    {
+      "session_id": 4,
+      "role": "user",
+      "content": "DC2验收冷启动Agent导航后完成"
+    },
+    {
+      "session_id": 4,
+      "role": "assistant",
+      "content": "隔离测试回答。"
+    }
+  ],
+  "runs": [
+    {
+      "session_id": 2,
+      "run_id": "N9-vHtDD9qOvO4fks_RMGT-l-rIl04xO",
+      "status": "stopped"
+    },
+    {
+      "session_id": 2,
+      "run_id": "Ojp9AAHU_a7NjoAFhxMh_6zHW7W5Yd1U",
+      "status": "completed"
+    },
+    {
+      "session_id": 2,
+      "run_id": "O_GoYWsjAD-rsbBfwD97mJm_LFmmyjku",
+      "status": "running"
+    },
+    {
+      "session_id": 3,
+      "run_id": "vkRBj-7oKIM6SnPZ83LU10sMLpw96r7u",
+      "status": "stopped"
+    },
+    {
+      "session_id": 4,
+      "run_id": "1blX25CZQpeHu46HikRZ-MTa3wprmEfI",
+      "status": "completed"
+    }
+  ],
+  "mysql_active_transactions": [],
+  "pg_idle_transactions": [],
+  "ui_session_locks": []
+}

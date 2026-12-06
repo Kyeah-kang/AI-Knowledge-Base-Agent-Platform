@@ -22,6 +22,8 @@ import pytest
 from app.core.config import settings
 from scripts.evaluate_agent import BASELINE, DATA, evaluate
 
+pytestmark = pytest.mark.eval
+
 
 def _eval_should_run() -> bool:
     """双重门槛：显式开关 + 真实凭据。

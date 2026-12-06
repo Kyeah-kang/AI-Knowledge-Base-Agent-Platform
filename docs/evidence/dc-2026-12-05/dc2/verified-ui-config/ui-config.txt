@@ -1,0 +1,121 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', '-m', 'pytest', 'tests/test_agent_p1_integration.py', 'tests/test_agent_p2_integration.py', 'tests/test_stage1_integration.py', 'tests/test_p1_14_reliability.py', '-q', '--tb=short']
+cwd=D:\python\AI Knowledge Base Agent Platform\backend
+..FFF..FFF.FF......F.F....                                               [100%]
+================================== FAILURES ===================================
+______________ test_p2_approval_requeues_and_completes_same_run _______________
+tests\test_agent_p1_integration.py:287: in test_p2_approval_requeues_and_completes_same_run
+    submitted = await AgentService(db).submit_task("请算 2+3", user.id)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\services\agent_service.py:356: in submit_task
+    raise AppException(503, "Agent 长任务未启用", http_status_code=503)
+E   app.core.exceptions.AppException: Agent 长任务未启用
+_____________ test_p2_recovery_reuses_mysql_checkpoint_after_tool _____________
+tests\test_agent_p1_integration.py:348: in test_p2_recovery_reuses_mysql_checkpoint_after_tool
+    submitted = await AgentService(db).submit_task("请算 2+3", user.id)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\services\agent_service.py:356: in submit_task
+    raise AppException(503, "Agent 长任务未启用", http_status_code=503)
+E   app.core.exceptions.AppException: Agent 长任务未启用
+___________________ test_p2_worker_renews_and_cancels_task ____________________
+tests\test_agent_p1_integration.py:397: in test_p2_worker_renews_and_cancels_task
+    run = await AgentService(db).submit_task("可取消的测试任务", user.id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\services\agent_service.py:356: in submit_task
+    raise AppException(503, "Agent 长任务未启用", http_status_code=503)
+E   app.core.exceptions.AppException: Agent 长任务未启用
+______________ test_durable_task_claim_checkpoint_and_completion ______________
+tests\test_agent_p2_integration.py:51: in test_durable_task_claim_checkpoint_and_completion
+    run = await service.submit_task(
+app\services\agent_service.py:356: in submit_task
+    raise AppException(503, "Agent 长任务未启用", http_status_code=503)
+E   app.core.exceptions.AppException: Agent 长任务未启用
+---------------------------- Captured stdout call -----------------------------
+13:25:20 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+------------------------------ Captured log call ------------------------------
+INFO     app.core.redis_client:redis_client.py:85 Redis 连接成功: 127.0.0.1:54893
+-------------------------- Captured stdout teardown ---------------------------
+13:25:21 INFO    [-] app.core.redis_client - Redis 连接已关闭
+---------------------------- Captured log teardown ----------------------------
+INFO     app.core.redis_client:redis_client.py:108 Redis 连接已关闭
+_______________________ test_task_cancel_is_idempotent ________________________
+tests\test_agent_p2_integration.py:89: in test_task_cancel_is_idempotent
+    run = await service.submit_task(content="取消任务", user_id=user.id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\services\agent_service.py:356: in submit_task
+    raise AppException(503, "Agent 长任务未启用", http_status_code=503)
+E   app.core.exceptions.AppException: Agent 长任务未启用
+---------------------------- Captured stdout call -----------------------------
+13:25:21 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+------------------------------ Captured log call ------------------------------
+INFO     app.core.redis_client:redis_client.py:85 Redis 连接成功: 127.0.0.1:54893
+-------------------------- Captured stdout teardown ---------------------------
+13:25:21 INFO    [-] app.core.redis_client - Redis 连接已关闭
+---------------------------- Captured log teardown ----------------------------
+INFO     app.core.redis_client:redis_client.py:108 Redis 连接已关闭
+_________ test_checkpoint_update_filter_before_delete_and_lost_lease __________
+tests\test_agent_p2_integration.py:108: in test_checkpoint_update_filter_before_delete_and_lost_lease
+    run = await service.submit_task(content="检查点测试", user_id=user.id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\services\agent_service.py:356: in submit_task
+    raise AppException(503, "Agent 长任务未启用", http_status_code=503)
+E   app.core.exceptions.AppException: Agent 长任务未启用
+---------------------------- Captured stdout call -----------------------------
+13:25:21 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+------------------------------ Captured log call ------------------------------
+INFO     app.core.redis_client:redis_client.py:85 Redis 连接成功: 127.0.0.1:54893
+-------------------------- Captured stdout teardown ---------------------------
+13:25:21 INFO    [-] app.core.redis_client - Redis 连接已关闭
+---------------------------- Captured log teardown ----------------------------
+INFO     app.core.redis_client:redis_client.py:108 Redis 连接已关闭
+______________ test_long_task_freezes_model_when_session_changes ______________
+tests\test_stage1_integration.py:86: in test_long_task_freezes_model_when_session_changes
+    run = await AgentService(db).submit_task("task", user.id, session.id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\services\agent_service.py:356: in submit_task
+    raise AppException(503, "Agent 长任务未启用", http_status_code=503)
+E   app.core.exceptions.AppException: Agent 长任务未启用
+_______________ test_worker_fails_when_frozen_model_is_revoked ________________
+tests\test_stage1_integration.py:112: in test_worker_fails_when_frozen_model_is_revoked
+    run = await AgentService(db).submit_task("task", user.id, session.id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\services\agent_service.py:356: in submit_task
+    raise AppException(503, "Agent 长任务未启用", http_status_code=503)
+E   app.core.exceptions.AppException: Agent 长任务未启用
+_____________________ test_llm_chat_retries_then_succeeds _____________________
+tests\test_p1_14_reliability.py:139: in fake_create
+    raise server_error()
+E   openai.InternalServerError: 500 internal
+
+During handling of the above exception, another exception occurred:
+tests\test_p1_14_reliability.py:146: in test_llm_chat_retries_then_succeeds
+    result = await svc.chat([{"role": "user", "content": "hi"}], use_cache=False)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\services\llm_service.py:223: in chat
+    raise AppException(
+E   app.core.exceptions.AppException: LLM 调用失败：500 internal
+_____________________ test_llm_stream_retries_create_only _____________________
+tests\test_p1_14_reliability.py:185: in fake_create
+    raise server_error()
+E   openai.InternalServerError: 500 internal
+
+During handling of the above exception, another exception occurred:
+tests\test_p1_14_reliability.py:192: in test_llm_stream_retries_create_only
+    tokens = [t async for t in svc.chat_stream([{"role": "user", "content": "hi"}])]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\services\llm_service.py:349: in chat_stream
+    raise AppException(
+E   app.core.exceptions.AppException: LLM 流式调用失败：500 internal
+=========================== short test summary info ===========================
+FAILED tests/test_agent_p1_integration.py::test_p2_approval_requeues_and_completes_same_run
+FAILED tests/test_agent_p1_integration.py::test_p2_recovery_reuses_mysql_checkpoint_after_tool
+FAILED tests/test_agent_p1_integration.py::test_p2_worker_renews_and_cancels_task
+FAILED tests/test_agent_p2_integration.py::test_durable_task_claim_checkpoint_and_completion
+FAILED tests/test_agent_p2_integration.py::test_task_cancel_is_idempotent - a...
+FAILED tests/test_agent_p2_integration.py::test_checkpoint_update_filter_before_delete_and_lost_lease
+FAILED tests/test_stage1_integration.py::test_long_task_freezes_model_when_session_changes
+FAILED tests/test_stage1_integration.py::test_worker_fails_when_frozen_model_is_revoked
+FAILED tests/test_p1_14_reliability.py::test_llm_chat_retries_then_succeeds
+FAILED tests/test_p1_14_reliability.py::test_llm_stream_retries_create_only
+10 failed, 16 passed in 40.32s
+
+exit_code=1

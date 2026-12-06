@@ -1,0 +1,10 @@
+
+> frontend@0.0.0 lint
+> oxlint
+
+src/App.tsx:27:5: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'init' help: Either include it or remove the dependency array.
+src/pages/Profile.tsx:15:5: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'form' help: Either include it or remove the dependency array.
+src/pages/DocumentList.tsx:43:21: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'fetchData' help: Either include it or remove the dependency array.
+src/pages/DocumentList.tsx:51:37: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'fetchData' help: Either include it or remove the dependency array.
+src/pages/Chat.tsx:77:5: warning react-hooks(exhaustive-deps): React Hook useEffect has missing dependencies: 'reset', and 'setSessions' help: Either include it or remove the dependency array.
+src/pages/Chat.tsx:84:7: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'loadSession' help: Either include it or remove the dependency array.

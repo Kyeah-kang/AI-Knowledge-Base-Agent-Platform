@@ -1,0 +1,2983 @@
+{
+  "note": "Byte-preserving inventory of DC-2 artifacts; this file excludes itself. Result lines are an index, not a substitute for reading the referenced log and README validity notes.",
+  "files": [
+    {
+      "path": "agent-eval-final.json",
+      "bytes": 8723,
+      "sha256": "609068ee20bd15ed731b579f7205cad225eb20b61c51fed030479188e9f1cf2d",
+      "result_lines": [
+        "\"status\": \"passed\",",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"failed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"permission_error\"",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "agent-eval-final.txt",
+      "bytes": 11,
+      "sha256": "0e8f3b7429d41c6e162a834390e90a94ff4a3021f8e8d906992275749efc6d60",
+      "result_lines": [
+        "passed 13"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "agent-eval.json",
+      "bytes": 8721,
+      "sha256": "1fd80062439dc77a1911adef7344c6ec3b9d1af15d31818953371588ce9ac6e7",
+      "result_lines": [
+        "\"status\": \"passed\",",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"failed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"permission_error\"",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "agent-eval.txt",
+      "bytes": 11,
+      "sha256": "0e8f3b7429d41c6e162a834390e90a94ff4a3021f8e8d906992275749efc6d60",
+      "result_lines": [
+        "passed 13"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "backend-final.txt",
+      "bytes": 17186,
+      "sha256": "9541d37c7921d1ae5bd3abdf72351e00967aa0955e69571745b04249a02a0d35",
+      "result_lines": [
+        "raise server_error()",
+        "E   openai.InternalServerError: 500 internal",
+        "raise server_error()",
+        "E   openai.InternalServerError: 500 internal",
+        "33 files skipped due to complete coverage.",
+        "FAILED tests/test_agent_p1_integration.py::test_p2_approval_requeues_and_completes_same_run",
+        "FAILED tests/test_agent_p1_integration.py::test_p2_recovery_reuses_mysql_checkpoint_after_tool",
+        "FAILED tests/test_agent_p1_integration.py::test_p2_worker_renews_and_cancels_task",
+        "FAILED tests/test_agent_p2_integration.py::test_durable_task_claim_checkpoint_and_completion",
+        "FAILED tests/test_agent_p2_integration.py::test_task_cancel_is_idempotent - a...",
+        "FAILED tests/test_agent_p2_integration.py::test_checkpoint_update_filter_before_delete_and_lost_lease",
+        "FAILED tests/test_p1_14_reliability.py::test_llm_chat_retries_then_succeeds",
+        "FAILED tests/test_p1_14_reliability.py::test_llm_stream_retries_create_only",
+        "FAILED tests/test_stage1_integration.py::test_long_task_freezes_model_when_session_changes",
+        "FAILED tests/test_stage1_integration.py::test_worker_fails_when_frozen_model_is_revoked",
+        "10 failed, 360 passed, 1 deselected in 142.06s (0:02:22)",
+        "backend_exit_code=1 agent_eval_exit_code=0"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "backend-ui-fix-unit.txt",
+      "bytes": 101,
+      "sha256": "a75c86b8ce2905074475d8ae188b0a229a4dd8b526362855b28a736d101606b3",
+      "result_lines": [
+        "18 passed in 0.08s"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "backend.txt",
+      "bytes": 8568,
+      "sha256": "a91ae1a5947e7c8c51568a7db9473fcd44a164059fdc6a9a4844c829a10f0161",
+      "result_lines": [
+        "34 files skipped due to complete coverage.",
+        "369 passed, 1 deselected in 135.32s (0:02:15)"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "cleanup-final-after.json",
+      "bytes": 219,
+      "sha256": "817c728e73a1b2474511c7c1887ec76ff859248828b1d1776046572981b1d9be",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "cleanup-final-before.json",
+      "bytes": 1571,
+      "sha256": "3f655fcc147321192efed93976323f0c3eb0a1c6b4c01858dab55e4ab5ed0fcf",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "cleanup.json",
+      "bytes": 3650,
+      "sha256": "bdff35cf0faf91843e428f2cf7dd3e17f6993fc3b8f93fef10bc158098b6dc8b",
+      "result_lines": [
+        "\"Only verified task PIDs and the three named disposable containers were stopped/removed.\","
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "config-final.txt",
+      "bytes": 72,
+      "sha256": "341ac21a62fe311953942517e0a388fd29cda7e6f0fb6f0831fc129f109f6745",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "config.txt",
+      "bytes": 54,
+      "sha256": "80559ecd6b667b00b5a271c984f7270e831e5359e3d162c852e20253ed62523c",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "containers-after-cleanup.jsonl",
+      "bytes": 17569,
+      "sha256": "d2ad723b603adb9d9b6da47e58e49e3dffe972f5159d0c82da844d171b32d723",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "containers-before-cleanup.jsonl",
+      "bytes": 19323,
+      "sha256": "7fb7ae9b425549a7c6046974bb401689eb3172ba836b1f3d70be3b2babaacf30",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "frontend-build-after-ui-fix.txt",
+      "bytes": 736,
+      "sha256": "716824547cb770e27d489f773d966d5c93cb10dea7858666a2e07d85b046a33b",
+      "result_lines": [
+        "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "frontend-build-final.txt",
+      "bytes": 723,
+      "sha256": "41f0ae3571cd57c494f47a4ea5465fd118a689eb3afc7b329fcfdf90ff671e29",
+      "result_lines": [
+        "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "frontend-build.txt",
+      "bytes": 705,
+      "sha256": "a6baa397fdc985a165d5dc29120613226505275af7ca0266b574a16f90af71d5",
+      "result_lines": [
+        "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "frontend-final-exit-codes.txt",
+      "bytes": 63,
+      "sha256": "70b57db4798a3d153767345b36cb849ccd3b6b19917621decaa89f8bb7c3f780",
+      "result_lines": [
+        "frontend_tests_exit_code=0 lint_exit_code=0 build_exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "frontend-lint-final.txt",
+      "bytes": 1132,
+      "sha256": "83c7949421fe4ecb8696320dc89b4d9d85735ac407a5ed18785743a154289ca3",
+      "result_lines": [
+        "src/pages/Profile.tsx:15:5: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'form' help: Either include it or remove the dependency array.",
+        "src/App.tsx:27:5: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'init' help: Either include it or remove the dependency array.",
+        "src/pages/DocumentList.tsx:43:21: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'fetchData' help: Either include it or remove the dependency array.",
+        "src/pages/DocumentList.tsx:51:37: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'fetchData' help: Either include it or remove the dependency array.",
+        "src/pages/Chat.tsx:77:5: warning react-hooks(exhaustive-deps): React Hook useEffect has missing dependencies: 'reset', and 'setSessions' help: Either include it or remove the dependency array.",
+        "src/pages/Chat.tsx:84:7: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'loadSession' help: Either include it or remove the dependency array."
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "frontend-lint.txt",
+      "bytes": 1122,
+      "sha256": "65cd675f0fe99cd65f334bd6d8fd794b06e4e834e6f39ea64eb6e1b801ded003",
+      "result_lines": [
+        "src/pages/Profile.tsx:15:5: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'form' help: Either include it or remove the dependency array.",
+        "src/App.tsx:27:5: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'init' help: Either include it or remove the dependency array.",
+        "src/pages/DocumentList.tsx:43:21: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'fetchData' help: Either include it or remove the dependency array.",
+        "src/pages/DocumentList.tsx:51:37: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'fetchData' help: Either include it or remove the dependency array.",
+        "src/pages/Chat.tsx:77:5: warning react-hooks(exhaustive-deps): React Hook useEffect has missing dependencies: 'reset', and 'setSessions' help: Either include it or remove the dependency array.",
+        "src/pages/Chat.tsx:84:7: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'loadSession' help: Either include it or remove the dependency array."
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "frontend-source-reuse.json",
+      "bytes": 401,
+      "sha256": "b9611ef5434104ae4b569cbffb06c58aa8d491dfa4f4940e1ee2de26c70ed415",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "frontend-tests-after-ui-fix.txt",
+      "bytes": 277,
+      "sha256": "70d3bc189861277fa8486307fd996a3a6cdd1c8c84f554be2c8cd4c5131740a7",
+      "result_lines": [
+        "Test Files  4 passed (4)",
+        "Tests  42 passed (42)",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "frontend-tests-final.txt",
+      "bytes": 270,
+      "sha256": "d3e757684074946526c84ebba0a325e14a7898539bef22e7dc863b0174aedbe8",
+      "result_lines": [
+        "Test Files  4 passed (4)",
+        "Tests  42 passed (42)"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "frontend-tests.txt",
+      "bytes": 257,
+      "sha256": "9429ed5a062fcc0a27f9b7de1a97a92b23269583b0c6843f880f10a92ccd83fc",
+      "result_lines": [
+        "Test Files  4 passed (4)",
+        "Tests  42 passed (42)"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "inspect_ui_state.py",
+      "bytes": 3265,
+      "sha256": "903fea5f0ad83c92ac31b195513d85b7d98ad53636bc782a5ac690b42f90828c"
+    },
+    {
+      "path": "mypy-final.txt",
+      "bytes": 205,
+      "sha256": "4ff5386bf36f445105bdb6694070e4ee79aad7089ae8e2df4d0bf5818d903d48",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "mypy.txt",
+      "bytes": 205,
+      "sha256": "4ff5386bf36f445105bdb6694070e4ee79aad7089ae8e2df4d0bf5818d903d48",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "pytest-logs/app.log",
+      "bytes": 33643,
+      "sha256": "23de926128bfe9067094f06dcd5589eb74f0b1e2103bfa2d22634b496af75ad3",
+      "result_lines": [
+        "13:04:12 WARNING [-] app.services.agent_service - Agent 流式对话失败：Agent 运行已取消",
+        "13:04:36 WARNING [0c2f196cccaa4d04] app.core.health - 依赖探活失败: mysql -> RuntimeError: mysql down",
+        "13:04:36 ERROR   [0c2f196cccaa4d04] app.main - 健康检查失败 | dependencies={'mysql': {'status': 'down', 'latency_ms': 0.46, 'error': 'RuntimeError: mysql down'}, 'postgres': {'status': 'up', 'latency_ms': 0.03}, 'redis': {'status': 'up', 'latency_ms': 0.01}}",
+        "13:04:36 WARNING [f562c8c02dff44d5] app.core.health - 依赖探活失败: redis -> RuntimeError: redis down",
+        "13:04:36 WARNING [-] app.services.llm_service - 模型 test-model 不在允许列表 ['deepseek-chat'] 中，改用默认模型 deepseek-chat",
+        "13:04:36 WARNING [-] app.services.llm_service - 模型 test-model 不在允许列表 ['deepseek-chat'] 中，改用默认模型 deepseek-chat",
+        "13:04:36 WARNING [-] app.agent.graph - Agent 达到最大迭代次数（3），强制结束",
+        "13:04:36 WARNING [-] app.agent.graph - LangGraph failed. Using the manual loop.",
+        "13:04:36 WARNING [-] app.agent.graph - Agent 达到最大迭代次数（2），强制结束",
+        "13:04:36 WARNING [-] app.agent.graph - Agent 未产出回答（已用 2 轮迭代），触发兜底总结",
+        "13:04:36 WARNING [-] app.agent.graph - Agent 总结调用失败，使用兜底文案: upstream 500",
+        "13:04:36 WARNING [-] app.agent.tools - 忽略同名动态工具 'web_search'（已由系统工具提供）",
+        "13:04:36 WARNING [-] app.agent.tools - 忽略同名动态工具 'calculator'（已由系统工具提供）",
+        "13:04:36 WARNING [-] app.agent.tools - 忽略同名动态工具 'knowledge_retrieval'（已由系统工具提供）",
+        "13:04:37 ERROR   [-] app.services.knowledge_base_service - 拒绝删除知识库 #1：PostgreSQL 会话不可用，删除会留下 2 个文档的孤儿切片",
+        "13:04:37 WARNING [-] app.core.health - 依赖探活失败: mysql -> RuntimeError: mysql down",
+        "13:04:37 WARNING [-] app.core.health - 依赖探活失败: redis -> RuntimeError: redis down",
+        "13:04:37 WARNING [-] app.core.rate_limiter - 速率限制触发: k (estimated=14.8, limit=10)",
+        "13:04:37 WARNING [-] passlib.handlers.bcrypt - (trapped) error reading bcrypt version",
+        "AttributeError: module 'bcrypt' has no attribute '__about__'",
+        "13:05:58 ERROR   [-] app.rag.embeddings - Embedding 调用失败: Embedding 维度不匹配（embed）：模型 fake-embedding-model 返回 8 维，但 EMBEDDING_DIMENSION=1024。请统一 模型维度 / EMBEDDING_DIMENSION / document_chunks.embedding 列维度 三者。",
+        "13:05:58 ERROR   [-] app.rag.embeddings - 批量 Embedding 调用失败: Embedding 维度不匹配（embed_batch）：模型 fake-embedding-model 返回 8 维，但 EMBEDDING_DIMENSION=1024。请统一 模型维度 / EMBEDDING_DIMENSION / document_chunks.embedding 列维度 三者。",
+        "13:05:58 ERROR   [-] app.rag.retriever - RAG 检索不可用：Embedding 服务未配置（EMBEDDING_API_KEY 为空）",
+        "13:05:58 ERROR   [-] app.rag.retriever - RAG 检索失败：向量检索出错: connection refused",
+        "13:05:58 ERROR   [-] app.rag.retriever - RAG 检索失败：查询向量生成失败: 401 Unauthorized",
+        "13:05:58 ERROR   [-] app.services.document_service - 文档上传被拒绝：向量库未连接",
+        "13:05:58 ERROR   [-] app.services.chat_service - RAG 检索不可用：向量库会话缺失，但请求指定了知识库",
+        "13:05:58 WARNING [-] app.services.chat_service - 流式问答失败（会话 #1）：知识库检索不可用：向量库未连接",
+        "13:05:58 ERROR   [-] app.rag.retriever - RAG 检索失败：向量检索出错: FakeVectorStore.similarity_search() got an unexpected keyword argument 'tenant_id'",
+        "13:05:58 WARNING [-] app.services.chat_service - 流式问答失败（会话 #1）：知识库检索失败：向量检索出错"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "rate-limit-post-fix.txt",
+      "bytes": 137,
+      "sha256": "7b7369b2fccafbc9ec509355d71b017ab71c6581348cff7ac04b531ff42ce1ac",
+      "result_lines": [
+        "1 passed in 1.16s",
+        "pytest_exit_code=0 ruff_exit_code=1"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "rate-limit-pre-fix.txt",
+      "bytes": 113,
+      "sha256": "9b3f76a74c26b7f93b7700e3e715a9a48e3ea13937e30346a27d382886463ae1",
+      "result_lines": [
+        "1 passed in 2.42s",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "README.md",
+      "bytes": 9638,
+      "sha256": "c1aedad1d7d3ddbf727c944ee2caf547f1a8f80bba589a1a852a254a74dcd98e"
+    },
+    {
+      "path": "ruff-final.txt",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "result_lines": [
+        "All checks passed!"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ruff-rate-limit-fix.txt",
+      "bytes": 99,
+      "sha256": "6cd063e8699c06a5849897e38ee6fe4c126eb932afff99da2f2b98e2f005a419",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ruff-ui-fix.txt",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "result_lines": [
+        "All checks passed!"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ruff.txt",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "result_lines": [
+        "All checks passed!"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "run_checks.py",
+      "bytes": 8366,
+      "sha256": "36bba8daecf736921e1d9c7a013a20ded9fdd6cf668c4e3bb1b4d19509485093"
+    },
+    {
+      "path": "runtime-comparison.json",
+      "bytes": 923,
+      "sha256": "34afcbd7c2e99966b806c65ffdd61ec6f8e5448f4e520e261e790d3259701fb9",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "secret-scan.txt",
+      "bytes": 287,
+      "sha256": "eee670b1372fcdc240395c952c734348315fb68c210eefe0fc11d1c32bb720f3",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "source-manifest-937aa5d.json",
+      "bytes": 56296,
+      "sha256": "c86338d430880fbb732c535e24222458c72d1e3ffdcdade29e473b2feffda053",
+      "result_lines": [],
+      "resource_error_markers": 2
+    },
+    {
+      "path": "source-manifest.json",
+      "bytes": 54103,
+      "sha256": "732fa058295416f1a51bf9fbaaee9a617121d43a29ac95c4e7e5f22a7f382587",
+      "result_lines": [],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "static-final-exit-codes.txt",
+      "bytes": 54,
+      "sha256": "84d0fe889b43088beca422b8142dc835a93b4f16078779e3f3a719f02150d562",
+      "result_lines": [
+        "ruff_exit_code=0 mypy_exit_code=0 config_exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-attempt.json",
+      "bytes": 743,
+      "sha256": "22e644b8e1d0eea59e3a1332f95e0a122fe2888cb880d42e9d813a138c09b92b",
+      "result_lines": [
+        "\"service_start\": \"completed; isolated upstream/backend/frontend processes on localhost started\",",
+        "\"browser_state_capture\": \"failed twice for the selected Edge window\",",
+        "\"errors\": ["
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/after-rate-limit-fix/app.log",
+      "bytes": 76706,
+      "sha256": "0d1cf1fe5caededa90bfadb7d614bda2959644f5a59f075c82106900c2bc534a",
+      "result_lines": [
+        "12:47:11 ERROR   [c11522c570de4041] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception terminating connection <AdaptedConnection <aiomysql.connection.Connection object at 0x0000026B2DD3ED50>>",
+        "asyncio.exceptions.CancelledError: Cancelled via cancel scope 26b2cefaf90 by <Task pending name='Task-70' coro=<RequestResponseCycle.run_asgi() running at D:\\python\\AI Knowledge Base Agent Platform\\backend\\.venv\\Lib\\site-packages\\uvicorn\\protocols\\http\\h11_impl.py:415> cb=[set.discard()]>",
+        "12:47:11 ERROR   [c11522c570de4041] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception during reset or similar",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "pymysql.err.InterfaceError: Cancelled during execution",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "sqlalchemy.exc.InterfaceError: (pymysql.err.InterfaceError) Cancelled during execution",
+        "(Background on this error at: https://sqlalche.me/e/20/rvf5)",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "pymysql.err.InterfaceError: Cancelled during execution",
+        "12:47:11 ERROR   [-] app.core.exceptions - 未处理异常: POST /api/v1/agent/chat/stream",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "pymysql.err.InterfaceError: Cancelled during execution",
+        "File \"D:\\python\\AI Knowledge Base Agent Platform\\backend\\.venv\\Lib\\site-packages\\starlette\\middleware\\errors.py\", line 164, in __call__",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "sqlalchemy.exc.InterfaceError: (pymysql.err.InterfaceError) Cancelled during execution",
+        "(Background on this error at: https://sqlalche.me/e/20/rvf5)",
+        "12:50:14 ERROR   [918b2d6489e54f8b] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception terminating connection <AdaptedConnection <aiomysql.connection.Connection object at 0x0000026B2DD3EFD0>>",
+        "asyncio.exceptions.CancelledError: Cancelled via cancel scope 26b2dce2690 by <Task pending name='Task-116' coro=<RequestResponseCycle.run_asgi() running at D:\\python\\AI Knowledge Base Agent Platform\\backend\\.venv\\Lib\\site-packages\\uvicorn\\protocols\\http\\h11_impl.py:415> cb=[set.discard()]>",
+        "12:50:14 ERROR   [918b2d6489e54f8b] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception during reset or similar"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/app.log",
+      "bytes": 76227,
+      "sha256": "1cfca5a950e20215bd4d227be288dd73351b6484451d6830d21fc64174eb303c",
+      "result_lines": [
+        "11:24:14 WARNING [7937c84566af42c3] passlib.handlers.bcrypt - (trapped) error reading bcrypt version",
+        "AttributeError: module 'bcrypt' has no attribute '__about__'",
+        "11:39:59 ERROR   [8b0855daa21746f8] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception terminating connection <AdaptedConnection <aiomysql.connection.Connection object at 0x0000018CE3477750>>",
+        "asyncio.exceptions.CancelledError: Cancelled via cancel scope 18ce3f57890 by <Task pending name='starlette.middleware.base.BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.coro' coro=<BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.coro() running at D:\\python\\AI Knowledge Base Agent Platform\\backend\\.venv\\Lib\\site-packages\\starlette\\middleware\\base.py:144> cb=[TaskGroup._spawn.<locals>.task_done() at D:\\python\\AI Knowledge Base Agent Platform\\backend\\.venv\\Lib\\site-packages\\anyio\\_backends\\_asyncio.py:821]>",
+        "11:39:59 ERROR   [8b0855daa21746f8] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception during reset or similar",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "pymysql.err.InterfaceError: Cancelled during execution",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "sqlalchemy.exc.InterfaceError: (pymysql.err.InterfaceError) Cancelled during execution",
+        "(Background on this error at: https://sqlalche.me/e/20/rvf5)",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "pymysql.err.InterfaceError: Cancelled during execution",
+        "11:40:00 ERROR   [-] app.core.exceptions - 未处理异常: POST /api/v1/agent/chat/stream",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "pymysql.err.InterfaceError: Cancelled during execution",
+        "File \"D:\\python\\AI Knowledge Base Agent Platform\\backend\\.venv\\Lib\\site-packages\\starlette\\middleware\\errors.py\", line 164, in __call__",
+        "await self.app(scope, receive_or_disconnect, send_no_error)",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "sqlalchemy.exc.InterfaceError: (pymysql.err.InterfaceError) Cancelled during execution",
+        "(Background on this error at: https://sqlalche.me/e/20/rvf5)"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/backend-after-fix.log",
+      "bytes": 951,
+      "sha256": "a58a48b607899e612602c3a8b7c9ae5d1dca8a31ec7d343d6e83f2b9c0ee5a20",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/backend-dc2-final.stderr.log",
+      "bytes": 12230,
+      "sha256": "415c92179192770ab9ae1b4776f079318e529230ccefd1aa81e2c056fba093ad",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/backend-dc2-final.stderr.start-arg-failure.log",
+      "bytes": 124,
+      "sha256": "383b4e0ee16e324dc031b77e4b7b46456ebcc39b77e7b0cea2e9132b27335705",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/backend-dc2-final.stdout.log",
+      "bytes": 30694,
+      "sha256": "18c2f4225f6d4b5650d4e244b5975a4fd81871e32c903c88d40257af54ca3c34",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/backend-dc2-final.stdout.start-arg-failure.log",
+      "bytes": 78,
+      "sha256": "2741800eea2abc3efe47df894160fed608d154ac031ca64b3c55d9d1d2f7d1ac",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/backend.log",
+      "bytes": 56983,
+      "sha256": "14400f4a657954d7221b415159b9aa127a8906f97f7d204068be7e705d2d6584",
+      "result_lines": [
+        "11:24:14 WARNING [7937c84566af42c3] passlib.handlers.bcrypt - (trapped) error reading bcrypt version",
+        "AttributeError: module 'bcrypt' has no attribute '__about__'",
+        "11:39:59 ERROR   [8b0855daa21746f8] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception terminating connection <AdaptedConnection <aiomysql.connection.Connection object at 0x0000018CE3477750>>",
+        "asyncio.exceptions.CancelledError: Cancelled via cancel scope 18ce3f57890 by <Task pending name='starlette.middleware.base.BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.coro' coro=<BaseHTTPMiddleware.__call__.<locals>.call_next.<locals>.coro() running at D:\\python\\AI Knowledge Base Agent Platform\\backend\\.venv\\Lib\\site-packages\\starlette\\middleware\\base.py:144> cb=[TaskGroup._spawn.<locals>.task_done() at D:\\python\\AI Knowledge Base Agent Platform\\backend\\.venv\\Lib\\site-packages\\anyio\\_backends\\_asyncio.py:821]>",
+        "11:39:59 ERROR   [8b0855daa21746f8] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception during reset or similar",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "pymysql.err.InterfaceError: Cancelled during execution",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "sqlalchemy.exc.InterfaceError: (pymysql.err.InterfaceError) Cancelled during execution",
+        "(Background on this error at: https://sqlalche.me/e/20/rvf5)",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "pymysql.err.InterfaceError: Cancelled during execution",
+        "11:40:00 ERROR   [-] app.core.exceptions - δ�����쳣: POST /api/v1/agent/chat/stream",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "pymysql.err.InterfaceError: Cancelled during execution",
+        "File \"D:\\python\\AI Knowledge Base Agent Platform\\backend\\.venv\\Lib\\site-packages\\starlette\\middleware\\errors.py\", line 164, in __call__",
+        "await self.app(scope, receive_or_disconnect, send_no_error)",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "sqlalchemy.exc.InterfaceError: (pymysql.err.InterfaceError) Cancelled during execution",
+        "(Background on this error at: https://sqlalche.me/e/20/rvf5)"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/dc2-ui-processes.json",
+      "bytes": 249,
+      "sha256": "b2ca14151e6310bfea0e30f5b786254cde9285103dd536c77e0fadb89fc795fb",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/frontend-dc2-final.stderr.log",
+      "bytes": 142,
+      "sha256": "fd3ee8bc5dffc7717617d5f544eb4e38bdaf8528117e47a95aff1521fc558fe3",
+      "result_lines": [
+        "12:21:17 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version."
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/frontend-dc2-final.stderr.start-arg-failure.log",
+      "bytes": 124,
+      "sha256": "383b4e0ee16e324dc031b77e4b7b46456ebcc39b77e7b0cea2e9132b27335705",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/frontend-dc2-final.stdout.log",
+      "bytes": 108,
+      "sha256": "702dba4f459111b2bdd53834a0ab2867e65083b028b09f3f49dfca65bf8c3651",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/frontend-dc2-final.stdout.start-arg-failure.log",
+      "bytes": 78,
+      "sha256": "2741800eea2abc3efe47df894160fed608d154ac031ca64b3c55d9d1d2f7d1ac",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/frontend.log",
+      "bytes": 4485,
+      "sha256": "286b966fc5ba3abf964d7b532c0fe155e557a40e13aa8487a3bca879fa631a5d",
+      "result_lines": [
+        "11:23:01 [vite] (client) [console.error] Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.",
+        "11:24:15 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.",
+        "11:26:16 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.",
+        "11:29:42 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.",
+        "11:32:12 [vite] (client) [console.error] React has detected a change in the order of Hooks called by Chat. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks",
+        "11:32:12 [vite] (client) [Unhandled error] Error: Rendered more hooks than during the previous render.",
+        "11:32:12 [vite] (client) [console.warn] An error occurred in the <Chat> component.",
+        "Consider adding an error boundary to your tree to customize error handling behavior.",
+        "Visit https://react.dev/link/error-boundaries to learn more about error boundaries.",
+        "11:33:31 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.",
+        "11:34:59 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.",
+        "11:49:02 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.",
+        "12:04:41 [vite] (client) [console.error] Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead."
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/test-run/app.log",
+      "bytes": 152,
+      "sha256": "83102d2e8fad31e12a83c78cb4dfcb6b15a42484df732f8958740a2fb4dc035a",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/upstream-dc2-final.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/upstream-dc2-final.stderr.start-arg-failure.log",
+      "bytes": 148,
+      "sha256": "14cd9d07e7e83c5f7a67d04dd413fe5341fc59b2020ae9413b71335de5abb428",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/upstream-dc2-final.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/upstream-dc2-final.stdout.start-arg-failure.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui-logs/upstream.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui_smoke_backend.ps1",
+      "bytes": 1416,
+      "sha256": "10e809960095ee747a93de3af2461b72296d69ff8db934ca14cf0e61e916c447"
+    },
+    {
+      "path": "ui_smoke_backend_after_rate_limit_fix.ps1",
+      "bytes": 1471,
+      "sha256": "a3377c163f742ca30a270d1e1e8842c7bb07171720d3d7ff17868d4bbca4c8c8"
+    },
+    {
+      "path": "ui_smoke_frontend.ps1",
+      "bytes": 281,
+      "sha256": "ad520e52223581e4555c3a838f911afba371c05819f8d179b2515dfdbf37fbf5"
+    },
+    {
+      "path": "ui_upstream.original.txt",
+      "bytes": 484,
+      "sha256": "6836c7663d218f5a3f181022de6dc6f1088384fbba47cdc828497ea26a4efddc",
+      "result_lines": [
+        "log_level=\"warning\","
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "ui_upstream.py",
+      "bytes": 469,
+      "sha256": "2a75219e4d737a0901deaf59b01edb6e3018faf00d46b0d1ec50468db47c2eb2"
+    },
+    {
+      "path": "ui_verified.py",
+      "bytes": 4509,
+      "sha256": "076c180c57ddffdb3d71877fcfb237ad805e68a7818a8a47111a16095d65c93c"
+    },
+    {
+      "path": "verified-after/lifecycle-environment.json",
+      "bytes": 1983,
+      "sha256": "ae627f679fd87614e826a306a1a1048e6bbd9b68332d7607b2f8fed3b0a637c9",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-after/lifecycle-exit-codes.json",
+      "bytes": 24,
+      "sha256": "a1ca93403a08854bdb21a1638e442b1e0b342494e877b790382c1aec52945944",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-after/lifecycle.txt",
+      "bytes": 324,
+      "sha256": "95f065ee69704a9690126ca36fd4b1df76382656ae1db3674db4afa29310baed",
+      "result_lines": [
+        "22 passed in 0.13s",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-after/logs/app.log",
+      "bytes": 84,
+      "sha256": "c8f9e777903251b5764f1e412901f6b3710351fd37842a9eb66d8d6e2ea1552a",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-backend-final/backend-environment.json",
+      "bytes": 23644,
+      "sha256": "58ce3f1350a3784fed726600f50ac9051bfba2088abeb9ac86c1de2171f7adf6",
+      "result_lines": [],
+      "resource_error_markers": 2
+    },
+    {
+      "path": "verified-backend-final/backend-exit-codes.json",
+      "bytes": 22,
+      "sha256": "32f81d05b9e0cfeb6a70bcb69964f14f201ec6d532517e714f57098f9eadd37d",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-backend-final/backend.txt",
+      "bytes": 11336,
+      "sha256": "fafd891764e887f089209cb3560c7120855547bf7dbdcaba7a9bb1a739bb768a",
+      "result_lines": [
+        "34 files skipped due to complete coverage.",
+        "FAILED tests/test_stage1_documents.py::test_process_exit_between_commits_is_recovered_without_duplicate_chunks",
+        "1 failed, 378 passed, 1 deselected in 524.96s (0:08:44)",
+        "exit_code=1"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-backend-final/logs/app.log",
+      "bytes": 36980,
+      "sha256": "4a296d826ce7906d25c1a27a0d28c2af483afddc82a4b9b5766407b556e3f52c",
+      "result_lines": [
+        "17:43:36 WARNING [-] app.services.agent_service - Agent 流式对话失败：Agent 运行已取消",
+        "17:45:05 WARNING [9578cf818243463c] app.core.health - 依赖探活失败: mysql -> RuntimeError: mysql down",
+        "17:45:05 ERROR   [9578cf818243463c] app.main - 健康检查失败 | dependencies={'mysql': {'status': 'down', 'latency_ms': 1.06, 'error': 'RuntimeError: mysql down'}, 'postgres': {'status': 'up', 'latency_ms': 0.15}, 'redis': {'status': 'up', 'latency_ms': 0.1}}",
+        "17:45:05 WARNING [ff7a125c8eb54578] app.core.health - 依赖探活失败: redis -> RuntimeError: redis down",
+        "17:45:06 WARNING [-] app.services.llm_service - 模型 test-model 不在允许列表 ['deepseek-chat'] 中，改用默认模型 deepseek-chat",
+        "17:45:06 WARNING [-] app.services.llm_service - 模型 test-model 不在允许列表 ['deepseek-chat'] 中，改用默认模型 deepseek-chat",
+        "17:45:06 WARNING [-] app.agent.graph - Agent 达到最大迭代次数（3），强制结束",
+        "17:45:06 WARNING [-] app.agent.graph - LangGraph failed. Using the manual loop.",
+        "17:45:06 WARNING [-] app.agent.graph - Agent 达到最大迭代次数（2），强制结束",
+        "17:45:06 WARNING [-] app.agent.graph - Agent 未产出回答（已用 2 轮迭代），触发兜底总结",
+        "17:45:06 WARNING [-] app.agent.graph - Agent 总结调用失败，使用兜底文案: upstream 500",
+        "17:45:06 WARNING [-] app.agent.tools - 忽略同名动态工具 'web_search'（已由系统工具提供）",
+        "17:45:06 WARNING [-] app.agent.tools - 忽略同名动态工具 'calculator'（已由系统工具提供）",
+        "17:45:06 WARNING [-] app.agent.tools - 忽略同名动态工具 'knowledge_retrieval'（已由系统工具提供）",
+        "17:45:10 ERROR   [-] app.services.knowledge_base_service - 拒绝删除知识库 #1：PostgreSQL 会话不可用，删除会留下 2 个文档的孤儿切片",
+        "17:45:13 WARNING [-] app.core.health - 依赖探活失败: mysql -> RuntimeError: mysql down",
+        "17:45:13 WARNING [-] app.core.health - 依赖探活失败: redis -> RuntimeError: redis down",
+        "17:45:13 WARNING [-] app.core.rate_limiter - 速率限制触发: k (estimated=14.8, limit=10)",
+        "17:45:13 WARNING [-] passlib.handlers.bcrypt - (trapped) error reading bcrypt version",
+        "AttributeError: module 'bcrypt' has no attribute '__about__'",
+        "17:50:31 ERROR   [-] app.rag.embeddings - Embedding 调用失败: Embedding 维度不匹配（embed）：模型 fake-embedding-model 返回 8 维，但 EMBEDDING_DIMENSION=1024。请统一 模型维度 / EMBEDDING_DIMENSION / document_chunks.embedding 列维度 三者。",
+        "17:50:31 ERROR   [-] app.rag.embeddings - 批量 Embedding 调用失败: Embedding 维度不匹配（embed_batch）：模型 fake-embedding-model 返回 8 维，但 EMBEDDING_DIMENSION=1024。请统一 模型维度 / EMBEDDING_DIMENSION / document_chunks.embedding 列维度 三者。",
+        "17:50:31 ERROR   [-] app.rag.retriever - RAG 检索不可用：Embedding 服务未配置（EMBEDDING_API_KEY 为空）",
+        "17:50:31 ERROR   [-] app.rag.retriever - RAG 检索失败：向量检索出错: connection refused",
+        "17:50:31 ERROR   [-] app.rag.retriever - RAG 检索失败：查询向量生成失败: 401 Unauthorized",
+        "17:50:31 ERROR   [-] app.services.document_service - 文档上传被拒绝：向量库未连接",
+        "17:50:31 ERROR   [-] app.services.chat_service - RAG 检索不可用：向量库会话缺失，但请求指定了知识库",
+        "17:50:31 WARNING [-] app.services.chat_service - 流式问答失败（会话 #1）：知识库检索不可用：向量库未连接",
+        "17:50:32 ERROR   [-] app.rag.retriever - RAG 检索失败：向量检索出错: FakeVectorStore.similarity_search() got an unexpected keyword argument 'tenant_id'",
+        "17:50:32 WARNING [-] app.services.chat_service - 流式问答失败（会话 #1）：知识库检索失败：向量检索出错"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-backend-final-rerun/backend-environment.json",
+      "bytes": 23644,
+      "sha256": "58ce3f1350a3784fed726600f50ac9051bfba2088abeb9ac86c1de2171f7adf6",
+      "result_lines": [],
+      "resource_error_markers": 2
+    },
+    {
+      "path": "verified-backend-final-rerun/backend-exit-codes.json",
+      "bytes": 22,
+      "sha256": "32f81d05b9e0cfeb6a70bcb69964f14f201ec6d532517e714f57098f9eadd37d",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-backend-final-rerun/backend.txt",
+      "bytes": 11330,
+      "sha256": "f892029f63d495f2cf066dbd55c580ecdfd1c6c052a7bea235bb8e2fb1a8997b",
+      "result_lines": [
+        "34 files skipped due to complete coverage.",
+        "FAILED tests/test_stage1_documents.py::test_process_exit_between_commits_is_recovered_without_duplicate_chunks",
+        "1 failed, 378 passed, 1 deselected in 482.42s (0:08:02)",
+        "exit_code=1"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-backend-final-rerun/logs/app.log",
+      "bytes": 36977,
+      "sha256": "3d1f376622fa5cb0d78d1bcf07162867624b4d328f0614e309d2a252fdcd57b1",
+      "result_lines": [
+        "17:57:25 WARNING [-] app.services.agent_service - Agent 流式对话失败：Agent 运行已取消",
+        "17:58:48 WARNING [c8e9a2c8b3f841fe] app.core.health - 依赖探活失败: mysql -> RuntimeError: mysql down",
+        "17:58:48 ERROR   [c8e9a2c8b3f841fe] app.main - 健康检查失败 | dependencies={'mysql': {'status': 'down', 'latency_ms': 1.15, 'error': 'RuntimeError: mysql down'}, 'postgres': {'status': 'up', 'latency_ms': 0.06}, 'redis': {'status': 'up', 'latency_ms': 0.04}}",
+        "17:58:48 WARNING [4075d7535d6d475a] app.core.health - 依赖探活失败: redis -> RuntimeError: redis down",
+        "17:58:49 WARNING [-] app.services.llm_service - 模型 test-model 不在允许列表 ['deepseek-chat'] 中，改用默认模型 deepseek-chat",
+        "17:58:49 WARNING [-] app.services.llm_service - 模型 test-model 不在允许列表 ['deepseek-chat'] 中，改用默认模型 deepseek-chat",
+        "17:58:49 WARNING [-] app.agent.graph - Agent 达到最大迭代次数（3），强制结束",
+        "17:58:49 WARNING [-] app.agent.graph - LangGraph failed. Using the manual loop.",
+        "17:58:49 WARNING [-] app.agent.graph - Agent 达到最大迭代次数（2），强制结束",
+        "17:58:49 WARNING [-] app.agent.graph - Agent 未产出回答（已用 2 轮迭代），触发兜底总结",
+        "17:58:49 WARNING [-] app.agent.graph - Agent 总结调用失败，使用兜底文案: upstream 500",
+        "17:58:49 WARNING [-] app.agent.tools - 忽略同名动态工具 'web_search'（已由系统工具提供）",
+        "17:58:49 WARNING [-] app.agent.tools - 忽略同名动态工具 'calculator'（已由系统工具提供）",
+        "17:58:49 WARNING [-] app.agent.tools - 忽略同名动态工具 'knowledge_retrieval'（已由系统工具提供）",
+        "17:58:51 ERROR   [-] app.services.knowledge_base_service - 拒绝删除知识库 #1：PostgreSQL 会话不可用，删除会留下 2 个文档的孤儿切片",
+        "17:58:54 WARNING [-] app.core.health - 依赖探活失败: mysql -> RuntimeError: mysql down",
+        "17:58:54 WARNING [-] app.core.health - 依赖探活失败: redis -> RuntimeError: redis down",
+        "17:58:54 WARNING [-] app.core.rate_limiter - 速率限制触发: k (estimated=14.8, limit=10)",
+        "17:58:54 WARNING [-] passlib.handlers.bcrypt - (trapped) error reading bcrypt version",
+        "AttributeError: module 'bcrypt' has no attribute '__about__'",
+        "18:03:30 ERROR   [-] app.rag.embeddings - Embedding 调用失败: Embedding 维度不匹配（embed）：模型 fake-embedding-model 返回 8 维，但 EMBEDDING_DIMENSION=1024。请统一 模型维度 / EMBEDDING_DIMENSION / document_chunks.embedding 列维度 三者。",
+        "18:03:30 ERROR   [-] app.rag.embeddings - 批量 Embedding 调用失败: Embedding 维度不匹配（embed_batch）：模型 fake-embedding-model 返回 8 维，但 EMBEDDING_DIMENSION=1024。请统一 模型维度 / EMBEDDING_DIMENSION / document_chunks.embedding 列维度 三者。",
+        "18:03:30 ERROR   [-] app.rag.retriever - RAG 检索不可用：Embedding 服务未配置（EMBEDDING_API_KEY 为空）",
+        "18:03:31 ERROR   [-] app.rag.retriever - RAG 检索失败：向量检索出错: connection refused",
+        "18:03:31 ERROR   [-] app.rag.retriever - RAG 检索失败：查询向量生成失败: 401 Unauthorized",
+        "18:03:31 ERROR   [-] app.services.document_service - 文档上传被拒绝：向量库未连接",
+        "18:03:31 ERROR   [-] app.services.chat_service - RAG 检索不可用：向量库会话缺失，但请求指定了知识库",
+        "18:03:31 WARNING [-] app.services.chat_service - 流式问答失败（会话 #1）：知识库检索不可用：向量库未连接",
+        "18:03:31 ERROR   [-] app.rag.retriever - RAG 检索失败：向量检索出错: FakeVectorStore.similarity_search() got an unexpected keyword argument 'tenant_id'",
+        "18:03:31 WARNING [-] app.services.chat_service - 流式问答失败（会话 #1）：知识库检索失败：向量检索出错"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-backend-timeout-recheck/exit-code.txt",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-backend-timeout-recheck/test.txt",
+      "bytes": 764,
+      "sha256": "d3652ff8a65bb25ae4c0e4cffc9c3fdddfc499fb4bfb65bbd622e741d5a8c1f4",
+      "result_lines": [
+        "tests/test_stage1_documents.py::test_process_exit_between_commits_is_recovered_without_duplicate_chunks PASSED [100%]",
+        "============================= 1 passed in 29.14s ==============================",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-before/lifecycle-environment.json",
+      "bytes": 1978,
+      "sha256": "99cc8c48499bca9cf4a1ee4dd7033c9c49b156680445b983510b32014661065b",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-before/lifecycle-exit-codes.json",
+      "bytes": 24,
+      "sha256": "d571caa4732239b117cdb6ed1c7b65b260dc4fffe080e54e8b90bb3612570ffc",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-before/lifecycle.txt",
+      "bytes": 1942,
+      "sha256": "1aedc0a93e7bd70a485cb0280ed7bdfcdfa000911a6c5b707c7b5780ad7d219b",
+      "result_lines": [
+        "E   AssertionError: assert ['rollback', 'close'] == ['commit', 'close']",
+        "E   AssertionError: assert ['rollback', 'close'] == ['commit', 'close']",
+        "E   AssertionError: assert ['rollback', 'close'] == ['commit', 'close']",
+        "FAILED tests/test_dc_lifecycle.py::test_successful_db_exit_finishes_commit_in_cancelled_scope[mysql]",
+        "FAILED tests/test_dc_lifecycle.py::test_successful_db_exit_finishes_commit_in_cancelled_scope[pg]",
+        "FAILED tests/test_dc_lifecycle.py::test_successful_db_exit_finishes_commit_in_cancelled_scope[vector]",
+        "3 failed, 19 passed in 0.23s",
+        "exit_code=1"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-before/logs/app.log",
+      "bytes": 84,
+      "sha256": "024ac663a844279fd9d3bc3e329a04114416618efaae180e08a4f87312901195",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-diagnosis/diagnosis-environment.json",
+      "bytes": 1863,
+      "sha256": "0e108c4bca6ae6a7de2018f9832fd7d5512c3cb971cf5d59db1c9ce6d150e120",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-diagnosis/diagnosis-exit-codes.json",
+      "bytes": 24,
+      "sha256": "50a7ef25065e07ca08201a2a4f5471fbad2af8dc331719585a06c391d1aefba0",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-diagnosis/diagnosis.txt",
+      "bytes": 442,
+      "sha256": "661d74ff953d44c46f625f073c67fdc79e016c2f3a0205d945fa2287403b993f",
+      "result_lines": [
+        "26 passed in 46.96s",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-diagnosis/logs/app.log",
+      "bytes": 8000,
+      "sha256": "c3b9f1173f4d9bf880ab59252e745f8789e2793621c07a5dc360ec174c91ce23",
+      "result_lines": [
+        "13:21:36 WARNING [-] app.services.agent_service - Agent 流式对话失败：Agent 运行已取消",
+        "13:22:12 WARNING [-] app.services.agent_task_worker - Agent task interrupted run_id=R8shx1VsB_rIsN4dHrXkLB_cL7HSq8Wc error=AppException",
+        "13:22:13 WARNING [-] app.core.retry - t 调用失败（第 1/2 次尝试），0.61s 后重试：429 rate limited",
+        "13:22:13 WARNING [-] app.core.retry - t 调用失败（第 1/1 次尝试），0.62s 后重试：Connection error.",
+        "13:22:13 WARNING [-] app.core.retry - t 调用失败（第 1/2 次尝试），0.61s 后重试：500 internal",
+        "13:22:13 WARNING [-] app.core.retry - t 调用失败（第 2/2 次尝试），1.08s 后重试：500 internal",
+        "13:22:14 WARNING [-] app.core.retry - llm_chat 调用失败（第 1/2 次尝试），0.56s 后重试：500 internal",
+        "13:22:14 WARNING [-] app.core.retry - llm_stream 调用失败（第 1/2 次尝试），0.54s 后重试：500 internal",
+        "13:22:14 WARNING [-] app.core.retry - embedding_batch 调用失败（第 1/2 次尝试），0.52s 后重试：500 internal",
+        "13:22:14 ERROR   [-] app.rag.embeddings - 批量 Embedding 调用失败: 500 internal"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-eval-final/agent-eval.json",
+      "bytes": 8728,
+      "sha256": "5090f9548f622c1f95a67badac6931620b371bd844fa77448dc48de8717458e8",
+      "result_lines": [
+        "\"status\": \"passed\",",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"failed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"permission_error\"",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-eval-final/agent-eval.txt",
+      "bytes": 381,
+      "sha256": "cd7ff96697284030b19874569a6f5663df1aed5473597ebed5f775a6cc6dd6ac",
+      "result_lines": [
+        "passed 13",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-eval-final/eval-environment.json",
+      "bytes": 23644,
+      "sha256": "58ce3f1350a3784fed726600f50ac9051bfba2088abeb9ac86c1de2171f7adf6",
+      "result_lines": [],
+      "resource_error_markers": 2
+    },
+    {
+      "path": "verified-eval-final/eval-exit-codes.json",
+      "bytes": 25,
+      "sha256": "5028be5d87ef8d52ba448e6c13f6c6b1d6da49562728ac88170a9f3433f29260",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-final/agent-eval.json",
+      "bytes": 8726,
+      "sha256": "35a9113b2758ff4238152ecea5de0efed7287a2fdac7e807515c24d18ed8c273",
+      "result_lines": [
+        "\"status\": \"passed\",",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"failed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"permission_error\"",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-final/agent-eval.txt",
+      "bytes": 376,
+      "sha256": "e353693b1494cf9c9ec9f03b1079d7c40528e0900a30dea50212b00c6f9088d8",
+      "result_lines": [
+        "passed 13",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-final/backend-environment.json",
+      "bytes": 1983,
+      "sha256": "ae627f679fd87614e826a306a1a1048e6bbd9b68332d7607b2f8fed3b0a637c9",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-final/backend-exit-codes.json",
+      "bytes": 22,
+      "sha256": "c9d83097d21b013832e6dbe96b25c4ae7283141577b9e00588ea29b64ec60ef8",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-final/backend.txt",
+      "bytes": 8797,
+      "sha256": "305a16e8b52403c754e7cf1d1862648add07aafba41451bcdd802abfebd27ea8",
+      "result_lines": [
+        "34 files skipped due to complete coverage.",
+        "374 passed, 1 deselected in 139.93s (0:02:19)",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-final/config.txt",
+      "bytes": 247,
+      "sha256": "f0d35f2d1ac9c4cb13663e7dcea85f95ff94578263d24264d5d59a4c7c241f1d",
+      "result_lines": [
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-final/eval-environment.json",
+      "bytes": 1983,
+      "sha256": "ae627f679fd87614e826a306a1a1048e6bbd9b68332d7607b2f8fed3b0a637c9",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-final/eval-exit-codes.json",
+      "bytes": 25,
+      "sha256": "5028be5d87ef8d52ba448e6c13f6c6b1d6da49562728ac88170a9f3433f29260",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-final/frontend-build.txt",
+      "bytes": 814,
+      "sha256": "351fc26a303ae1d04d0393e2ab294c6fa19cb6b4ba775c8a934d8b6b587b6bea",
+      "result_lines": [
+        "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-final/frontend-environment.json",
+      "bytes": 1983,
+      "sha256": "ae627f679fd87614e826a306a1a1048e6bbd9b68332d7607b2f8fed3b0a637c9",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-final/frontend-exit-codes.json",
+      "bytes": 76,
+      "sha256": "0b7f376e53490d38391eea79a6a825076e14a4077c8b7ccfaa4c56eb19270225",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-final/frontend-lint.txt",
+      "bytes": 1230,
+      "sha256": "18c90db3aa2d55926e65f0c1ee21a75cee105921315a06274af43f6aa1ca7ff6",
+      "result_lines": [
+        "src/pages/Profile.tsx:15:5: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'form' help: Either include it or remove the dependency array.",
+        "src/App.tsx:27:5: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'init' help: Either include it or remove the dependency array.",
+        "src/pages/DocumentList.tsx:43:21: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'fetchData' help: Either include it or remove the dependency array.",
+        "src/pages/DocumentList.tsx:51:37: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'fetchData' help: Either include it or remove the dependency array.",
+        "src/pages/Chat.tsx:77:5: warning react-hooks(exhaustive-deps): React Hook useEffect has missing dependencies: 'reset', and 'setSessions' help: Either include it or remove the dependency array.",
+        "src/pages/Chat.tsx:84:7: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'loadSession' help: Either include it or remove the dependency array.",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-final/frontend-tests.txt",
+      "bytes": 373,
+      "sha256": "c0d1ec14657cd069b66022dcf3c74ab8610c63c63e0469e9c21779b71b768e3d",
+      "result_lines": [
+        "Test Files  4 passed (4)",
+        "Tests  42 passed (42)",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-final/logs/app.log",
+      "bytes": 36908,
+      "sha256": "03eb6c74cb337cb80b726499252c19843863d5886a8ea2191d49fc156e3672dd",
+      "result_lines": [
+        "13:25:59 WARNING [-] app.services.agent_service - Agent 流式对话失败：Agent 运行已取消",
+        "13:26:28 WARNING [cee1c1ec3e66490c] app.core.health - 依赖探活失败: mysql -> RuntimeError: mysql down",
+        "13:26:28 ERROR   [cee1c1ec3e66490c] app.main - 健康检查失败 | dependencies={'mysql': {'status': 'down', 'latency_ms': 0.49, 'error': 'RuntimeError: mysql down'}, 'postgres': {'status': 'up', 'latency_ms': 0.03}, 'redis': {'status': 'up', 'latency_ms': 0.01}}",
+        "13:26:28 WARNING [58522975cee24f38] app.core.health - 依赖探活失败: redis -> RuntimeError: redis down",
+        "13:26:29 WARNING [-] app.services.llm_service - 模型 test-model 不在允许列表 ['deepseek-chat'] 中，改用默认模型 deepseek-chat",
+        "13:26:29 WARNING [-] app.services.llm_service - 模型 test-model 不在允许列表 ['deepseek-chat'] 中，改用默认模型 deepseek-chat",
+        "13:26:29 WARNING [-] app.agent.graph - Agent 达到最大迭代次数（3），强制结束",
+        "13:26:29 WARNING [-] app.agent.graph - LangGraph failed. Using the manual loop.",
+        "13:26:29 WARNING [-] app.agent.graph - Agent 达到最大迭代次数（2），强制结束",
+        "13:26:29 WARNING [-] app.agent.graph - Agent 未产出回答（已用 2 轮迭代），触发兜底总结",
+        "13:26:29 WARNING [-] app.agent.graph - Agent 总结调用失败，使用兜底文案: upstream 500",
+        "13:26:29 WARNING [-] app.agent.tools - 忽略同名动态工具 'web_search'（已由系统工具提供）",
+        "13:26:29 WARNING [-] app.agent.tools - 忽略同名动态工具 'calculator'（已由系统工具提供）",
+        "13:26:29 WARNING [-] app.agent.tools - 忽略同名动态工具 'knowledge_retrieval'（已由系统工具提供）",
+        "13:26:29 ERROR   [-] app.services.knowledge_base_service - 拒绝删除知识库 #1：PostgreSQL 会话不可用，删除会留下 2 个文档的孤儿切片",
+        "13:26:30 WARNING [-] app.core.health - 依赖探活失败: mysql -> RuntimeError: mysql down",
+        "13:26:30 WARNING [-] app.core.health - 依赖探活失败: redis -> RuntimeError: redis down",
+        "13:26:30 WARNING [-] app.core.rate_limiter - 速率限制触发: k (estimated=14.8, limit=10)",
+        "13:26:30 WARNING [-] passlib.handlers.bcrypt - (trapped) error reading bcrypt version",
+        "AttributeError: module 'bcrypt' has no attribute '__about__'",
+        "13:27:42 ERROR   [-] app.rag.embeddings - Embedding 调用失败: Embedding 维度不匹配（embed）：模型 fake-embedding-model 返回 8 维，但 EMBEDDING_DIMENSION=1024。请统一 模型维度 / EMBEDDING_DIMENSION / document_chunks.embedding 列维度 三者。",
+        "13:27:42 ERROR   [-] app.rag.embeddings - 批量 Embedding 调用失败: Embedding 维度不匹配（embed_batch）：模型 fake-embedding-model 返回 8 维，但 EMBEDDING_DIMENSION=1024。请统一 模型维度 / EMBEDDING_DIMENSION / document_chunks.embedding 列维度 三者。",
+        "13:27:42 ERROR   [-] app.rag.retriever - RAG 检索不可用：Embedding 服务未配置（EMBEDDING_API_KEY 为空）",
+        "13:27:42 ERROR   [-] app.rag.retriever - RAG 检索失败：向量检索出错: connection refused",
+        "13:27:42 ERROR   [-] app.rag.retriever - RAG 检索失败：查询向量生成失败: 401 Unauthorized",
+        "13:27:42 ERROR   [-] app.services.document_service - 文档上传被拒绝：向量库未连接",
+        "13:27:42 ERROR   [-] app.services.chat_service - RAG 检索不可用：向量库会话缺失，但请求指定了知识库",
+        "13:27:42 WARNING [-] app.services.chat_service - 流式问答失败（会话 #1）：知识库检索不可用：向量库未连接",
+        "13:27:42 ERROR   [-] app.rag.retriever - RAG 检索失败：向量检索出错: FakeVectorStore.similarity_search() got an unexpected keyword argument 'tenant_id'",
+        "13:27:42 WARNING [-] app.services.chat_service - 流式问答失败（会话 #1）：知识库检索失败：向量检索出错"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-final/mypy.txt",
+      "bytes": 383,
+      "sha256": "51fa7ea05c324b8106cdb1c7d50abb20c9cc6fc86d8ea91d187fe34d6be21799",
+      "result_lines": [
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-final/ruff.txt",
+      "bytes": 204,
+      "sha256": "f0641f7988e83af8db1e7d68aafe7fe84a99275189d0d8d7064da27cf57c4dbe",
+      "result_lines": [
+        "All checks passed!",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-final/static-environment.json",
+      "bytes": 1983,
+      "sha256": "ae627f679fd87614e826a306a1a1048e6bbd9b68332d7607b2f8fed3b0a637c9",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-final/static-exit-codes.json",
+      "bytes": 49,
+      "sha256": "9d9f724eb046508f6bf44d809c5f2adf4cf1016117768e1538450d0517a276d7",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-http-final/http-environment.json",
+      "bytes": 23698,
+      "sha256": "16b0ab3baec4488560aa7b67ea5d292a78251c3fe7539ed4ab62005cd06b1b63",
+      "result_lines": [],
+      "resource_error_markers": 2
+    },
+    {
+      "path": "verified-http-final/http-exit-codes.json",
+      "bytes": 19,
+      "sha256": "d009677a3b16149c1201e41a72662fd3a2a75ab10900d0093c49bb1b7934be9d",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-http-final/http.txt",
+      "bytes": 2085,
+      "sha256": "e9a5b6222dd19fe3a838549dcfad90e5c5b5a13e7b9ed91052dea2adc67a316f",
+      "result_lines": [
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[before-chat] PASSED [  8%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[before-agent] PASSED [ 16%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[partial-chat] PASSED [ 25%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[partial-agent] PASSED [ 33%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[normal-chat] PASSED [ 41%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[normal-agent] PASSED [ 50%]",
+        "tests/test_dc_http.py::test_agent_disconnect_during_tool_execution_cancels_tool_and_releases_lock PASSED [ 58%]",
+        "tests/test_dc_http.py::test_disconnect_during_database_query_rolls_back_before_dependency_exit[chat] PASSED [ 66%]",
+        "tests/test_dc_http.py::test_disconnect_during_database_query_rolls_back_before_dependency_exit[agent] PASSED [ 75%]",
+        "tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run PASSED [ 83%]",
+        "tests/test_dc_http.py::test_fifty_disconnects_and_ten_concurrent_users PASSED [ 91%]",
+        "tests/test_dc_http.py::test_rate_limit_middleware_disconnect_does_not_cancel_db_cleanup PASSED [100%]",
+        "======================= 12 passed in 168.80s (0:02:48) ========================",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-http-final/logs/app.log",
+      "bytes": 900,
+      "sha256": "69b57157d5af4950fc5e88d073d52f118510a9851e2afe9e67ce7c325ed65cd7",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-lifecycle-final/lifecycle-environment.json",
+      "bytes": 23698,
+      "sha256": "16b0ab3baec4488560aa7b67ea5d292a78251c3fe7539ed4ab62005cd06b1b63",
+      "result_lines": [],
+      "resource_error_markers": 2
+    },
+    {
+      "path": "verified-lifecycle-final/lifecycle-exit-codes.json",
+      "bytes": 24,
+      "sha256": "a1ca93403a08854bdb21a1638e442b1e0b342494e877b790382c1aec52945944",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-lifecycle-final/lifecycle.txt",
+      "bytes": 324,
+      "sha256": "ab1d20069dc5c8f1826786371b80e0417bfa1a4104aaaa632ca5295a198f4b09",
+      "result_lines": [
+        "24 passed in 0.32s",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-lifecycle-final/logs/app.log",
+      "bytes": 84,
+      "sha256": "d9b6fd4f51a98e31c877f3e73754d46e388726d8a1d6437a41277ca67165e128",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-old-processes.json",
+      "bytes": 2037,
+      "sha256": "1d3abba17f95e253f72ee5c097657fc97ead233f126269bd43d06c5d386bce1b",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-after/lifecycle-environment.json",
+      "bytes": 2061,
+      "sha256": "4a9d46ae4fdd3b176919eafc3671fd9c26385da7c9908c6316a687cc57e800ac",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-after/lifecycle-exit-codes.json",
+      "bytes": 24,
+      "sha256": "a1ca93403a08854bdb21a1638e442b1e0b342494e877b790382c1aec52945944",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-after/lifecycle.txt",
+      "bytes": 324,
+      "sha256": "7f68dc3181aebaad0b4bb74f1222919007b7e3046d01d79bdf6bd0f2c62ac2ff",
+      "result_lines": [
+        "24 passed in 0.13s",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-after/logs/app.log",
+      "bytes": 84,
+      "sha256": "9cc157ead9b9da573be12b49f1f421ff26f2f7f16f009a91ddbd140d5fc42e05",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-before/lifecycle-environment.json",
+      "bytes": 2009,
+      "sha256": "b1d5ac06278a3585b64c411e30acab9c87d50cf7e4940bc3323a77bc0f96b47a",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-before/lifecycle-exit-codes.json",
+      "bytes": 24,
+      "sha256": "d571caa4732239b117cdb6ed1c7b65b260dc4fffe080e54e8b90bb3612570ffc",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-before/lifecycle.txt",
+      "bytes": 1321,
+      "sha256": "761940b8f643b8073d6fcea62ed281704466c02bf160e543006eb1668a5d8866",
+      "result_lines": [
+        "with pytest.raises(TimeoutError | asyncio.CancelledError):",
+        "raise TypeError(msg + repr(type(exc).__name__))",
+        "E   TypeError: Expected a BaseException type, but got 'UnionType'",
+        "FAILED tests/test_dc_lifecycle.py::test_disconnect_during_timeout_cleanup_does_not_cancel_cleanup_again",
+        "1 failed, 23 passed in 0.32s",
+        "exit_code=1"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-before/logs/app.log",
+      "bytes": 84,
+      "sha256": "c6bc363dcc767d973556a069d175656f2f9b0acd9dd8ce572aaf7cfefb2df0ea",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-controlled-after/logs/app.log",
+      "bytes": 152,
+      "sha256": "e71a01ed1129a99f1ea42bffc1513c75772fed8a5a97de26aeea4163ec125d0a",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-controlled-after/overlap-environment.json",
+      "bytes": 23798,
+      "sha256": "07cfdf6b16564394c00268427f6ee3c2406d8ce33afd04c7cd1a4b42f832c314",
+      "result_lines": [],
+      "resource_error_markers": 2
+    },
+    {
+      "path": "verified-overlap-controlled-after/overlap-exit-codes.json",
+      "bytes": 22,
+      "sha256": "41b0eeac4c4a42410dba354a562c0906c3c5606255a1566ad8e59f98b4cf0c73",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-controlled-after/overlap.txt",
+      "bytes": 1012,
+      "sha256": "07bd3ded0a496d150a4d951d123313873216d5e48e62f60f06a34cb4cdb7a28d",
+      "result_lines": [
+        "command=['D:\\\\python\\\\AI Knowledge Base Agent Platform\\\\.venv\\\\Scripts\\\\python.exe', '-m', 'pytest', 'tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run', '-v', '--tb=short']",
+        "tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run PASSED [100%]",
+        "============================== 1 passed in 7.06s ==============================",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-controlled-before/logs/app.log",
+      "bytes": 2889,
+      "sha256": "4b171a1992b2729a80291f7274cf46b5079cce1de7d18c80a01557a4432683aa",
+      "result_lines": [
+        "16:45:52 ERROR   [19c1f74bd12f4f3e] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception during reset or similar",
+        "asyncio.exceptions.CancelledError"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-controlled-before/overlap-environment.json",
+      "bytes": 19594,
+      "sha256": "dd21610125af449c2533de4015d1a87694b9beef99f37e870a36dac6b5aef671",
+      "result_lines": [],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-overlap-controlled-before/overlap-exit-codes.json",
+      "bytes": 22,
+      "sha256": "bb0773c4044c1f2b73aaedb82e0898ba5270b24d3af7c67a0b57b08b6ffd10ee",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-controlled-before/overlap.txt",
+      "bytes": 8055,
+      "sha256": "7a686e0570289b9fd10d8842dd707aa5764ed4ea7e407cc12c56d4017340aadc",
+      "result_lines": [
+        "command=['D:\\\\python\\\\AI Knowledge Base Agent Platform\\\\.venv\\\\Scripts\\\\python.exe', '-m', 'pytest', 'tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run', '-v', '--tb=short']",
+        "tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run FAILED [100%]",
+        "________ test_disconnect_during_deadline_cleanup_preserves_stopped_run ________",
+        "E   asyncio.exceptions.CancelledError",
+        "tests\\test_dc_http.py:246: in test_disconnect_during_deadline_cleanup_preserves_stopped_run",
+        "raise TimeoutError from exc_val",
+        "E   TimeoutError",
+        "16:45:52 ERROR   [19c1f74bd12f4f3e] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception during reset or similar",
+        "asyncio.exceptions.CancelledError",
+        "ERROR    sqlalchemy.pool.impl.AsyncAdaptedQueuePool:base.py:1008 Exception during reset or similar",
+        "asyncio.exceptions.CancelledError",
+        "FAILED tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run",
+        "============================= 1 failed in 18.33s ==============================",
+        "exit_code=1"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-overlap-drained/logs/app.log",
+      "bytes": 152,
+      "sha256": "d3ed1dc5484fc5651dd5bc9c63dfc09f7702aec926039e3606bdcfae31281e7c",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-drained/overlap-environment.json",
+      "bytes": 23811,
+      "sha256": "40cbdb49db5b90f195a56a17429e84fb4d7f8ed4902559ec11a69a64a2286688",
+      "result_lines": [],
+      "resource_error_markers": 2
+    },
+    {
+      "path": "verified-overlap-drained/overlap-exit-codes.json",
+      "bytes": 22,
+      "sha256": "bb0773c4044c1f2b73aaedb82e0898ba5270b24d3af7c67a0b57b08b6ffd10ee",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-drained/overlap.txt",
+      "bytes": 4116,
+      "sha256": "3b571396ba52f50965894d359863c6585d897af83bf22182772465915fee546a",
+      "result_lines": [
+        "command=['D:\\\\python\\\\AI Knowledge Base Agent Platform\\\\.venv\\\\Scripts\\\\python.exe', '-m', 'pytest', 'tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run', '-v', '--tb=short']",
+        "tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run FAILED [100%]",
+        "________ test_disconnect_during_deadline_cleanup_preserves_stopped_run ________",
+        "E   asyncio.exceptions.CancelledError",
+        "tests\\test_dc_http.py:234: in test_disconnect_during_deadline_cleanup_preserves_stopped_run",
+        "raise TimeoutError from exc_val",
+        "E   TimeoutError",
+        "FAILED tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run",
+        "============================= 1 failed in 15.11s ==============================",
+        "exit_code=1"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-overlap-final-after/logs/app.log",
+      "bytes": 152,
+      "sha256": "6725127f1bee53fd8d3bb542abbca261f8072e6052f5bd12902b5d1b3f747162",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-final-after/overlap-environment.json",
+      "bytes": 23698,
+      "sha256": "16b0ab3baec4488560aa7b67ea5d292a78251c3fe7539ed4ab62005cd06b1b63",
+      "result_lines": [],
+      "resource_error_markers": 2
+    },
+    {
+      "path": "verified-overlap-final-after/overlap-exit-codes.json",
+      "bytes": 22,
+      "sha256": "41b0eeac4c4a42410dba354a562c0906c3c5606255a1566ad8e59f98b4cf0c73",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-final-after/overlap.txt",
+      "bytes": 1012,
+      "sha256": "2ca6ac6f4a559d3f2196f01bea4f29d5fa70d08846e43d19cbc9b023d61069b8",
+      "result_lines": [
+        "command=['D:\\\\python\\\\AI Knowledge Base Agent Platform\\\\.venv\\\\Scripts\\\\python.exe', '-m', 'pytest', 'tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run', '-v', '--tb=short']",
+        "tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run PASSED [100%]",
+        "============================== 1 passed in 7.01s ==============================",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-final-before/logs/app.log",
+      "bytes": 152,
+      "sha256": "608563eef8aa6139ecb4dfa27bda029626e6dba817b242dd05b05ce95f099e4b",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-final-before/overlap-environment.json",
+      "bytes": 19494,
+      "sha256": "d1dbc162637ed0ea1756c927dd0b75be9a5e96e60659b63428469f82c9fd34ff",
+      "result_lines": [],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-overlap-final-before/overlap-exit-codes.json",
+      "bytes": 22,
+      "sha256": "bb0773c4044c1f2b73aaedb82e0898ba5270b24d3af7c67a0b57b08b6ffd10ee",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-final-before/overlap.txt",
+      "bytes": 2079,
+      "sha256": "f4a8ebcad648f73891062af234d0d72d07706cd890349b94abd68948fc9ba880",
+      "result_lines": [
+        "command=['D:\\\\python\\\\AI Knowledge Base Agent Platform\\\\.venv\\\\Scripts\\\\python.exe', '-m', 'pytest', 'tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run', '-v', '--tb=short']",
+        "tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run FAILED [100%]",
+        "________ test_disconnect_during_deadline_cleanup_preserves_stopped_run ________",
+        "tests\\test_dc_http.py:259: in test_disconnect_during_deadline_cleanup_preserves_stopped_run",
+        "await check_run(user, \"stopped\")",
+        "E   AssertionError: assert (<app.models.agent_run.AgentRun object at 0x00000284CE6FEE90> is not None and 'running' == 'stopped'",
+        "E     - stopped",
+        "FAILED tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run",
+        "============================== 1 failed in 8.53s ==============================",
+        "exit_code=1"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-http-after/http-environment.json",
+      "bytes": 23813,
+      "sha256": "a83f9296b78491ab6499a3f367574045973d1902e986ad7446dd52433eeb1578",
+      "result_lines": [],
+      "resource_error_markers": 2
+    },
+    {
+      "path": "verified-overlap-http-after/http-exit-codes.json",
+      "bytes": 19,
+      "sha256": "cf7fb98170e2c79018574fa699cb646e56ed65c612bfd0ba585210696a770db5",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-http-after/http.txt",
+      "bytes": 10698,
+      "sha256": "9906795dc3392c8b09e838630974ca81afee957d03fd1f5ea25d6fbf46123940",
+      "result_lines": [
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[before-chat] PASSED [  8%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[before-agent] PASSED [ 16%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[partial-chat] PASSED [ 25%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[partial-agent] PASSED [ 33%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[normal-chat] PASSED [ 41%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[normal-agent] PASSED [ 50%]",
+        "tests/test_dc_http.py::test_agent_disconnect_during_tool_execution_cancels_tool_and_releases_lock PASSED [ 58%]",
+        "tests/test_dc_http.py::test_disconnect_during_database_query_rolls_back_before_dependency_exit[chat] PASSED [ 66%]",
+        "tests/test_dc_http.py::test_disconnect_during_database_query_rolls_back_before_dependency_exit[agent] PASSED [ 75%]",
+        "tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run PASSED [ 83%]",
+        "tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run ERROR [ 83%]",
+        "tests/test_dc_http.py::test_fifty_disconnects_and_ten_concurrent_users PASSED [ 91%]",
+        "tests/test_dc_http.py::test_fifty_disconnects_and_ten_concurrent_users ERROR [ 91%]",
+        "tests/test_dc_http.py::test_rate_limit_middleware_disconnect_does_not_cancel_db_cleanup PASSED [100%]",
+        "=================================== ERRORS ====================================",
+        "_ ERROR at teardown of test_disconnect_during_deadline_cleanup_preserves_stopped_run _",
+        "await server.wait_closed()",
+        "C:\\Users\\10767\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\asyncio\\base_events.py:414: in wait_closed",
+        "E   asyncio.exceptions.CancelledError",
+        "raise TimeoutError from exc_val",
+        "E   TimeoutError",
+        "16:40:26 ERROR   [-] asyncio - Exception in callback _ProactorBasePipeTransport._call_connection_lost()",
+        "ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。",
+        "ERROR    asyncio:base_events.py:1871 Exception in callback _ProactorBasePipeTransport._call_connection_lost()",
+        "ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。",
+        "____ ERROR at teardown of test_fifty_disconnects_and_ten_concurrent_users _____",
+        "|     raise ExceptionGroup(\"multiple unraisable exception warnings\", errors)",
+        "| ExceptionGroup: multiple unraisable exception warnings (2 sub-exceptions)",
+        "| ResourceWarning: unclosed <socket.socket fd=1044, family=2, type=1, proto=0, laddr=('127.0.0.1', 55659), raddr=('127.0.0.1', 55660)>",
+        "|     warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))"
+      ],
+      "resource_error_markers": 4
+    },
+    {
+      "path": "verified-overlap-http-after/logs/app.log",
+      "bytes": 1629,
+      "sha256": "61e36214abbb8689b6657864fae9eb81f88cd4a5360254cc6d0af95161dc2398",
+      "result_lines": [
+        "16:40:26 ERROR   [-] asyncio - Exception in callback _ProactorBasePipeTransport._call_connection_lost()",
+        "ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-http-before/http-environment.json",
+      "bytes": 2120,
+      "sha256": "d0f67c569c32817445ed983026303c2fb0c8ef2a8359c23f68ee8f45bb2ac594",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-http-before/http-exit-codes.json",
+      "bytes": 19,
+      "sha256": "cf7fb98170e2c79018574fa699cb646e56ed65c612bfd0ba585210696a770db5",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-http-before/http.txt",
+      "bytes": 13100,
+      "sha256": "e701ef91634d42c036cb0c199402aa3b3cd8729ea6aa43a89777d8ea1f55a534",
+      "result_lines": [
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[before-chat] PASSED [  8%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[before-agent] PASSED [ 16%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[partial-chat] PASSED [ 25%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[partial-agent] PASSED [ 33%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[normal-chat] PASSED [ 41%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[normal-agent] PASSED [ 50%]",
+        "tests/test_dc_http.py::test_agent_disconnect_during_tool_execution_cancels_tool_and_releases_lock PASSED [ 58%]",
+        "tests/test_dc_http.py::test_disconnect_during_database_query_rolls_back_before_dependency_exit[chat] PASSED [ 66%]",
+        "tests/test_dc_http.py::test_disconnect_during_database_query_rolls_back_before_dependency_exit[agent] PASSED [ 75%]",
+        "tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run FAILED [ 83%]",
+        "tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run ERROR [ 83%]",
+        "tests/test_dc_http.py::test_fifty_disconnects_and_ten_concurrent_users PASSED [ 91%]",
+        "tests/test_dc_http.py::test_fifty_disconnects_and_ten_concurrent_users ERROR [ 91%]",
+        "tests/test_dc_http.py::test_rate_limit_middleware_disconnect_does_not_cancel_db_cleanup PASSED [100%]",
+        "=================================== ERRORS ====================================",
+        "_ ERROR at teardown of test_disconnect_during_deadline_cleanup_preserves_stopped_run _",
+        "await server.wait_closed()",
+        "..\\..\\..\\Programs\\Python\\Python313\\Lib\\asyncio\\base_events.py:414: in wait_closed",
+        "E   asyncio.exceptions.CancelledError",
+        "raise TimeoutError from exc_val",
+        "E   TimeoutError",
+        "16:34:43 ERROR   [-] asyncio - Exception in callback _ProactorBasePipeTransport._call_connection_lost()",
+        "ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。",
+        "ERROR    asyncio:base_events.py:1871 Exception in callback _ProactorBasePipeTransport._call_connection_lost()",
+        "ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。",
+        "____ ERROR at teardown of test_fifty_disconnects_and_ten_concurrent_users _____",
+        "|     raise ExceptionGroup(\"multiple unraisable exception warnings\", errors)",
+        "| ExceptionGroup: multiple unraisable exception warnings (2 sub-exceptions)",
+        "| ResourceWarning: unclosed <socket.socket fd=1268, family=2, type=1, proto=0, laddr=('127.0.0.1', 57404), raddr=('127.0.0.1', 58498)>",
+        "|     warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))"
+      ],
+      "resource_error_markers": 4
+    },
+    {
+      "path": "verified-overlap-http-before/logs/app.log",
+      "bytes": 1629,
+      "sha256": "549d9e6342a58d5a19a40fb81c9fde64b9356a016da6108d9b65d90332928277",
+      "result_lines": [
+        "16:34:43 ERROR   [-] asyncio - Exception in callback _ProactorBasePipeTransport._call_connection_lost()",
+        "ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-http-reproduction/http-environment.json",
+      "bytes": 2101,
+      "sha256": "9f158c97ad36507c87e5ee538e5666b0e62746d788acb358c7c70a729d228e3e",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-http-reproduction/http-exit-codes.json",
+      "bytes": 19,
+      "sha256": "cf7fb98170e2c79018574fa699cb646e56ed65c612bfd0ba585210696a770db5",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-http-reproduction/http.txt",
+      "bytes": 13100,
+      "sha256": "bc21950008f44c8e00e030c773b5f7aca29022b5a508f843bf48168616a28013",
+      "result_lines": [
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[before-chat] PASSED [  8%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[before-agent] PASSED [ 16%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[partial-chat] PASSED [ 25%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[partial-agent] PASSED [ 33%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[normal-chat] PASSED [ 41%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[normal-agent] PASSED [ 50%]",
+        "tests/test_dc_http.py::test_agent_disconnect_during_tool_execution_cancels_tool_and_releases_lock PASSED [ 58%]",
+        "tests/test_dc_http.py::test_disconnect_during_database_query_rolls_back_before_dependency_exit[chat] PASSED [ 66%]",
+        "tests/test_dc_http.py::test_disconnect_during_database_query_rolls_back_before_dependency_exit[agent] PASSED [ 75%]",
+        "tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run FAILED [ 83%]",
+        "tests/test_dc_http.py::test_disconnect_during_deadline_cleanup_preserves_stopped_run ERROR [ 83%]",
+        "tests/test_dc_http.py::test_fifty_disconnects_and_ten_concurrent_users PASSED [ 91%]",
+        "tests/test_dc_http.py::test_fifty_disconnects_and_ten_concurrent_users ERROR [ 91%]",
+        "tests/test_dc_http.py::test_rate_limit_middleware_disconnect_does_not_cancel_db_cleanup PASSED [100%]",
+        "=================================== ERRORS ====================================",
+        "_ ERROR at teardown of test_disconnect_during_deadline_cleanup_preserves_stopped_run _",
+        "await server.wait_closed()",
+        "..\\..\\..\\Programs\\Python\\Python313\\Lib\\asyncio\\base_events.py:414: in wait_closed",
+        "E   asyncio.exceptions.CancelledError",
+        "raise TimeoutError from exc_val",
+        "E   TimeoutError",
+        "16:38:50 ERROR   [-] asyncio - Exception in callback _ProactorBasePipeTransport._call_connection_lost()",
+        "ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。",
+        "ERROR    asyncio:base_events.py:1871 Exception in callback _ProactorBasePipeTransport._call_connection_lost()",
+        "ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。",
+        "____ ERROR at teardown of test_fifty_disconnects_and_ten_concurrent_users _____",
+        "|     raise ExceptionGroup(\"multiple unraisable exception warnings\", errors)",
+        "| ExceptionGroup: multiple unraisable exception warnings (2 sub-exceptions)",
+        "| ResourceWarning: unclosed <socket.socket fd=1244, family=2, type=1, proto=0, laddr=('127.0.0.1', 63531), raddr=('127.0.0.1', 63538)>",
+        "|     warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))"
+      ],
+      "resource_error_markers": 4
+    },
+    {
+      "path": "verified-overlap-http-reproduction/logs/app.log",
+      "bytes": 1629,
+      "sha256": "76242e9417152b01eb73e8f9706d5741c0af6809bc7e33eade52ab18922945dd",
+      "result_lines": [
+        "16:38:50 ERROR   [-] asyncio - Exception in callback _ProactorBasePipeTransport._call_connection_lost()",
+        "ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-release/agent-eval.json",
+      "bytes": 8718,
+      "sha256": "d654ce7603a019ff8d06e7c0bf6ee342927bcfbaa4dbc2b5ec8cd03c365ac38a",
+      "result_lines": [
+        "\"status\": \"passed\",",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"failed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"permission_error\"",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-overlap-release/agent-eval.txt",
+      "bytes": 386,
+      "sha256": "f9347f4ffd0b84eef2dbc050d91ecb22ebf16ecce01289a19d702f52b575b63e",
+      "result_lines": [
+        "passed 13",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-release/backend-environment.json",
+      "bytes": 23798,
+      "sha256": "07cfdf6b16564394c00268427f6ee3c2406d8ce33afd04c7cd1a4b42f832c314",
+      "result_lines": [],
+      "resource_error_markers": 2
+    },
+    {
+      "path": "verified-overlap-release/backend-exit-codes.json",
+      "bytes": 22,
+      "sha256": "c9d83097d21b013832e6dbe96b25c4ae7283141577b9e00588ea29b64ec60ef8",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-release/backend.txt",
+      "bytes": 8788,
+      "sha256": "5395a2e3120c428c636e339eabce9215ca3dd0306e4e87be77c87b6a16387c9d",
+      "result_lines": [
+        "34 files skipped due to complete coverage.",
+        "379 passed, 1 deselected in 385.52s (0:06:25)",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-overlap-release/config.txt",
+      "bytes": 247,
+      "sha256": "f0d35f2d1ac9c4cb13663e7dcea85f95ff94578263d24264d5d59a4c7c241f1d",
+      "result_lines": [
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-release/eval-environment.json",
+      "bytes": 23813,
+      "sha256": "a83f9296b78491ab6499a3f367574045973d1902e986ad7446dd52433eeb1578",
+      "result_lines": [],
+      "resource_error_markers": 2
+    },
+    {
+      "path": "verified-overlap-release/eval-exit-codes.json",
+      "bytes": 25,
+      "sha256": "5028be5d87ef8d52ba448e6c13f6c6b1d6da49562728ac88170a9f3433f29260",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-release/logs/app.log",
+      "bytes": 37117,
+      "sha256": "c27080c0bc6243b25e3bd3439ebd508bf54bfe295512645780c6c3becf4b9819",
+      "result_lines": [
+        "16:46:39 WARNING [-] app.services.agent_service - Agent 流式对话失败：Agent 运行已取消",
+        "16:47:53 WARNING [f34f25b4be344243] app.core.health - 依赖探活失败: mysql -> RuntimeError: mysql down",
+        "16:47:53 ERROR   [f34f25b4be344243] app.main - 健康检查失败 | dependencies={'mysql': {'status': 'down', 'latency_ms': 0.96, 'error': 'RuntimeError: mysql down'}, 'postgres': {'status': 'up', 'latency_ms': 0.06}, 'redis': {'status': 'up', 'latency_ms': 0.04}}",
+        "16:47:53 WARNING [c5519f1ba90b49e8] app.core.health - 依赖探活失败: redis -> RuntimeError: redis down",
+        "16:47:53 WARNING [-] app.services.llm_service - 模型 test-model 不在允许列表 ['deepseek-chat'] 中，改用默认模型 deepseek-chat",
+        "16:47:54 WARNING [-] app.services.llm_service - 模型 test-model 不在允许列表 ['deepseek-chat'] 中，改用默认模型 deepseek-chat",
+        "16:47:54 WARNING [-] app.agent.graph - Agent 达到最大迭代次数（3），强制结束",
+        "16:47:54 WARNING [-] app.agent.graph - LangGraph failed. Using the manual loop.",
+        "16:47:54 WARNING [-] app.agent.graph - Agent 达到最大迭代次数（2），强制结束",
+        "16:47:54 WARNING [-] app.agent.graph - Agent 未产出回答（已用 2 轮迭代），触发兜底总结",
+        "16:47:54 WARNING [-] app.agent.graph - Agent 总结调用失败，使用兜底文案: upstream 500",
+        "16:47:54 WARNING [-] app.agent.tools - 忽略同名动态工具 'web_search'（已由系统工具提供）",
+        "16:47:54 WARNING [-] app.agent.tools - 忽略同名动态工具 'calculator'（已由系统工具提供）",
+        "16:47:54 WARNING [-] app.agent.tools - 忽略同名动态工具 'knowledge_retrieval'（已由系统工具提供）",
+        "16:47:56 ERROR   [-] app.services.knowledge_base_service - 拒绝删除知识库 #1：PostgreSQL 会话不可用，删除会留下 2 个文档的孤儿切片",
+        "16:47:58 WARNING [-] app.core.health - 依赖探活失败: mysql -> RuntimeError: mysql down",
+        "16:47:58 WARNING [-] app.core.health - 依赖探活失败: redis -> RuntimeError: redis down",
+        "16:47:58 WARNING [-] app.core.rate_limiter - 速率限制触发: k (estimated=14.8, limit=10)",
+        "16:47:58 WARNING [-] passlib.handlers.bcrypt - (trapped) error reading bcrypt version",
+        "AttributeError: module 'bcrypt' has no attribute '__about__'",
+        "16:51:37 ERROR   [-] app.rag.embeddings - Embedding 调用失败: Embedding 维度不匹配（embed）：模型 fake-embedding-model 返回 8 维，但 EMBEDDING_DIMENSION=1024。请统一 模型维度 / EMBEDDING_DIMENSION / document_chunks.embedding 列维度 三者。",
+        "16:51:37 ERROR   [-] app.rag.embeddings - 批量 Embedding 调用失败: Embedding 维度不匹配（embed_batch）：模型 fake-embedding-model 返回 8 维，但 EMBEDDING_DIMENSION=1024。请统一 模型维度 / EMBEDDING_DIMENSION / document_chunks.embedding 列维度 三者。",
+        "16:51:37 ERROR   [-] app.rag.retriever - RAG 检索不可用：Embedding 服务未配置（EMBEDDING_API_KEY 为空）",
+        "16:51:38 ERROR   [-] app.rag.retriever - RAG 检索失败：向量检索出错: connection refused",
+        "16:51:38 ERROR   [-] app.rag.retriever - RAG 检索失败：查询向量生成失败: 401 Unauthorized",
+        "16:51:38 ERROR   [-] app.services.document_service - 文档上传被拒绝：向量库未连接",
+        "16:51:38 ERROR   [-] app.services.chat_service - RAG 检索不可用：向量库会话缺失，但请求指定了知识库",
+        "16:51:38 WARNING [-] app.services.chat_service - 流式问答失败（会话 #1）：知识库检索不可用：向量库未连接",
+        "16:51:38 ERROR   [-] app.rag.retriever - RAG 检索失败：向量检索出错: FakeVectorStore.similarity_search() got an unexpected keyword argument 'tenant_id'",
+        "16:51:38 WARNING [-] app.services.chat_service - 流式问答失败（会话 #1）：知识库检索失败：向量检索出错"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-release/mypy.txt",
+      "bytes": 383,
+      "sha256": "51fa7ea05c324b8106cdb1c7d50abb20c9cc6fc86d8ea91d187fe34d6be21799",
+      "result_lines": [
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-release/ruff.txt",
+      "bytes": 204,
+      "sha256": "f0641f7988e83af8db1e7d68aafe7fe84a99275189d0d8d7064da27cf57c4dbe",
+      "result_lines": [
+        "All checks passed!",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-release/static-environment.json",
+      "bytes": 2106,
+      "sha256": "7d304acc73c2803646215aaaed3938515c932f00cc5593a16ba2cb4648a887d6",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-release/static-exit-codes.json",
+      "bytes": 49,
+      "sha256": "9d9f724eb046508f6bf44d809c5f2adf4cf1016117768e1538450d0517a276d7",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-reproduction/lifecycle-environment.json",
+      "bytes": 2009,
+      "sha256": "b1d5ac06278a3585b64c411e30acab9c87d50cf7e4940bc3323a77bc0f96b47a",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-reproduction/lifecycle-exit-codes.json",
+      "bytes": 24,
+      "sha256": "d571caa4732239b117cdb6ed1c7b65b260dc4fffe080e54e8b90bb3612570ffc",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-overlap-reproduction/lifecycle.txt",
+      "bytes": 1103,
+      "sha256": "70a8f25eeca63fc2d6e7e4a3650654ed9b74106aeafdc97aa3818b476fe2b04b",
+      "result_lines": [
+        "E   AssertionError: disconnect interrupted cleanup already started by a deadline",
+        "FAILED tests/test_dc_lifecycle.py::test_disconnect_during_timeout_cleanup_does_not_cancel_cleanup_again",
+        "1 failed, 23 passed in 0.19s",
+        "exit_code=1"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-overlap-reproduction/logs/app.log",
+      "bytes": 84,
+      "sha256": "3a62a352d5df8cf24b55e0087667b15970c46ef6cef8d05b78ac15375a6c95d8",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-query-after/http-environment.json",
+      "bytes": 2145,
+      "sha256": "7beb6e2538c2daf3ef1a409c65f277f6e57f6351f8868f1173c092857899142f",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-query-after/http-exit-codes.json",
+      "bytes": 19,
+      "sha256": "d009677a3b16149c1201e41a72662fd3a2a75ab10900d0093c49bb1b7934be9d",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-query-after/http.txt",
+      "bytes": 1985,
+      "sha256": "3875875bbcb92c840683ca3db5729dd67fda7d9489b919eca611a5347d66a28f",
+      "result_lines": [
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[before-chat] PASSED [  9%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[before-agent] PASSED [ 18%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[partial-chat] PASSED [ 27%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[partial-agent] PASSED [ 36%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[normal-chat] PASSED [ 45%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[normal-agent] PASSED [ 54%]",
+        "tests/test_dc_http.py::test_agent_disconnect_during_tool_execution_cancels_tool_and_releases_lock PASSED [ 63%]",
+        "tests/test_dc_http.py::test_disconnect_during_database_query_rolls_back_before_dependency_exit[chat] PASSED [ 72%]",
+        "tests/test_dc_http.py::test_disconnect_during_database_query_rolls_back_before_dependency_exit[agent] PASSED [ 81%]",
+        "tests/test_dc_http.py::test_fifty_disconnects_and_ten_concurrent_users PASSED [ 90%]",
+        "tests/test_dc_http.py::test_rate_limit_middleware_disconnect_does_not_cancel_db_cleanup PASSED [100%]",
+        "============================= 11 passed in 50.65s =============================",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-query-after/lifecycle-environment.json",
+      "bytes": 2145,
+      "sha256": "7beb6e2538c2daf3ef1a409c65f277f6e57f6351f8868f1173c092857899142f",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-query-after/lifecycle-exit-codes.json",
+      "bytes": 24,
+      "sha256": "a1ca93403a08854bdb21a1638e442b1e0b342494e877b790382c1aec52945944",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-query-after/lifecycle.txt",
+      "bytes": 324,
+      "sha256": "9c7e05325996474f7717a9da462c452017ee49b3988368fe639003646741943c",
+      "result_lines": [
+        "22 passed in 0.18s",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-query-after/logs/app.log",
+      "bytes": 916,
+      "sha256": "69656b6771ebe23d54248433455847d95f7adb6416274f98fd2dcdd4e7cd3dec",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-query-before/http-environment.json",
+      "bytes": 1974,
+      "sha256": "c77db98b8b0f8b5ff281dfc0c6d5a6c8b23760f749f4358e36b1e2086c80e7c7",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-query-before/http-exit-codes.json",
+      "bytes": 19,
+      "sha256": "cf7fb98170e2c79018574fa699cb646e56ed65c612bfd0ba585210696a770db5",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-query-before/http.txt",
+      "bytes": 130045,
+      "sha256": "1832100f7756174a275e9b94e0bf77b8f6e100988233cdfe18415158f2807d73",
+      "result_lines": [
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[before-chat] PASSED [  9%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[before-agent] PASSED [ 18%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[partial-chat] PASSED [ 27%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[partial-agent] PASSED [ 36%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[normal-chat] PASSED [ 45%]",
+        "tests/test_dc_http.py::test_real_disconnect_and_done_returns_resources[normal-agent] PASSED [ 54%]",
+        "tests/test_dc_http.py::test_agent_disconnect_during_tool_execution_cancels_tool_and_releases_lock PASSED [ 63%]",
+        "tests/test_dc_http.py::test_disconnect_during_database_query_rolls_back_before_dependency_exit[chat] FAILED [ 72%]",
+        "tests/test_dc_http.py::test_disconnect_during_database_query_rolls_back_before_dependency_exit[agent] FAILED [ 81%]",
+        "tests/test_dc_http.py::test_fifty_disconnects_and_ten_concurrent_users PASSED [ 90%]",
+        "tests/test_dc_http.py::test_rate_limit_middleware_disconnect_does_not_cancel_db_cleanup PASSED [100%]",
+        "assert not errors, errors",
+        "E   AssertionError: ['Exception terminating connection <AdaptedConnection <aiomysql.connection.Connection object at 0x0000026C956C5090>>', 'Exception during reset or similar', '未处理异常: POST /api/v1/chat/sessions/860/messages/stream', 'Exception in ASGI application",
+        "13:40:40 ERROR   [b08d9c497aab4792] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception terminating connection <AdaptedConnection <aiomysql.connection.Connection object at 0x0000026C956C5090>>",
+        "asyncio.exceptions.CancelledError: Cancelled via cancel scope 26c96243890 by <Task pending name='Task-242' coro=<RequestResponseCycle.run_asgi() running at D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Lib\\site-packages\\uvicorn\\protocols\\http\\h11_impl.py:415> cb=[set.discard()]>",
+        "13:40:40 ERROR   [b08d9c497aab4792] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception during reset or similar",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "pymysql.err.InterfaceError: Cancelled during execution",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "sqlalchemy.exc.InterfaceError: (pymysql.err.InterfaceError) Cancelled during execution",
+        "(Background on this error at: https://sqlalche.me/e/20/rvf5)",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "pymysql.err.InterfaceError: Cancelled during execution",
+        "13:40:40 ERROR   [-] app.core.exceptions - 未处理异常: POST /api/v1/chat/sessions/860/messages/stream"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-query-before/logs/app.log",
+      "bytes": 42086,
+      "sha256": "9518743e64d04b27ae2486806d6579692890ee175d09c900919fd0cbc380e2d0",
+      "result_lines": [
+        "13:40:40 ERROR   [b08d9c497aab4792] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception terminating connection <AdaptedConnection <aiomysql.connection.Connection object at 0x0000026C956C5090>>",
+        "asyncio.exceptions.CancelledError: Cancelled via cancel scope 26c96243890 by <Task pending name='Task-242' coro=<RequestResponseCycle.run_asgi() running at D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Lib\\site-packages\\uvicorn\\protocols\\http\\h11_impl.py:415> cb=[set.discard()]>",
+        "13:40:40 ERROR   [b08d9c497aab4792] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception during reset or similar",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "pymysql.err.InterfaceError: Cancelled during execution",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "sqlalchemy.exc.InterfaceError: (pymysql.err.InterfaceError) Cancelled during execution",
+        "(Background on this error at: https://sqlalche.me/e/20/rvf5)",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "pymysql.err.InterfaceError: Cancelled during execution",
+        "13:40:40 ERROR   [-] app.core.exceptions - 未处理异常: POST /api/v1/chat/sessions/860/messages/stream",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "pymysql.err.InterfaceError: Cancelled during execution",
+        "File \"D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Lib\\site-packages\\starlette\\middleware\\errors.py\", line 164, in __call__",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "sqlalchemy.exc.InterfaceError: (pymysql.err.InterfaceError) Cancelled during execution",
+        "(Background on this error at: https://sqlalche.me/e/20/rvf5)",
+        "13:40:42 ERROR   [e3866448d2bf44e0] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception terminating connection <AdaptedConnection <aiomysql.connection.Connection object at 0x0000026C95816D50>>",
+        "asyncio.exceptions.CancelledError: Cancelled via cancel scope 26c9754cad0 by <Task pending name='Task-264' coro=<RequestResponseCycle.run_asgi() running at D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Lib\\site-packages\\uvicorn\\protocols\\http\\h11_impl.py:415> cb=[set.discard()]>",
+        "13:40:42 ERROR   [e3866448d2bf44e0] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception during reset or similar"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-release/agent-eval.json",
+      "bytes": 8720,
+      "sha256": "8a8d4bf970df2581075323a73715dc4a5c4a43b74a593715d42f484c3569b325",
+      "result_lines": [
+        "\"status\": \"passed\",",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"failed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"permission_error\"",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [",
+        "\"status\": \"completed\",",
+        "\"passed\": true,",
+        "\"errors\": [],",
+        "\"status\": \"completed\",",
+        "\"passed\": true,"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-release/agent-eval.txt",
+      "bytes": 378,
+      "sha256": "98fbcb58abfcd0e994268b60c090ee4f2da1348c54e2494ecfc0242f0526a7f0",
+      "result_lines": [
+        "passed 13",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-release/backend-environment.json",
+      "bytes": 2153,
+      "sha256": "dcfb3abf3134ea7f7c35912d9878b6f72d7d3307c92fbfbac51e75cc25e737f9",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-release/backend-exit-codes.json",
+      "bytes": 22,
+      "sha256": "c9d83097d21b013832e6dbe96b25c4ae7283141577b9e00588ea29b64ec60ef8",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-release/backend.txt",
+      "bytes": 8825,
+      "sha256": "72905a8e5abf6d95d1226a98a97e2de1c7d5a2c402b93f61df114b28bb3964b8",
+      "result_lines": [
+        "34 files skipped due to complete coverage.",
+        "377 passed, 1 deselected in 149.12s (0:02:29)",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-release/config.txt",
+      "bytes": 247,
+      "sha256": "f0d35f2d1ac9c4cb13663e7dcea85f95ff94578263d24264d5d59a4c7c241f1d",
+      "result_lines": [
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-release/eval-environment.json",
+      "bytes": 2153,
+      "sha256": "dcfb3abf3134ea7f7c35912d9878b6f72d7d3307c92fbfbac51e75cc25e737f9",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-release/eval-exit-codes.json",
+      "bytes": 25,
+      "sha256": "5028be5d87ef8d52ba448e6c13f6c6b1d6da49562728ac88170a9f3433f29260",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-release/logs/app.log",
+      "bytes": 37062,
+      "sha256": "4501756f5ecba93ab0cbb9f586ba004e185655f3afc46d54b8b2ed878ff75dfe",
+      "result_lines": [
+        "13:43:48 WARNING [-] app.services.agent_service - Agent 流式对话失败：Agent 运行已取消",
+        "13:44:21 WARNING [a09ffef533f04993] app.core.health - 依赖探活失败: mysql -> RuntimeError: mysql down",
+        "13:44:21 ERROR   [a09ffef533f04993] app.main - 健康检查失败 | dependencies={'mysql': {'status': 'down', 'latency_ms': 0.42, 'error': 'RuntimeError: mysql down'}, 'postgres': {'status': 'up', 'latency_ms': 0.03}, 'redis': {'status': 'up', 'latency_ms': 0.01}}",
+        "13:44:21 WARNING [079b42f267554412] app.core.health - 依赖探活失败: redis -> RuntimeError: redis down",
+        "13:44:21 WARNING [-] app.services.llm_service - 模型 test-model 不在允许列表 ['deepseek-chat'] 中，改用默认模型 deepseek-chat",
+        "13:44:21 WARNING [-] app.services.llm_service - 模型 test-model 不在允许列表 ['deepseek-chat'] 中，改用默认模型 deepseek-chat",
+        "13:44:21 WARNING [-] app.agent.graph - Agent 达到最大迭代次数（3），强制结束",
+        "13:44:21 WARNING [-] app.agent.graph - LangGraph failed. Using the manual loop.",
+        "13:44:21 WARNING [-] app.agent.graph - Agent 达到最大迭代次数（2），强制结束",
+        "13:44:21 WARNING [-] app.agent.graph - Agent 未产出回答（已用 2 轮迭代），触发兜底总结",
+        "13:44:21 WARNING [-] app.agent.graph - Agent 总结调用失败，使用兜底文案: upstream 500",
+        "13:44:21 WARNING [-] app.agent.tools - 忽略同名动态工具 'web_search'（已由系统工具提供）",
+        "13:44:21 WARNING [-] app.agent.tools - 忽略同名动态工具 'calculator'（已由系统工具提供）",
+        "13:44:21 WARNING [-] app.agent.tools - 忽略同名动态工具 'knowledge_retrieval'（已由系统工具提供）",
+        "13:44:21 ERROR   [-] app.services.knowledge_base_service - 拒绝删除知识库 #1：PostgreSQL 会话不可用，删除会留下 2 个文档的孤儿切片",
+        "13:44:22 WARNING [-] app.core.health - 依赖探活失败: mysql -> RuntimeError: mysql down",
+        "13:44:22 WARNING [-] app.core.health - 依赖探活失败: redis -> RuntimeError: redis down",
+        "13:44:22 WARNING [-] app.core.rate_limiter - 速率限制触发: k (estimated=14.8, limit=10)",
+        "13:44:22 WARNING [-] passlib.handlers.bcrypt - (trapped) error reading bcrypt version",
+        "AttributeError: module 'bcrypt' has no attribute '__about__'",
+        "13:45:40 ERROR   [-] app.rag.embeddings - Embedding 调用失败: Embedding 维度不匹配（embed）：模型 fake-embedding-model 返回 8 维，但 EMBEDDING_DIMENSION=1024。请统一 模型维度 / EMBEDDING_DIMENSION / document_chunks.embedding 列维度 三者。",
+        "13:45:40 ERROR   [-] app.rag.embeddings - 批量 Embedding 调用失败: Embedding 维度不匹配（embed_batch）：模型 fake-embedding-model 返回 8 维，但 EMBEDDING_DIMENSION=1024。请统一 模型维度 / EMBEDDING_DIMENSION / document_chunks.embedding 列维度 三者。",
+        "13:45:40 ERROR   [-] app.rag.retriever - RAG 检索不可用：Embedding 服务未配置（EMBEDDING_API_KEY 为空）",
+        "13:45:40 ERROR   [-] app.rag.retriever - RAG 检索失败：向量检索出错: connection refused",
+        "13:45:40 ERROR   [-] app.rag.retriever - RAG 检索失败：查询向量生成失败: 401 Unauthorized",
+        "13:45:40 ERROR   [-] app.services.document_service - 文档上传被拒绝：向量库未连接",
+        "13:45:40 ERROR   [-] app.services.chat_service - RAG 检索不可用：向量库会话缺失，但请求指定了知识库",
+        "13:45:40 WARNING [-] app.services.chat_service - 流式问答失败（会话 #1）：知识库检索不可用：向量库未连接",
+        "13:45:40 ERROR   [-] app.rag.retriever - RAG 检索失败：向量检索出错: FakeVectorStore.similarity_search() got an unexpected keyword argument 'tenant_id'",
+        "13:45:40 WARNING [-] app.services.chat_service - 流式问答失败（会话 #1）：知识库检索失败：向量检索出错"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-release/mypy.txt",
+      "bytes": 383,
+      "sha256": "51fa7ea05c324b8106cdb1c7d50abb20c9cc6fc86d8ea91d187fe34d6be21799",
+      "result_lines": [
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-release/ruff.txt",
+      "bytes": 204,
+      "sha256": "f0641f7988e83af8db1e7d68aafe7fe84a99275189d0d8d7064da27cf57c4dbe",
+      "result_lines": [
+        "All checks passed!",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-release/static-environment.json",
+      "bytes": 2153,
+      "sha256": "dcfb3abf3134ea7f7c35912d9878b6f72d7d3307c92fbfbac51e75cc25e737f9",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-release/static-exit-codes.json",
+      "bytes": 49,
+      "sha256": "9d9f724eb046508f6bf44d809c5f2adf4cf1016117768e1538450d0517a276d7",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-response-before/lifecycle-environment.json",
+      "bytes": 2148,
+      "sha256": "d1f9d5df0631d10efeb6bf7ad4f269d50406e4ed45f02c6d7528caa9f85a2252",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-response-before/lifecycle-exit-codes.json",
+      "bytes": 24,
+      "sha256": "d571caa4732239b117cdb6ed1c7b65b260dc4fffe080e54e8b90bb3612570ffc",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-response-before/lifecycle.txt",
+      "bytes": 2397,
+      "sha256": "70e1490501849923b4c0b8c2d827669500b518efec045578fbc506ed19f86a4b",
+      "result_lines": [
+        "E   AssertionError: assert ['rollback', 'close'] == ['commit', 'close']",
+        "E   AssertionError: assert ['rollback', 'close'] == ['commit', 'close']",
+        "E   AssertionError: assert ['rollback', 'close'] == ['commit', 'close']",
+        "FAILED tests/test_dc_lifecycle.py::test_disconnect_joins_async_cleanup_without_repeated_cancellation",
+        "FAILED tests/test_dc_lifecycle.py::test_successful_db_exit_finishes_commit_in_cancelled_scope[mysql]",
+        "FAILED tests/test_dc_lifecycle.py::test_successful_db_exit_finishes_commit_in_cancelled_scope[pg]",
+        "FAILED tests/test_dc_lifecycle.py::test_successful_db_exit_finishes_commit_in_cancelled_scope[vector]",
+        "4 failed, 19 passed in 0.30s",
+        "exit_code=1"
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-response-before/logs/app.log",
+      "bytes": 84,
+      "sha256": "1a272860bb6471ea9e038af138c118b38bd3b047623f7bb98bf54277d7f8998e",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-static-final/config.txt",
+      "bytes": 247,
+      "sha256": "f0d35f2d1ac9c4cb13663e7dcea85f95ff94578263d24264d5d59a4c7c241f1d",
+      "result_lines": [
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-static-final/mypy.txt",
+      "bytes": 383,
+      "sha256": "51fa7ea05c324b8106cdb1c7d50abb20c9cc6fc86d8ea91d187fe34d6be21799",
+      "result_lines": [
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-static-final/ruff.txt",
+      "bytes": 204,
+      "sha256": "f0641f7988e83af8db1e7d68aafe7fe84a99275189d0d8d7064da27cf57c4dbe",
+      "result_lines": [
+        "All checks passed!",
+        "exit_code=0"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-static-final/static-environment.json",
+      "bytes": 23644,
+      "sha256": "58ce3f1350a3784fed726600f50ac9051bfba2088abeb9ac86c1de2171f7adf6",
+      "result_lines": [],
+      "resource_error_markers": 2
+    },
+    {
+      "path": "verified-static-final/static-exit-codes.json",
+      "bytes": 49,
+      "sha256": "9d9f724eb046508f6bf44d809c5f2adf4cf1016117768e1538450d0517a276d7",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui/app/app.log",
+      "bytes": 31284,
+      "sha256": "0eca91697bc611c953f18a79bf01050ee65ff8f931dd762e5afc47934da20a83",
+      "result_lines": [
+        "13:29:29 ERROR   [3f2fde0801494a61] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception terminating connection <AdaptedConnection <aiomysql.connection.Connection object at 0x0000024BB7864550>>",
+        "asyncio.exceptions.CancelledError: Cancelled via cancel scope 24bb8222210 by <Task pending name='Task-73' coro=<RequestResponseCycle.run_asgi() running at D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Lib\\site-packages\\uvicorn\\protocols\\http\\h11_impl.py:415> cb=[set.discard()]>",
+        "13:29:29 ERROR   [3f2fde0801494a61] sqlalchemy.pool.impl.AsyncAdaptedQueuePool - Exception during reset or similar",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "pymysql.err.InterfaceError: Cancelled during execution",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "sqlalchemy.exc.InterfaceError: (pymysql.err.InterfaceError) Cancelled during execution",
+        "(Background on this error at: https://sqlalche.me/e/20/rvf5)",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "pymysql.err.InterfaceError: Cancelled during execution",
+        "13:29:29 ERROR   [-] app.core.exceptions - 未处理异常: POST /api/v1/chat/sessions/787/messages/stream",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "pymysql.err.InterfaceError: Cancelled during execution",
+        "File \"D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Lib\\site-packages\\starlette\\middleware\\errors.py\", line 164, in __call__",
+        "self._handle_exception(error)",
+        "raise error.with_traceback(exc_info[2])",
+        "raise InterfaceError(self._close_reason)",
+        "sqlalchemy.exc.InterfaceError: (pymysql.err.InterfaceError) Cancelled during execution",
+        "(Background on this error at: https://sqlalche.me/e/20/rvf5)"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui/backend.stderr.log",
+      "bytes": 11219,
+      "sha256": "38f38fbcf451d8b9912ffec58f6aa018c2a3b4a24fb3e6783e84be8f498260c3",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui/backend.stdout.log",
+      "bytes": 31173,
+      "sha256": "dd953ee19f59fbc545540199540267ad35b76fdbe9d7b581955c60b442ef2a77",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui/frontend.stderr.log",
+      "bytes": 142,
+      "sha256": "ca72f5e25c47c3648585b38413c4b436f5f4456d594e4904ae6eb83aeb3a7be0",
+      "result_lines": [
+        "13:27:26 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version."
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui/frontend.stdout.log",
+      "bytes": 72,
+      "sha256": "11204808ebd0e0d0e954af86ab6be67c81126ba032a0e339fba329f7b3ef19ee",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui/processes.json",
+      "bytes": 867,
+      "sha256": "c3cfc295ec4419f058d7d0e14303c30a428a431affba5e494ef5ed43fe158c0f",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui/upstream-after.json",
+      "bytes": 1177,
+      "sha256": "1a6eb62f31db741834c85803409b36b97dcffaece0ce2b6ee3e3d33f4fcda9ae",
+      "result_lines": [
+        "\"closed\": true",
+        "\"closed\": true",
+        "\"closed\": true",
+        "\"closed\": true",
+        "\"closed\": true",
+        "\"closed\": true",
+        "\"closed\": true",
+        "\"closed\": true",
+        "\"closed\": true"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui/upstream.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui/upstream.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-cold-start/account-setup.json",
+      "bytes": 85,
+      "sha256": "ee91ff0364042e1263b9de20ee28cd5c0ca2474e3b2f6345701972cd525e0ce9",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-cold-start/app/app.log",
+      "bytes": 11403,
+      "sha256": "34312ed48ef51939e986a549c0c378ad97c90d02dc7c6403d1ae1292a7d3d2de",
+      "result_lines": [
+        "15:49:07 WARNING [964e95327b2045ca] passlib.handlers.bcrypt - (trapped) error reading bcrypt version",
+        "AttributeError: module 'bcrypt' has no attribute '__about__'"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-cold-start/backend.stderr.log",
+      "bytes": 202,
+      "sha256": "d2ac7471308bcf01b2b29ae932f1b839b70b176d0e2c68028ecc30c7c5ee5e59",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-cold-start/backend.stdout.log",
+      "bytes": 11403,
+      "sha256": "34312ed48ef51939e986a549c0c378ad97c90d02dc7c6403d1ae1292a7d3d2de",
+      "result_lines": [
+        "15:49:07 WARNING [964e95327b2045ca] passlib.handlers.bcrypt - (trapped) error reading bcrypt version",
+        "AttributeError: module 'bcrypt' has no attribute '__about__'"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-cold-start/browser-observations.json",
+      "bytes": 3808,
+      "sha256": "96746933325e3a092ebc8ae8a124096569e1f84eac90b1b2b836f8a3fa141b70",
+      "result_lines": [
+        "\"case\": \"chat-stopped\",",
+        "\"case\": \"chat-resend-completed\",",
+        "\"case\": \"agent-partial-stopped\",",
+        "\"case\": \"agent-resend-completed\",",
+        "\"case\": \"chat-navigation-resend-completed\",",
+        "\"case\": \"agent-navigation-resend-completed\",",
+        "\"level\": \"error\",",
+        "\"message\": \"Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.\",",
+        "\"frontend.stderr.log also preserves earlier List and Space direction deprecation warnings before recovery; no Hook-order or fewer-hooks errors occurred in this fixed-source run.\",",
+        "\"verdict\": \"UI actions passed; overall cold-start acceptance failed due to one running Agent terminal state. Do not treat this directory as the final all-clear.\""
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-cold-start/cleanup-processes-before.json",
+      "bytes": 2256,
+      "sha256": "9003b76de98cc02272f37ebe518e293d7697bce7fcb99c36ddfd89bbd1712c08",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-cold-start/database-first-inspection.json",
+      "bytes": 2070,
+      "sha256": "a90615ca4e0015014836df91ce82400c7c12f973fd49503ad65e437721590fc1",
+      "result_lines": [
+        "\"status\": \"stopped\"",
+        "\"status\": \"completed\"",
+        "\"status\": \"stopped\"",
+        "\"status\": \"completed\""
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-ui-cold-start/frontend.stderr.log",
+      "bytes": 551,
+      "sha256": "6114f3bb4883cc213b9b2a5908948d0331551a3011f9057c8bd34ac462661f95",
+      "result_lines": [
+        "15:50:00 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.",
+        "15:50:00 [vite] (client) [console.error] Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.",
+        "15:50:09 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.",
+        "16:10:37 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version."
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-cold-start/frontend.stdout.log",
+      "bytes": 72,
+      "sha256": "87a27be4550a180ed9621e3d153ce1635bd9647a80d5e27cad89932b27e154c5",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-cold-start/migrations.txt",
+      "bytes": 3058,
+      "sha256": "82950078acdbb1b6bd681d1448edb5347f9e641ed79f86e0c2d5da6a4f113415",
+      "result_lines": [
+        "INFO  [alembic.runtime.migration] Running upgrade e24e5d995a17 -> b1a2c3d4e5f6, add documents.error_message and documents.file_hash"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-cold-start/precommit-frontend.patch",
+      "bytes": 2515,
+      "sha256": "61ff07d83e1d0d5477f500dc78c529cce3b36e92d371762501f0a3a12f282217"
+    },
+    {
+      "path": "verified-ui-cold-start/precommit-hmr-correlation.json",
+      "bytes": 949,
+      "sha256": "53f8bc53e0cdb37c53dccb484493154e1fe96a99d2ce07dc62c4a513fabb101d",
+      "result_lines": [
+        "\"note\": \"The same frontend patch temporarily removed/restored useSSE useEffect during backend-only commit hooks. Patch timestamps match the HMR updates and hook-order errors in verified-ui-final/frontend.stderr.log. Final-source cold-start run makes no frontend edits.\""
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-cold-start/process-cleanup.json",
+      "bytes": 305,
+      "sha256": "9ed6f651e5aebedcdcba81efe349f1a0e5423a3806dca1b84459f74527715ef1",
+      "result_lines": [
+        "\"stopped_task_pids\": ["
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-cold-start/processes.json",
+      "bytes": 867,
+      "sha256": "b5284f16343ec67a5be82274a378040cb37ecee82d68f56a1b702ece0720a927",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-cold-start/setup.json",
+      "bytes": 1437,
+      "sha256": "eac2bf5e31f19f6b02b17f7f78c179512c2bdc33268fcd3f8f011cb16e061c0e",
+      "result_lines": [
+        "\"purpose\": \"Cold-start fixed-source UI verification after pre-commit HMR errors\","
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-cold-start/upstream-after.json",
+      "bytes": 902,
+      "sha256": "28d2a3bc1bc4acdc085374e2d655a76c3747d3b57a5f9779b90851677361e77a",
+      "result_lines": [
+        "{\"DC2验收冷启动Chat慢速停止\":{\"mode\":\"partial\",\"requests\":1,\"entered\":true,\"closed\":true},\"DC2验收冷启动Chat停止后完成\":{\"mode\":\"normal\",\"requests\":1,\"entered\":true,\"closed\":true},\"DC2验收冷启动Chat慢速导航\":{\"mode\":\"partial\",\"requests\":1,\"entered\":true,\"closed\":true},\"DC2验收冷启动Agent慢速停止\":{\"mode\":\"partial\",\"requests\":1,\"entered\":true,\"closed\":true},\"DC2验收冷启动Agent停止后完成\":{\"mode\":\"normal\",\"requests\":1,\"entered\":true,\"closed\":true},\"DC2验收冷启动Agent慢速导航\":{\"mode\":\"partial\",\"requests\":1,\"entered\":true,\"closed\":true},\"DC2验收冷启动Chat导航后完成\":{\"mode\":\"normal\",\"requests\":1,\"entered\":true,\"closed\":true},\"DC2验收冷启动Agent慢速导航复核\":{\"mode\":\"partial\",\"requests\":1,\"entered\":true,\"closed\":true},\"DC2验收冷启动Agent导航后完成\":{\"mode\":\"normal\",\"requests\":1,\"entered\":true,\"closed\":true}}"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-cold-start/upstream.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-cold-start/upstream.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-config/logs/app.log",
+      "bytes": 4648,
+      "sha256": "fa00f01ce9fde3d42eca03e34dcbac9029eaac2a92b675a20d329e7ff477b07f",
+      "result_lines": [
+        "13:24:55 WARNING [-] app.services.agent_service - Agent 流式对话失败：Agent 运行已取消",
+        "13:25:25 WARNING [-] app.core.retry - t 调用失败（第 1/2 次尝试），0.62s 后重试：429 rate limited",
+        "13:25:25 WARNING [-] app.core.retry - t 调用失败（第 1/1 次尝试），0.63s 后重试：Connection error.",
+        "13:25:25 WARNING [-] app.core.retry - t 调用失败（第 1/2 次尝试），0.60s 后重试：500 internal",
+        "13:25:25 WARNING [-] app.core.retry - t 调用失败（第 2/2 次尝试），1.27s 后重试：500 internal",
+        "13:25:25 WARNING [-] app.core.retry - embedding_batch 调用失败（第 1/2 次尝试），0.53s 后重试：500 internal",
+        "13:25:25 ERROR   [-] app.rag.embeddings - 批量 Embedding 调用失败: 500 internal"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-config/ui-config-environment.json",
+      "bytes": 1984,
+      "sha256": "11107f4a945fc55e920bd24908cd2ed1b0770256db6c470ef55f2a20ffdcb502",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-config/ui-config-exit-codes.json",
+      "bytes": 24,
+      "sha256": "017b13041b7e2034530730acc2bae4665ed5c2e0bbf89b07db853bc142dd2d47",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-config/ui-config.txt",
+      "bytes": 8743,
+      "sha256": "c5979ff7c2928e2755c09bb541866c02b535aebb374c96e84ef97088f4be9090",
+      "result_lines": [
+        "raise server_error()",
+        "E   openai.InternalServerError: 500 internal",
+        "raise server_error()",
+        "E   openai.InternalServerError: 500 internal",
+        "FAILED tests/test_agent_p1_integration.py::test_p2_approval_requeues_and_completes_same_run",
+        "FAILED tests/test_agent_p1_integration.py::test_p2_recovery_reuses_mysql_checkpoint_after_tool",
+        "FAILED tests/test_agent_p1_integration.py::test_p2_worker_renews_and_cancels_task",
+        "FAILED tests/test_agent_p2_integration.py::test_durable_task_claim_checkpoint_and_completion",
+        "FAILED tests/test_agent_p2_integration.py::test_task_cancel_is_idempotent - a...",
+        "FAILED tests/test_agent_p2_integration.py::test_checkpoint_update_filter_before_delete_and_lost_lease",
+        "FAILED tests/test_stage1_integration.py::test_long_task_freezes_model_when_session_changes",
+        "FAILED tests/test_stage1_integration.py::test_worker_fails_when_frozen_model_is_revoked",
+        "FAILED tests/test_p1_14_reliability.py::test_llm_chat_retries_then_succeeds",
+        "FAILED tests/test_p1_14_reliability.py::test_llm_stream_retries_create_only",
+        "10 failed, 16 passed in 40.32s",
+        "exit_code=1"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-final/app/app.log",
+      "bytes": 9191,
+      "sha256": "6dae59123f9b9a7f864707a8f59838cbc65724bbe38b6418476cd454264c1a7e",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-final/backend.stderr.log",
+      "bytes": 202,
+      "sha256": "452aacbd47c41f5bf8e280c736c27456e0ec61c097e2e579999d8fb0a3773e12",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-final/backend.stdout.log",
+      "bytes": 9099,
+      "sha256": "bf077943312867dc4753ca68c63a7fbc993d94e5a81881b4820ea9803dba87af",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-final/browser-observations.json",
+      "bytes": 5063,
+      "sha256": "84464051e0ef07edc9fd9743ad413035271cb775fd602545ad757e95403f19fc",
+      "result_lines": [
+        "\"case\": \"agent-stopped\",",
+        "\"case\": \"chat-stopped\",",
+        "\"case\": \"chat-completed-history\",",
+        "\"level\": \"error\",",
+        "\"message\": \"Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.\",",
+        "\"Agent navigation returns to a new page/session; same-session stopped→resend and server lock release are verified separately.\",",
+        "\"The earlier 13:27 console List warning belongs to the previous, failing UI run; it is preserved in the handoff/tool record rather than attributed to the final run.\""
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-ui-final/cleanup-processes-before.json",
+      "bytes": 2224,
+      "sha256": "433300c24b835fa7cddb927149d60041eb8707a91dd96a475e745b4fb7053abb",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-final/database-after.json",
+      "bytes": 1816,
+      "sha256": "669e5c995023cf42b8b48a969bef6d74408278af645b568dce4632e3bce903dd",
+      "result_lines": [
+        "\"status\": \"stopped\"",
+        "\"status\": \"completed\"",
+        "\"status\": \"stopped\"",
+        "\"status\": \"completed\""
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-ui-final/database-inspection-self-transaction.json",
+      "bytes": 1926,
+      "sha256": "e3569a5b95801460b569216271e4759169e1d2f0bff10f4483c38a449175fe2b",
+      "result_lines": [
+        "\"status\": \"stopped\"",
+        "\"status\": \"completed\"",
+        "\"status\": \"stopped\"",
+        "\"status\": \"completed\""
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-ui-final/frontend.stderr.log",
+      "bytes": 5639,
+      "sha256": "0231445b7f56080755780e9cc4cc1b8c9a55a1820780f0540adf50dbc8e1c5b3",
+      "result_lines": [
+        "13:46:09 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.",
+        "13:52:55 [vite] (client) [console.error] React has detected a change in the order of Hooks called by Chat. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks",
+        "13:52:56 [vite] (client) [Unhandled error] Error: Rendered fewer hooks than expected. This may be caused by an accidental early return statement.",
+        "13:52:56 [vite] (client) [console.warn] An error occurred in the <Chat> component.",
+        "Consider adding an error boundary to your tree to customize error handling behavior.",
+        "Visit https://react.dev/link/error-boundaries to learn more about error boundaries.",
+        "13:53:48 [vite] (client) [Unhandled error] Error: Rendered fewer hooks than expected. This may be caused by an accidental early return statement.",
+        "13:53:48 [vite] (client) [console.warn] An error occurred in the <Chat> component.",
+        "Consider adding an error boundary to your tree to customize error handling behavior.",
+        "Visit https://react.dev/link/error-boundaries to learn more about error boundaries.",
+        "13:53:50 [vite] (client) [Unhandled error] Error: Rendered fewer hooks than expected. This may be caused by an accidental early return statement.",
+        "13:53:50 [vite] (client) [console.warn] An error occurred in the <Chat> component.",
+        "Consider adding an error boundary to your tree to customize error handling behavior.",
+        "Visit https://react.dev/link/error-boundaries to learn more about error boundaries."
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-final/frontend.stdout.log",
+      "bytes": 1266,
+      "sha256": "afc5b91779aacf904e52bde9ecbe37c0312d8a2a7f7dba85bcfd15737a34ab07",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-final/processes.json",
+      "bytes": 865,
+      "sha256": "e690f52769a42db476cf48b4c72baf3b56573185ab3b021eafa9177df623a9d2",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-final/upstream-after.json",
+      "bytes": 1025,
+      "sha256": "da67b90e35b518601d006fbc1ef15ffd997d0d0f85657be291a8509945a5b3bc",
+      "result_lines": [
+        "\"closed\": true",
+        "\"closed\": true",
+        "\"closed\": true",
+        "\"closed\": true",
+        "\"closed\": true",
+        "\"closed\": true",
+        "\"closed\": true",
+        "\"closed\": true"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-final/upstream.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-final/upstream.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-overlap-fixed/app/app.log",
+      "bytes": 11762,
+      "sha256": "1c3114f0fb5e88b646bcd36f68020502633dbe2dca7738f1e4bc44ea86ac3336",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-overlap-fixed/backend.stderr.log",
+      "bytes": 202,
+      "sha256": "30aead8a3652dc704424791a4c736ab7da0e6e495e302c8245597b2b14ee7b15",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-overlap-fixed/backend.stdout.log",
+      "bytes": 11698,
+      "sha256": "d611d1ef35cc01b4edd1b1645191dc8cf5fa01164eeb401672d9808ede78fbd8",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-overlap-fixed/database-after.json",
+      "bytes": 395,
+      "sha256": "ca7e7d36fa7415eada5f42d1b4710b8ce007d96cd47316d774e8ca00d1526e87",
+      "result_lines": [],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-ui-overlap-fixed/frontend.stderr.log",
+      "bytes": 426,
+      "sha256": "c61d38932a298803aa46a8842803cc19f255a923957a870acb173928baa11b5c",
+      "result_lines": [
+        "19:03:12 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.",
+        "19:06:28 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version.",
+        "19:12:55 [vite] (client) [console.error] Warning: [antd: List] The `List` component is deprecated. And will be removed in next major version."
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-overlap-fixed/frontend.stdout.log",
+      "bytes": 72,
+      "sha256": "d018b0fa4f68c284cc2733eae98bbd6c420ee867e03bc73b666f11e8b134016b",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-overlap-fixed/processes.json",
+      "bytes": 866,
+      "sha256": "856832382d719adbf98970e10e6822c61fb9e95a4f61f9d5551e28e1d29f02eb",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-overlap-fixed/upstream.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-overlap-fixed/upstream.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-overlap-fixed-final/app.log",
+      "bytes": 11762,
+      "sha256": "1c3114f0fb5e88b646bcd36f68020502633dbe2dca7738f1e4bc44ea86ac3336",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-overlap-fixed-final/backend.stderr.log",
+      "bytes": 202,
+      "sha256": "30aead8a3652dc704424791a4c736ab7da0e6e495e302c8245597b2b14ee7b15",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-overlap-fixed-final/backend.stdout.log",
+      "bytes": 11698,
+      "sha256": "d611d1ef35cc01b4edd1b1645191dc8cf5fa01164eeb401672d9808ede78fbd8",
+      "result_lines": [],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-overlap-fixed-final/browser-observations.json",
+      "bytes": 2006,
+      "sha256": "26cf8d2108a77b0724138302f580181f19ef38c828ba39a7160bfabcc6a2a526",
+      "result_lines": [
+        "{\"case\":\"chat-stopped\",\"observed\":\"partial text retained; （已停止生成） shown; input restored\"},",
+        "{\"case\":\"agent-stopped\",\"observed\":\"partial text retained; （已停止生成） shown; input restored\"},",
+        "{\"case\":\"chat-history\",\"observed\":\"selected the 2-message new chat and reloaded the completed assistant message from history\"}",
+        "\"DC2最终复核Chat慢速停止\":{\"requests\":2,\"closed\":true,\"note\":\"first diagnostic attempt and one successful retry\"},",
+        "\"DC2最终复核Chat停止后完成\":{\"requests\":1,\"closed\":true},",
+        "\"DC2最终复核Agent慢速停止\":{\"requests\":1,\"closed\":true},",
+        "\"DC2最终复核Agent停止后完成\":{\"requests\":1,\"closed\":true}",
+        "\"limitations\":[\"Edge accessibility capture failed twice and is preserved in ui-attempt.json.\",\"No HAR or browser Network export was captured.\",\"The first Chat diagnostic attempt is retained as a failed/slow diagnostic; it is not counted as a clean single-request final run.\"]"
+      ],
+      "resource_error_markers": 0
+    },
+    {
+      "path": "verified-ui-overlap-fixed-final/database-after.json",
+      "bytes": 1240,
+      "sha256": "30fa3057a16a2e25ccbec8f185f4895a23bbe9f86c432bf7e3e983527f1e956c",
+      "result_lines": [
+        "\"status\": \"stopped\"",
+        "\"status\": \"completed\""
+      ],
+      "resource_error_markers": 1
+    },
+    {
+      "path": "verified-ui-overlap-fixed-final/upstream-after.json",
+      "bytes": 389,
+      "sha256": "8d1fe69a3c44517deac4d52ed4324f7f63104a0ce69080062a97bb3fb9545c0d",
+      "result_lines": [
+        "{\"DC2最终复核Chat慢速停止\":{\"mode\":\"partial\",\"requests\":2,\"entered\":true,\"closed\":true},\"DC2最终复核Chat停止后完成\":{\"mode\":\"normal\",\"requests\":1,\"entered\":true,\"closed\":true},\"DC2最终复核Agent慢速停止\":{\"mode\":\"partial\",\"requests\":1,\"entered\":true,\"closed\":true},\"DC2最终复核Agent停止后完成\":{\"mode\":\"normal\",\"requests\":1,\"entered\":true,\"closed\":true}}"
+      ],
+      "resource_error_markers": 0
+    }
+  ]
+}

@@ -1,0 +1,1190 @@
+{
+  "code_commit": "937aa5d16929f19abf41264adc1aca15e6b46733",
+  "note": "Final production, test, and configuration source inventory for the DC-2 review. Original source-manifest.json remains the 189-file a55d44d historical inventory.",
+  "files": [
+    {
+      "path": "backend/.coveragerc",
+      "sha256": "f27245dd48bea6b1a4c54d852e10b881d6da33d381c184ae53bdc0e87ec0e1c6",
+      "commit_blob": "106768857a6d609e1851911cbf5c8cde58db3e22",
+      "working_blob": "106768857a6d609e1851911cbf5c8cde58db3e22"
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "commit_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "working_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "backend/app/agent/__init__.py",
+      "sha256": "196844ac213b01c405b2de24bea0009d5e85c6247a9559f103a22b34f3792681",
+      "commit_blob": "3b9f41fa8720d73dd4d8a3410812d934257fbd20",
+      "working_blob": "3b9f41fa8720d73dd4d8a3410812d934257fbd20"
+    },
+    {
+      "path": "backend/app/agent/checkpoint.py",
+      "sha256": "5512ae0fc7a2e5ebb1cf7e47dc41f8f3a57215406b53132122bd3dfcf44666d8",
+      "commit_blob": "622a7f751983c9f7338b629090b9dc63de04e92c",
+      "working_blob": "622a7f751983c9f7338b629090b9dc63de04e92c"
+    },
+    {
+      "path": "backend/app/agent/contracts.py",
+      "sha256": "79350feb3ded1769f7d704e110cf280ba37c7c4b3e8e4d0d0e1444849f91b981",
+      "commit_blob": "ddae06e1b3031b64419e82e4c669fa14688afef1",
+      "working_blob": "ddae06e1b3031b64419e82e4c669fa14688afef1"
+    },
+    {
+      "path": "backend/app/agent/graph.py",
+      "sha256": "0c2390c72444b78e2a7db4bf5ac3bb2c67d78d0d29d44da7333fb96115f6bb1c",
+      "commit_blob": "283a978e0cf3f94171d0dc9939563f167c14a8d5",
+      "working_blob": "283a978e0cf3f94171d0dc9939563f167c14a8d5"
+    },
+    {
+      "path": "backend/app/agent/state.py",
+      "sha256": "616e6374830b39101e8bbe2f0787e8111f324b28a2a7b836656813fc69332998",
+      "commit_blob": "daf23b34deeb0bd242c0c7189768d2ba45d739c4",
+      "working_blob": "daf23b34deeb0bd242c0c7189768d2ba45d739c4"
+    },
+    {
+      "path": "backend/app/agent/tools.py",
+      "sha256": "4d5fa6dce0629ad2a7b55c37c9f600e6a59c5f8d44131bd971981d18808de437",
+      "commit_blob": "e8626f3fdc7ad1f95c8ecb9df6777834795b903b",
+      "working_blob": "e8626f3fdc7ad1f95c8ecb9df6777834795b903b"
+    },
+    {
+      "path": "backend/app/core/__init__.py",
+      "sha256": "5c8aecc630cb631869b871807017fd6d73e91e485c0ef11474098d9730caf4db",
+      "commit_blob": "f41fccfbfa3f94faad1de023b8a20453c61f3a9a",
+      "working_blob": "f41fccfbfa3f94faad1de023b8a20453c61f3a9a"
+    },
+    {
+      "path": "backend/app/core/cache.py",
+      "sha256": "8c3920bc6ce29dad8eb318b651aa5547a63226a47873e142c5f448c40ecc6eb6",
+      "commit_blob": "85e3b24c2880b56fb19b3bc9e18a384c1fe69ee8",
+      "working_blob": "85e3b24c2880b56fb19b3bc9e18a384c1fe69ee8"
+    },
+    {
+      "path": "backend/app/core/config.py",
+      "sha256": "79d8c9596d0d0c544276266042ce534b7479f4a3d40915dd79ac674204ad29a9",
+      "commit_blob": "d3eadc5af666828491c16d1fb834a7f76cc68897",
+      "working_blob": "d3eadc5af666828491c16d1fb834a7f76cc68897"
+    },
+    {
+      "path": "backend/app/core/deps.py",
+      "sha256": "30fa62545c609a3c9e29ccf545d0cf35d0589553f437753fef1b1a2168b348e4",
+      "commit_blob": "5ffb5eaa9bf418b8ee3791a3dc97fd23cbbbc046",
+      "working_blob": "5ffb5eaa9bf418b8ee3791a3dc97fd23cbbbc046"
+    },
+    {
+      "path": "backend/app/core/exceptions.py",
+      "sha256": "3aa17c87c360b50ae933e0582696264731e122fb66d699f27c22a0cee7755ae4",
+      "commit_blob": "92107d09db3a86153a11397ef018aeae06254b0c",
+      "working_blob": "92107d09db3a86153a11397ef018aeae06254b0c"
+    },
+    {
+      "path": "backend/app/core/health.py",
+      "sha256": "b85a3c1d96784b00b23ccff99f44cb6fe968fe6707f160ed53ef19576189dd56",
+      "commit_blob": "3ba282ab456192f61bab3b1246c56aaae34f69e9",
+      "working_blob": "3ba282ab456192f61bab3b1246c56aaae34f69e9"
+    },
+    {
+      "path": "backend/app/core/logging.py",
+      "sha256": "6c61e7b45ca0ef6d33fe8141d224c65f5c8bb174b611b7a1c6edc240b9a0585f",
+      "commit_blob": "17f3fa22b8db6ea13a504c065ce7620f94503937",
+      "working_blob": "17f3fa22b8db6ea13a504c065ce7620f94503937"
+    },
+    {
+      "path": "backend/app/core/metrics.py",
+      "sha256": "9e398d3094c894b6e0bb44c67e611ffd6462cb51389ea2a0595a6bab55300213",
+      "commit_blob": "42810eda62bd2237268413fb50969f4f155d02ed",
+      "working_blob": "42810eda62bd2237268413fb50969f4f155d02ed"
+    },
+    {
+      "path": "backend/app/core/middleware.py",
+      "sha256": "c8d45783e7e0ecc6801a3a84d578e9eb26571e9538a3ca074522a365868ee18f",
+      "commit_blob": "85146b7742937bc47ebae59c2b7c5ccb60f46eaa",
+      "working_blob": "85146b7742937bc47ebae59c2b7c5ccb60f46eaa"
+    },
+    {
+      "path": "backend/app/core/rate_limiter.py",
+      "sha256": "eb9eed303e6fd5eda10b118b6e09da8e31569005e26210994f95e2f68e4c80ad",
+      "commit_blob": "04a8a73a595d6f580718d509ed050c6dca9b8276",
+      "working_blob": "04a8a73a595d6f580718d509ed050c6dca9b8276"
+    },
+    {
+      "path": "backend/app/core/redis_client.py",
+      "sha256": "b910531d259f01b61d444ca4cb51857b4d330e66272bc0b2e94404c5518dee5e",
+      "commit_blob": "140604361b123bb31a7dade1036789ba3d59b631",
+      "working_blob": "140604361b123bb31a7dade1036789ba3d59b631"
+    },
+    {
+      "path": "backend/app/core/request_context.py",
+      "sha256": "fb596d36e56fe5c0bc7f7ebfe6004a307c7c61bc33f0b0e0b38d3b3e2297b060",
+      "commit_blob": "6c24c8b909dbf0304e8d7ce0a783ba5d3ba2aa8b",
+      "working_blob": "6c24c8b909dbf0304e8d7ce0a783ba5d3ba2aa8b"
+    },
+    {
+      "path": "backend/app/core/retry.py",
+      "sha256": "cca0f526dd065b75aa1816be0037ecfa3f3096f352799ea5046dadd8f44cae6f",
+      "commit_blob": "3bd06e3934064d61a3f6560e3b4e522cdcb927e0",
+      "working_blob": "3bd06e3934064d61a3f6560e3b4e522cdcb927e0"
+    },
+    {
+      "path": "backend/app/core/security.py",
+      "sha256": "a457144104338caa33dbb6e218cadeb844960d11630f36ee9f2e1cdeb5dd7541",
+      "commit_blob": "7ff98e573a4182e428651814e32038e9628aab0b",
+      "working_blob": "7ff98e573a4182e428651814e32038e9628aab0b"
+    },
+    {
+      "path": "backend/app/core/streaming.py",
+      "sha256": "b07b95fd7ceec7200328718b7a199b649a1e65727f24e990b0f72655aaf38cbd",
+      "commit_blob": "5fba50948464ae38a429cf2d022df24ff18ba908",
+      "working_blob": "5fba50948464ae38a429cf2d022df24ff18ba908"
+    },
+    {
+      "path": "backend/app/core/token_store.py",
+      "sha256": "f2b7395c2716ed31c08c41dcdc7e9373693ab1c9d495cf1d36c1b4d344d3ec9a",
+      "commit_blob": "023f6680774990f2919d056364f5935e625c24ca",
+      "working_blob": "023f6680774990f2919d056364f5935e625c24ca"
+    },
+    {
+      "path": "backend/app/database/__init__.py",
+      "sha256": "f45e30ccda7da9d96cb348eac1575b0e5ec2ea61c9bd12f107ea79e58027b0bc",
+      "commit_blob": "3170b5662a9bc3b4d6c66fa81a23958e38c200e9",
+      "working_blob": "3170b5662a9bc3b4d6c66fa81a23958e38c200e9"
+    },
+    {
+      "path": "backend/app/database/base.py",
+      "sha256": "2a988701ab592b8067721a4add9d82495e60b241d6114bdf6bf6a4f36a59a318",
+      "commit_blob": "5c38870357143fd4fd94ae34180b91e112362869",
+      "working_blob": "5c38870357143fd4fd94ae34180b91e112362869"
+    },
+    {
+      "path": "backend/app/database/session.py",
+      "sha256": "b94c3d0d851ce8efd98542dd5517d1e54495bd583d73baa0199f8b7130f45eee",
+      "commit_blob": "848720fd5072f4f63481170ca28573d7654174fa",
+      "working_blob": "848720fd5072f4f63481170ca28573d7654174fa"
+    },
+    {
+      "path": "backend/app/main.py",
+      "sha256": "7d8cc7dcdefd173e535fa1f2ee93534a9803374c47a25b437ae3720dc0bf3615",
+      "commit_blob": "fd1b3e3aaf8a61b5f6af86a73fdb7fd0bd8b5927",
+      "working_blob": "fd1b3e3aaf8a61b5f6af86a73fdb7fd0bd8b5927"
+    },
+    {
+      "path": "backend/app/mcp/__init__.py",
+      "sha256": "c619c789295dc5bab13e1f1f5607840f70953e5fc57a9a9d72c9914ad21a5898",
+      "commit_blob": "442c8b499e9b14c6575ff977f71971b00618e47b",
+      "working_blob": "442c8b499e9b14c6575ff977f71971b00618e47b"
+    },
+    {
+      "path": "backend/app/mcp/contracts.py",
+      "sha256": "df01e87eddba2b4c5cd174474e01a1a94af379cc708a715da6c72bc210965426",
+      "commit_blob": "17ecae6a18b2f2eaef08ddca12f7ec4588c862fc",
+      "working_blob": "17ecae6a18b2f2eaef08ddca12f7ec4588c862fc"
+    },
+    {
+      "path": "backend/app/mcp/mock_adapter.py",
+      "sha256": "d05b7920794e2867cd50b8f34973bd5dab671c58a8b6b7950ce4872dd6f7e694",
+      "commit_blob": "353568290353cb5efabba0de2be2c423b35ecfdf",
+      "working_blob": "353568290353cb5efabba0de2be2c423b35ecfdf"
+    },
+    {
+      "path": "backend/app/models/__init__.py",
+      "sha256": "d998248cf0a865209142467d181115d46550547d4326f7da202c5f63173280db",
+      "commit_blob": "8449830eddd753e95a28219ba8ce222fab1d8e43",
+      "working_blob": "8449830eddd753e95a28219ba8ce222fab1d8e43"
+    },
+    {
+      "path": "backend/app/models/agent.py",
+      "sha256": "93053ef6db95a5af66bf7042c7aa8661534755a7718e1a4df62577b5c06bea8a",
+      "commit_blob": "024743ee0b6cd593195e0c60ad12846b845d059d",
+      "working_blob": "024743ee0b6cd593195e0c60ad12846b845d059d"
+    },
+    {
+      "path": "backend/app/models/agent_run.py",
+      "sha256": "cf4a7ced054c73c25c2fd435ea25f9bff2098b69aac03311df9740d78415affa",
+      "commit_blob": "edccb82a1b215eb72a1d27fd6a86dc02b7e06307",
+      "working_blob": "edccb82a1b215eb72a1d27fd6a86dc02b7e06307"
+    },
+    {
+      "path": "backend/app/models/audit_log.py",
+      "sha256": "eb66c5494ce7ef6ef10aa02da5ed409ffac1483466328474ecd8ace27caba8f6",
+      "commit_blob": "7bc63a66a7d90b54c323bd4daf561ae38cd2308e",
+      "working_blob": "7bc63a66a7d90b54c323bd4daf561ae38cd2308e"
+    },
+    {
+      "path": "backend/app/models/chat.py",
+      "sha256": "d357ae271f2ac32e3c0c4c73268318a2dab61459a2afe31411790bdb260fb252",
+      "commit_blob": "6c336fcfec84479715269f57279a09796c51c494",
+      "working_blob": "6c336fcfec84479715269f57279a09796c51c494"
+    },
+    {
+      "path": "backend/app/models/document.py",
+      "sha256": "11286daadf2f40c52cfa943f03f684e3edc05a49b070f808bfd9b49e8cc9a0b2",
+      "commit_blob": "f028e1e51c9444c9e754c712765ac469ab926376",
+      "working_blob": "f028e1e51c9444c9e754c712765ac469ab926376"
+    },
+    {
+      "path": "backend/app/models/feedback.py",
+      "sha256": "cc6865d204e68fd61433525e21e81a9f6743270c9071f4076bbe1af187148877",
+      "commit_blob": "5d381ca70174b316172b1e4a649a30e39fe33602",
+      "working_blob": "5d381ca70174b316172b1e4a649a30e39fe33602"
+    },
+    {
+      "path": "backend/app/models/knowledge_base.py",
+      "sha256": "ecb90166dcb7286c0de4eee64401f4174e7600e8086d800a8951457544768308",
+      "commit_blob": "6601752c2ade73afa04c4a40feeaa13d205e300c",
+      "working_blob": "6601752c2ade73afa04c4a40feeaa13d205e300c"
+    },
+    {
+      "path": "backend/app/models/tenant.py",
+      "sha256": "650499e49c91d92a122712dfff2d09ceaf25ca0bd2b593684bd7fb87dd10a10e",
+      "commit_blob": "2419bc434432b6aea9436a9f1a9592a7be78b8a8",
+      "working_blob": "2419bc434432b6aea9436a9f1a9592a7be78b8a8"
+    },
+    {
+      "path": "backend/app/models/user.py",
+      "sha256": "f1ca93d0a07ea95f927083841d3580138e9a3fbcce807f7a0e5f3d551267f883",
+      "commit_blob": "8392c312e738faad7dfcb6e934914f5ef17ddfd5",
+      "working_blob": "8392c312e738faad7dfcb6e934914f5ef17ddfd5"
+    },
+    {
+      "path": "backend/app/prompts/__init__.py",
+      "sha256": "60b195c395f7ceefb993be4ef918c8a1b572be1c4ed6e53c2b9ffc832714e5b5",
+      "commit_blob": "b520138c4d39b5534a9dd7b5b8fd12e36cd896e1",
+      "working_blob": "b520138c4d39b5534a9dd7b5b8fd12e36cd896e1"
+    },
+    {
+      "path": "backend/app/prompts/agent.py",
+      "sha256": "f257ca139e15e105206de31086668b2b44727c815e55e46799251499c32d23ac",
+      "commit_blob": "5ba07d2317e93b11b7da5855f22cf55a3ad53a6b",
+      "working_blob": "5ba07d2317e93b11b7da5855f22cf55a3ad53a6b"
+    },
+    {
+      "path": "backend/app/prompts/guard.py",
+      "sha256": "3009506a7a6da95402623322475c8ef43a8908b50bebcd824422c2d3a2f9c0bb",
+      "commit_blob": "2e40dec165fcc59053ad74a74e2d8b2181a8f074",
+      "working_blob": "2e40dec165fcc59053ad74a74e2d8b2181a8f074"
+    },
+    {
+      "path": "backend/app/prompts/rag.py",
+      "sha256": "a06c4388730ae415c83418457f40e0c170ddeffca632dfbb002b264299fb7fdf",
+      "commit_blob": "acc67d6dc4970bdbfc63001dbc5ced84517fdb82",
+      "working_blob": "acc67d6dc4970bdbfc63001dbc5ced84517fdb82"
+    },
+    {
+      "path": "backend/app/prompts/registry.py",
+      "sha256": "3bea40fb91808993e19bd258962e0fc10b03fff7667e9c947e4cafafbb93effb",
+      "commit_blob": "11bd15751abf0200a9eaca05c8011c0f6e1044af",
+      "working_blob": "11bd15751abf0200a9eaca05c8011c0f6e1044af"
+    },
+    {
+      "path": "backend/app/rag/__init__.py",
+      "sha256": "195d5b98cbcb9b003bf8edb814981f9751140178127fcd456f01d7abb048f1bc",
+      "commit_blob": "ad4aeb4cdb0ca7af08e72e71533a7d1d540963ac",
+      "working_blob": "ad4aeb4cdb0ca7af08e72e71533a7d1d540963ac"
+    },
+    {
+      "path": "backend/app/rag/citations.py",
+      "sha256": "e97b8edab38928eaec3ac2b260fb4decda3ebae1da787a6338d00a96c6a5aaec",
+      "commit_blob": "0d10f7ae880210b3c84782b14a3920d3f65b8d38",
+      "working_blob": "0d10f7ae880210b3c84782b14a3920d3f65b8d38"
+    },
+    {
+      "path": "backend/app/rag/contracts.py",
+      "sha256": "7995e86da5a7b3c4b6fb7112c731ec8bb240f59ad7662a1d4f843de0b4849176",
+      "commit_blob": "228704b764ba1605ea3e1a6fde72e22ce0950e24",
+      "working_blob": "228704b764ba1605ea3e1a6fde72e22ce0950e24"
+    },
+    {
+      "path": "backend/app/rag/document_parser.py",
+      "sha256": "a626b270e3b95167089e57918fa910bd1c58afd35a8fcffe4d1ed2918a8f6a5a",
+      "commit_blob": "344d81d3ef81c377070348187664d7b42310bb0a",
+      "working_blob": "344d81d3ef81c377070348187664d7b42310bb0a"
+    },
+    {
+      "path": "backend/app/rag/embeddings.py",
+      "sha256": "b03c2cb4b1ff4bef7d8bae4417e12270f8fcfbbcf5dd3bcea1c828de44b7f38b",
+      "commit_blob": "314a18e90bd7ed8d87cbe76ca26f7ce44d832dc3",
+      "working_blob": "314a18e90bd7ed8d87cbe76ca26f7ce44d832dc3"
+    },
+    {
+      "path": "backend/app/rag/reranker.py",
+      "sha256": "899ceafa325d544e2fe74f923f4ecb0f0e6dc701733ed3561e7b4293938ecb74",
+      "commit_blob": "bcbdeead4cc2a3474ac72b1f65233e0b3f72a3a4",
+      "working_blob": "bcbdeead4cc2a3474ac72b1f65233e0b3f72a3a4"
+    },
+    {
+      "path": "backend/app/rag/retriever.py",
+      "sha256": "ceb65f4eef2e0c392b60f2e683eaefefa01f7166f43004efba8ec05356523454",
+      "commit_blob": "691150535c8b5170af6a6074511043be580a0123",
+      "working_blob": "691150535c8b5170af6a6074511043be580a0123"
+    },
+    {
+      "path": "backend/app/rag/rrf.py",
+      "sha256": "3a7a4413fe04b5ca211c7b98774f5f2bf3cb9dacdf60539f7aed9db5379f448d",
+      "commit_blob": "f88194321eb6b44ef7f559bccf12a6e924df3770",
+      "working_blob": "f88194321eb6b44ef7f559bccf12a6e924df3770"
+    },
+    {
+      "path": "backend/app/rag/text_splitter.py",
+      "sha256": "9fc45be7d5b03588fdb075ad4d11f9368331d2858b56b2e272eb3c261b29129e",
+      "commit_blob": "3c82c678276696b030ad99e25ec6acd45e2c2e51",
+      "working_blob": "3c82c678276696b030ad99e25ec6acd45e2c2e51"
+    },
+    {
+      "path": "backend/app/rag/vector_store.py",
+      "sha256": "dc4b153f8841bab4f49311d11e176a74e5e62dd63b4356db65fe0f06a6b83279",
+      "commit_blob": "c9b8557e60a21093a1537ed4dad0a8b1ad85cf9c",
+      "working_blob": "c9b8557e60a21093a1537ed4dad0a8b1ad85cf9c"
+    },
+    {
+      "path": "backend/app/repositories/__init__.py",
+      "sha256": "f115c81044af87adeb00446f735baf9019afe9509d9dc4d76b72e7da13826f57",
+      "commit_blob": "4eaf1e71186efbc13155d6f68b08c3133c0bb43a",
+      "working_blob": "4eaf1e71186efbc13155d6f68b08c3133c0bb43a"
+    },
+    {
+      "path": "backend/app/repositories/agent_repo.py",
+      "sha256": "7f7a7f50f73dd3f707119acf76b9da24dea8f62f2a43fdfa432a1cf039ac9626",
+      "commit_blob": "99f1aba479ce7c2cb5d2512af0ed06d98799f269",
+      "working_blob": "99f1aba479ce7c2cb5d2512af0ed06d98799f269"
+    },
+    {
+      "path": "backend/app/repositories/agent_run_repo.py",
+      "sha256": "420c9051df94390dd769bbe900f5faff41a08bbff261010494e7b689c1c93fd5",
+      "commit_blob": "80d594cab1ec6cbe3c28fc726feb0f0a03d8d6f6",
+      "working_blob": "80d594cab1ec6cbe3c28fc726feb0f0a03d8d6f6"
+    },
+    {
+      "path": "backend/app/repositories/audit_repo.py",
+      "sha256": "1b86937479310189825f8550533b519b35a2f7b40858596cdf0a9b2dce51d436",
+      "commit_blob": "381af42d595849e27c70b10996e7aba99fe1a238",
+      "working_blob": "381af42d595849e27c70b10996e7aba99fe1a238"
+    },
+    {
+      "path": "backend/app/repositories/base.py",
+      "sha256": "61dab9b69e1a0ecfd700c6b0ceaa62b1366e67d776681645fc759b5e1262f6c8",
+      "commit_blob": "830fde0dae1cb43f838b3ac6ddfb212040d1b0e3",
+      "working_blob": "830fde0dae1cb43f838b3ac6ddfb212040d1b0e3"
+    },
+    {
+      "path": "backend/app/repositories/chat_repo.py",
+      "sha256": "2846618d892e47ddccfa2c9472c0869aab1442c6c96480458178b719163ee524",
+      "commit_blob": "279deafb49ed6ec95c6ca0e1878cae5ec1daee89",
+      "working_blob": "279deafb49ed6ec95c6ca0e1878cae5ec1daee89"
+    },
+    {
+      "path": "backend/app/repositories/document_repo.py",
+      "sha256": "9bcaa10405bb859c5297be69291537bb78dbe094c5795e0338a802edaef65d0e",
+      "commit_blob": "55db023ce1f5ff4742d388cb4e300f33275606e2",
+      "working_blob": "55db023ce1f5ff4742d388cb4e300f33275606e2"
+    },
+    {
+      "path": "backend/app/repositories/feedback_repo.py",
+      "sha256": "8a3b799c4fed1adf00ca0c8adb2936d3a10e1661377858dd3b7ef689916c198b",
+      "commit_blob": "7b48aca3d265742643382f84a598f940dbfb4927",
+      "working_blob": "7b48aca3d265742643382f84a598f940dbfb4927"
+    },
+    {
+      "path": "backend/app/repositories/knowledge_base_repo.py",
+      "sha256": "b0fae05b25e3f049be1f3edd202ca640cc991061e78d20479db17c2a0873e310",
+      "commit_blob": "5bed9a903e2ee2108ca08612e9ae7bcb73697559",
+      "working_blob": "5bed9a903e2ee2108ca08612e9ae7bcb73697559"
+    },
+    {
+      "path": "backend/app/repositories/tenant_repo.py",
+      "sha256": "268d6830ff5aa3b9e2ad06f3606c2bff8fbabdc9a995bc2d0e6f640246385ec2",
+      "commit_blob": "97cc5805b5ed3f723e7bcfc0ca27eb744b7cc193",
+      "working_blob": "97cc5805b5ed3f723e7bcfc0ca27eb744b7cc193"
+    },
+    {
+      "path": "backend/app/repositories/user_repo.py",
+      "sha256": "3957de7ea570c7b6c9b566c98dbe4c5b03d4857d6fa55e76d1877a7693dbc733",
+      "commit_blob": "6f9ed78ac13ead78aeef1a2ccbabcf063a72d025",
+      "working_blob": "6f9ed78ac13ead78aeef1a2ccbabcf063a72d025"
+    },
+    {
+      "path": "backend/app/routers/__init__.py",
+      "sha256": "8686324c762d505a2ff1e09db25236fcc27de857691db731ecc65572ec011846",
+      "commit_blob": "59bef9bbc9a64975f1fcd5a2ee40adb0b148dda9",
+      "working_blob": "59bef9bbc9a64975f1fcd5a2ee40adb0b148dda9"
+    },
+    {
+      "path": "backend/app/routers/v1/__init__.py",
+      "sha256": "0b49f1f8b88b55b059b8f017ec11fc119e529d06ec9c6a2a45908ae5b7ee1465",
+      "commit_blob": "a125a919bab60cf877ae6e8693487ed3b59a4a88",
+      "working_blob": "a125a919bab60cf877ae6e8693487ed3b59a4a88"
+    },
+    {
+      "path": "backend/app/routers/v1/admin.py",
+      "sha256": "6e42db91923227f2a5a55243fb93af4eaab7fd5589b43c93c4dd9880da6ee31b",
+      "commit_blob": "f895fe4ff919f8c25d6b17ad98d967cc31b5e82f",
+      "working_blob": "f895fe4ff919f8c25d6b17ad98d967cc31b5e82f"
+    },
+    {
+      "path": "backend/app/routers/v1/admin_feedback.py",
+      "sha256": "35627128ad01905b0bcbabe2d054ec375876b599afabb60e15d4ae1a2ccae7ee",
+      "commit_blob": "8cfd5bd7c749563156aa0d5c59bce264137d2483",
+      "working_blob": "8cfd5bd7c749563156aa0d5c59bce264137d2483"
+    },
+    {
+      "path": "backend/app/routers/v1/agent.py",
+      "sha256": "a97ac593c36471411d85c526cd6007a5f1c0b8845cf32820d94c3f28b41e7997",
+      "commit_blob": "3598d25fc36d3d43403f2698ef48e3df11d69f65",
+      "working_blob": "3598d25fc36d3d43403f2698ef48e3df11d69f65"
+    },
+    {
+      "path": "backend/app/routers/v1/auth.py",
+      "sha256": "7847ab02165c8a0871b70897d92624b53a55d7c21671f07435bf3436a64f3c9b",
+      "commit_blob": "e36dfd48b6c8f9d8556e3e3e613ef28b7b9a8576",
+      "working_blob": "e36dfd48b6c8f9d8556e3e3e613ef28b7b9a8576"
+    },
+    {
+      "path": "backend/app/routers/v1/chat.py",
+      "sha256": "79c90dde51d8d397c2b7a92f995763f317751df5ed7dc9ec2d962c66e0e21ba1",
+      "commit_blob": "f1a1289c580b85ceb117d0ef0c8d4175af5bf6ee",
+      "working_blob": "f1a1289c580b85ceb117d0ef0c8d4175af5bf6ee"
+    },
+    {
+      "path": "backend/app/routers/v1/document.py",
+      "sha256": "3afeeca1f407506dcfcc3424883c8f5212b3e5dbf901178b5bdbdc6c10b89f63",
+      "commit_blob": "533f349a4d3e932959cf09c5146db5f71fa1cf51",
+      "working_blob": "533f349a4d3e932959cf09c5146db5f71fa1cf51"
+    },
+    {
+      "path": "backend/app/routers/v1/feedback.py",
+      "sha256": "423ff9ba6d0b6d4bf7335ce6a0736f3cdede24384d69d91e71636a4bbb047ade",
+      "commit_blob": "5e44f7bbadebcac37d11d263fd9a310ccb86e2f2",
+      "working_blob": "5e44f7bbadebcac37d11d263fd9a310ccb86e2f2"
+    },
+    {
+      "path": "backend/app/routers/v1/knowledge_base.py",
+      "sha256": "95d28d747ec42fb25819f3683bab3244244a204a2738a3f75905d3fad7033fa4",
+      "commit_blob": "ddeb9f949c2063319c15230d39c2b75fa29e5dd8",
+      "working_blob": "ddeb9f949c2063319c15230d39c2b75fa29e5dd8"
+    },
+    {
+      "path": "backend/app/routers/v1/stats.py",
+      "sha256": "fb25fcc3538cca4855060922c88ea8afaf7773c24ce79dd5a024a78368d7bbca",
+      "commit_blob": "62a2380419409047d17bd2bb34f74b4722ad9d3a",
+      "working_blob": "62a2380419409047d17bd2bb34f74b4722ad9d3a"
+    },
+    {
+      "path": "backend/app/routers/v1/user.py",
+      "sha256": "648d325b4fdef1776f09790535c5106d58abab4043ddd0b2d5f2902dc1f941f9",
+      "commit_blob": "4b2e75005dbe038c9d555dee25b577a1704ff0a1",
+      "working_blob": "4b2e75005dbe038c9d555dee25b577a1704ff0a1"
+    },
+    {
+      "path": "backend/app/schemas/__init__.py",
+      "sha256": "2db7a96646e36cb0433b4be86a8dd0ceac617c325e2c11871f7720bf30ded69a",
+      "commit_blob": "884788b16cc85126e4fa1f59a365972389dc64eb",
+      "working_blob": "884788b16cc85126e4fa1f59a365972389dc64eb"
+    },
+    {
+      "path": "backend/app/schemas/agent.py",
+      "sha256": "259fa275550a5f2ee6121b0a0794b9403b89a44f4d95b08f64370256ad715c79",
+      "commit_blob": "efdb078184b667b539bd1b5f9ca542796ff62074",
+      "working_blob": "efdb078184b667b539bd1b5f9ca542796ff62074"
+    },
+    {
+      "path": "backend/app/schemas/chat.py",
+      "sha256": "2070d0c5c2ad0492bb902e27e4d4dbb2869727c58b411c7e84bd47d5908a9a5b",
+      "commit_blob": "52f1fa2dc9b447e5a24bf12f571f3519286deadf",
+      "working_blob": "52f1fa2dc9b447e5a24bf12f571f3519286deadf"
+    },
+    {
+      "path": "backend/app/schemas/common.py",
+      "sha256": "8b2ed39aa55aed5c86ffd4cdb0e1d2f56ba5991c32969ba134f2c82bf47061bb",
+      "commit_blob": "b2b48a3e2443df8c46bc32e76e710084c5dd18a6",
+      "working_blob": "b2b48a3e2443df8c46bc32e76e710084c5dd18a6"
+    },
+    {
+      "path": "backend/app/schemas/document.py",
+      "sha256": "a134432c66df343f643f1d56a1872546359c46e45482b83d0f2f1277952e05c7",
+      "commit_blob": "857f99da26af68112ea7a187b5ba0d3047666b11",
+      "working_blob": "857f99da26af68112ea7a187b5ba0d3047666b11"
+    },
+    {
+      "path": "backend/app/schemas/knowledge_base.py",
+      "sha256": "75d4c22976ea23d46b881ba266a35629c780398736fe4269c0c14bc7278fb980",
+      "commit_blob": "468fd4c7471930bc82bb4ace640bf85c200d0dff",
+      "working_blob": "468fd4c7471930bc82bb4ace640bf85c200d0dff"
+    },
+    {
+      "path": "backend/app/schemas/user.py",
+      "sha256": "67b508370465dc9a3de5bc5d8f6e6a4a0202dc57d9364580c5cfb890b8cb7324",
+      "commit_blob": "9bdc092e9679ea292d7d70fc497e240e6c456dee",
+      "working_blob": "9bdc092e9679ea292d7d70fc497e240e6c456dee"
+    },
+    {
+      "path": "backend/app/services/__init__.py",
+      "sha256": "2a7d0d8599636d07a5a30b2e2684437ff5472c14cbf3e3598abc3ff11d520251",
+      "commit_blob": "c8d20901baced3aaf738010ca34c1a8cfc6b470d",
+      "working_blob": "c8d20901baced3aaf738010ca34c1a8cfc6b470d"
+    },
+    {
+      "path": "backend/app/services/agent_lock_service.py",
+      "sha256": "ab475752c5dd8425ceff20336c31885eb950d3f99dd54ef0da9f7d42f18d6fcb",
+      "commit_blob": "71b94914817cd7fff52ac40002f2e3595dca9d54",
+      "working_blob": "71b94914817cd7fff52ac40002f2e3595dca9d54"
+    },
+    {
+      "path": "backend/app/services/agent_run_service.py",
+      "sha256": "6178cfbce2bba15ab62f1d8ea6b871f43dc3eb510ebc7ba1f3d207cff5177261",
+      "commit_blob": "7634059eac295b2db0e3f40a623f11e61d34b0d6",
+      "working_blob": "7634059eac295b2db0e3f40a623f11e61d34b0d6"
+    },
+    {
+      "path": "backend/app/services/agent_service.py",
+      "sha256": "329e7049d5003cfebffb65ae7dc17b30c9683ed78de0ac0b9dc8a2e10139b4d4",
+      "commit_blob": "bf46526182b84315379ed6f83809283b558806c0",
+      "working_blob": "bf46526182b84315379ed6f83809283b558806c0"
+    },
+    {
+      "path": "backend/app/services/agent_task_worker.py",
+      "sha256": "b515d6af35a4e225efd5267dddcefa37369b9a5853c7bb131d383029dd42f85d",
+      "commit_blob": "c74c115276282b80f8d9acc8076c62286ba46dcc",
+      "working_blob": "c74c115276282b80f8d9acc8076c62286ba46dcc"
+    },
+    {
+      "path": "backend/app/services/audit_service.py",
+      "sha256": "fbd2ed81fc748c31784a0e677c2f4c91462ce7fe79d49edde0166881f43eaa32",
+      "commit_blob": "d8b17e2c935b9e9629937ccf5a161527116106c1",
+      "working_blob": "d8b17e2c935b9e9629937ccf5a161527116106c1"
+    },
+    {
+      "path": "backend/app/services/auth_service.py",
+      "sha256": "b1e077f140e31f2003270a88f6b234ff8b6157ab0eb9aece59f41e97b4968b7a",
+      "commit_blob": "aac8a89d6de3142d654376d0a097612bbda188a1",
+      "working_blob": "aac8a89d6de3142d654376d0a097612bbda188a1"
+    },
+    {
+      "path": "backend/app/services/chat_service.py",
+      "sha256": "65ddf048bf56bd190fae65e3dc535bd124711ca1b1736d61e4680c72c9f9784a",
+      "commit_blob": "aa69f74cfa6c924eb12e4d6356880022f8135e3a",
+      "working_blob": "aa69f74cfa6c924eb12e4d6356880022f8135e3a"
+    },
+    {
+      "path": "backend/app/services/document_preparation.py",
+      "sha256": "3b4ccf3553da884310ec7de0a62b83d946a9a91675ae45dbdad4d2a1d29a2342",
+      "commit_blob": "e961b3590f11ee8c6f8712a6800c3f32bfd68c1f",
+      "working_blob": "e961b3590f11ee8c6f8712a6800c3f32bfd68c1f"
+    },
+    {
+      "path": "backend/app/services/document_service.py",
+      "sha256": "128c41307c50a9a0119cfbac45da94eaaf6c6e8d3c88d9f39204acd3800e0bc8",
+      "commit_blob": "d81e00a29b368f3bdf25fb18c09c2339da5d1b1e",
+      "working_blob": "d81e00a29b368f3bdf25fb18c09c2339da5d1b1e"
+    },
+    {
+      "path": "backend/app/services/document_task_worker.py",
+      "sha256": "702077234aa56bef46afc4d995a188539f64d17042bc31f8b263d632f380106a",
+      "commit_blob": "c7ae125174ab82e762e712ef0363e8e56f6df500",
+      "working_blob": "c7ae125174ab82e762e712ef0363e8e56f6df500"
+    },
+    {
+      "path": "backend/app/services/feedback_service.py",
+      "sha256": "98249cf78df06e30ef612f7659480a8b39c157ac04663ca223c5e1a90ce4c9ae",
+      "commit_blob": "6386d8f74c673faa753d6c35960168557025ca3a",
+      "working_blob": "6386d8f74c673faa753d6c35960168557025ca3a"
+    },
+    {
+      "path": "backend/app/services/knowledge_base_service.py",
+      "sha256": "c57fa64f28e181fe919e3cdff8d920658e265e9572ce7f208ea2817c3ff02978",
+      "commit_blob": "02d058212ac64f76b0629200efadb8e5954efc4c",
+      "working_blob": "02d058212ac64f76b0629200efadb8e5954efc4c"
+    },
+    {
+      "path": "backend/app/services/llm_service.py",
+      "sha256": "e4bb8cb215157bfcc47dc03fb5785a25b2b530b13ce3b5f3c1a0fee81aaccd47",
+      "commit_blob": "a32d70d28959cc20fe6009bae9f27ec73c0a06e2",
+      "working_blob": "a32d70d28959cc20fe6009bae9f27ec73c0a06e2"
+    },
+    {
+      "path": "backend/app/services/message_context.py",
+      "sha256": "2b62533bffd60e7658fe4a53da8b499d3590e7d16a43b1d868fcf373c5116f83",
+      "commit_blob": "d25b268f3301c59e1d2176a7c611600656609142",
+      "working_blob": "d25b268f3301c59e1d2176a7c611600656609142"
+    },
+    {
+      "path": "backend/app/services/stats_service.py",
+      "sha256": "d9cb3d5bdaeff2240412ff478783f57270a9fbe7035f2807fa7bdc88acacbf9c",
+      "commit_blob": "df2897af58f53cbb40cc5eab53926cefdd6b00a4",
+      "working_blob": "df2897af58f53cbb40cc5eab53926cefdd6b00a4"
+    },
+    {
+      "path": "backend/app/services/user_service.py",
+      "sha256": "4d8a501a82afe527094e818dfafc16f819d49f8e95839324c7ed9b78798b9a85",
+      "commit_blob": "5d04ebbca2995f71539855b2d60c45a7eb62bd15",
+      "working_blob": "5d04ebbca2995f71539855b2d60c45a7eb62bd15"
+    },
+    {
+      "path": "backend/app/utils/__init__.py",
+      "sha256": "74f571872fdd5a2fdd7833ebbabdc56e2d518bd3648941ce82d38568d7b9818b",
+      "commit_blob": "9384dcdba9a0cde6fe841d50c2c3ca21a1ab59b2",
+      "working_blob": "9384dcdba9a0cde6fe841d50c2c3ca21a1ab59b2"
+    },
+    {
+      "path": "backend/app/utils/datetime_utils.py",
+      "sha256": "4ae61e0b609951d9ec9c664e83696ee173adce4bbfc45c0a73956ee93d526be9",
+      "commit_blob": "8e831510b2afc53936899416a5cc2092c8005d69",
+      "working_blob": "8e831510b2afc53936899416a5cc2092c8005d69"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "sha256": "1ef5554409047d3baec530885296865b874acfe9c68bd0e8788b3cf1a57d25e0",
+      "commit_blob": "f1c0355817763151039f6994c3d9a70aeec3e981",
+      "working_blob": "f1c0355817763151039f6994c3d9a70aeec3e981"
+    },
+    {
+      "path": "backend/pytest.ini",
+      "sha256": "24fb7dd283e366e7ae21f3795544ff62b26b915094ba7c93369fe7eec5d92588",
+      "commit_blob": "1f22b0fb6d688edac4de22c4ac02e7505eb48d28",
+      "working_blob": "1f22b0fb6d688edac4de22c4ac02e7505eb48d28"
+    },
+    {
+      "path": "backend/requirements-dev.txt",
+      "sha256": "717971666a1b66bb3a9fcd19bb5ffed5138313b315b9f98515851e9b8fc28781",
+      "commit_blob": "12e7268475b4a445b834cb34c42f348b8d4bf7ac",
+      "working_blob": "12e7268475b4a445b834cb34c42f348b8d4bf7ac"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "sha256": "fe0cdfb5f90f68bce6b88e6b2a12de525c98a657f91d336077cbbc806504b658",
+      "commit_blob": "7fe7c39387f1b5ab2669a5eded007609160694cf",
+      "working_blob": "7fe7c39387f1b5ab2669a5eded007609160694cf"
+    },
+    {
+      "path": "backend/tests/conftest.py",
+      "sha256": "8a12da2ee24665537f5e6543a07cae7ac9b6df5f06b26ffd5b75b409b8f882e4",
+      "commit_blob": "2bf5da7a2b1372638f62f61ec748d313d35844f2",
+      "working_blob": "2bf5da7a2b1372638f62f61ec748d313d35844f2"
+    },
+    {
+      "path": "backend/tests/dc_http_support.py",
+      "sha256": "df524e7ff0613d67277d7b0002521cf116b20df01de5c00362ca242f8824d12d",
+      "commit_blob": "480442278cdbd991012baf0e9c632c5e92685f5e",
+      "working_blob": "480442278cdbd991012baf0e9c632c5e92685f5e"
+    },
+    {
+      "path": "backend/tests/test_agent_eval.py",
+      "sha256": "3e853f479a1eb97001d96f8d757ca23e6fe77e6310a30ac95f1db944b847d982",
+      "commit_blob": "4f3d6bfcc293a1277a62e2f63735d80b77c3fff8",
+      "working_blob": "4f3d6bfcc293a1277a62e2f63735d80b77c3fff8"
+    },
+    {
+      "path": "backend/tests/test_agent_graph_cache.py",
+      "sha256": "a68f9963d776c6909e207d2561ffa436c07bda9407546981fff55af6b60c2522",
+      "commit_blob": "df4e54deb20ffcd85a51d50a339275a614082a0b",
+      "working_blob": "df4e54deb20ffcd85a51d50a339275a614082a0b"
+    },
+    {
+      "path": "backend/tests/test_agent_p0_remaining.py",
+      "sha256": "894e322d179ac28dcb8fe571d3cfaa9afe1dc4535d65f8e5588bdaf473d05b81",
+      "commit_blob": "58d9189f64444835df0c88303f0d3c50367c2147",
+      "working_blob": "58d9189f64444835df0c88303f0d3c50367c2147"
+    },
+    {
+      "path": "backend/tests/test_agent_p1_governance.py",
+      "sha256": "db6dedbd226b9348216067c7c0cbea3b9de7b0f254f50a176b7721c91fd8533b",
+      "commit_blob": "f0c5dec256e336e234fcf613dcfff66e76d65f3f",
+      "working_blob": "f0c5dec256e336e234fcf613dcfff66e76d65f3f"
+    },
+    {
+      "path": "backend/tests/test_agent_p1_integration.py",
+      "sha256": "cca3298b133ddea7bf0034ceaa96c8c0d24dd133f34226248dd1313e202584b9",
+      "commit_blob": "471af92f7ed6e38cbfef6e1ba254569796710452",
+      "working_blob": "471af92f7ed6e38cbfef6e1ba254569796710452"
+    },
+    {
+      "path": "backend/tests/test_agent_p2.py",
+      "sha256": "1d3d8f4694c5ffa71d05b01e1c41727e73cb1a5f1d822a396fb3fb91be97bce6",
+      "commit_blob": "723b417dc51fe2f944f369f2b535bac08a0f0088",
+      "working_blob": "723b417dc51fe2f944f369f2b535bac08a0f0088"
+    },
+    {
+      "path": "backend/tests/test_agent_p2_integration.py",
+      "sha256": "6ee14e6e27253a34659b5940f4aecff6381912639bb90c0e1ff78cf1d5cfa160",
+      "commit_blob": "4c0af194a3775a04acb279ee91de7eb54f4b0c32",
+      "working_blob": "4c0af194a3775a04acb279ee91de7eb54f4b0c32"
+    },
+    {
+      "path": "backend/tests/test_agent_service.py",
+      "sha256": "7b6d69fb2a03421ad62615d5bc00bab8ecbf21d32418faae383dcc78a31095b8",
+      "commit_blob": "90213845c0f3975083c18270b68a5912c9c03fc9",
+      "working_blob": "90213845c0f3975083c18270b68a5912c9c03fc9"
+    },
+    {
+      "path": "backend/tests/test_agent_tool_validation.py",
+      "sha256": "f00176d56677589a21376d2f94a89c869b7fbe7ac3d09239cd9b3249a787e73a",
+      "commit_blob": "02fb71a8ed749c275a49424e8c2c78c7dac8e949",
+      "working_blob": "02fb71a8ed749c275a49424e8c2c78c7dac8e949"
+    },
+    {
+      "path": "backend/tests/test_agent_tools.py",
+      "sha256": "05eca265b2c9e420c832ee3338b6ca72e1dc0d032e08edeb42e87fcbf53a88fc",
+      "commit_blob": "31028b6bc1c02121ed472043f3da0c673d96735c",
+      "working_blob": "31028b6bc1c02121ed472043f3da0c673d96735c"
+    },
+    {
+      "path": "backend/tests/test_api_contract.py",
+      "sha256": "5369942a44b27f020a9ae6491843211463a53efc7313c65f90af6511b4a26c85",
+      "commit_blob": "ef1d6a61f8530271c799b9e240c6a2c749b8cc88",
+      "working_blob": "ef1d6a61f8530271c799b9e240c6a2c749b8cc88"
+    },
+    {
+      "path": "backend/tests/test_auth_rate_limit.py",
+      "sha256": "2d049f7c6a207ddf9a981ce272fab833230585ca6a9710abb77ac760937d64a1",
+      "commit_blob": "456b4dcaf10280847bb12e29562d66d91f2c4f86",
+      "working_blob": "456b4dcaf10280847bb12e29562d66d91f2c4f86"
+    },
+    {
+      "path": "backend/tests/test_b1_agent_and_context.py",
+      "sha256": "6f971fc63ffb5a2c14a206328fb8ae6ccf6992a333a161b1e48738a71ec1bffb",
+      "commit_blob": "75a19a9a3533d24ea77511b85bb60710ac5ac870",
+      "working_blob": "75a19a9a3533d24ea77511b85bb60710ac5ac870"
+    },
+    {
+      "path": "backend/tests/test_b2_security_and_consistency.py",
+      "sha256": "63974cb3a3cb47ea2ba62ca9a5eb866cd198675efdc812bfc554fbb58efa9398",
+      "commit_blob": "1fb50a510f097949dba2b3a409d39d99f491c781",
+      "working_blob": "1fb50a510f097949dba2b3a409d39d99f491c781"
+    },
+    {
+      "path": "backend/tests/test_b3_context_streaming_tools.py",
+      "sha256": "2cf1b8b55cea2b4497731a9eb8e3329ca9a8ffb722606299d38b7056419890f7",
+      "commit_blob": "8363ac7b2a1eeb2b7cf7f7fab633068c15808ece",
+      "working_blob": "8363ac7b2a1eeb2b7cf7f7fab633068c15808ece"
+    },
+    {
+      "path": "backend/tests/test_b4_observability_and_security.py",
+      "sha256": "e7d37339d5b11c571bc2ad31a2f8da525a2dd178386b314de200c8d5ad394cc1",
+      "commit_blob": "7aad5e84e1dd53e11bb1d012b0073bc51b083063",
+      "working_blob": "7aad5e84e1dd53e11bb1d012b0073bc51b083063"
+    },
+    {
+      "path": "backend/tests/test_b5_migration_hooks.py",
+      "sha256": "5372f0f2c2d6018346ce53ec43734407f9048799a76ee7bdc34c4d8a90a35a0b",
+      "commit_blob": "52ac1515816f2b29c4cf186a58dcd6d84b9bce67",
+      "working_blob": "52ac1515816f2b29c4cf186a58dcd6d84b9bce67"
+    },
+    {
+      "path": "backend/tests/test_config.py",
+      "sha256": "e5ec9f7bdf3a2a793da41bf2f780b7f73df00cbc0d1966ac956ea6c0480c4b8c",
+      "commit_blob": "fefcba5b52a69490ec5f1e9520bbb716af3e496d",
+      "working_blob": "fefcba5b52a69490ec5f1e9520bbb716af3e496d"
+    },
+    {
+      "path": "backend/tests/test_dc_http.py",
+      "sha256": "f8a9b22843ec9d7924b6c16026241cc3874faae01c2aa60d1f0485495fd126f5",
+      "commit_blob": "583595d6b9187a2f05d63282f925db71c870453c",
+      "working_blob": "583595d6b9187a2f05d63282f925db71c870453c"
+    },
+    {
+      "path": "backend/tests/test_dc_lifecycle.py",
+      "sha256": "e9d6efb7e50421b566ddfcb5a8db91d780966dad55211b7f3213b36ae4574028",
+      "commit_blob": "9c5462fffc21d48f22b1b84198a86a3011383dc8",
+      "working_blob": "9c5462fffc21d48f22b1b84198a86a3011383dc8"
+    },
+    {
+      "path": "backend/tests/test_document_async_worker.py",
+      "sha256": "a9fb16917822ce4c0db6aa5cff134789e393b3185d6b8c9660fdda0189ec90fe",
+      "commit_blob": "c1f5ee867ee7568d8c0ad518616963d9f74e7b08",
+      "working_blob": "c1f5ee867ee7568d8c0ad518616963d9f74e7b08"
+    },
+    {
+      "path": "backend/tests/test_document_parser.py",
+      "sha256": "baa8eb96f8675e2e793c24a68aadc073a19742f4b881cc0a7ba44f76421dae15",
+      "commit_blob": "6dfee352756219fd727558feda221c398a5bdd97",
+      "working_blob": "6dfee352756219fd727558feda221c398a5bdd97"
+    },
+    {
+      "path": "backend/tests/test_eval_harness.py",
+      "sha256": "1e6680041eb3f3a61fc52f7dbfcce4072f1882465ac7cf5d0a3c5bc4a7e6c3cc",
+      "commit_blob": "96534199b495bca56b06c214a49d2a3e0d181c5f",
+      "working_blob": "96534199b495bca56b06c214a49d2a3e0d181c5f"
+    },
+    {
+      "path": "backend/tests/test_exceptions.py",
+      "sha256": "ca98670fc73568fc10ed63dcaf2648848e7f4ce29589e2f8f03b6c6b392a3741",
+      "commit_blob": "49372151069d6e32ebe495cce1b971284c1d6ab8",
+      "working_blob": "49372151069d6e32ebe495cce1b971284c1d6ab8"
+    },
+    {
+      "path": "backend/tests/test_generation_judge.py",
+      "sha256": "c6cb4335957507de95b901404bcc73f2d40077399d0f4ad0e4c02a36fae39f61",
+      "commit_blob": "ff249e7e65a400428222331d903dfa1eb104c975",
+      "working_blob": "ff249e7e65a400428222331d903dfa1eb104c975"
+    },
+    {
+      "path": "backend/tests/test_integration_api.py",
+      "sha256": "40dd174f61a1fe4ed9474fd727aa014a119ccc11b8992fd82997d69652e334c2",
+      "commit_blob": "f2a02dd45635b4a408d6b90e3631d4e2d12f33c8",
+      "working_blob": "f2a02dd45635b4a408d6b90e3631d4e2d12f33c8"
+    },
+    {
+      "path": "backend/tests/test_p0_1_failure_visibility.py",
+      "sha256": "337be33b7cda258abcb1706d1c23bf7f952342f0fdc8eb0945e5ee0748036c6e",
+      "commit_blob": "ea60f5cbe3be3a7260a04205dc7909fd40ad11ce",
+      "working_blob": "ea60f5cbe3be3a7260a04205dc7909fd40ad11ce"
+    },
+    {
+      "path": "backend/tests/test_p0_1_tenant_and_retrieval_contract.py",
+      "sha256": "2ac8fed5cda20783c7ab2f73e03eb396c2103b61a6206060f6f9973d167f2739",
+      "commit_blob": "32696d7fcd3e1abd38f55e7d64093c2bd7cac56e",
+      "working_blob": "32696d7fcd3e1abd38f55e7d64093c2bd7cac56e"
+    },
+    {
+      "path": "backend/tests/test_p1_14_reliability.py",
+      "sha256": "f82c96de40eb05f369dbbb7724e418928b5210d17c442fc9de471072dd8f21ad",
+      "commit_blob": "f424ef70e22a6dae0b881f853b6fff4a568d0b3a",
+      "working_blob": "f424ef70e22a6dae0b881f853b6fff4a568d0b3a"
+    },
+    {
+      "path": "backend/tests/test_p1_hybrid_and_parent_child.py",
+      "sha256": "5b67639b99495e6f14bef6515f57e299597c4fffb4f86eb27a8f809c3dea88ba",
+      "commit_blob": "d459d31256eb9ebe3ba2bf6c7d51635e2f83049b",
+      "working_blob": "d459d31256eb9ebe3ba2bf6c7d51635e2f83049b"
+    },
+    {
+      "path": "backend/tests/test_p1_optimizations.py",
+      "sha256": "6db40f5c090db545064bc50ece2b7df4cac5f1b3b3c9d52184fdef0eaaa061d2",
+      "commit_blob": "a41b09ed52d1c98cde721533290054906e6eb8f0",
+      "working_blob": "a41b09ed52d1c98cde721533290054906e6eb8f0"
+    },
+    {
+      "path": "backend/tests/test_p2_12_feedback.py",
+      "sha256": "01b906e72aa0ffa3ca241e5de673c3dd835fa496c219d77a05c3e8126adf6414",
+      "commit_blob": "1600f46eb81b23ba0fd53ccb715074785fd09e15",
+      "working_blob": "1600f46eb81b23ba0fd53ccb715074785fd09e15"
+    },
+    {
+      "path": "backend/tests/test_p2_3_soft_delete_audit.py",
+      "sha256": "998b80775dd2d82314870ccf57ed21e908d47c6c838f18321430ed0aec90ee14",
+      "commit_blob": "ef8488aa40088a8ecd7bed54f9e405d6d916f2c4",
+      "working_blob": "ef8488aa40088a8ecd7bed54f9e405d6d916f2c4"
+    },
+    {
+      "path": "backend/tests/test_p2_5_prompts.py",
+      "sha256": "ece464a621cc69fb81a552c3e7555421a3636733063a328985a71f05b04cf499",
+      "commit_blob": "dfa3b63430b11ce8992f6d58118f4bd3bd63bd6f",
+      "working_blob": "dfa3b63430b11ce8992f6d58118f4bd3bd63bd6f"
+    },
+    {
+      "path": "backend/tests/test_p2_api_contract.py",
+      "sha256": "41e7abbac09d6a7aba74fde26870c3fa6fa22f45b0223931e64ee4540f15266f",
+      "commit_blob": "1cd55457085b934577b130d4dd5bf2a125a89ac6",
+      "working_blob": "1cd55457085b934577b130d4dd5bf2a125a89ac6"
+    },
+    {
+      "path": "backend/tests/test_p2_citations_and_sse.py",
+      "sha256": "350db8cd336fd0980a28a7de1a7586234805c74fac44863aa2d00ad6d2ccb28b",
+      "commit_blob": "f1f580291fca089495f8a136beb47ac1c0850d15",
+      "working_blob": "f1f580291fca089495f8a136beb47ac1c0850d15"
+    },
+    {
+      "path": "backend/tests/test_p2_model_and_stats.py",
+      "sha256": "efc2a09fc5b13da76e5a5b9ea19ae74d49acacb041ba54fd910a40d65351d6fe",
+      "commit_blob": "b1fb8b40ebe99d7ce2617616fdf32eec95507f56",
+      "working_blob": "b1fb8b40ebe99d7ce2617616fdf32eec95507f56"
+    },
+    {
+      "path": "backend/tests/test_reranker_and_citations.py",
+      "sha256": "d739b5b5dc9f4eacd5b4a093bc12398fdeeabd66bff594df4e37bc93d8a5bf88",
+      "commit_blob": "458ee441e97e0acfb6e29b44946bb1689dcebbcc",
+      "working_blob": "458ee441e97e0acfb6e29b44946bb1689dcebbcc"
+    },
+    {
+      "path": "backend/tests/test_reranker_singleton.py",
+      "sha256": "276d450189c789ac1b916f2d8070f2a9789d007ad3b0604ea10b302600f93446",
+      "commit_blob": "430540287ea8c8ce42d82d47bd0d937f32dbf8ad",
+      "working_blob": "430540287ea8c8ce42d82d47bd0d937f32dbf8ad"
+    },
+    {
+      "path": "backend/tests/test_resource_lifecycle.py",
+      "sha256": "6ec90b832ff6d44e106929d07d9c75ccb7965ee486e87eccbfbd0015286f6f3a",
+      "commit_blob": "22a45aeaf83945c0a900655cff9103ddc75232f7",
+      "working_blob": "22a45aeaf83945c0a900655cff9103ddc75232f7"
+    },
+    {
+      "path": "backend/tests/test_retriever_rerank_fallback.py",
+      "sha256": "481de5467e73137fc45d89836e7752e27d395883370c11812adde78df964305f",
+      "commit_blob": "743e0b6f304813878f7567272afebac513785005",
+      "working_blob": "743e0b6f304813878f7567272afebac513785005"
+    },
+    {
+      "path": "backend/tests/test_stage1_agent.py",
+      "sha256": "31257c4743c61434b98234268018a6bb76e94d30d4b17b5384f588462cd31b54",
+      "commit_blob": "f76a66ad4f7a32eae4edcbb1f1082396d99f0dc9",
+      "working_blob": "f76a66ad4f7a32eae4edcbb1f1082396d99f0dc9"
+    },
+    {
+      "path": "backend/tests/test_stage1_auth.py",
+      "sha256": "8f37a4f91f6df8ae930476751971699005fdb0978183568a6f6cc9debc0efe9f",
+      "commit_blob": "f0d6e84bf1d3cc625b290fb460820457cf77ca05",
+      "working_blob": "f0d6e84bf1d3cc625b290fb460820457cf77ca05"
+    },
+    {
+      "path": "backend/tests/test_stage1_documents.py",
+      "sha256": "eeebe4228ee665fe8c54b093d5ac3072481adacdee72d5db2f29c5395129cf34",
+      "commit_blob": "c8a9e48f1d1794ce65d4ec6bacac36f72b9b7b72",
+      "working_blob": "c8a9e48f1d1794ce65d4ec6bacac36f72b9b7b72"
+    },
+    {
+      "path": "backend/tests/test_stage1_feedback.py",
+      "sha256": "32c99c610b5d8612de0cea2a5de00549ae463d48f6b855621631f954b447b8f9",
+      "commit_blob": "b98fdf2fab430e0a533e6065f4ac94e43bbee256",
+      "working_blob": "b98fdf2fab430e0a533e6065f4ac94e43bbee256"
+    },
+    {
+      "path": "backend/tests/test_stage1_integration.py",
+      "sha256": "4c9e5444575f43a6e6ad0521eef59b881f5402b6c3a9b22ef773dacc2e2c9a02",
+      "commit_blob": "e91942b0a2b99ff6082da2ba609ca33ce5d7af12",
+      "working_blob": "e91942b0a2b99ff6082da2ba609ca33ce5d7af12"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "b42f85cbda92cd842e972194b11ec720ed8681296db14f5c85df5ceef8fda35e",
+      "commit_blob": "335213a0b040efe161174b7c4fec61625feb7be0",
+      "working_blob": "335213a0b040efe161174b7c4fec61625feb7be0"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "2bfc488ac3f7810ea2dbc28929d8b62efb30e3b1b86360ab03e7bc2b5ef0eec8",
+      "commit_blob": "6a30d3a9a906439960b0a9bdd97f8e2ebc56bb66",
+      "working_blob": "6a30d3a9a906439960b0a9bdd97f8e2ebc56bb66"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "sha256": "92ff314fca754f6e6f0a5fb7bfd65e33f82af713791dd4206c6c04ad4d99a2ff",
+      "commit_blob": "9850b3bd2a344a19c5cd062e039dfb29b4724b0a",
+      "working_blob": "9850b3bd2a344a19c5cd062e039dfb29b4724b0a"
+    },
+    {
+      "path": "frontend/src/api/agent.ts",
+      "sha256": "100be759518a345c833ff4fc32a6440c86fa4a0bf6b480701f50e97d52a85b95",
+      "commit_blob": "f60a32732fa802a6742b6b8d72ccad4edfe529c5",
+      "working_blob": "f60a32732fa802a6742b6b8d72ccad4edfe529c5"
+    },
+    {
+      "path": "frontend/src/api/auth.ts",
+      "sha256": "6aa9ff8fd3d1c726656d705b85306addf0a0f859a469c02743e737cb0dcf6612",
+      "commit_blob": "6aa39dd6028419249cb1ce4425d7874ffc7e967c",
+      "working_blob": "6aa39dd6028419249cb1ce4425d7874ffc7e967c"
+    },
+    {
+      "path": "frontend/src/api/chat.ts",
+      "sha256": "cf8dd8aa35d4c11465734c321396d77a3bfd52ad958fe61cbca19b41dad160e7",
+      "commit_blob": "0b4d6e983b3c62060c8f8a6d7c35d4b7eb540821",
+      "working_blob": "0b4d6e983b3c62060c8f8a6d7c35d4b7eb540821"
+    },
+    {
+      "path": "frontend/src/api/client.test.ts",
+      "sha256": "ac7e327ada7a55dc59e7e58b8de445bcf459c8ce20ce7939a560491e0a01cf02",
+      "commit_blob": "460a59acaf25e3d5d849d864bb55803dedcb9f7b",
+      "working_blob": "460a59acaf25e3d5d849d864bb55803dedcb9f7b"
+    },
+    {
+      "path": "frontend/src/api/client.ts",
+      "sha256": "8e0942cc401af06a1fdf50e1e57bf0c91547225bcaaafbae37ec4858cd243c48",
+      "commit_blob": "ea715a2c08fd17b8a03afc783ec9e791ef3158a3",
+      "working_blob": "ea715a2c08fd17b8a03afc783ec9e791ef3158a3"
+    },
+    {
+      "path": "frontend/src/api/document.ts",
+      "sha256": "103f301cd669350ea6a9ea41906721b54bd95db39f74f0c31ce639974b3c3042",
+      "commit_blob": "6c62d4e345f5f7a97380d9d3b8dc62fcca54088a",
+      "working_blob": "6c62d4e345f5f7a97380d9d3b8dc62fcca54088a"
+    },
+    {
+      "path": "frontend/src/api/knowledgeBase.ts",
+      "sha256": "89b275436ab0dca5b9cd316c458cd5b5906b05506014af49a889d9c1deb61bc2",
+      "commit_blob": "d97d1f0268ceeaab02743aab4af111b61887e488",
+      "working_blob": "d97d1f0268ceeaab02743aab4af111b61887e488"
+    },
+    {
+      "path": "frontend/src/api/stats.ts",
+      "sha256": "ed2d99b70de4d446e2bc7e1523226ab46edd92c340611f7fa7780d409aaeba3a",
+      "commit_blob": "793e62c7826f545a96cac11b125f25afa24684ac",
+      "working_blob": "793e62c7826f545a96cac11b125f25afa24684ac"
+    },
+    {
+      "path": "frontend/src/api/user.ts",
+      "sha256": "897a48545d2ea68b4fcd080d829420a203828a0bf22be8008228f96db4529fa4",
+      "commit_blob": "c2d36a506428015044fc9c0a7408f1a020b3d8b0",
+      "working_blob": "c2d36a506428015044fc9c0a7408f1a020b3d8b0"
+    },
+    {
+      "path": "frontend/src/components/AdminRoute.tsx",
+      "sha256": "fa056639c37e8a5efeeeac81787d02d0da9445301580be6827f9e1f5b2f49d61",
+      "commit_blob": "3b23161767a760b0030564200ccee4f58ca3c4b8",
+      "working_blob": "3b23161767a760b0030564200ccee4f58ca3c4b8"
+    },
+    {
+      "path": "frontend/src/components/CitationList.tsx",
+      "sha256": "75bfa7f82aacb53b9fc854711cf544c6182fc77cf13e585ad0172c91e986dc13",
+      "commit_blob": "d5467da264580f3ceebbde5d6b71ba1af378970d",
+      "working_blob": "d5467da264580f3ceebbde5d6b71ba1af378970d"
+    },
+    {
+      "path": "frontend/src/components/Layout.tsx",
+      "sha256": "48199dca94f6891f6935f504470e43ac84e1df13de4d79926abcff1c3cb67d52",
+      "commit_blob": "813b191060cfad128c8fac5e20a004a355b3a1b3",
+      "working_blob": "813b191060cfad128c8fac5e20a004a355b3a1b3"
+    },
+    {
+      "path": "frontend/src/components/MarkdownMessage.tsx",
+      "sha256": "78f777e27aa9b64f7d60777e67e605f0bed4ccad7dde6901e67626721044b1ce",
+      "commit_blob": "12ecac383f90c5a7fedd11f66194c0f002efadec",
+      "working_blob": "12ecac383f90c5a7fedd11f66194c0f002efadec"
+    },
+    {
+      "path": "frontend/src/components/ProtectedRoute.tsx",
+      "sha256": "94740068b73a533e5a360ad775dbc338cc29787bb8e1813383f6fda082fd43a9",
+      "commit_blob": "d7b3b157dcc6d0f1f6a7db79f31a5db8a8b60455",
+      "working_blob": "d7b3b157dcc6d0f1f6a7db79f31a5db8a8b60455"
+    },
+    {
+      "path": "frontend/src/hooks/useSSE.test.tsx",
+      "sha256": "b451eff996218d17bb165e09f7d5d3ebb91f6258d6ee98e1439eeec94a4da6ef",
+      "commit_blob": "12ca993b63ce62fcb5682531967d9fdd0c048ab1",
+      "working_blob": "12ca993b63ce62fcb5682531967d9fdd0c048ab1"
+    },
+    {
+      "path": "frontend/src/hooks/useSSE.ts",
+      "sha256": "139c1d71bf5f5afbcfad3057314c389bc7bfae7ceaf0190bb4ba0bc8cd95b546",
+      "commit_blob": "0b2bcc8e386220f574a5d620ca685d7a74977759",
+      "working_blob": "0b2bcc8e386220f574a5d620ca685d7a74977759"
+    },
+    {
+      "path": "frontend/src/lib/sseClient.test.ts",
+      "sha256": "5101312878c755d6e356e054dfcd718e6ea30bdeb6c7570756bf2777e47c1295",
+      "commit_blob": "d6b19c1e349b46234b9161f9cda7200ce3534e2c",
+      "working_blob": "d6b19c1e349b46234b9161f9cda7200ce3534e2c"
+    },
+    {
+      "path": "frontend/src/lib/sseClient.ts",
+      "sha256": "747a2b5aad582d9f9f046927102ad9689c497f74703563ae6d66a8f674a4fae1",
+      "commit_blob": "4536c5a26dc07e5ac093795928437fc83b5a9503",
+      "working_blob": "4536c5a26dc07e5ac093795928437fc83b5a9503"
+    },
+    {
+      "path": "frontend/src/lib/sseParser.test.ts",
+      "sha256": "b540627d0d8064244d751e462ad672f1c6a8fe3d0212d7297638a2df8febf8be",
+      "commit_blob": "c61473db7607a1ec33923d34c96068b722b97aeb",
+      "working_blob": "c61473db7607a1ec33923d34c96068b722b97aeb"
+    },
+    {
+      "path": "frontend/src/lib/sseParser.ts",
+      "sha256": "08ced2267f30422980b959eebf6421ed82545c39bbb57932c93cc831edaf8c76",
+      "commit_blob": "d4ab361050ebdaee75f359c83691574b80ba70ce",
+      "working_blob": "d4ab361050ebdaee75f359c83691574b80ba70ce"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "sha256": "13fe12a6430db94b1a06524ad66846688f52d14bf40b765a36dc4e8a30e5e96e",
+      "commit_blob": "08456f0ab070d9100e36514471766742a893db2d",
+      "working_blob": "08456f0ab070d9100e36514471766742a893db2d"
+    },
+    {
+      "path": "frontend/src/pages/AgentChat.tsx",
+      "sha256": "476130ef83a1d2ffb97c557504a8d9e9e3b9b1af0495330ccc0e73a24d1043b0",
+      "commit_blob": "6e9a2ed51362c37e1a250c0407fdaf3e2b8c3045",
+      "working_blob": "6e9a2ed51362c37e1a250c0407fdaf3e2b8c3045"
+    },
+    {
+      "path": "frontend/src/pages/Chat.tsx",
+      "sha256": "3daa3caa06691ee125ab91042dbd5fc37db0bb807b0c3a0024156256b62eeb4d",
+      "commit_blob": "6bff89806b947a1fb28e86bbcf6ab7755ee0beab",
+      "working_blob": "6bff89806b947a1fb28e86bbcf6ab7755ee0beab"
+    },
+    {
+      "path": "frontend/src/pages/Dashboard.tsx",
+      "sha256": "3c21e99bc98b6538e4dae94882e1d286553f720e1bf6af5586e7edcb77d9de1c",
+      "commit_blob": "60c80e8c77bb6544f18458ea18e69eb019a67b61",
+      "working_blob": "60c80e8c77bb6544f18458ea18e69eb019a67b61"
+    },
+    {
+      "path": "frontend/src/pages/DocumentList.tsx",
+      "sha256": "f8224b2d3b808b4c140497811a2208232afebf6652dc763a43d0cbd7e20eedd8",
+      "commit_blob": "8c428348e3afa3f083751dcf9cef042217c7b802",
+      "working_blob": "8c428348e3afa3f083751dcf9cef042217c7b802"
+    },
+    {
+      "path": "frontend/src/pages/KnowledgeBaseList.tsx",
+      "sha256": "b9a8543e063b78cd3dd85f915c1e6e7ac751555736e3297a695766e0a0323f02",
+      "commit_blob": "e1bfb253562640dd208450fb2337ec2c19e6f915",
+      "working_blob": "e1bfb253562640dd208450fb2337ec2c19e6f915"
+    },
+    {
+      "path": "frontend/src/pages/Login.tsx",
+      "sha256": "33dae66411c1f533b85d8899f6fbfbad0d7db743f14d17b4e9565db00680e430",
+      "commit_blob": "d47b7ae222db42c32ecf24654e7606bd2dbfb6c2",
+      "working_blob": "d47b7ae222db42c32ecf24654e7606bd2dbfb6c2"
+    },
+    {
+      "path": "frontend/src/pages/Profile.tsx",
+      "sha256": "5cb217a74a6d63da3272a518a087868f035a82dfd486debad48e17bad3e2f519",
+      "commit_blob": "2e6e0b0c23dd6db6400ec14830c4d43a53e13da1",
+      "working_blob": "2e6e0b0c23dd6db6400ec14830c4d43a53e13da1"
+    },
+    {
+      "path": "frontend/src/pages/Register.tsx",
+      "sha256": "13f15a20c593a0d9cbfe0b9bab004edf3ed73f103f781d4c113d7ed07ff3ad3a",
+      "commit_blob": "82b06a6942472574327a5e83492bc040d2d16ac7",
+      "working_blob": "82b06a6942472574327a5e83492bc040d2d16ac7"
+    },
+    {
+      "path": "frontend/src/pages/admin/ToolManage.tsx",
+      "sha256": "745506c12796cd2c8a55a8439f43cfce6dab922ca488ae43bfc8670a5a641a5c",
+      "commit_blob": "a970a55feade359adcc38028202990c83985ca07",
+      "working_blob": "a970a55feade359adcc38028202990c83985ca07"
+    },
+    {
+      "path": "frontend/src/pages/admin/UserManage.tsx",
+      "sha256": "2cc078b5159aced3de903da530d6a657a1fe87e0c2e2b623f001432b2c187376",
+      "commit_blob": "2da807333b38681c0d4ef03ca72c6ce4e00cbf3c",
+      "working_blob": "2da807333b38681c0d4ef03ca72c6ce4e00cbf3c"
+    },
+    {
+      "path": "frontend/src/store/appStore.ts",
+      "sha256": "2aec04672f83555788ce4900420328cf7ae957aa0c320a8ce3572e34d253519e",
+      "commit_blob": "1fa638833ff5bc8c3fbfd679164aa54d1faea1cf",
+      "working_blob": "1fa638833ff5bc8c3fbfd679164aa54d1faea1cf"
+    },
+    {
+      "path": "frontend/src/store/authStore.ts",
+      "sha256": "ebc52ccb9d4a34af7b4c7322ab64fbc0446b22f2e057694f0f5f80cc14ed35d2",
+      "commit_blob": "c2d7ec37b4441a98ae01c8b27f00c51162053dcc",
+      "working_blob": "c2d7ec37b4441a98ae01c8b27f00c51162053dcc"
+    },
+    {
+      "path": "frontend/src/store/chatStore.ts",
+      "sha256": "8e510e3ab2b61c11e9d74912e97efb67036337f73c4a901bf491ccdcdc738493",
+      "commit_blob": "16ee2a7c0464c086f03c9e91b69798449cd0e63e",
+      "working_blob": "16ee2a7c0464c086f03c9e91b69798449cd0e63e"
+    },
+    {
+      "path": "frontend/src/utils/constants.ts",
+      "sha256": "a9046d2b3c05e7bea1b2632ec231b412892bfd2622e1628b411341fe6f522214",
+      "commit_blob": "57340d832c659b9192055f26d900e389df694fce",
+      "working_blob": "57340d832c659b9192055f26d900e389df694fce"
+    },
+    {
+      "path": "frontend/src/utils/token.ts",
+      "sha256": "154e60c6c7eaa4c85ee29559a1448729469965eec0408270ac19fded327cdf14",
+      "commit_blob": "6ba203cfc0677e4eae56fc7c41b99170d7fc1fcf",
+      "working_blob": "6ba203cfc0677e4eae56fc7c41b99170d7fc1fcf"
+    }
+  ],
+  "validation": {
+    "backend_environment": "verified-backend-final-rerun/backend-environment.json",
+    "runner_sha256": "36bba8daecf736921e1d9c7a013a20ded9fdd6cf668c4e3bb1b4d19509485093",
+    "environment_source_files_compared": 196,
+    "environment_hash_mismatches": [],
+    "commit_blob_mismatches": [],
+    "result": "match"
+  }
+}

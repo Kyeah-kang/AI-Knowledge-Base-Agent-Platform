@@ -15,6 +15,8 @@ from fastapi import FastAPI
 
 from app.core import health as health_mod
 
+pytestmark = pytest.mark.contract
+
 
 @pytest.mark.asyncio
 async def test_root_returns_unified_envelope(anon_client):

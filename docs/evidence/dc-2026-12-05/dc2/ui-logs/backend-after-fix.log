@@ -1,0 +1,11 @@
+12:02:16 INFO    [-] app.core.logging - ��־ϵͳ���� | level=INFO json=False
+12:02:17 INFO    [-] app.database.session - pgvector SQLAlchemy �����Ѽ���
+INFO:     Started server process [23168]
+INFO:     Waiting for application startup.
+12:02:19 INFO    [-] app.main - AI Knowledge Base Agent Platform v0.1.0 ������ | mysql=127.0.0.1:54891 postgres=127.0.0.1:54892 llm_model=deepseek-chat debug=True
+12:02:19 INFO    [-] app.main - ������·���� | model=BAAI/bge-m3 dimension=1024 orm_column=VECTOR(1024)
+12:02:19 INFO    [-] app.main - ������ά��У��ͨ�� | column=vector(1024)
+12:02:19 INFO    [-] app.core.redis_client - Redis ���ӳɹ�: 127.0.0.1:54893
+12:02:19 INFO    [-] app.main - Redis ������ | redis=127.0.0.1:54893
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)

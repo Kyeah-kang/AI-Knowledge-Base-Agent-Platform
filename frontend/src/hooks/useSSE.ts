@@ -3,7 +3,7 @@
 // 真正的解析与断流/重试逻辑在 `lib/sseParser.ts` 与 `lib/sseClient.ts`（已单测）。
 // 这里只做三件事：拿 token、把帧翻译成业务回调、把最终结果翻译成 onDone/onError/onAborted。
 
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { parseSSEData } from "../lib/sseParser";
 import { streamSSE } from "../lib/sseClient";
 
@@ -12,7 +12,7 @@ export type SSEOptions = {
   method?: "GET" | "POST";
   /** POST 时的 JSON 请求体 */
   body?: unknown;
-  /** 网络失败且尚未输出任何 token 时的重试次数（默认 1） */
+  /** 仅只读 GET 支持显式重试；POST 不自动重发。 */
   retries?: number;
 };
 
@@ -31,6 +31,11 @@ type SSEEventHandler = {
 export function useSSE() {
   const abortRef = useRef<AbortController | null>(null);
 
+  useEffect(() => () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+  }, []);
+
   const connect = useCallback(
     async (url: string, handlers: SSEEventHandler, options: SSEOptions = {}) => {
       abortRef.current?.abort();
@@ -39,7 +44,6 @@ export function useSSE() {
 
       const accessToken = localStorage.getItem("access_token");
       let donePayload: any = null;
-      let doneSeen = false;
 
       const outcome = await streamSSE({
         url,
@@ -49,6 +53,7 @@ export function useSSE() {
         retries: options.retries,
         signal: controller.signal,
         onFrame: (frame) => {
+          if (abortRef.current !== controller) return;
           const payload = parseSSEData(frame.data) as Record<string, any>;
 
           switch (frame.event) {
@@ -68,10 +73,9 @@ export function useSSE() {
               handlers.onSession?.(payload);
               break;
             case "error":
-              handlers.onError?.(payload?.message ?? String(frame.data));
+              // The final outcome invokes onError exactly once.
               break;
             case "done":
-              doneSeen = true;
               donePayload = payload;
               break;
             default:
@@ -80,7 +84,6 @@ export function useSSE() {
                 handlers.onToken?.(payload.token);
               }
               if (payload?.done === true) {
-                doneSeen = true;
                 donePayload = payload;
               }
               break;
@@ -88,6 +91,8 @@ export function useSSE() {
         },
       });
 
+      if (abortRef.current !== controller) return outcome;
+      abortRef.current = null;
       if (outcome.status === "aborted") {
         handlers.onAborted?.();
         return outcome;
@@ -97,8 +102,7 @@ export function useSSE() {
         return outcome;
       }
       if (outcome.status === "error" || outcome.status === "http_error") {
-        // 服务端已经发过 event: error 时错误提示已经给过了，这里避免重复弹
-        if (!doneSeen) handlers.onError?.(outcome.message ?? "请求失败");
+        handlers.onError?.(outcome.message ?? "请求失败");
       }
       return outcome;
     },

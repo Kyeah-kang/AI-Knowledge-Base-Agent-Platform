@@ -1,0 +1,23 @@
+16:37:49 INFO    [-] app.core.logging - 日志系统就绪 | level=INFO json=False
+16:38:19 INFO    [-] app.core.redis_client - Redis 连接已关闭
+16:38:22 INFO    [-] app.core.redis_client - Redis 连接已关闭
+16:38:26 INFO    [-] app.core.redis_client - Redis 连接已关闭
+16:38:28 INFO    [-] app.core.redis_client - Redis 连接已关闭
+16:38:31 INFO    [-] app.core.redis_client - Redis 连接已关闭
+16:38:35 INFO    [-] app.core.redis_client - Redis 连接已关闭
+16:38:39 INFO    [-] app.core.redis_client - Redis 连接已关闭
+16:38:43 INFO    [-] app.core.redis_client - Redis 连接已关闭
+16:38:46 INFO    [-] app.core.redis_client - Redis 连接已关闭
+16:38:50 ERROR   [-] asyncio - Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\10767\AppData\Local\Programs\Python\Python313\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10767\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+16:39:02 INFO    [-] app.core.redis_client - Redis 连接已关闭
+16:39:32 INFO    [-] app.core.redis_client - Redis 连接已关闭
+16:39:33 INFO    [-] app.core.redis_client - Redis 连接已关闭

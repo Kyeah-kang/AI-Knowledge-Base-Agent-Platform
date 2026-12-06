@@ -1,0 +1,16 @@
+command=['D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe', '-m', 'alembic', '-n', 'postgres', 'check']
+cwd=D:\python\AI Knowledge Base Agent Platform\backend
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+INFO  [alembic.ddl.postgresql] Detected sequence named 'document_chunks_id_seq' as owned by integer column 'document_chunks(id)', assuming SERIAL and omitting
+D:\python\AI Knowledge Base Agent Platform\.venv\Lib\site-packages\alembic\autogenerate\compare\server_defaults.py:120: UserWarning: Computed default on document_chunks.content_tsv cannot be modified
+  util.warn("Computed default on %s.%s cannot be modified" % (tname, cname))
+No new upgrade operations detected.
+
+exit_code=0

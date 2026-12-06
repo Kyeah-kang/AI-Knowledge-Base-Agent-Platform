@@ -4,6 +4,8 @@ import pytest
 
 from app.agent.tools import _safe_eval
 
+pytestmark = pytest.mark.unit
+
 
 def test_safe_eval_arithmetic():
     assert _safe_eval("2 + 3 * 4") == 14.0

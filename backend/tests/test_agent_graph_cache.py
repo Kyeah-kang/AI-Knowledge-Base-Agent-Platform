@@ -1,6 +1,10 @@
 """A3：默认 Agent 图缓存复用；带 runtime 的图不能缓存（闭包绑定 per-request 对象）。"""
 
+import pytest
+
 from app.agent import graph
+
+pytestmark = pytest.mark.unit
 
 
 def test_default_agent_graph_is_cached(monkeypatch):

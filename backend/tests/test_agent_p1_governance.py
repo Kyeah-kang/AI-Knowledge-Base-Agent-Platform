@@ -9,6 +9,8 @@ from app.services.agent_lock_service import AgentSessionBusy, AgentSessionLock
 from app.services.agent_run_service import AgentPermissionError, AgentRunService
 from app.utils.datetime_utils import utc_now
 
+pytestmark = pytest.mark.unit
+
 
 def test_sensitive_arguments_are_redacted_and_hash_is_stable():
     service = AgentRunService.__new__(AgentRunService)

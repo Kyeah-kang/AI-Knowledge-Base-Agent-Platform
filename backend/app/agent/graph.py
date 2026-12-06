@@ -61,7 +61,9 @@ _NO_ANSWER_TEMPLATE = (
 )
 
 
-async def summarize_without_tools(messages: list[dict], max_iterations: int) -> str:
+async def summarize_without_tools(
+    messages: list[dict], max_iterations: int, model_name: str | None = None
+) -> str:
     """
     达到迭代上限时，强制一次**不带工具**的总结调用。
 
@@ -75,7 +77,7 @@ async def summarize_without_tools(messages: list[dict], max_iterations: int) -> 
         不抛异常。总结失败属于"可降级"，但降级必须给出可读文案。
     """
     try:
-        llm = LLMService()
+        llm = LLMService(model=model_name)
         final_messages = _close_pending_tool_calls(list(messages)) + [
             {"role": "user", "content": _FINAL_SUMMARY_INSTRUCTION}
         ]
@@ -158,7 +160,9 @@ async def _ensure_final_answer(state: dict, max_iterations: int) -> dict:
         return result
 
     logger.warning("Agent 未产出回答（已用 %s 轮迭代），触发兜底总结", max_iterations)
-    text = await summarize_without_tools(state.get("messages") or [], max_iterations)
+    text = await summarize_without_tools(
+        state.get("messages") or [], max_iterations, model_name=state.get("model_name")
+    )
     state["messages"] = list(state.get("messages") or []) + [{"role": "assistant", "content": text}]
     return _extract_result(state)
 
@@ -248,7 +252,7 @@ async def call_llm_node(state: AgentState) -> dict:
         state["started_at"] = time.monotonic()
     state["status"] = "running"
     budget["elapsed_ms"] = (time.monotonic() - state["started_at"]) * 1000
-    llm = LLMService()
+    llm = LLMService(model=state.get("model_name"))
     budget["llm_calls"] = budget.get("llm_calls", 0) + 1
     if budget["llm_calls"] > settings.AGENT_MAX_ITERATIONS:
         return {"status": "failed", "budget": budget, "error_type": "budget_exceeded"}
@@ -339,6 +343,8 @@ async def _execute_with_checkpoint(state, call, context, step_id) -> str:
 
 
 async def _build_tool_context(state: AgentState) -> dict:
+    started = state.get("started_at") or time.monotonic()
+    deadline = started + settings.AGENT_MAX_TOTAL_SECONDS
     context = {
         "tool_policies": state.get("tool_policies", {}),
         "registry_loaded": state.get("registry_loaded", False),
@@ -349,11 +355,8 @@ async def _build_tool_context(state: AgentState) -> dict:
         "user_scopes": state.get("user_scopes", []),
         "approval_callback": state.get("approval_callback"),
         "request_id": state.get("request_id"),
-        "remaining_seconds": max(
-            0.001,
-            settings.AGENT_MAX_TOTAL_SECONDS
-            - (time.monotonic() - state.get("started_at", time.monotonic())),
-        ),
+        "remaining_seconds": max(0.0, deadline - time.monotonic()),
+        "deadline": deadline,
     }
     document_ids = state.get("document_ids") or []
     if state.get("pg_db") is not None and document_ids:
@@ -397,6 +400,7 @@ async def execute_tool_node(state: AgentState) -> dict:
                 "budget": budget,
                 "fingerprints": fingerprints,
                 "iteration": state.get("iteration", 0),
+                "model_name": state.get("model_name"),
                 "version": policy.get("version", 1),
             }
             return await approval_callback(call, arguments, policy, continuation)
@@ -467,6 +471,7 @@ async def execute_tool_node(state: AgentState) -> dict:
         elif state.get("status") in {"waiting_approval", "failed"}:
             continue
         else:
+            context["remaining_seconds"] = max(0.0, context["deadline"] - time.monotonic())
             result_text = await _execute_with_checkpoint(
                 state, tc, context, f"{state.get('iteration', 0)}:{tool_call_id}"
             )
@@ -477,6 +482,8 @@ async def execute_tool_node(state: AgentState) -> dict:
             result_error_type = None
         if result_error_type == "approval_required":
             state["status"] = "waiting_approval"
+        elif result_error_type == "budget_exceeded":
+            state["status"] = "failed"
         results[-1]["error_type"] = result_error_type
         budget["tool_result_chars"] = budget.get("tool_result_chars", 0) + len(result_text)
         if budget["tool_result_chars"] > settings.AGENT_MAX_RESULT_CHARS:
@@ -628,6 +635,7 @@ async def run_agent(
     checkpointer=None,
     run_id: str | None = None,
     resume_input: dict | None = None,
+    model_name: str | None = None,
 ) -> dict:
     """
     运行 Agent 循环，返回最终结果。
@@ -662,6 +670,7 @@ async def run_agent(
         user_id=user_id,
         status="running",
         started_at=time.monotonic(),
+        model_name=LLMService.resolve_model(model_name),
         tool_policies=tool_policies or {},
         registry_loaded=tool_policies is not None,
         user_role=user_role,
@@ -700,6 +709,7 @@ async def run_agent(
                     {key: resume_input[key] for key in runtime_keys if key in resume_input}
                 )
             runtime["checkpoint_saver"] = checkpointer
+            runtime["model_name"] = initial_state["model_name"]
             graph = create_agent_graph(checkpointer=checkpointer, runtime=runtime)
             if graph is None:
                 raise RuntimeError("LangGraph is required for durable Agent tasks")
@@ -718,6 +728,8 @@ async def run_agent(
                 ):
                     if key in saved.values and saved.values[key] != initial_state[key]:
                         raise ValueError(f"Agent task context changed: {key}")
+                if saved.values.get("model_name") not in {None, initial_state["model_name"]}:
+                    raise ValueError("Agent task context changed: model_name")
                 if saved.next:
                     final = await graph.ainvoke(None, config=config, durability="sync")
                 elif approved and saved.values.get("status") == "waiting_approval":

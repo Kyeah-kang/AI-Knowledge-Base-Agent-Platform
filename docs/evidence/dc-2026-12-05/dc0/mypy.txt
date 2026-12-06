@@ -1,0 +1,2 @@
+app\rag\document_parser.py:364: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+Success: no issues found in 103 source files
