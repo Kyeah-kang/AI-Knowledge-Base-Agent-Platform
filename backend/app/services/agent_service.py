@@ -1026,11 +1026,14 @@ class AgentService:
         )
         budget = state["budget"]
         stream_status = "running"
+        stream_error_type = None
+        stream_tool_results = []
         stream_started = state["started_at"]
 
         for iteration in range(1, max_iterations + 1):
             if time.monotonic() - stream_started > settings.AGENT_MAX_TOTAL_SECONDS:
                 stream_status = "failed"
+                stream_error_type = "budget_exceeded"
                 break
             definitions = get_tool_definitions(state)
             budget["llm_calls"] += 1
@@ -1039,6 +1042,7 @@ class AgentService:
             )
             if budget_exceeded(budget):
                 stream_status = "failed"
+                stream_error_type = "budget_exceeded"
                 break
             iterations = iteration
             pending_tool_calls: list[dict] = []
@@ -1067,6 +1071,7 @@ class AgentService:
             )
             if budget_exceeded(budget):
                 stream_status = "failed"
+                stream_error_type = "budget_exceeded"
                 break
             if callback := state.get("trace_callback"):
                 await callback(
@@ -1102,7 +1107,7 @@ class AgentService:
                 # 推送工具调用事件给客户端
                 yield (
                     f"event: tool_call\n"
-                    f"data: {json.dumps({'name': tc['function']['name'], 'arguments': tc['function']['arguments']}, ensure_ascii=False)}\n\n"
+                    f"data: {json.dumps({'name': tc['function']['name'], 'arguments': tc['function']['arguments'], 'tool_call_id': openai_tool_calls[-1]['id']}, ensure_ascii=False)}\n\n"
                 )
                 if stream_status == "failed":
                     break
@@ -1115,6 +1120,7 @@ class AgentService:
             batch = await execute_tool_node(state)
             current_messages.extend(batch["messages"])
             stream_status = batch["status"]
+            stream_error_type = batch.get("error_type")
             if (
                 stream_status == "waiting_approval"
                 and stream_run is not None
@@ -1122,11 +1128,14 @@ class AgentService:
             ):
                 await stream_run_service.finish_run(stream_run, status=stream_status, budget=budget)
                 await self.db.commit()
-            for call, result in zip(openai_tool_calls, batch["tool_results"], strict=False):
+            calls_by_id = {call["id"]: call for call in openai_tool_calls}
+            for result in batch["tool_results"]:
                 result_text = result["result"]
                 tool_call_id = result["tool_call_id"]
+                call = calls_by_id[tool_call_id]
                 name = call["function"]["name"]
-                if result.get("error_type") == "approval_required":
+                error_type = result.get("error_type")
+                if error_type == "approval_required":
                     approval_id = json.loads(result_text).get("approval_id")
                     yield (
                         "event: approval_required\ndata: "
@@ -1141,15 +1150,23 @@ class AgentService:
                         + "\n\n"
                     )
                 tool_calls_count += 1
+                tool_payload = {
+                    "name": name,
+                    "result": result_text[:200],
+                    "tool_call_id": tool_call_id,
+                    "status": (
+                        "waiting_approval"
+                        if error_type == "approval_required"
+                        else "failed"
+                        if error_type
+                        else "completed"
+                    ),
+                    "error_type": error_type,
+                }
+                stream_tool_results.append(tool_payload)
                 yield (
                     "event: tool_result\ndata: "
-                    + json.dumps(
-                        {
-                            "name": name,
-                            "result": result_text[:200],
-                        },
-                        ensure_ascii=False,
-                    )
+                    + json.dumps(tool_payload, ensure_ascii=False)
                     + "\n\n"
                 )
 
@@ -1157,7 +1174,12 @@ class AgentService:
                 break
 
         if stream_status == "failed":
-            yield self._sse_error("Agent 预算或重复调用限制已触发", 429, "budget_exceeded")
+            stream_error_type = stream_error_type or "state_error"
+            yield self._sse_error(
+                "Agent 执行已终止",
+                429 if stream_error_type in {"budget_exceeded", "duplicate_call"} else 500,
+                stream_error_type,
+            )
 
         # 6.5 达到上限仍未拿到正文 → 强制一次不带工具的总结（P0-4）
         #     原来的实现在这里只推一条 error 事件，用户看到的是"没有回答"。
@@ -1175,8 +1197,8 @@ class AgentService:
             stream_status = "completed"
 
         # 7. 保存 AI 回复
-        if full_reply and stream_status == "completed":
-            citations = getattr(self, "_last_citations", [])
+        citations = getattr(self, "_last_citations", [])
+        if stream_status == "completed":
             valid, _ = validate_citations(full_reply, citations)
             if citations and not valid:
                 metrics.incr("citation_validation_total", status="failed")
@@ -1188,19 +1210,29 @@ class AgentService:
                 yield self._sse_error("无法生成带有有效资料引用的回答", 422, "citation_error")
                 yield self._sse_done()
                 return
+        saved_reply = full_reply or (
+            "工具调用等待人工审批。"
+            if stream_status == "waiting_approval"
+            else "Agent 执行失败。"
+            if stream_status == "failed"
+            else ""
+        )
+        if saved_reply:
             try:
                 await self.message_repo.create(
                     session_id=session_id,
                     role="assistant",
-                    content=full_reply,
+                    content=saved_reply,
                     extra_meta={
                         "citations": citations,
                         "agent_status": stream_status,
+                        "run_id": stream_run.run_id if stream_run else None,
+                        "tool_calls": stream_tool_results,
                     },
                 )
             except TypeError:
                 await self.message_repo.create(
-                    session_id=session_id, role="assistant", content=full_reply
+                    session_id=session_id, role="assistant", content=saved_reply
                 )
 
         if stream_run_service is not None and stream_run is not None:
@@ -1210,7 +1242,7 @@ class AgentService:
                 stream_run,
                 status=stream_status,
                 budget=budget | {"llm_calls": iterations, "tool_calls": tool_calls_count},
-                failure_type="budget_exceeded" if stream_status == "failed" else None,
+                failure_type=stream_error_type if stream_status == "failed" else None,
             )
 
         if stream_run is not None:

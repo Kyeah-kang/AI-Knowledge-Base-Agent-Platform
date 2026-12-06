@@ -1,0 +1,149 @@
+command: ["D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe", "-m", "pytest", "tests/test_agent_p1_integration.py", "tests/test_agent_p2_integration.py", "-q", "--no-cov"]
+exit_code: 1
+..FF........                                                             [100%]
+================================== FAILURES ===================================
+_ test_s0_tool_status_is_persisted_independently_of_run_status[1/0-invalid_arguments] _
+
+p1_database = mysql+aiomysql://root:***@127.0.0.1:54891/agent_p1_test_dd78987fe00e?charset=utf8mb4
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001FF372B77A0>
+expression = '1/0', error_type = 'invalid_arguments'
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("expression,error_type", [("1/0", "invalid_arguments"), ("2+3", None)])
+    async def test_s0_tool_status_is_persisted_independently_of_run_status(
+        p1_database, monkeypatch, expression, error_type
+    ):
+        from app.services.chat_service import ChatService
+    
+        engine = create_async_engine(p1_database)
+        sessions = async_sessionmaker(engine, expire_on_commit=False)
+        try:
+            async with sessions() as db:
+                user = await seed(db)
+                service = AgentService(db)
+                await service._ensure_tools_synced()
+                calculator = await service.tool_repo.get_by_name("calculator")
+                previous_policy = calculator.risk_level, calculator.requires_confirmation
+                try:
+                    calculator.risk_level = "low"
+                    calculator.requires_confirmation = False
+                    await db.commit()
+    
+                    async def stream(self, messages, tools, model=None):
+                        if messages[-1]["role"] == "tool":
+                            yield "token", "请提供有效的表达式。" if error_type else "答案是 5。"
+                        else:
+                            yield (
+                                "tool_calls",
+                                [
+                                    {
+                                        "id": "s0-calc",
+                                        "function": {
+                                            "name": "calculator",
+                                            "arguments": json.dumps({"expression": expression}),
+                                        },
+                                    }
+                                ],
+                            )
+    
+                    monkeypatch.setattr(LLMService, "chat_with_tools_stream", stream)
+                    events = [event async for event in service.chat_stream("S0 status test", user.id)]
+                    run_event = next(event for event in events if event.startswith("event: run"))
+                    run_id = json.loads(run_event.splitlines()[1].removeprefix("data: "))["run_id"]
+                    tool = await db.scalar(select(AgentToolCall).where(AgentToolCall.run_id == run_id))
+                    run = await db.scalar(select(AgentRun).where(AgentRun.run_id == run_id))
+                    # Recoverable tool failure may still produce a completed overall answer.
+>                   assert tool.status == ("failed" if error_type else "completed")
+E                   AssertionError: assert 'waiting_approval' == 'failed'
+E                     
+E                     - failed
+E                     + waiting_approval
+
+tests\test_agent_p1_integration.py:329: AssertionError
+---------------------------- Captured stdout call -----------------------------
+12:18:11 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+12:18:11 INFO    [-] app.services.agent_service - Agent stream 开始（会话 #6）
+12:18:11 INFO    [-] app.services.agent_service - Agent stream 完成（会话 #6，1 轮迭代，1 次工具调用）
+------------------------------ Captured log call ------------------------------
+INFO     app.core.redis_client:redis_client.py:85 Redis 连接成功: 127.0.0.1:54893
+INFO     app.services.agent_service:agent_service.py:987 Agent stream 开始（会话 #6）
+INFO     app.services.agent_service:agent_service.py:1257 Agent stream 完成（会话 #6，1 轮迭代，1 次工具调用）
+-------------------------- Captured stdout teardown ---------------------------
+12:18:12 INFO    [-] app.core.redis_client - Redis 连接已关闭
+---------------------------- Captured log teardown ----------------------------
+INFO     app.core.redis_client:redis_client.py:108 Redis 连接已关闭
+___ test_s0_tool_status_is_persisted_independently_of_run_status[2+3-None] ____
+
+p1_database = mysql+aiomysql://root:***@127.0.0.1:54891/agent_p1_test_dd78987fe00e?charset=utf8mb4
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001FF374691D0>
+expression = '2+3', error_type = None
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("expression,error_type", [("1/0", "invalid_arguments"), ("2+3", None)])
+    async def test_s0_tool_status_is_persisted_independently_of_run_status(
+        p1_database, monkeypatch, expression, error_type
+    ):
+        from app.services.chat_service import ChatService
+    
+        engine = create_async_engine(p1_database)
+        sessions = async_sessionmaker(engine, expire_on_commit=False)
+        try:
+            async with sessions() as db:
+                user = await seed(db)
+                service = AgentService(db)
+                await service._ensure_tools_synced()
+                calculator = await service.tool_repo.get_by_name("calculator")
+                previous_policy = calculator.risk_level, calculator.requires_confirmation
+                try:
+                    calculator.risk_level = "low"
+                    calculator.requires_confirmation = False
+                    await db.commit()
+    
+                    async def stream(self, messages, tools, model=None):
+                        if messages[-1]["role"] == "tool":
+                            yield "token", "请提供有效的表达式。" if error_type else "答案是 5。"
+                        else:
+                            yield (
+                                "tool_calls",
+                                [
+                                    {
+                                        "id": "s0-calc",
+                                        "function": {
+                                            "name": "calculator",
+                                            "arguments": json.dumps({"expression": expression}),
+                                        },
+                                    }
+                                ],
+                            )
+    
+                    monkeypatch.setattr(LLMService, "chat_with_tools_stream", stream)
+                    events = [event async for event in service.chat_stream("S0 status test", user.id)]
+                    run_event = next(event for event in events if event.startswith("event: run"))
+                    run_id = json.loads(run_event.splitlines()[1].removeprefix("data: "))["run_id"]
+                    tool = await db.scalar(select(AgentToolCall).where(AgentToolCall.run_id == run_id))
+                    run = await db.scalar(select(AgentRun).where(AgentRun.run_id == run_id))
+                    # Recoverable tool failure may still produce a completed overall answer.
+>                   assert tool.status == ("failed" if error_type else "completed")
+E                   AssertionError: assert 'waiting_approval' == 'completed'
+E                     
+E                     - completed
+E                     + waiting_approval
+
+tests\test_agent_p1_integration.py:329: AssertionError
+---------------------------- Captured stdout call -----------------------------
+12:18:13 INFO    [-] app.core.redis_client - Redis 连接成功: 127.0.0.1:54893
+12:18:13 INFO    [-] app.services.agent_service - Agent stream 开始（会话 #7）
+12:18:13 INFO    [-] app.services.agent_service - Agent stream 完成（会话 #7，1 轮迭代，1 次工具调用）
+------------------------------ Captured log call ------------------------------
+INFO     app.core.redis_client:redis_client.py:85 Redis 连接成功: 127.0.0.1:54893
+INFO     app.services.agent_service:agent_service.py:987 Agent stream 开始（会话 #7）
+INFO     app.services.agent_service:agent_service.py:1257 Agent stream 完成（会话 #7，1 轮迭代，1 次工具调用）
+-------------------------- Captured stdout teardown ---------------------------
+12:18:13 INFO    [-] app.core.redis_client - Redis 连接已关闭
+---------------------------- Captured log teardown ----------------------------
+INFO     app.core.redis_client:redis_client.py:108 Redis 连接已关闭
+=========================== short test summary info ===========================
+FAILED tests/test_agent_p1_integration.py::test_s0_tool_status_is_persisted_independently_of_run_status[1/0-invalid_arguments]
+FAILED tests/test_agent_p1_integration.py::test_s0_tool_status_is_persisted_independently_of_run_status[2+3-None]
+2 failed, 10 passed in 98.45s (0:01:38)
+

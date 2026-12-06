@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "recorded_at": "2026-12-06T13:26:06.268889+08:00",
+  "branch": "future",
+  "reference_commit": "204ba0e21a2f1c10df1cd3a658e7508e39305740",
+  "remote_fetch": "failed: configured loopback proxy unavailable; remote latest not verified",
+  "working_tree": "S0 changes, no user changes existed before this task",
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "fastapi": "0.136.3",
+    "sqlalchemy": "2.0.50",
+    "pytest": "9.2.0",
+    "ruff": "0.17.4",
+    "mypy": "2.4.1",
+    "langgraph": "1.2.4"
+  },
+  "node": "v24.14.0",
+  "source_sha256": {
+    "backend/app/agent/graph.py": "82b7678fb31814be88ff426b6529bb5e00afc05cdc18bc0dfa329cd885e1b35b",
+    "backend/app/agent/state.py": "941b2726f0f3459c2c7db0fc3b3bd1b6415442dca394623e79323dc61d939491",
+    "backend/app/agent/tools.py": "158a4ada3d94006cf41f0bba2a7a72f867de5825d7ecd066747d6be5b0338ad0",
+    "backend/app/services/agent_service.py": "b9d00a88b38e9eb6eb172c519dfe7435571762399e350dfcabda5ae7e8c27aa3",
+    "backend/tests/test_agent_p1_integration.py": "84bcca8926bf0c29da9e4fcf62bcd10071823c76449af4d7a46f7229b9fca2c8",
+    "backend/tests/test_s0_agent.py": "7d657622fd3f067f46c9f2e59ed848c6d216e1308eb5c658d65f93b9a1119375",
+    "backend/tests/test_s0_tools.py": "0ad525a91f73f8a19d26ed5c14ada445048e55778575dffe7c61b2f366fff67f",
+    "frontend/src/api/chat.ts": "3eca197cda3d4c3ecc81786d686fb31c34f3fadd844f598fa1190d2864f47bad",
+    "frontend/src/components/AgentToolStatus.test.tsx": "8294f668824069e706132fc5064833a303bcd759fd197d8d2eb7dd9dd06db68f",
+    "frontend/src/components/AgentToolStatus.tsx": "8f5ef46a7ed2b3ccfcb251d2864cd3bc9ae5dcacbf55f81e322e7caa82f0558b",
+    "frontend/src/hooks/useSSE.test.tsx": "b42aa655daa43b2accd6b3f51d083450504342af836e932d7b28b2bc821bf105",
+    "frontend/src/hooks/useSSE.ts": "2a64d2cec9c56f4396d4ff9728fa7db23ba6ffe3af3f157142940bab824b4991",
+    "frontend/src/lib/agentStreamState.test.ts": "433d8314cb13c7695ed1a3681684887e7fd713005b571a36768edfa2e4519c98",
+    "frontend/src/lib/agentStreamState.ts": "7c02ad0985bac118efc520d994b86b83af1dc4b0d2aa76d0aea82b08ccfd734e",
+    "frontend/src/pages/AgentChat.tsx": "b8c6f2a0eaae876d6a44cb337e23617ea4b07fa93472af323c9acbe39511a9ce"
+  },
+  "isolation": "isolation.json",
+  "business_data_services_accessed": false,
+  "real_models_called": false,
+  "database_schema_changes": [],
+  "dependency_changes": [],
+  "verification_scripts_sha256": {
+    "run_checks.py": "792698910e33d7a5fa99108963e576951d7add28b1f14705af87d01d2fc2513f",
+    "ui_fixture.py": "0333a84a578dfeddc0bc7215fc503159440f450374e997fe29fcbfe66cd000c8"
+  }
+}

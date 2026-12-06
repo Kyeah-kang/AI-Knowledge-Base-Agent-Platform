@@ -1,0 +1,23 @@
+[
+  {
+    "name": "/kb-s0-20261206-mysql",
+    "id": "b5e53b71077392f1c155c58c66bc4eab500119c8b3e83183952d0e3e49a0d498",
+    "image_id": "sha256:212fe73edca5df6ff14826d5eb975c914bfb91f82a2e923f9050568f99525da1",
+    "host_port": "54891",
+    "bind_mounts": false
+  },
+  {
+    "name": "/kb-s0-20261206-pg",
+    "id": "8b728ce52a6aef77b63644a00232ddcb185526782e3f99bd8c1d38f156909dbb",
+    "image_id": "sha256:ccc6e83d6e35e931dc7c5def2022729d5a6c370318d099181995567ff1fb4d6b",
+    "host_port": "54892",
+    "bind_mounts": false
+  },
+  {
+    "name": "/kb-s0-20261206-redis",
+    "id": "8277b90b178263f1adf7f29cfdba8a00e124fdd12c669f27f32617a5ed3ca735",
+    "image_id": "sha256:520775a41a63e77e06c73e35d2fd9cc15921a609516818796b4ecbb813078bc7",
+    "host_port": "54893",
+    "bind_mounts": false
+  }
+]

@@ -36,6 +36,11 @@ export interface ChatMessage {
   created_at: string;
   /** 该条回答引用了哪些资料（仅 assistant 且有 RAG 时有值） */
   citations?: Citation[];
+  extra_meta?: {
+    run_id?: string | null;
+    agent_status?: string;
+    tool_calls?: unknown;
+  } | null;
 }
 
 export interface SessionDetail extends ChatSession {

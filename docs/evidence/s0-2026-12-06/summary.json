@@ -1,0 +1,39 @@
+{
+  "stage": "S0",
+  "backend": {
+    "passed": 435,
+    "skipped": 1,
+    "coverage_percent": 82.69,
+    "coverage_threshold_percent": 65,
+    "integration_skipped": 0
+  },
+  "frontend": {
+    "passed": 53,
+    "test_files": 6,
+    "lint_warnings": 6,
+    "build_passed": true,
+    "bundle_size_warning": true
+  },
+  "source_hashes_verified": 15,
+  "final_command_exit_codes": {
+    "backend-full": 0,
+    "s0-status-persistence": 0,
+    "ruff": 0,
+    "mypy": 0,
+    "config-contract": 0,
+    "frontend-test": 0,
+    "frontend-lint": 0,
+    "frontend-build": 0,
+    "migrate-mysql": 0,
+    "migrate-pg": 0
+  },
+  "ui_review": "observed using browser controls and local deterministic API; see ui-review.md",
+  "cleanup": "cleanup.json",
+  "not_run": [
+    "real-model quality evaluation",
+    "remote CI and Docker image jobs",
+    "business performance benchmarks",
+    "mobile responsiveness acceptance"
+  ],
+  "next_stage": "S1: independent RAG evaluation"
+}

@@ -1,0 +1,18 @@
+{
+  "final": {
+    "backend-full": 0,
+    "s0-status-persistence": 0,
+    "ruff": 0,
+    "mypy": 0,
+    "config-contract": 0,
+    "frontend-test": 0,
+    "frontend-lint": 0,
+    "frontend-build": 0,
+    "migrate-mysql": 0,
+    "migrate-pg": 0
+  },
+  "historical": {
+    "s0-integration-initial": 1,
+    "backend-full-before-http-classification": 0
+  }
+}

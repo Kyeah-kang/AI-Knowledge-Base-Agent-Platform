@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
-  Input, Button, Card, Select, Space, Typography, message, Spin, Tag, Collapse,
+  Input, Button, Card, Select, Space, Typography, message, Spin, Collapse,
 } from "antd";
 import {
   SendOutlined, RobotOutlined, GlobalOutlined, CalculatorOutlined, StopOutlined,
@@ -13,6 +13,9 @@ import { getKnowledgeBases } from "../api/knowledgeBase";
 import { useSSE } from "../hooks/useSSE";
 import { API_BASE } from "../api/client";
 import MarkdownMessage from "../components/MarkdownMessage";
+import AgentToolStatus from "../components/AgentToolStatus";
+import { applyToolResult, finishAgentTurn, restoreToolCalls } from "../lib/agentStreamState";
+import type { ToolCallItem } from "../lib/agentStreamState";
 import { getAgentTools } from "../api/agent";
 import type { AgentTool } from "../api/agent";
 import { getSessionDetail } from "../api/chat";
@@ -21,18 +24,12 @@ const { TextArea } = Input;
 const { Text } = Typography;
 const { Panel } = Collapse;
 
-interface ToolCallItem {
-  name: string;
-  arguments: string;
-  result?: string;
-  status: "running" | "done" | "error";
-}
-
 interface MessageItem {
   id: number;
   role: "user" | "assistant" | "tool_call";
   content: string;
   toolCalls?: ToolCallItem[];
+  runId?: string;
 }
 
 const toolIcons: Record<string, React.ReactNode> = {
@@ -56,6 +53,7 @@ export default function AgentChat() {
   const [isStreaming, setIsStreaming] = useState(false);
   const [streamContent, setStreamContent] = useState("");
   const [currentToolCalls, setCurrentToolCalls] = useState<ToolCallItem[]>([]);
+  const [runId, setRunId] = useState<string | undefined>();
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const { connect, stop } = useSSE();
   const msgIdRef = useRef(0);
@@ -66,6 +64,8 @@ export default function AgentChat() {
   // 这正是 P0-5「流式结束后答案变空」的根因。
   const streamContentRef = useRef("");
   const toolCallsRef = useRef<ToolCallItem[]>([]);
+  const runIdRef = useRef<string | undefined>(undefined);
+  const turnStatusRef = useRef<string | undefined>(undefined);
 
   useEffect(() => {
     const init = async () => {
@@ -104,6 +104,8 @@ export default function AgentChat() {
             id: ++msgIdRef.current,
             role: m.role,
             content: m.content,
+            runId: m.extra_meta?.run_id ?? undefined,
+            toolCalls: restoreToolCalls(m.extra_meta?.tool_calls),
           }))
         );
       } catch {
@@ -134,6 +136,9 @@ export default function AgentChat() {
     setCurrentToolCalls([]);
     streamContentRef.current = "";
     toolCallsRef.current = [];
+    runIdRef.current = undefined;
+    turnStatusRef.current = undefined;
+    setRunId(undefined);
 
     // 消息内容与 session_id 都走 POST body（P1-12）
     const url = `${API_BASE}/agent/chat/stream`;
@@ -145,36 +150,56 @@ export default function AgentChat() {
           // 后端首次会新建会话并回传 id，记住它，后续追问才在同一个会话里
           if (data?.session_id) setSessionId(data.session_id);
         },
+        onRun: (data) => {
+          runIdRef.current = data.run_id;
+          setRunId(data.run_id);
+        },
+        onRefusal: (data) => {
+          const notice = data.message || "资料不足，无法基于所选知识库回答。";
+          streamContentRef.current += `${streamContentRef.current ? "\n\n" : ""}${notice}${data.reason ? `（原因：${data.reason}）` : ""}`;
+          setStreamContent(streamContentRef.current);
+        },
+        onApprovalRequired: (data) => {
+          turnStatusRef.current = "waiting_approval";
+          if (data.run_id) {
+            runIdRef.current = data.run_id;
+            setRunId(data.run_id);
+          }
+          toolCallsRef.current = applyToolResult(toolCallsRef.current, {
+            name: data.name ?? "", tool_call_id: data.tool_call_id, status: "waiting_approval",
+          });
+          setCurrentToolCalls(toolCallsRef.current);
+          const notice = `工具调用等待人工审批。${data.approval_id ? `审批编号：${data.approval_id}` : ""}`;
+          streamContentRef.current += `${streamContentRef.current ? "\n\n" : ""}${notice}`;
+          setStreamContent(streamContentRef.current);
+        },
         onToolCall: (data) => {
+          if (data.tool_call_id && toolCallsRef.current.some((item) => item.tool_call_id === data.tool_call_id)) return;
           toolCallsRef.current = [
             ...toolCallsRef.current,
-            { name: data.name, arguments: data.arguments, status: "running" },
+            { name: data.name, arguments: data.arguments, tool_call_id: data.tool_call_id, status: "running" },
           ];
           setCurrentToolCalls(toolCallsRef.current);
         },
         onToolResult: (data) => {
-          toolCallsRef.current = toolCallsRef.current.map((tc) =>
-            tc.name === data.name
-              ? { ...tc, result: data.result, status: "done" as const }
-              : tc
-          );
+          toolCallsRef.current = applyToolResult(toolCallsRef.current, data);
           setCurrentToolCalls(toolCallsRef.current);
         },
         onToken: (token) => {
           streamContentRef.current += token;
           setStreamContent(streamContentRef.current);
         },
-        onDone: () => {
+        onDone: (data) => {
           // 从 ref 读最新值：闭包里的 streamContent / currentToolCalls 是连接建立那一刻的旧值
-          const finalContent = streamContentRef.current;
-          const finalToolCalls = toolCallsRef.current;
+          const final = finishAgentTurn(streamContentRef.current, toolCallsRef.current, data?.status ?? turnStatusRef.current);
           setMessages((prev) => [
             ...prev,
             {
               id: nextId(),
               role: "assistant",
-              content: finalContent,
-              toolCalls: finalToolCalls.length > 0 ? [...finalToolCalls] : undefined,
+              content: final.content,
+              toolCalls: final.toolCalls.length > 0 ? final.toolCalls : undefined,
+              runId: data?.run_id ?? runIdRef.current,
             },
           ]);
           setIsStreaming(false);
@@ -192,6 +217,7 @@ export default function AgentChat() {
             id: nextId(), role: "assistant",
             content: `${partialContent}\n\n（已停止生成）`,
             toolCalls: stoppedToolCalls,
+            runId: runIdRef.current,
           }]);
           setIsStreaming(false);
           setStreamContent("");
@@ -203,16 +229,13 @@ export default function AgentChat() {
           message.error(msg);
           // 已经收到的部分回答不要丢：追加一条带中断说明的消息
           const partial = streamContentRef.current;
-          if (partial) {
-            setMessages((prev) => [
-              ...prev,
-              {
-                id: nextId(),
-                role: "assistant",
-                content: `${partial}\n\n（生成中断：${msg}）`,
-              },
-            ]);
-          }
+          const final = finishAgentTurn(partial, toolCallsRef.current, "failed");
+          setMessages((prev) => [...prev, {
+            id: nextId(), role: "assistant",
+            content: `${final.content}\n\n（生成中断：${msg}）`,
+            toolCalls: final.toolCalls,
+            runId: runIdRef.current,
+          }]);
           setIsStreaming(false);
           setStreamContent("");
           setCurrentToolCalls([]);
@@ -275,8 +298,8 @@ export default function AgentChat() {
 
       {/* 右侧对话区 */}
       <Card
-        style={{ flex: 1, display: "flex", flexDirection: "column" }}
-        styles={{ body: { flex: 1, display: "flex", flexDirection: "column", padding: 16 } }}
+        style={{ flex: 1, minWidth: 0, minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}
+        styles={{ body: { flex: 1, minHeight: 0, display: "flex", flexDirection: "column", padding: 16 } }}
       >
         {/* 知识库选择 */}
         <div style={{ marginBottom: 12 }}>
@@ -296,7 +319,7 @@ export default function AgentChat() {
         </div>
 
         {/* 消息列表 */}
-        <div style={{ flex: 1, overflow: "auto", marginBottom: 12 }}>
+        <div style={{ flex: 1, minHeight: 0, overflow: "auto", marginBottom: 12 }}>
           {messages.length === 0 && !isStreaming ? (
             <div style={{ textAlign: "center", padding: 60, color: "#999" }}>
               <RobotOutlined style={{ fontSize: 48, marginBottom: 16 }} />
@@ -332,6 +355,7 @@ export default function AgentChat() {
                 ) : (
                   <div style={{ display: "flex", justifyContent: "flex-start" }}>
                     <div style={{ maxWidth: "80%" }}>
+                      {msg.runId && <Text type="secondary" style={{ fontSize: 12 }}>运行 ID：{msg.runId}</Text>}
                       {msg.toolCalls && msg.toolCalls.length > 0 && (
                         <div style={{ marginBottom: 8 }}>
                           <Collapse ghost size="small">
@@ -352,7 +376,7 @@ export default function AgentChat() {
                                   style={{
                                     padding: "6px 10px",
                                     marginBottom: 4,
-                                    background: "#f6ffed",
+                                    background: tc.status === "done" ? "#f6ffed" : tc.status === "error" ? "#fff1f0" : "#fff7e6",
                                     borderRadius: 6,
                                     fontSize: 13,
                                   }}
@@ -360,7 +384,7 @@ export default function AgentChat() {
                                   <Space>
                                     {getToolIcon(tc.name)}
                                     <Text strong>{getToolName(tc.name)}</Text>
-                                    <Tag color="green">完成</Tag>
+                                    <AgentToolStatus status={tc.status} />
                                   </Space>
                                   {tc.result && (
                                     <div
@@ -405,6 +429,7 @@ export default function AgentChat() {
             ))
           )}
 
+          {isStreaming && runId && <Text type="secondary" style={{ fontSize: 12 }}>运行 ID：{runId}</Text>}
           {/* 正在执行中的工具调用 */}
           {isStreaming && currentToolCalls.length > 0 && (
             <div style={{ marginBottom: 16 }}>
@@ -424,7 +449,7 @@ export default function AgentChat() {
                       style={{
                         padding: "6px 10px",
                         marginBottom: 4,
-                        background: tc.status === "done" ? "#f6ffed" : "#fff7e6",
+                        background: tc.status === "done" ? "#f6ffed" : tc.status === "error" ? "#fff1f0" : "#fff7e6",
                         borderRadius: 6,
                         fontSize: 13,
                       }}
@@ -432,9 +457,7 @@ export default function AgentChat() {
                       <Space>
                         {getToolIcon(tc.name)}
                         <Text strong>{getToolName(tc.name)}</Text>
-                        <Tag color={tc.status === "done" ? "green" : "processing"}>
-                          {tc.status === "running" ? "执行中..." : "完成"}
-                        </Tag>
+                        <AgentToolStatus status={tc.status} />
                       </Space>
                     </div>
                   ))}

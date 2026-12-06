@@ -1,0 +1,5 @@
+command: ["D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe", "-m", "pytest", "tests/test_agent_p1_integration.py", "-k", "test_s0_tool_status", "-q", "--no-cov"]
+exit_code: 0
+..                                                                       [100%]
+2 passed, 7 deselected in 13.15s
+

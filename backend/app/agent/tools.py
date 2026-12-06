@@ -21,6 +21,7 @@ import ipaddress
 import json
 import logging
 import math
+import operator
 import socket
 import time
 from collections.abc import Mapping
@@ -152,6 +153,21 @@ def _truncate_result(result: str, max_chars: int | None = None) -> str:
     limit = max_chars or settings.TOOL_MAX_OUTPUT_CHARS
     if len(result) <= limit:
         return result
+    # Never turn a failed call into an apparent success by slicing its JSON envelope.
+    try:
+        payload = json.loads(result)
+    except (TypeError, json.JSONDecodeError):
+        payload = None
+    if isinstance(payload, dict) and isinstance(payload.get("error_type"), str):
+        payload["message"] = str(payload.get("message", ""))[:limit]
+        payload["truncated"] = True
+        payload["retryable"] = bool(payload.get("retryable", False))
+        encoded = json.dumps(payload, ensure_ascii=False)
+        overflow = max(0, len(encoded) - limit)
+        if overflow:
+            payload["message"] = payload["message"][: max(0, len(payload["message"]) - overflow)]
+        # Required control metadata survives even an artificially tiny output limit.
+        return json.dumps(payload, ensure_ascii=False)
     return result[:limit] + f"\n[工具结果已截断，原始长度 {len(result)} 字符]"
 
 
@@ -252,10 +268,7 @@ def _validate_schema(value: Any, schema: dict[str, Any], path: str = "arguments"
 
 
 def _invalid_arguments(message: str) -> str:
-    return json.dumps(
-        {"error_type": "invalid_arguments", "message": message},
-        ensure_ascii=False,
-    )
+    return _error_result("invalid_arguments", message)
 
 
 def _check_tool_permission(
@@ -357,7 +370,8 @@ def tool_error_type(result: str) -> str | None:
         payload = json.loads(result)
     except (TypeError, json.JSONDecodeError):
         return None
-    return payload.get("error_type") if isinstance(payload, dict) else None
+    error = payload.get("error_type") if isinstance(payload, dict) else None
+    return error if isinstance(error, str) and error else None
 
 
 def can_parallelize(call: dict, context: dict | None) -> bool:
@@ -424,7 +438,7 @@ async def execute_tool(tool_call: dict, context: dict | None = None) -> str:
         if func_name not in {tool["function"]["name"] for tool in _SYSTEM_TOOLS}:
             schema = None
     if schema is None:
-        return f"错误：未知工具 '{func_name}'，可用工具：{', '.join(_TOOL_EXECUTORS.keys())}"
+        return _error_result("policy_blocked", "未知工具或工具未注册")
     validation_errors = _validate_schema(args, schema)
     executor_name = governance.get("executor_name") or func_name
     if definition:
@@ -445,7 +459,7 @@ async def execute_tool(tool_call: dict, context: dict | None = None) -> str:
         executor_name
     )
     if not executor:
-        return f"错误：未知工具 '{func_name}'，可用工具：{', '.join(_TOOL_EXECUTORS.keys())}"
+        return _error_result("policy_blocked", "未知工具或工具未注册执行器")
 
     permission_error = _check_tool_permission(func_name, context, check_approval=False)
     if permission_error:
@@ -528,14 +542,14 @@ async def execute_tool(tool_call: dict, context: dict | None = None) -> str:
             if attempt < retries:
                 continue
             return _error_result("timeout", f"工具执行超过 {timeout:g} 秒", retryable=True)
-        except httpx.TimeoutException as e:
+        except httpx.TimeoutException:
             if attempt < retries:
                 continue
-            return _error_result("timeout", str(e), retryable=True)
-        except httpx.HTTPError as e:
+            return _error_result("timeout", "上游服务请求超时", retryable=True)
+        except httpx.HTTPError:
             if attempt < retries:
                 continue
-            return _error_result("upstream_error", str(e), retryable=True)
+            return _error_result("upstream_error", "上游服务请求失败", retryable=True)
         except Exception as e:
             logger.warning("工具执行失败 tool=%s error=%s", func_name, type(e).__name__)
             return _error_result("tool_execution_error", "工具执行出错")
@@ -566,7 +580,7 @@ async def _execute_web_search(args: dict, context: dict | None = None) -> str:
     max_results = args.get("max_results", 5)
 
     if not query:
-        return "错误：搜索关键词不能为空"
+        return _invalid_arguments("搜索关键词不能为空")
 
     search_url = getattr(settings, "SEARCH_API_URL", "")
 
@@ -615,12 +629,14 @@ async def _execute_web_search(args: dict, context: dict | None = None) -> str:
             "\n\n".join(formatted) if formatted else f"未找到 '{query}' 的相关结果"
         )
 
-    except httpx.HTTPError as e:
-        logger.error(f"搜索 API 请求失败: {e}")
-        return _error_result("upstream_error", str(e), retryable=True)
-    except (json.JSONDecodeError, KeyError) as e:
-        logger.error(f"搜索 API 返回格式异常: {e}")
-        return _error_result("upstream_error", f"搜索结果解析失败：{e}")
+    except httpx.TimeoutException:
+        return _error_result("timeout", "搜索服务请求超时", retryable=True)
+    except httpx.HTTPError:
+        logger.warning("搜索 API 请求失败")
+        return _error_result("upstream_error", "搜索服务请求失败", retryable=True)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        logger.warning("搜索 API 返回格式异常")
+        return _error_result("upstream_error", "搜索结果解析失败")
 
 
 # ─── 工具 2：计算器 ───
@@ -670,34 +686,106 @@ _ALLOWED_NODES = {
 }
 
 
-def _safe_eval(expr: str) -> float:
-    """
-    安全计算数学表达式。
+_CALC_MAX_CHARS = 1_000
+_CALC_MAX_NODES = 128
+_CALC_MAX_DEPTH = 32
+_CALC_MAX_ARGS = 32
+_CALC_MAX_INT_BITS = 4_096
+_CALC_MAX_EXPONENT = 1_024
+_CALC_OPERATORS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod,
+}
 
-    只允许白名单中的 AST 节点，杜绝任意代码执行。
-    支持：数值、运算符、函数调用、变量引用。
-    """
-    tree = ast.parse(expr, mode="eval")
-    # 递归检查所有节点是否在白名单中
-    for node in ast.walk(tree):
+
+def _checked_number(value: Any) -> int | float:
+    if type(value) not in {int, float}:
+        raise ValueError("只允许实数数值")
+    if isinstance(value, int) and value.bit_length() > _CALC_MAX_INT_BITS:
+        raise ValueError("整数超过计算范围")
+    if isinstance(value, float) and not math.isfinite(value):
+        raise ValueError("结果必须是有限实数")
+    return value
+
+
+def _bounded_pow(base: int | float, exponent: int | float, *modulus: int | float) -> int | float:
+    if abs(exponent) > _CALC_MAX_EXPONENT:
+        raise ValueError("幂指数超过计算范围")
+    if not modulus and isinstance(base, int) and isinstance(exponent, int) and exponent > 0:
+        if abs(base) > 1 and (abs(base) - 1).bit_length() * exponent + 1 > _CALC_MAX_INT_BITS:
+            raise ValueError("幂运算超过计算范围")
+    if modulus:
+        if len(modulus) != 1 or any(type(arg) is not int for arg in (base, exponent, *modulus)):
+            raise ValueError("模幂运算需要三个整数参数")
+        return _checked_number(pow(int(base), int(exponent), int(modulus[0])))
+    return _checked_number(pow(base, exponent))
+
+
+def _eval_numeric_node(node: ast.AST) -> int | float:
+    if isinstance(node, ast.Constant):
+        return _checked_number(node.value)
+    if isinstance(node, ast.Name):
+        return _checked_number(_SAFE_ENV[node.id])
+    if isinstance(node, ast.UnaryOp):
+        value = _eval_numeric_node(node.operand)
+        return _checked_number(-value if isinstance(node.op, ast.USub) else value)
+    if isinstance(node, ast.BinOp):
+        left, right = _eval_numeric_node(node.left), _eval_numeric_node(node.right)
+        if isinstance(node.op, ast.Pow):
+            return _bounded_pow(left, right)
+        if isinstance(node.op, ast.Mult) and isinstance(left, int) and isinstance(right, int):
+            if right and abs(left) > ((1 << _CALC_MAX_INT_BITS) - 1) // abs(right):
+                raise ValueError("乘法超过计算范围")
+        return _checked_number(_CALC_OPERATORS[type(node.op)](left, right))
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+        if len(node.args) > _CALC_MAX_ARGS or node.keywords:
+            raise ValueError("函数参数超过限制")
+        function = _SAFE_ENV[node.func.id]
+        if not callable(function):
+            raise ValueError("只允许调用数学函数")
+        args = [_eval_numeric_node(arg) for arg in node.args]
+        return _checked_number(_bounded_pow(*args) if node.func.id == "pow" else function(*args))
+    raise ValueError("不支持的数值表达式")
+
+
+def _safe_eval(expr: str) -> float:
+    """Evaluate only bounded numeric AST operations; never execute Python source."""
+    if not isinstance(expr, str) or not expr.strip() or len(expr) > _CALC_MAX_CHARS:
+        raise ValueError("表达式不能为空且不能超过 1000 字符")
+    tree = ast.parse(expr.strip(), mode="eval")
+    pending: list[tuple[ast.AST, int]] = [(tree, 0)]
+    count = 0
+    while pending:
+        node, depth = pending.pop()
+        count += 1
+        if count > _CALC_MAX_NODES or depth > _CALC_MAX_DEPTH:
+            raise ValueError("表达式复杂度超过限制")
         if type(node) not in _ALLOWED_NODES:
             raise ValueError(f"表达式包含不允许的语法：{type(node).__name__}")
         if isinstance(node, ast.Name) and node.id not in _SAFE_ENV:
-            raise ValueError(f"不允许的变量或函数：'{node.id}'")
-
-    compiled = compile(tree, "<string>", "eval")
-    result = eval(compiled, {"__builtins__": {}}, _SAFE_ENV)
-    return float(result)
+            raise ValueError("不允许的变量或函数")
+        if isinstance(node, ast.Constant):
+            _checked_number(node.value)
+        pending.extend((child, depth + 1) for child in ast.iter_child_nodes(node))
+    try:
+        return float(_checked_number(float(_eval_numeric_node(tree.body))))
+    except (ArithmeticError, TypeError) as exc:
+        raise ValueError("表达式的参数、数值范围或除数不合法") from exc
 
 
 async def _execute_calculator(args: dict, context: dict | None = None) -> str:
     """安全执行数学计算"""
-    expression: str = args.get("expression", "").strip()
-    if not expression:
-        return "错误：表达式不能为空"
+    expression = args.get("expression", "")
+    if not isinstance(expression, str):
+        return _invalid_arguments("表达式必须是字符串")
 
     try:
         result = _safe_eval(expression)
+        expression = expression.strip()
         # 如果是整数结果，去掉多余的 .0
         if result == int(result) and not isinstance(result, bool):
             display = str(int(result))
@@ -705,13 +793,12 @@ async def _execute_calculator(args: dict, context: dict | None = None) -> str:
             display = f"{result:.6f}".rstrip("0").rstrip(".")
         return f"{expression} = {display}"
     except ValueError as e:
-        return f"计算错误：{e}"
+        return _invalid_arguments(f"计算错误：{e}")
     except SyntaxError:
-        return f"表达式语法错误：'{expression}'"
-    except ZeroDivisionError:
-        return "计算错误：除数不能为零"
-    except Exception as e:
-        return f"计算错误：{str(e)}"
+        return _invalid_arguments("表达式语法错误")
+    except Exception:
+        logger.warning("计算器执行失败")
+        return _error_result("tool_execution_error", "计算器执行失败")
 
 
 # ─── 工具 3：知识库检索 ───
@@ -728,21 +815,18 @@ async def _execute_knowledge_retrieval(args: dict, context: dict | None = None) 
     top_k = args.get("top_k", 5)
 
     if not query:
-        return "错误：检索关键词不能为空"
+        return _invalid_arguments("检索关键词不能为空")
+
+    doc_ids = context.get("document_ids") if context else None
+    if not doc_ids:
+        return _error_result("permission_error", "知识库检索不可用：没有可检索的文档范围")
 
     retriever: Retriever | None = context.get("retriever") if context else None
     if not retriever or not retriever.embedder.is_available:
-        return "知识库检索不可用：本次对话没有选定知识库，或 Embedding 服务未配置"
+        return _error_result("upstream_error", "知识库检索不可用：检索或 Embedding 服务未配置")
 
     # P0-3：检索范围必须显式给定。缺失就拒绝执行，绝不退化成"全库检索"——
     # 那会把其他知识库（以及其他用户）的内容一并捞出来。
-    doc_ids = context.get("document_ids") if context else None
-    if not doc_ids:
-        return (
-            "知识库检索不可用：本次对话没有可检索的文档范围。"
-            "请先选择知识库，并确认库内存在处理完成的文档。"
-        )
-
     try:
         retrieve_kwargs = {
             "query": query,
@@ -765,9 +849,13 @@ async def _execute_knowledge_retrieval(args: dict, context: dict | None = None) 
 
         return "\n---\n".join(parts)
 
-    except Exception as e:
-        logger.exception("知识库检索失败")
-        return f"知识库检索出错：{str(e)}"
+    except (TimeoutError, httpx.TimeoutException):
+        return _error_result("timeout", "知识库检索超时", retryable=True)
+    except httpx.HTTPError:
+        return _error_result("upstream_error", "知识库检索上游请求失败", retryable=True)
+    except Exception:
+        logger.warning("知识库检索失败")
+        return _error_result("tool_execution_error", "知识库检索出错")
 
 
 # ─── 工具执行器注册表（P1-7） ───

@@ -611,16 +611,21 @@ event: error       data: {"message":"...","code":503}
 Agent（POST body）：
 
 ```
-event: run         data: {"run_id":"...","session_id":1}
+event: run         data: {"run_id":"..."}
 event: rag         data: {"context_length":500,"citations":[...]}
-event: tool_call   data: {"name":"calculator","arguments":"..."}
-event: tool_result data: {"name":"calculator","result":"...","status":"completed"}
-event: approval_required data: {"approval_id":"...","tool_name":"...","expires_at":"..."}
+event: tool_call   data: {"name":"calculator","arguments":"...","tool_call_id":"call_1"}
+event: tool_result data: {"name":"calculator","result":"...","tool_call_id":"call_1","status":"completed","error_type":null}
+event: approval_required data: {"approval_id":"...","name":"calculator","tool_call_id":"call_1","run_id":"..."}
 event: token       data: {"token":"..."}
-event: refusal     data: {"reason":"..."}
+event: refusal     data: {"message":"资料不足，无法回答。","reason":"..."}
 event: done        data: {"iterations":2,"tool_calls_count":1,"model":"...","status":"completed","run_id":"..."}
 event: error       data: {"message":"..."}
 ```
+
+2026-12-06 S0：工具结果预览仍最多 200 字符，`status/error_type` 从完整结果提取；
+前端按 `tool_call_id` 区分同名调用，展示拒答、运行编号和待审批，历史从已有 `extra_meta`
+恢复工具状态。计算器使用有资源上限的 AST 数值求值；错误信封和具体终止原因贯穿状态与审计。
+详见 [S0 基线与基础修复](S0_BASELINE_AND_FIXES.md)。
 
 前端 `sseParser` 按空行分帧并支持多行 `data:`。POST 不自动重发，缺少结束信号视为连接中断；GET 仅在显式配置时重试。`useSSE` 对完成、错误、主动停止只调用一次终止回调，保留部分内容；仍无事件 ID/断点续传。审批状态另有端点 `/agent/runs/{id}/approvals/{id}/events`。
 
