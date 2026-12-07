@@ -82,7 +82,34 @@ docker compose down -v                 # 连数据卷一起删（清库，慎用
 | `JWT_SECRET_KEY` | 长度 ≥32，非默认值（`DEBUG=false` 时校验，不满足拒绝启动） |
 | `DEBUG` | `false` → `/docs`、`/redoc`、`/openapi.json` 全部 404（P2-2） |
 | `LLM_API_KEY` / `EMBEDDING_API_KEY` | 必填；缺失时上传会失败、问答会报 502 |
+| `LLM_MODEL_NAME` | 以该服务商实际模型列表为准；当前示例为 `deepseek-flash` |
+| `LLM_THINKING_MODE` | 可选，仅支持 `disabled`；不配置时不发送 `thinking` 字段，保持原请求行为。不要写空值、`enabled` 或 `false` |
 | `MYSQL_IMAGE` / `PG_IMAGE` / `REDIS_IMAGE` | 可选。默认官方镜像名；网络受限时**在本机 `.env` 里**覆盖成镜像源，不影响仓库 |
+
+### DeepSeek Flash 首次部署：非思考模式
+
+DeepSeek Flash 默认启用思考模式。根据 [官方说明](https://api-docs.deepseek.com/guides/thinking_mode/)，
+思考模式下的工具续接需要保留并回传 `reasoning_content`；当前项目没有完成这条链路的适配。
+首次部署使用：
+
+```dotenv
+LLM_MODEL_NAME=deepseek-flash
+LLM_THINKING_MODE=disabled
+```
+
+该配置通过 SDK 的 `extra_body` 向上游发送 `"thinking":{"type":"disabled"}`，
+覆盖普通聊天、流式聊天、普通工具调用和流式工具调用，包括重试和备选模型请求。
+它不改变工具权限、审批、限流、超时、重试或测试门槛。对不支持此扩展的上游，删除或注释该配置；
+未配置时默认为 `None`，不会自动推断服务商或注入扩展参数。两份 `.env.example` 显式配置了此项，已有 `.env` 不会自动改写。
+
+新增配置必须先随代码在 `future` 完成测试，通过 PR/CI 后再使用新的明确 SHA 部署。
+旧提交 `39c106a0f9cacd41863781d984f4497b9074f4b0` 不识别此项，不要只向旧版本 `.env` 添加配置来冒充已适配。
+单次非流式生成或 `/models` 鉴权通过，均不等于 Agent 工具链验收；仍需用真实模型验证工具结果续接、SSE、停止后再提问、历史记录与资源隔离。
+模板中的费用单价是历史示例；开始验收 Agent 费用预算前，应按选定模型的当前官方费率校准四项 LLM/Agent 输入输出单价，并以平台账单为准。
+
+回滚此补丁时不涉及数据库迁移；将配置与代码一起回退，从部署 `.env` 删除 `LLM_THINKING_MODE`，其他凭据保持原值。
+旧版不会将该配置转换为上游请求参数，保留该字段不能代替代码适配。
+旧版仍存在 Flash 思考模式工具续接限制，回退镜像不会解决该兼容性问题。
 
 ## 踩过的坑（都是真实发生过的）
 

@@ -3,6 +3,7 @@
 """
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic_settings import BaseSettings
 
@@ -109,6 +110,9 @@ class Settings(BaseSettings):
     LLM_MODEL_NAME: str = "deepseek-chat"
     LLM_MAX_TOKENS: int = 4096
     LLM_TEMPERATURE: float = 0.7
+    # None 不发送供应商扩展；disabled 用于支持 thinking 参数的非思考模式。
+    # 思考模式工具续接尚未适配，因此不提供 enabled 选项。
+    LLM_THINKING_MODE: Literal["disabled"] | None = None
     # 上游不可靠是常态：没有超时 + 重试时，一次 429/5xx 就直接变成用户可见的失败（P1-14）
     LLM_TIMEOUT_SECONDS: float = 60.0
     LLM_MAX_RETRIES: int = 2  # 额外重试次数（总尝试 = 1 + n），仅对超时/429/5xx 生效

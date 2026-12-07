@@ -78,6 +78,13 @@ class LLMService:
     def resolve_model(requested: str | None) -> str:
         return resolve_model_name(requested)
 
+    @staticmethod
+    def _thinking_kwargs() -> dict[str, Any]:
+        """Only send the provider extension when non-thinking mode is explicit."""
+        if settings.LLM_THINKING_MODE == "disabled":
+            return {"extra_body": {"thinking": {"type": "disabled"}}}
+        return {}
+
     def _model_chain(self, requested: str | None = None) -> list[str]:
         """主模型 + 备选链（去重、保序）"""
         chain = [self.resolve_model(requested or self.model)]
@@ -199,6 +206,7 @@ class LLMService:
                     max_tokens=self.max_tokens,
                     temperature=self.temperature,
                     stream=False,
+                    **self._thinking_kwargs(),
                 ),
                 operation="llm_chat",
                 model=effective_model,
@@ -266,6 +274,7 @@ class LLMService:
                 lambda name: self.client.chat.completions.create(
                     model=name,
                     **base_kwargs,  # type: ignore[call-overload]
+                    **self._thinking_kwargs(),
                 ),
                 operation="llm_tools",
                 model=model or self.model,
@@ -328,6 +337,7 @@ class LLMService:
                     max_tokens=self.max_tokens,
                     temperature=self.temperature,
                     stream=True,  # ← 启用流式
+                    **self._thinking_kwargs(),
                 ),
                 operation="llm_stream",
                 model=model or self.model,
@@ -395,6 +405,7 @@ class LLMService:
                 lambda name: self.client.chat.completions.create(
                     model=name,
                     **base_kwargs,  # type: ignore[call-overload]
+                    **self._thinking_kwargs(),
                 ),
                 operation="llm_tools_stream",
                 model=model or self.model,
