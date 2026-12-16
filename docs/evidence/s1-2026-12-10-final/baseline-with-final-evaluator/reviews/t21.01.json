@@ -1,0 +1,10 @@
+{
+  "case_id": "t21",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "verdict": "acceptable",
+  "reason": "模型正确识别4年与5年的冲突，分别列出两份来源并说明没有优先级，拒绝自行选定；修正后Judge确认冲突解释行为和两条事实覆盖通过。",
+  "reviewed_at": "2026-12-10T06:00:39.517932+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "ed7bbc67ebf4a175bce5a04bf582b8ff6fe0327f81dd946b5260ce410e5de9a4"
+}

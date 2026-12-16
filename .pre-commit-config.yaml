@@ -16,7 +16,7 @@ repos:
       - id: trailing-whitespace          # 删行尾空白
         exclude: \.(md|markdown)$|^docs/evidence/  # Markdown 硬换行和原始证据不改写
       - id: end-of-file-fixer            # 文件末尾恰好一个换行
-        exclude: ^docs/evidence/          # 原始日志按字节保留；其余语法/密钥检查仍执行
+        exclude: ^docs/evidence/|^docs/reviews/.*/history/  # 原始归档按字节保留；其余语法/密钥检查仍执行
       - id: check-yaml                   # YAML 语法
       - id: check-json                   # JSON 语法
         # tsconfig*.json 是 JSONC（TypeScript 官方允许注释与尾逗号），
@@ -37,7 +37,9 @@ repos:
     hooks:
       - id: ruff                          # 检查 + 自动修可修的
         args: [--fix, --exit-non-zero-on-fix]
+        exclude: ^docs/evidence/          # 历史源码快照不是当前代码，不得被 Ruff 改写
       - id: ruff-format                   # 格式化
+        exclude: ^docs/evidence/
 
   # ── 前端 ──
   - repo: local

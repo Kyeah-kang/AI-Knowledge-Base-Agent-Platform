@@ -1,0 +1,42 @@
+{
+  "case_id": "t03",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "更正旧复核说明：实际回答是‘离职当日 VPN 账号会被回收 [1]。’，没有‘禁用’或执行人。引用1完整knowledge段为‘VPN账号随入职自动开通，离职当日回收’，支持此答案。旧说明的多写内容不属于模型答案。",
+  "reviewed_at": "2026-12-10T08:12:25.188437+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "bd687a085f1c17d9bf5fe726b57a5a97227a523dd7ff5a37aad36991199f2565",
+  "evidence": {
+    "record_sha256": "dcc922938eb73acdc232ac6f7f754365d0b0129c8b3312147890af1c30958969",
+    "visible_context_sha256": "504d072a654cb35b1b6e5ddc85b18638490c5e6ba0ae3592937311c42210ed30",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "03-it-device-access.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

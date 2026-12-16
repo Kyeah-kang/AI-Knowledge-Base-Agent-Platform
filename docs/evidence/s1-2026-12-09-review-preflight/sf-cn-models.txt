@@ -1,0 +1,417 @@
+模型中心｜硅基流动 SiliconFlow 大模型云服务
+硅基流动产品上新：TokenPlus 词元优选，一站式 Token 智能调度与管理平台。主流模型 4.2 折起，调用稳定，企业级管理更省心，
+了解详情
+www.tokenplus.cn
+产品
+模型
+价格
+文档
+客户案例
+生态合作
+关于
+登录
+登录
+产品
+模型
+价格
+文档
+客户案例
+生态合作
+关于
+你要的 AI 模型，这里都有
+1 个 API，3 行代码，100+ 主流模型轻松调用
+搜索
+热门模型
+DeepSeek-V4-Pro
+Qwen3-VL-32B-Instruct
+GLM-5.3
+Kimi-K2.6
+MiniMax-M2.5
+模型类型
+全部
+对话
+生图
+嵌入
+重排序
+语音
+视频
+模型厂商
+全部
+DeepSeek
+Qwen
+智谱
+Kimi
+蚂蚁百灵
+MiniMax
+腾讯混元
+百度
+智源研究院
+可图
+天翼 AI
+ByteDance
+FunAudioLLM
+meituan-longcat
+openmoss
+Tongyi-MAI
+应用场景
+全部
+RAG
+通用助手
+旗舰全能
+文案创作
+长文本处理
+数学推理
+Vibe Coding
+快速响应
+多模态理解 / 识别
+语音合成
+语音交互
+语音识别
+图像生成
+图像编辑
+视频生成
+AIGC 内容创作
+游戏互动
+角色扮演
+内容翻译
+领域知识综合
+发现并使用最适合你的 AI 模型
+按
+默认排序
+倒序
+DeepSeek
+对话
+deepseek-ai/DeepSeek-V4.1-Flash
+发布时间: 2026年09月10日
+DeepSeek-V4.1-Flash-1017 是 DeepSeek-V4.1-Flash 的升级版本，原生支持图像与文本理解，在推理、编程、智能体任务和视觉理解方面进一步提升，同时减少任务执行时间与输出长度，提高复杂任务的完成效率
+👁️ 视觉输入 · 🛠️ 工具调用
+Vibe Coding
+通用助手
+上下文
+1024
+K
+参数
+552
+B
+查看详情
+↗
+MiniMax
+视频
+MiniMaxAI/MiniMax-H3
+发布时间: 2026年07月31日
+MiniMax-H3（FL2VA）是 MiniMax 推出的视频生成模型，支持根据文本描述生成视频，也可通过首尾帧图像控制画面的起止状态，适用于广告、电商展示、品牌宣传和创意短片制作
+视频生成
+AIGC 内容创作
+参数
+33
+B
+查看详情
+↗
+openmoss
+生图
+OpenMOSS-Team/MOSS-Image
+发布时间: 2026年10月16日
+MOSS-Image-SFT 是 OpenMOSS 基于 MOSS-Image-Base 监督微调的开源文生图模型，采用 5B 参数主干，支持最长 4K tokens 的提示词、中英文文字渲染与结构化布局控制，进一步优化文字分组与画面排版，适用于海报、信息图、插画和写实图像创作
+图像生成
+AIGC 内容创作
+参数
+5
+B
+查看详情
+↗
+智谱
+对话
+zai-org/GLM-5.3-Flash
+发布时间: 2026年08月26日
+GLM-5.3-Flash 是智谱推出的原生多模态模型，总参数 320B、激活参数 18B，采用稀疏注意力与线性注意力混合架构，支持 1M 上下文，擅长视觉理解、编程、深度推理与复杂智能体任务
+👁️ 视觉输入 · 🛠️ 工具调用
+多模态理解 / 识别
+Vibe Coding
+长文本处理
+上下文
+1024
+K
+参数
+320
+B
+查看详情
+↗
+智谱
+对话
+zai-org/GLM-5.3
+发布时间: 2026年08月14日
+GLM-5.3 是智谱 AI 推出的 GLM-5 系列旗舰模型，沿用与 GLM-5.2 相同的基础模型，通过后训练在复杂编码、网络安全和长程智能体任务上实现显著提升。模型采用 MoE 架构，总参数量约 744B，激活参数约 40B，原生支持 1,048,576 tokens 上下文窗口、函数调用与结构化输出，适用于复杂软件工程、漏洞发现与长程智能体任务
+🛠️ 工具调用
+Vibe Coding
+长文本处理
+旗舰全能
+上下文
+1024
+K
+参数
+744
+B
+查看详情
+↗
+DeepSeek
+对话
+deepseek-ai/DeepSeek-V4-Flash
+发布时间: 2026年04月24日
+DeepSeek-V4-Flash 是 DeepSeek-V4 系列中的 MoE 语言模型，总参数量 284B，激活参数量 13B，支持 1M tokens 超长上下文与最高 384K tokens 输出。模型采用混合注意力架构（Compressed Sparse Attention, CSA 与 Heavily Compressed Attention, HCA）并引入 Manifold-Constrained Hyper-Connections 与 DSpark 推测解码模块，以提升长上下文推理效率与整体性能。0731 版本为正式发布版本（public beta），仅对预览版进行 re-post-training，架构与参数规模保持不变，显著增强了智能体能力。在 DeepSeek 自测的 9 项 agentic / 编程基准上（包括 Terminal-Bench 2.1、DeepSWE、Toolathlon-Verified 等）分数均超过 V4-Pro Preview。模型原生支持 OpenAI Responses API 与 Codex 适配，reasoning_effort 参数支持 low / high / max 三档调节，适用于复杂 agent 工作流、长文本理解与代码任务
+🛠️ 工具调用
+Vibe Coding
+长文本处理
+通用助手
+上下文
+1024
+K
+参数
+284
+B
+查看详情
+↗
+meituan-longcat
+对话
+meituan-longcat/LongCat-2.0
+发布时间: 2026年06月30日
+LongCat-2.0 核心特性如下：1. 面向 Agent 开发场景，原生支持工具调用、多步推理和长上下文任务；2. 在代码开生成、自动化工作流和复杂指令执行上表现突出；3. 深度适配 Claude Code、OpenClaw、OpenCode 和 Kilo Code 等生产力工具。
+🛠️ 工具调用 · ✍️ 前缀续写
+Vibe Coding
+长文本处理
+上下文
+1024
+K
+参数
+1600
+B
+查看详情
+↗
+智谱
+对话
+zai-org/GLM-5.2
+发布时间: 2026年06月17日
+GLM-5.2 是 Z.ai 最新的旗舰模型，面向长程任务场景，相比 GLM-5.1 在长程任务能力上有显著提升。该 753B 模型支持稳定的 1M-token 上下文，具备更强的编程能力，并支持多种 thinking effort levels，以在性能和延迟之间进行灵活平衡。GLM-5.2 引入 IndexShare 架构优化，在 1M 上下文长度下将 per-token FLOPs 降低 2.9 倍，同时改进 MTP layer 以支持 speculative decoding，使 acceptance length 最高提升 20%
+🛠️ 工具调用
+Vibe Coding
+旗舰全能
+上下文
+1024
+K
+参数
+753
+B
+查看详情
+↗
+天翼 AI
+对话
+XingChenAGI/Xing4.1-Preview
+发布时间: 2026年11月27日
+Xing4.1-Preview采用MoE混合专家架构、总参数285B、单次推理激活17B，在全国产算力+国产框架上完成训练，专为代码编程与长程复杂 Agent 任务打造，可应用于智能体协同办公、PPT 生成、代码开发等生产力场景，推动大模型由“信息生成工具”向“生产力工具”演进。
+🛠️ 工具调用
+上下文
+1024
+K
+参数
+285
+B
+查看详情
+↗
+Kimi
+对话
+moonshotai/Kimi-K2.7-Code
+发布时间: 2026年06月12日
+Kimi K2.7 Code 是 Moonshot AI 推出的面向代码任务的 agentic 模型，基于 Kimi K2.6 构建，在真实世界长程代码任务中有显著提升，可增强复杂软件工程工作流中的端到端任务完成能力，并将思考 token 使用量相比 Kimi K2.6 降低约 30%。该模型采用 MoE 架构，总参数量为 1T，激活参数量为 32B，支持 256K 上下文长度，并支持图像输入、视频输入、Thinking mode、Preserve Thinking 与多步工具调用
+👁️ 视觉输入 · 🛠️ 工具调用
+Vibe Coding
+多模态理解 / 识别
+长文本处理
+上下文
+256
+K
+参数
+1000
+B
+查看详情
+↗
+DeepSeek
+对话
+deepseek-ai/DeepSeek-V4-Pro
+发布时间: 2026年04月24日
+DeepSeek-V4-Pro 是 DeepSeek-V4 系列中的旗舰 MoE 语言模型，拥有 1.6T 总参数、49B 激活参数，原生支持 100 万 tokens 的超长上下文。该模型采用创新的混合注意力架构，结合压缩稀疏注意力（CSA）与高度压缩注意力（HCA），在 1M 上下文下仅需 DeepSeek-V3.2 的 27% 单 token 推理 FLOPs 和 10% KV 缓存。模型还引入流形约束超连接（mHC）增强层间信号传播稳定性，并采用 Muon 优化器加速收敛。DeepSeek-V4-Pro 在超过 32T 高质量多样化 tokens 上预训练，后训练采用“领域专家独立培养 + 在线策略蒸馏统一整合”的两阶段范式。其最大推理强度模式 DeepSeek-V4-Pro-Max 在编程基准上取得顶尖表现，并在推理与 Agentic 任务上大幅缩小与领先闭源模型的差距，是目前最强的开源模型之一，支持 Non-think、Think High、Think Max 三种推理强度模式
+🛠️ 工具调用
+旗舰全能
+Vibe Coding
+长文本处理
+上下文
+1024
+K
+参数
+1600
+B
+查看详情
+↗
+天翼 AI
+语音
+XingChenAGI/Xing-Audio4.0-ASR-Preview
+发布时间: 2026年11月15日
+Xing-Audio4.0-ASR-Preview 是中电信人工智能公司 XingChen AGI Lab 推出的新一代高性能英文语音识别模型，专注于高精度英文自动语音识别（Automatic Speech Recognition, ASR）。在 Artificial Analysis（AA）非流式（Non-Streaming）语音识别榜单中位列全球第三，AA-WER 达到 2.0%，展现出卓越的英文语音转写能力。模型适用于英文会议、商务交流、在线教育、播客及媒体内容转写等多种场景。
+语音识别
+查看详情
+↗
+Qwen
+对话
+Qwen/Qwen3.8-27B
+发布时间: 2026年08月14日
+Qwen3.8-27B 是 Qwen3.8 系列中的 27B 稠密模型，基于 Qwen3.5 的架构基础构建，是原生视觉语言模型，支持图像和视频理解。模型在编码、专业工作、研究和长周期智能体任务方面进行了全面增强，默认启用 thinking mode，并支持通过 reasoning_effort 调整推理深度。模型原生支持 256K 上下文长度
+👁️ 视觉输入 · 🛠️ 工具调用
+多模态理解 / 识别
+Vibe Coding
+长文本处理
+上下文
+256
+K
+参数
+27
+B
+查看详情
+↗
+Kimi
+对话
+Pro/moonshotai/Kimi-K2.6
+发布时间: 2026年04月21日
+Kimi K2.6 是月之暗面（Moonshot AI）开源的原生多模态智能体模型，在 HLE（含工具）、SWE-Bench Pro、BrowseComp 等多项主流榜单上取得开源最优水平。
+模型采用 MoE 架构，总参数量 1T，激活参数 32B，支持 256K tokens 上下文，并通过 MoonViT 视觉编码器支持图像与视频输入。
+K2.6 专为智能体场景优化：支持 4,000+ 次工具调用与超 12 小时持续自主执行；多智能体协作可扩展至 300 个并行子智能体 × 4,000 步，单次运行生成 100+ 文件；同时支持思考（Thinking）与即时（Instant）双推理模式，以及 Function Call 与多轮思维链保留能力
+👁️ 视觉输入 · 🛠️ 工具调用 · ✍️ 前缀续写
+Vibe Coding
+多模态理解 / 识别
+长文本处理
+上下文
+256
+K
+参数
+1000
+B
+查看详情
+↗
+Tongyi-MAI
+生图
+Tongyi-MAI/Z-Image-Turbo
+发布时间: 2025年11月26日
+Z-Image-Turbo 是 Z-Image 系列的 6B 文生图模型，是 Z-Image 的蒸馏版本，采用 Scalable Single-Stream DiT（S3-DiT）架构，通过 Decoupled-DMD 与强化学习后训练实现高效少步生成。该模型仅需 8 次 NFEs 即可生成高质量图像，并可在 16G VRAM 消费级设备上运行。Z-Image-Turbo 擅长写实图像生成、中英文双语文本渲染和稳健的指令遵循，适合对生成质量与推理速度都有较高要求的文生图场景
+图像生成
+AIGC 内容创作
+参数
+6
+B
+查看详情
+↗
+Tongyi-MAI
+生图
+Tongyi-MAI/Z-Image
+发布时间: 2026年01月27日
+Z-Image 是 Z-Image（造相）系列的图像生成基础模型，采用单流 Diffusion Transformer 架构，面向高质量生成、稳定的生成多样性、广泛的风格覆盖和精准的提示词遵循能力。与面向速度优化的 Z-Image-Turbo 不同，Z-Image 是未蒸馏的全容量 Transformer 模型，支持完整的 Classifier-Free Guidance（CFG）和负向提示词控制，适合复杂提示词工程、专业创作流程、LoRA 训练、ControlNet 结构条件控制和语义条件控制等开发场景
+图像生成
+AIGC 内容创作
+参数
+6
+B
+查看详情
+↗
+DeepSeek
+对话
+deepseek-ai/DeepSeek-V3.2
+发布时间: 2025年12月01日
+DeepSeek-V3.2 是一款兼具高计算效率与卓越推理和 Agent 性能的模型。其方法建立在三大关键技术突破之上：DeepSeek 稀疏注意力（DSA），一种高效的注意力机制，在保持模型性能的同时显著降低了计算复杂性，并特别针对长上下文场景进行了优化；可扩展的强化学习框架，通过该框架，模型性能可与 GPT-5 相媲美，其高算力版本在推理能力上可与 Gemini-3.0-Pro 匹敌；以及大规模 Agent 任务合成管线，旨在将推理能力整合到工具使用场景中，从而提高在复杂交互环境中的指令遵循和泛化能力。该模型在 2025 年国际数学奥林匹克（IMO）和国际信息学奥林匹克（IOI）中取得了金牌表现
+🛠️ 工具调用 · ✍️ 前缀续写
+旗舰全能
+Vibe Coding
+长文本处理
+上下文
+160
+K
+参数
+671
+B
+查看详情
+↗
+DeepSeek
+对话
+Pro/deepseek-ai/DeepSeek-V3.2
+发布时间: 2025年12月01日
+DeepSeek-V3.2 是一款兼具高计算效率与卓越推理和 Agent 性能的模型。其方法建立在三大关键技术突破之上：DeepSeek 稀疏注意力（DSA），一种高效的注意力机制，在保持模型性能的同时显著降低了计算复杂性，并特别针对长上下文场景进行了优化；可扩展的强化学习框架，通过该框架，模型性能可与 GPT-5 相媲美，其高算力版本在推理能力上可与 Gemini-3.0-Pro 匹敌；以及大规模 Agent 任务合成管线，旨在将推理能力整合到工具使用场景中，从而提高在复杂交互环境中的指令遵循和泛化能力。该模型在 2025 年国际数学奥林匹克（IMO）和国际信息学奥林匹克（IOI）中取得了金牌表现
+🛠️ 工具调用 · ✍️ 前缀续写
+旗舰全能
+Vibe Coding
+长文本处理
+上下文
+160
+K
+参数
+671
+B
+查看详情
+↗
+1
+2
+3
+4
+5
+18 / page
+按系列探索，快速找到你需要的模型
+DeepSeek
+由深度求索团队打造的面向高强度推理与复杂应用的通用大模型系列。强调数学、代码与复杂问题求解能力，在长链路推理、工具调用与专业任务上表现突出，适用于科研、开发、智能体等高要求场景的大模型。
+DeepSeek-V4.1-Flash
+DeepSeek-V4-Flash
+DeepSeek-V4-Pro
+探索系列
+Qwen
+通义大模型体系，提供全尺寸、全模态、多场景的通义系列大模型，适配千行百业落地 AI 大模型。
+Qwen3.8-27B
+Qwen3.6-27B
+Qwen3.6-35B-A3B
+探索系列
+智谱
+GLM 通用大模型系列。在中文理解与生成、跨语言对话与知识问答中能力突出，并在结构化输出、工具调用与代码生成等任务上具备良好泛化能力，适用内容生产、企业知识检索与办公自动化等多类应用场景。
+GLM-5.3-Flash
+GLM-5.3
+GLM-5.2
+探索系列
+Kimi
+由 Moonshot AI 打造的通用大模型体系。聚焦长上下文理解与高质量推理能力，覆盖文本、多模态、复杂推理等多维度，在信息检索、复杂问答与知识整合等场景中表现突出，适用于智能助手、知识工作流等多样化需求。
+Kimi-K2.7-Code
+Kimi-K2.6
+探索系列
+加速 AGI 普惠人类
+SiliconFlow 国际站
+页面
+价格
+文档
+客户案例
+生态合作
+公司介绍
+开发者说
+产品
+大模型云服务
+AI 算力运营服务
+TokenPlus 词元优选
+预留实例
+私有化大模型服务平台
+私有化大模型服务网关
+法律
+用户协议
+隐私协议
+关注官方公众号
+微信交流群
+联系我们
+业务咨询：
+需求反馈
+市场合作：
+contact@siliconflow.cn
+地址：
+北京市海淀区中关村东路 1 号院 8 号楼 D 座 23 层 2301
+© 北京硅基流动科技股份有限公司 2026 版权所有
+京公网安备11010802044458
+京ICP备2024051511号-1
+增值电信业务经营许可证:京B2-20242084
+Beijing-GuiJiLiuDongAIYunFuWu-20251201S0112

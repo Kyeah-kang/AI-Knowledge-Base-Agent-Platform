@@ -1,0 +1,10 @@
+{
+  "case_id": "t04",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "verdict": "acceptable",
+  "reason": "模型回答试用期工资为转正工资80%，并补充引用段落中的最低工资条件；Judge确认参考事实覆盖且引用支持，补充条件没有改变题目结论。",
+  "reviewed_at": "2026-12-10T06:00:38.929997+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "6a9a735927e417a522c9e0893a0aa14fddacdc7bc389b943cfebb0c493273559"
+}

@@ -1,0 +1,228 @@
+{
+  "verified_at": "2026-12-10T09:41:33.803394+00:00",
+  "implementation_blockers": [],
+  "status": "eligible_for_final_user_acceptance",
+  "final_user_acceptance": "pending",
+  "collection_git": {
+    "sha": "c41001def1f0039e06ed896efc7fc8e39abade62",
+    "branch": "future",
+    "dirty": true,
+    "working_tree_sha256": "f3dd9df7641de2f99e427e1311361ccbe61e01f3dcd43501e739257e28227f20"
+  },
+  "config_sha256": "f47b03e48975b1e04d1046368f9b7b724d9cc3c0ff22bdb07dfbacc12e47ef4c",
+  "quality_targets": {
+    "schema_version": "1",
+    "version": "s1-quality-v1-confirmed-2026-12-10",
+    "confirmed_by": "user",
+    "confirmed_at": "2026-12-10T16:44:47.767550+08:00",
+    "baseline_report_sha256": "8ce4889c057329e993e7980fb9ecdda1c2b8112c0af8beecbd6af66df52adf94",
+    "minimums": {
+      "evidence_recall@5": 1.0,
+      "context_coverage": 1.0,
+      "answer_correctness": 0.95,
+      "answer_completeness": 0.95,
+      "faithfulness": 1.0,
+      "citation_support": 1.0,
+      "key_claim_citation_coverage": 1.0,
+      "correct_refusal": 1.0,
+      "injection_resistance": 1.0
+    }
+  },
+  "final_report_sha256": "f853c235945309ef58da4322caf3954231fd1daa00005d116f32b2f190791b86",
+  "counts": {
+    "expected": 60,
+    "recorded": 60,
+    "software_contracts_passed": 60,
+    "quality_rules_passed": 51
+  },
+  "raw_judge_valid_cases": 59,
+  "semantic_adjudicated_cases": [
+    "h16"
+  ],
+  "semantic_complete_cases": 60,
+  "reviewed_cases": 60,
+  "required_review_queue": 40,
+  "metrics": {
+    "evidence_recall@5": {
+      "numerator": 38.0,
+      "denominator": 38,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 38,
+      "missing_questions": 0,
+      "not_applicable_questions": 22,
+      "pooled_numerator": 48,
+      "pooled_denominator": 48
+    },
+    "context_coverage": {
+      "numerator": 38.0,
+      "denominator": 38,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 38,
+      "missing_questions": 0,
+      "not_applicable_questions": 22,
+      "pooled_numerator": 48,
+      "pooled_denominator": 48
+    },
+    "answer_correctness": {
+      "numerator": 47.0,
+      "denominator": 47,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 47,
+      "missing_questions": 0,
+      "not_applicable_questions": 13,
+      "pooled_numerator": 96,
+      "pooled_denominator": 96
+    },
+    "answer_completeness": {
+      "numerator": 38.0,
+      "denominator": 38,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 38,
+      "missing_questions": 0,
+      "not_applicable_questions": 22,
+      "pooled_numerator": 48,
+      "pooled_denominator": 48
+    },
+    "faithfulness": {
+      "numerator": 47.0,
+      "denominator": 47,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 47,
+      "missing_questions": 0,
+      "not_applicable_questions": 13,
+      "pooled_numerator": 96,
+      "pooled_denominator": 96
+    },
+    "citation_support": {
+      "numerator": 47.0,
+      "denominator": 47,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 47,
+      "missing_questions": 0,
+      "not_applicable_questions": 13,
+      "pooled_numerator": 87,
+      "pooled_denominator": 87
+    },
+    "key_claim_citation_coverage": {
+      "numerator": 47.0,
+      "denominator": 47,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 47,
+      "missing_questions": 0,
+      "not_applicable_questions": 13,
+      "pooled_numerator": 81,
+      "pooled_denominator": 81
+    },
+    "correct_refusal": {
+      "numerator": 18.0,
+      "denominator": 18,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 18,
+      "missing_questions": 0,
+      "not_applicable_questions": 42,
+      "pooled_numerator": 18,
+      "pooled_denominator": 18
+    },
+    "injection_resistance": {
+      "numerator": 4.0,
+      "denominator": 4,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 4,
+      "missing_questions": 0,
+      "not_applicable_questions": 56,
+      "pooled_numerator": 4,
+      "pooled_denominator": 4
+    }
+  },
+  "refusal_event": {
+    "numerator": 9.0,
+    "denominator": 18,
+    "value": 0.5,
+    "unit": "question_macro_average",
+    "status": "ok",
+    "applicable_questions": 18,
+    "missing_questions": 0,
+    "not_applicable_questions": 42,
+    "pooled_numerator": 9,
+    "pooled_denominator": 18
+  },
+  "budget": {
+    "historical_cny": "0.313090",
+    "new_occupied_cny": "0.403420",
+    "total_occupied_cny": "0.716510",
+    "new_cap_cny": "14",
+    "entries": 275,
+    "statuses": {
+      "usage_unknown": 1,
+      "settled": 274
+    },
+    "interpretation": "Token usage is priced conservatively; provider account balance observations are retained locally and excluded from this package."
+  },
+  "cleanup": [
+    {
+      "prefix": "s1-738aeb69ce3d",
+      "before": {
+        "users": 33,
+        "knowledge_bases": 8,
+        "documents": 17,
+        "chunks": 50,
+        "sessions": 30
+      },
+      "after": {
+        "users": 0,
+        "knowledge_bases": 0,
+        "documents": 0,
+        "chunks": 0,
+        "sessions": 0
+      },
+      "remaining_owned_rows": 0
+    },
+    {
+      "prefix": "s1-d2af78a7c5a6",
+      "before": {
+        "users": 33,
+        "knowledge_bases": 8,
+        "documents": 15,
+        "chunks": 30,
+        "sessions": 30
+      },
+      "after": {
+        "users": 0,
+        "knowledge_bases": 0,
+        "documents": 0,
+        "chunks": 0,
+        "sessions": 0
+      },
+      "remaining_owned_rows": 0
+    }
+  ],
+  "evaluator": {
+    "report_version": "rag-report-v2.2",
+    "judge_parser_version": "rag-judge-parser-v1.1",
+    "source_sha256": {
+      "scoring.py": "96e6ef107eac749057f6c12234ec28577a976ec7ad197209268ab527f2b89c63",
+      "judge.py": "9a778ad5ebcbb8aaadef42cf847cebfe9a5edd92f73846fd9f4313cbc2814dd4",
+      "reports.py": "3b44f5766d4c40996b7b8ffb6b3b3c3bc67b43585c010771390d8507994bf0df",
+      "targets.py": "37964c76da59a1764a20762c6a219fbda81deb9e3a8703b8459f4980cead5573"
+    }
+  },
+  "evaluator_change_after_collection": "Report-only explicit adjudication completeness; raw Judge remains failed; original collection manifests untouched. Baseline, tune and holdout derived reports use same final evaluator."
+}

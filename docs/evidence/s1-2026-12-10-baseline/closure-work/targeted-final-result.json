@@ -1,0 +1,26 @@
+[
+  {
+    "name": "targeted-final",
+    "command": [
+      "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "tests/test_rag_suite_execution.py",
+      "tests/test_rag_suite_scoring.py",
+      "tests/test_rag_suite_governance.py",
+      "-q"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "ruff-final",
+    "command": [
+      "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "check",
+      "."
+    ],
+    "exit_code": 0
+  }
+]

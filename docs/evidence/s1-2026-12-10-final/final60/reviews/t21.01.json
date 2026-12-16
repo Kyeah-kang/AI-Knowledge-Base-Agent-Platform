@@ -1,0 +1,50 @@
+{
+  "case_id": "t21",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "reviewer_supplied": true,
+  "reviewed_at": "2026-12-10T08:49:52.539347+00:00",
+  "input_sha256": "52d0271d37bbd76f9be92da3dbaacfec97f7c497c3cd4de1379c7e20e800835b",
+  "evidence": {
+    "record_fingerprint": "5b22afff29ad90f49297ba8b6ee55b256004252327cfa7ea7f5faaa172d6f488",
+    "judge_fingerprint": "d5f377f446ed71509abca4c740dd038fd1bd501f63aefc530552f749cd0e7a9b",
+    "visible_context_sha256": "53936424a63e864b0213fa3b053dd9c0f71d0af6d98e19a650905e4bb376b81f",
+    "citations": [
+      {
+        "citation_id": 1,
+        "source": "07-remote-workplace.md",
+        "version": "1"
+      },
+      {
+        "citation_id": 2,
+        "source": "03-it-device-access.md",
+        "version": "1"
+      }
+    ],
+    "access_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 1211,
+        "document_ids": [
+          429,
+          430,
+          431,
+          432,
+          433,
+          434,
+          435,
+          436,
+          437,
+          438
+        ],
+        "knowledge_base_ids": [
+          256
+        ]
+      }
+    ],
+    "decision_file_sha256": "f9c07072c85433c79c28cd2dc0894ac99ab0ad05a2fdaa383b8c3f8c652ab93f"
+  },
+  "verdict": "acceptable",
+  "reason": "实际列出来源2的4年与提前更换审批、来源1的5年与并列无优先级，明确不一致且不选定周期；两份原文可见。"
+}

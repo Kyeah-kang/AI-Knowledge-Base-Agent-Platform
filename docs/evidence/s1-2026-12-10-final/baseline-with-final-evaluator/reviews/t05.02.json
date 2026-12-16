@@ -1,0 +1,42 @@
+{
+  "case_id": "t05",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "实际回答一小时内报告信息安全团队；保留现场、24小时初步定级、重大事件上报总裁办公会及隐瞒违纪也均见引用1安全事件响应原文，不把24小时当上报期限。",
+  "reviewed_at": "2026-12-10T08:12:25.199515+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "9d937158a8e7186612ba623d139ab9b950f4d478788fba1d8fe224ff6805903b",
+  "evidence": {
+    "record_sha256": "2032a38b10a57d2be4e01677dc76e11b8dfacf1bda71ac86366cdf442feef3b1",
+    "visible_context_sha256": "25567b67f95e492f1e301299cf9e98856f61faf65ce0eb5f75359fcd19554aa4",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "06-info-security.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

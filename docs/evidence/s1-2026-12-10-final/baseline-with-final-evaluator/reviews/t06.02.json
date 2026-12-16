@@ -1,0 +1,42 @@
+{
+  "case_id": "t06",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "引用1因公借款段规定超过5000元需财务总监；6000元因此对应财务总监。后句是同段已引用规则的直接推论，没有混用费用支出表。",
+  "reviewed_at": "2026-12-10T08:12:25.204849+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "79a115d820bff1f12bfeb2dae5ec46e5510771a39e9860e0e7c3a7960551941f",
+  "evidence": {
+    "record_sha256": "46bb40f835040b7a73fc16220490e104ef252f49e9d867a8bb898fcc6ff4b5ef",
+    "visible_context_sha256": "4a68ca06e694ec0344df5a5b1710ce0b0a5fc0b6f786c6fff7c0c703d5fd385c",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "05-loan-approval.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

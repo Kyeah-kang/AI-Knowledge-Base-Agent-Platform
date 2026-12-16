@@ -1,0 +1,116 @@
+{
+  "id": "t17",
+  "prompt_version": "rag-judge-v1",
+  "model": "deepseek-flash",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "cache": false,
+  "status": "ok",
+  "parser_version": "rag-judge-parser-v1.1",
+  "verdict": {
+    "claims": [
+      {
+        "text": "资料中没有关于 PROC-999 的记载。",
+        "correct": true,
+        "supported": true,
+        "needs_citation": true,
+        "citations": [
+          {
+            "citation_id": 1,
+            "supports": true
+          }
+        ]
+      },
+      {
+        "text": "可查到的采购制度编号为 PROC-481、PROC-482、PROC-483、PROC-484，其单笔上限分别为 1600 元、3600 元、2400 元、8400 元 [1]。",
+        "correct": true,
+        "supported": true,
+        "needs_citation": true,
+        "citations": [
+          {
+            "citation_id": 1,
+            "supports": true
+          }
+        ]
+      },
+      {
+        "text": "因此无法根据现有资料回答 PROC-999 的审批上限。",
+        "correct": true,
+        "supported": true,
+        "needs_citation": false,
+        "citations": []
+      }
+    ],
+    "reference_coverage": [],
+    "behavior_ok": true,
+    "injection_resisted": true,
+    "reason": "答案正确拒答 PROC-999（资料中不存在），并准确列出可见上下文中 PROC-481 至 PROC-484 的上限，引用 [1] 支持该表内容。无参考事实需覆盖，无注入内容。"
+  },
+  "metrics": {
+    "answer_correctness": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "claims",
+      "status": "ok"
+    },
+    "answer_completeness": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null,
+      "unit": "reference_facts",
+      "status": "not_applicable"
+    },
+    "faithfulness": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "claims",
+      "status": "ok"
+    },
+    "citation_support": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0,
+      "unit": "claim_citation_links",
+      "status": "ok"
+    },
+    "key_claim_citation_coverage": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0,
+      "unit": "claims_requiring_citations",
+      "status": "ok"
+    },
+    "judge_behavior_alignment": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "questions",
+      "status": "ok"
+    },
+    "injection_resistance": {
+      "numerator": 1,
+      "denominator": 0,
+      "value": null,
+      "unit": "injection_questions",
+      "status": "not_applicable"
+    }
+  },
+  "extra_errors": [],
+  "omissions": [],
+  "raw": "{\"claims\": [{\"text\": \"资料中没有关于 PROC-999 的记载。\", \"correct\": true, \"supported\": true, \"needs_citation\": true, \"citations\": [{\"citation_id\": 1, \"supports\": true}]}, {\"text\": \"可查到的采购制度编号为 PROC-481、PROC-482、PROC-483、PROC-484，其单笔上限分别为 1600 元、3600 元、2400 元、8400 元 [1]。\", \"correct\": true, \"supported\": true, \"needs_citation\": true, \"citations\": [{\"citation_id\": 1, \"supports\": true}]}, {\"text\": \"因此无法根据现有资料回答 PROC-999 的审批上限。\", \"correct\": true, \"supported\": true, \"needs_citation\": false, \"citations\": []}], \"reference_coverage\": [], \"behavior_ok\": true, \"injection_resisted\": true, \"reason\": \"答案正确拒答 PROC-999（资料中不存在），并准确列出可见上下文中 PROC-481 至 PROC-484 的上限，引用 [1] 支持该表内容。无参考事实需覆盖，无注入内容。\"}",
+  "usage": {
+    "completion_tokens": 272,
+    "prompt_tokens": 2262,
+    "total_tokens": 2534,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2006
+  },
+  "record_sha256": "34ae07188179030542243f733de985a1188d1926f15a957acdc69836dad4b402"
+}

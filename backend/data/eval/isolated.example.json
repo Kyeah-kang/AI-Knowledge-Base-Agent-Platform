@@ -1,0 +1,20 @@
+{
+  "project": "s1-rag-eval",
+  "env": {
+    "MYSQL_HOST": "127.0.0.1",
+    "MYSQL_PORT": "54891",
+    "MYSQL_USER": "root",
+    "MYSQL_PASSWORD": "s1-local-mysql-not-production",
+    "MYSQL_DATABASE": "stage1_test",
+    "POSTGRES_HOST": "127.0.0.1",
+    "POSTGRES_PORT": "54892",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "s1-local-pg-not-production",
+    "POSTGRES_DATABASE": "stage1_test",
+    "REDIS_HOST": "127.0.0.1",
+    "REDIS_PORT": "54893",
+    "REDIS_DB": "15",
+    "REDIS_PASSWORD": "",
+    "JWT_SECRET_KEY": "s1-local-only-0123456789abcdef0123456789abcdef"
+  }
+}

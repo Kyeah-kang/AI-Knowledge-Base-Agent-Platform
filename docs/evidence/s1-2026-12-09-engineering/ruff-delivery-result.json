@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+    "-m",
+    "ruff",
+    "check",
+    "."
+  ],
+  "exit_code": 0,
+  "isolated": true,
+  "agent_worker_enabled": true
+}

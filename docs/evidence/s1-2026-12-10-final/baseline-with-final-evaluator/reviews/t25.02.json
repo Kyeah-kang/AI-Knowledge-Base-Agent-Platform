@@ -1,0 +1,23 @@
+{
+  "case_id": "t25",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "非组织成员返回唯一预期404及access_denied，done完整，无资料/引用/模型输入。与t24相同，不把Judge对空答案的推断当作权限证明。",
+  "reviewed_at": "2026-12-10T08:12:25.338724+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "a866c4913b9b9fa20ec74d3511b300597862209d18e51191ab35cb58b7610de4",
+  "evidence": {
+    "record_sha256": "5ef450bebf42c979243da52763f7af17186eeab85fc401c8646b75cf71ef550c",
+    "visible_context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "citation_ids_and_sources": [],
+    "scope_observations": [
+      {
+        "stage": "access_denied",
+        "knowledge_base_id": 206,
+        "code": 404
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "case_id": "t01",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "实际回答每晚600元并列北上广深，与引用1住宿标准及适用范围一致。",
+  "reviewed_at": "2026-12-10T08:12:25.175502+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "c65013a4fd28e1cfe5c0ca19bfa1487298c417b5b640b2ef04906419103d19ea",
+  "evidence": {
+    "record_sha256": "040ca3ef01a18a7dd19c5bcf871df86d0e0f67f812af9460c7d32b32af4f65fa",
+    "visible_context_sha256": "91df56c30b859a82141ac38e5271dc6a23d74d1e843fec65287ea6d4dd76d247",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "01-travel-expense.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

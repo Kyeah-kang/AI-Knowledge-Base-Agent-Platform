@@ -1,0 +1,35 @@
+name: s1-rag-eval
+services:
+  mysql:
+    image: mysql:8.2
+    labels: {rag.eval.isolated: "true"}
+    ports: ["127.0.0.1:54891:3306"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD:-s1-local-mysql-not-production}
+      MYSQL_DATABASE: stage1_test
+    healthcheck:
+      test: [CMD-SHELL, "mysqladmin ping -h 127.0.0.1 -uroot -ps1-local-mysql-not-production --silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  postgres:
+    image: pgvector/pgvector:pg16
+    labels: {rag.eval.isolated: "true"}
+    ports: ["127.0.0.1:54892:5432"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-s1-local-pg-not-production}
+      POSTGRES_DB: stage1_test
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U postgres -d stage1_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    labels: {rag.eval.isolated: "true"}
+    ports: ["127.0.0.1:54893:6379"]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 3s
+      timeout: 3s
+      retries: 30

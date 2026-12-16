@@ -1,0 +1,33 @@
+{
+  "stage": "pilot",
+  "started_at": "2026-12-10T10:42:17+08:00",
+  "finished_at": "2026-12-10T10:43:04+08:00",
+  "command": [
+    "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+    "scripts/evaluate_rag_suite.py",
+    "run",
+    "--suite",
+    "data/eval/v1",
+    "--profile",
+    "isolated",
+    "--profile-file",
+    "data/eval/isolated.local.json",
+    "--provider",
+    "real",
+    "--judge",
+    "same-model",
+    "--pricing-quote",
+    "data/eval/pricing.local.json",
+    "--budget-batch",
+    "baseline",
+    "--max-cost-cny",
+    "9.0112",
+    "--output",
+    "data/eval/runs/real-baseline-2026-12-10",
+    "--case-set",
+    "pilot",
+    "--resume"
+  ],
+  "exit_code": 0,
+  "output_file": "pilot-02.txt"
+}

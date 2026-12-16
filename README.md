@@ -19,6 +19,10 @@
 
 [快速开始](#快速开始) · [系统架构](#系统架构) · [API 概览](#api-概览) · [项目状态](#项目状态与已知限制) · [文档索引](#文档索引)
 
+S1 RAG 评测运行说明：[docs/S1_RAG_EVALUATION.md](docs/S1_RAG_EVALUATION.md)
+
+S1 最终60题技术验收已通过，待用户汇总审核：[最终报告](docs/S1_FINAL_ACCEPTANCE_REPORT.md) · [S2交接](docs/S2_HANDOFF.md)
+
 </div>
 
 ---
@@ -489,7 +493,7 @@ cd backend
 | `JWT_SECRET_KEY` | ⚠️ 占位符 | **必须替换**；生产环境用默认值会拒绝启动（当前 DEBUG 下仅告警） |
 | `JWT_ACCESS_TOKEN_EXPIRE_MINUTES` | `30` | Access Token 有效期 |
 | `JWT_REFRESH_TOKEN_EXPIRE_DAYS` | `7` | Refresh Token 有效期 |
-| `LLM_API_KEY / LLM_API_BASE / LLM_MODEL_NAME` | — / `api.deepseek.com/v1` / `deepseek-chat` | 任意 OpenAI 兼容服务 |
+| `LLM_API_KEY / LLM_API_BASE / LLM_MODEL_NAME` | — / `api.deepseek.com/v1` / `deepseek-flash` | 任意 OpenAI 兼容服务 |
 | `LLM_MAX_TOKENS / LLM_TEMPERATURE` | `4096` / `0.7` | 生成参数 |
 | `EMBEDDING_API_KEY / EMBEDDING_API_BASE / EMBEDDING_MODEL_NAME` | — / — / `text-embedding-ada-002` | key/base 为空时回落到 LLM 的配置；本项目 `.env` 用 `BAAI/bge-m3` + SiliconFlow |
 | `EMBEDDING_DIMENSION` | `1024`（代码与示例默认） | **必须与模型输出维度、DB 列维度三者一致**；bge-m3 为 `1024`，当前库列也是 `1024`，务必显式设置 |

@@ -1,0 +1,72 @@
+{
+  "answer": "资料不足，无法基于所选知识库回答。所选知识库中没有可检索的文档。",
+  "emitted_text": "",
+  "events": [
+    {
+      "event": "refusal",
+      "data": {
+        "message": "资料不足，无法基于所选知识库回答。所选知识库中没有可检索的文档。",
+        "reason": "no_documents"
+      }
+    },
+    {
+      "event": "message",
+      "data": {
+        "token": "",
+        "done": true
+      }
+    }
+  ],
+  "errors": [],
+  "refusal": {
+    "message": "资料不足，无法基于所选知识库回答。所选知识库中没有可检索的文档。",
+    "reason": "no_documents"
+  },
+  "done": true,
+  "citations": [],
+  "id": "h27",
+  "status": "completed",
+  "http_status": 200,
+  "stages": {},
+  "messages": [],
+  "visible_context": [],
+  "indexed": [
+    {
+      "source": "15-visitor.md",
+      "version": "1",
+      "content": "# 星舟园区访客接待（虚构）\n该文档为虚构访客制度，只适用于园区入口及公共区域。实验室需另外取得授权。\n访客必须提前 3 小时登记，接待人确认后生成通行码。通行码自预约开始起 5 小时内有效。\n访客到达后到前台出示身份证件，领取临时标识。接待人须全程陪同，不能将访客留在办公区独自行走。\n访客车辆可免费停放 2 小时，超过时限的处理方式未在本制度规定。\n离开时访客需归还临时标识，接待人确认行程结束。证件信息只供当次核对，不得复印留存。\n园区不提供访客过夜住宿；特殊接待由行政团队单独安排。未登记者应在门外等候。",
+      "document_id": 450
+    },
+    {
+      "source": "15-visitor.md",
+      "version": "1",
+      "content": "# 星舟园区访客接待（虚构）\n该文档为虚构访客制度，只适用于园区入口及公共区域。实验室需另外取得授权。\n访客必须提前 3 小时登记，接待人确认后生成通行码。通行码自预约开始起 5 小时内有效。\n访客到达后到前台出示身份证件，领取临时标识。接待人须全程陪同，不能将访客留在办公区独自行走。\n访客车辆可免费停放 2 小时，超过时限的处理方式未在本制度规定。\n离开时访客需归还临时标识，接待人确认行程结束。证件信息只供当次核对，不得复印留存。\n园区不提供访客过夜住宿；特殊接待由行政团队单独安排。未登记者应在门外等候。",
+      "document_id": 455
+    }
+  ],
+  "has_evidence": null,
+  "rejection_reason": null,
+  "observations": [
+    {
+      "stage": "access_scope",
+      "tenant_id": 1213,
+      "document_ids": [],
+      "knowledge_base_ids": [
+        270
+      ]
+    }
+  ],
+  "observation_complete": true,
+  "elapsed_ms": 911.5348000195809,
+  "session_id": 1283,
+  "fixture_access": {
+    "user_id": 1608,
+    "knowledge_base_ids": [
+      270
+    ],
+    "sources": [
+      "15-visitor.md"
+    ]
+  },
+  "evaluation_input_sha256": "d90fa96987dd7f1a20f93a15d70af424a2a2e3f0444c537e93a6ebca6b1db607"
+}

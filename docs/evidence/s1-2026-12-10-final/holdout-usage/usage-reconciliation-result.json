@@ -1,0 +1,9 @@
+{
+  "reconciled_entries": 57,
+  "all_entry_count": 275,
+  "before_occupied_cny": "3.486994",
+  "after_occupied_cny": "0.716510",
+  "remaining_unknown": 1,
+  "interpretation": "Provider-reported tokens priced at verified uncached peak rates; not supplier invoice. Remaining unknown usage retains original reservation.",
+  "ledger_sha256": "d2b2a3ccd05dc26f6de255a37caa072aae85e1dc94f768d6c475823b40efdb44"
+}

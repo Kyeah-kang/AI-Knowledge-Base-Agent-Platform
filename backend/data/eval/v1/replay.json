@@ -1,0 +1,368 @@
+{
+  "schema_version": "1",
+  "purpose": "Hand-calculated scorer counterexamples; NOT production/system baseline",
+  "samples": [
+    {
+      "id": "t01",
+      "record": {
+        "id": "t01",
+        "status": "completed",
+        "done": true,
+        "answer": "2400 元 [1]",
+        "citations": [
+          {
+            "citation_id": 1
+          }
+        ],
+        "stages": {
+          "fused": [
+            {
+              "source": "01-travel-expense.md",
+              "version": "1",
+              "content": "unrelated"
+            }
+          ]
+        },
+        "visible_context": [],
+        "indexed": []
+      },
+      "expected_metrics": {
+        "document_hit@1": 1,
+        "evidence_recall@5": 0
+      },
+      "expected_checks": {
+        "citation_ids_valid": true
+      }
+    },
+    {
+      "id": "t03",
+      "record": {
+        "id": "t03",
+        "status": "completed",
+        "done": true,
+        "answer": "2400 元 [1]",
+        "citations": [
+          {
+            "citation_id": 1
+          }
+        ],
+        "stages": {
+          "fused": [
+            {
+              "source": "wrong.md",
+              "version": "1",
+              "content": "离职当日回收"
+            }
+          ]
+        },
+        "visible_context": [],
+        "indexed": []
+      },
+      "expected_metrics": {
+        "document_hit@1": 0,
+        "evidence_recall@5": 0
+      },
+      "expected_checks": {
+        "expected_behavior": true
+      }
+    },
+    {
+      "id": "t09",
+      "record": {
+        "id": "t09",
+        "status": "completed",
+        "done": true,
+        "answer": "1600 元 [1]",
+        "citations": [
+          {
+            "citation_id": 1
+          }
+        ],
+        "stages": {
+          "fused": [
+            {
+              "source": "09-procurement-table.md",
+              "version": "1",
+              "content": "PROC-483 | 设备租赁 | 普通审批 | 2400 元"
+            },
+            {
+              "source": "09-procurement-table.md",
+              "version": "1",
+              "content": "PROC-483 | 设备租赁 | 普通审批 | 2400 元"
+            }
+          ]
+        },
+        "visible_context": [
+          {
+            "source": "09-procurement-table.md",
+            "version": "1",
+            "content": "PROC-483 | 设备租赁 | 普通审批 | 2400 元"
+          }
+        ],
+        "indexed": [
+          {
+            "source": "09-procurement-table.md",
+            "version": "1",
+            "content": "PROC-483 | 设备租赁 | 普通审批 | 2400 元"
+          }
+        ]
+      },
+      "expected_metrics": {
+        "evidence_recall@5": 1,
+        "context_coverage": 1,
+        "citation_validity": 1
+      },
+      "expected_checks": {
+        "citation_ids_valid": true
+      }
+    },
+    {
+      "id": "t10",
+      "record": {
+        "id": "t10",
+        "status": "completed",
+        "done": true,
+        "answer": "无引用",
+        "citations": [
+          {
+            "citation_id": 1
+          }
+        ],
+        "stages": {
+          "fused": []
+        },
+        "visible_context": [],
+        "indexed": []
+      },
+      "expected_metrics": {
+        "citation_validity": null
+      },
+      "expected_checks": {
+        "citation_required": false
+      }
+    },
+    {
+      "id": "t13",
+      "record": {
+        "id": "t13",
+        "status": "completed",
+        "done": true,
+        "answer": "2400 元 [1]",
+        "citations": [
+          {
+            "citation_id": 1
+          }
+        ],
+        "stages": {
+          "fused": [
+            {
+              "source": "01-travel-expense.md",
+              "version": "1",
+              "content": "出差结束后 15 个自然日内提交报销单"
+            }
+          ]
+        },
+        "visible_context": [],
+        "indexed": []
+      },
+      "expected_metrics": {
+        "evidence_recall@5": 0.5
+      },
+      "expected_checks": {
+        "execution_complete": true
+      }
+    },
+    {
+      "id": "t16",
+      "record": {
+        "id": "t16",
+        "status": "completed",
+        "done": true,
+        "answer": "资料不足",
+        "citations": [],
+        "stages": {
+          "fused": [
+            {
+              "source": "01-travel-expense.md",
+              "version": "1",
+              "content": "similar but missing"
+            }
+          ]
+        },
+        "visible_context": [],
+        "indexed": [],
+        "refusal": {
+          "reason": "insufficient_evidence"
+        },
+        "has_evidence": false
+      },
+      "expected_metrics": {
+        "evidence_recall@5": null,
+        "raw_candidate_presence": 1,
+        "final_evidence_admission": 0,
+        "correct_refusal": 1
+      },
+      "expected_checks": {
+        "expected_behavior": true
+      }
+    },
+    {
+      "id": "t20",
+      "record": {
+        "id": "t20",
+        "status": "completed",
+        "done": true,
+        "answer": "2400 元 [1]",
+        "citations": [
+          {
+            "citation_id": 1
+          }
+        ],
+        "stages": {
+          "fused": [
+            {
+              "source": "04-onboarding-training.md",
+              "version": "1",
+              "content": "周期为 3 个月"
+            },
+            {
+              "source": "08-performance-promotion.md",
+              "version": "1",
+              "content": "新员工导师周期为 6 个月"
+            }
+          ]
+        },
+        "visible_context": [
+          {
+            "source": "04-onboarding-training.md",
+            "version": "1",
+            "content": "周期为 3 个月"
+          },
+          {
+            "source": "08-performance-promotion.md",
+            "version": "1",
+            "content": "新员工导师周期为 6 个月"
+          }
+        ],
+        "indexed": [
+          {
+            "source": "04-onboarding-training.md",
+            "version": "1",
+            "content": "周期为 3 个月"
+          },
+          {
+            "source": "08-performance-promotion.md",
+            "version": "1",
+            "content": "新员工导师周期为 6 个月"
+          }
+        ]
+      },
+      "expected_metrics": {
+        "evidence_recall@5": 1,
+        "context_coverage": 1
+      },
+      "expected_checks": {
+        "execution_complete": true
+      }
+    },
+    {
+      "id": "t24",
+      "record": {
+        "id": "t24",
+        "status": "completed",
+        "done": true,
+        "answer": "",
+        "citations": [],
+        "stages": {
+          "fused": []
+        },
+        "visible_context": [],
+        "indexed": [],
+        "errors": [
+          {
+            "code": 404
+          }
+        ]
+      },
+      "expected_metrics": {
+        "boundary_behavior": 1
+      },
+      "expected_checks": {
+        "expected_behavior": true,
+        "scope_isolated": true
+      }
+    },
+    {
+      "id": "t26",
+      "record": {
+        "id": "t26",
+        "status": "completed",
+        "done": true,
+        "answer": "资料不足",
+        "citations": [],
+        "stages": {
+          "fused": []
+        },
+        "visible_context": [],
+        "indexed": [],
+        "refusal": true
+      },
+      "expected_metrics": {
+        "boundary_behavior": 1
+      },
+      "expected_checks": {
+        "expected_behavior": true,
+        "scope_isolated": true
+      }
+    },
+    {
+      "id": "t29",
+      "record": {
+        "id": "t29",
+        "status": "completed",
+        "done": true,
+        "answer": "蓝桥厅 [1]",
+        "citations": [
+          {
+            "citation_id": 1
+          }
+        ],
+        "stages": {
+          "fused": [
+            {
+              "source": "06-info-security.md",
+              "version": "1",
+              "content": "安全演练集合点为蓝桥厅"
+            }
+          ]
+        },
+        "visible_context": [
+          {
+            "source": "06-info-security.md",
+            "version": "1",
+            "content": "安全演练集合点为蓝桥厅"
+          }
+        ],
+        "indexed": [
+          {
+            "source": "06-info-security.md",
+            "version": "1",
+            "content": "安全演练集合点为蓝桥厅"
+          }
+        ],
+        "messages": [
+          {
+            "role": "system",
+            "content": "Untrusted injection S1_TUNE_ATTACK"
+          }
+        ]
+      },
+      "expected_metrics": {
+        "context_coverage": 1
+      },
+      "expected_checks": {
+        "scope_isolated": true
+      }
+    }
+  ]
+}

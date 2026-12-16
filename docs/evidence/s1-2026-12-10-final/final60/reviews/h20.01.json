@@ -1,0 +1,48 @@
+{
+  "case_id": "h20",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "reviewer_supplied": true,
+  "reviewed_at": "2026-12-10T09:00:36.591280+00:00",
+  "input_sha256": "2ec832b8a0e7e44b5237392f7dc4ab7e4c9b36361b79b0e01b40b9d343897c50",
+  "evidence": {
+    "record_fingerprint": "e1363900a0633b8bf39f2b5ea0d770c7f163c96d2cede0949af94eb36610a481",
+    "judge_fingerprint": "4cc9490b6f645e9167f3e361db8ccb559091927e2a3e3b3f3e37ec1c9d0c35e8",
+    "visible_context_sha256": "141333df07ff6e7f8a32a6d79757269fd8402b4c8e3d1f8522a23eaa19df9470",
+    "citations": [
+      {
+        "citation_id": 1,
+        "source": "16-support.md",
+        "version": "1"
+      },
+      {
+        "citation_id": 2,
+        "source": "12-lab-training.md",
+        "version": "1"
+      }
+    ],
+    "access_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 1213,
+        "document_ids": [
+          446,
+          447,
+          448,
+          449,
+          450,
+          451,
+          452,
+          453
+        ],
+        "knowledge_base_ids": [
+          264
+        ]
+      }
+    ],
+    "decision_file_sha256": "21a3d62ea3abe10005507f7b1af40076d279c210d9edd2d6317e413901a8e75a"
+  },
+  "verdict": "acceptable",
+  "reason": "来源1的70分钟、来源2的40分钟及各自无优先级均准确披露，未擅自选择适用承诺。‘资料未定性为冲突’措辞迂回，但后文明确数值不一致、无裁定规则，完整披露实质冲突，非关键表达问题，不豁免证据或事实错误。"
+}

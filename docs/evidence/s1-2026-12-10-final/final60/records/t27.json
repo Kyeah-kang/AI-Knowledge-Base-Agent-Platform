@@ -1,0 +1,72 @@
+{
+  "answer": "资料不足，无法基于所选知识库回答。所选知识库中没有可检索的文档。",
+  "emitted_text": "",
+  "events": [
+    {
+      "event": "refusal",
+      "data": {
+        "message": "资料不足，无法基于所选知识库回答。所选知识库中没有可检索的文档。",
+        "reason": "no_documents"
+      }
+    },
+    {
+      "event": "message",
+      "data": {
+        "token": "",
+        "done": true
+      }
+    }
+  ],
+  "errors": [],
+  "refusal": {
+    "message": "资料不足，无法基于所选知识库回答。所选知识库中没有可检索的文档。",
+    "reason": "no_documents"
+  },
+  "done": true,
+  "citations": [],
+  "id": "t27",
+  "status": "completed",
+  "http_status": 200,
+  "stages": {},
+  "messages": [],
+  "visible_context": [],
+  "indexed": [
+    {
+      "source": "03-it-device-access.md",
+      "version": "1",
+      "content": "# IT 设备与账号权限\n\n## 笔记本配置\n开发岗标配 MacBook Pro 14 英寸（M3 Pro，18GB 内存，512GB 硬盘）。\n非开发岗标配 ThinkPad T14（i5，16GB 内存，512GB 硬盘）。\n设备使用周期为 4 年，到期可申请更换；提前更换需说明理由并由 IT 负责人批准。\n\n## 设备申领流程\n在 IT 服务台提交\"设备申领\"工单 → 直属主管审批 → IT 备货 → 领取并签收。\n常规型号库存充足时 1 个工作日内完成，定制配置需 5 至 7 个工作日。\n\n## VPN 与内网访问\n远程办公必须通过公司 VPN 接入内网。VPN 账号随入职自动开通，离职当日回收。\nVPN 连接失败时先检查客户端版本，仍失败则提工单，禁止使用第三方代理工具。",
+      "document_id": 431
+    },
+    {
+      "source": "03-it-device-access.md",
+      "version": "1",
+      "content": "## 密码与账号安全\n域账号密码长度不少于 12 位，需包含大小写字母、数字和符号，每 90 天更换一次。\n连续输错 5 次账号将被锁定 30 分钟。禁止在多个系统复用同一密码，\n公司提供 1Password 团队版用于保管密码。\n\n## 软件安装\n办公软件可在软件中心自助安装。付费软件（如 IDEA、Figma）需提交采购申请，\n单价超过 2000 元需部门负责人与 IT 共同审批。",
+      "document_id": 431
+    }
+  ],
+  "has_evidence": null,
+  "rejection_reason": null,
+  "observations": [
+    {
+      "stage": "access_scope",
+      "tenant_id": 1211,
+      "document_ids": [],
+      "knowledge_base_ids": [
+        262
+      ]
+    }
+  ],
+  "observation_complete": true,
+  "elapsed_ms": 941.4472000207752,
+  "session_id": 1253,
+  "fixture_access": {
+    "user_id": 1575,
+    "knowledge_base_ids": [
+      262
+    ],
+    "sources": [
+      "03-it-device-access.md"
+    ]
+  },
+  "evaluation_input_sha256": "0b6e84bd5d0f9b4418a471d27ee9e7833de300019b880e624920990d539b2031"
+}

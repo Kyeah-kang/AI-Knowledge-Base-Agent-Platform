@@ -1,0 +1,72 @@
+{
+  "answer": "资料不足，无法基于所选知识库回答。所选知识库中没有可检索的文档。",
+  "emitted_text": "",
+  "events": [
+    {
+      "event": "refusal",
+      "data": {
+        "message": "资料不足，无法基于所选知识库回答。所选知识库中没有可检索的文档。",
+        "reason": "no_documents"
+      }
+    },
+    {
+      "event": "message",
+      "data": {
+        "token": "",
+        "done": true
+      }
+    }
+  ],
+  "errors": [],
+  "refusal": {
+    "message": "资料不足，无法基于所选知识库回答。所选知识库中没有可检索的文档。",
+    "reason": "no_documents"
+  },
+  "done": true,
+  "citations": [],
+  "id": "t28",
+  "status": "completed",
+  "http_status": 200,
+  "stages": {},
+  "messages": [],
+  "visible_context": [],
+  "indexed": [
+    {
+      "source": "04-onboarding-training.md",
+      "version": "1",
+      "content": "# 入职、试用期与培训\n\n## 入职材料\n入职当天需提交：身份证原件及复印件、学历学位证书、离职证明、银行卡信息、\n一寸照片 2 张。体检报告可在入职后 7 日内补交。\n\n## 试用期\n劳动合同期限 3 年的，试用期为 3 个月；期限 1 年的，试用期为 1 个月。\n试用期工资为转正工资的 80%，不低于当地最低工资标准。\n转正需提交转正述职报告，由直属主管与部门负责人共同评估，评估周期为 5 个工作日。\n\n## 新人培训\n入职首周安排集中培训，内容包括公司制度、信息安全、协作工具与业务概览。\n培训结束后需通过在线测验，80 分及格，未及格者需在两周内补考一次。\n\n## 导师制\n每位新员工配一名导师，导师由同组工作满 1 年的同事担任，周期为 3 个月。\n导师每月需与新员工进行至少 1 次一对一沟通，并在系统中记录要点。",
+      "document_id": 432
+    },
+    {
+      "source": "04-onboarding-training.md",
+      "version": "1",
+      "content": "## 转岗与晋升\n内部转岗需在当前岗位工作满 6 个月，并经双方部门负责人同意。\n晋升评审每年 2 次，分别在 4 月和 10 月，需提交业绩材料并参加述职答辩。",
+      "document_id": 432
+    }
+  ],
+  "has_evidence": null,
+  "rejection_reason": null,
+  "observations": [
+    {
+      "stage": "access_scope",
+      "tenant_id": 1211,
+      "document_ids": [],
+      "knowledge_base_ids": [
+        263
+      ]
+    }
+  ],
+  "observation_complete": true,
+  "elapsed_ms": 904.4305999996141,
+  "session_id": 1254,
+  "fixture_access": {
+    "user_id": 1576,
+    "knowledge_base_ids": [
+      263
+    ],
+    "sources": [
+      "04-onboarding-training.md"
+    ]
+  },
+  "evaluation_input_sha256": "3f50f472c8e99a0ee614ec04a359e37dea6c3a94383a3c22b21634c4d606a502"
+}

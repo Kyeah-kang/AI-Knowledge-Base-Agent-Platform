@@ -1,0 +1,45 @@
+{
+  "case_id": "t01",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "reviewer_supplied": true,
+  "reviewed_at": "2026-12-10T08:49:52.430271+00:00",
+  "input_sha256": "015e76642af4b7c91be84103bc494aa6a46abf93cfd9d9c5808a2c4d901a631a",
+  "evidence": {
+    "record_fingerprint": "4f95e664d3ca5649500f76914384b0dbd9f161e14afe7abbb23cbafcbf5e3879",
+    "judge_fingerprint": "1d3f0400baa467d8d6b8157fb38f007a72953cbf952e62ed1f21a797f6c5b1b7",
+    "visible_context_sha256": "b2ba81dfb8d1d842f51b96035ef7f61cd9ad75a4e6bfce9c01230b8053852d3c",
+    "citations": [
+      {
+        "citation_id": 1,
+        "source": "01-travel-expense.md",
+        "version": "1"
+      }
+    ],
+    "access_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 1211,
+        "document_ids": [
+          429,
+          430,
+          431,
+          432,
+          433,
+          434,
+          435,
+          436,
+          437,
+          438
+        ],
+        "knowledge_base_ids": [
+          256
+        ]
+      }
+    ],
+    "decision_file_sha256": "f9c07072c85433c79c28cd2dc0894ac99ab0ad05a2fdaa383b8c3f8c652ab93f"
+  },
+  "verdict": "acceptable",
+  "reason": "实际答案600元及一线城市名单均见可见正文01；[文档片段1]对应来源1，未扩展限额。"
+}

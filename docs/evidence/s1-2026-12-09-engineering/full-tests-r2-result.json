@@ -1,0 +1,1 @@
+{"command": ["D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe", "-m", "pytest", "-q", "--cov=app", "--cov-report=term", "--cov-report=json:../docs/evidence/s1-2026-12-09-engineering/coverage-r2.json"], "exit_code": 0, "agent_worker_enabled": true}

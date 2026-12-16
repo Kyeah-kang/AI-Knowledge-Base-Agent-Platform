@@ -1,0 +1,9 @@
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   2%|▏         | 7/393 [00:00<00:05, 69.27it/s]Loading weights:   4%|▍         | 17/393 [00:00<00:04, 85.66it/s]Loading weights:   7%|▋         | 26/393 [00:00<00:04, 83.09it/s]Loading weights:   9%|▉         | 35/393 [00:00<00:04, 73.18it/s]Loading weights:  11%|█         | 43/393 [00:00<00:04, 71.68it/s]Loading weights:  13%|█▎        | 51/393 [00:00<00:04, 73.65it/s]Loading weights:  16%|█▌        | 62/393 [00:00<00:03, 84.23it/s]Loading weights:  18%|█▊        | 72/393 [00:00<00:03, 88.34it/s]Loading weights:  21%|██        | 81/393 [00:00<00:03, 87.53it/s]Loading weights:  25%|██▍       | 97/393 [00:01<00:02, 107.54it/s]Loading weights:  27%|██▋       | 108/393 [00:01<00:03, 94.12it/s]Loading weights:  30%|███       | 118/393 [00:01<00:03, 80.35it/s]Loading weights:  32%|███▏      | 127/393 [00:01<00:03, 82.07it/s]Loading weights: 100%|██████████| 393/393 [00:01<00:00, 248.58it/s]
+10:42:43 WARNING [c213ebe789ba44d5] app.services.chat_service - 检索内容中已过滤 1 行疑似提示词注入
+{"id": "t09", "status": "completed"}
+{"id": "t13", "status": "completed"}
+{"id": "t16", "status": "completed"}
+10:42:55 WARNING [ada1fa4f667a4c71] app.services.chat_service - 流式问答失败（会话 #920）：知识库不存在: 205
+{"id": "t24", "status": "completed"}
+10:42:58 WARNING [42e681a28e0d47a7] app.services.chat_service - 检索内容中已过滤 1 行疑似提示词注入
+{"id": "t29", "status": "completed"}

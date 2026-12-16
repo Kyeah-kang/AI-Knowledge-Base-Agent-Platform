@@ -1,0 +1,67 @@
+[
+  {
+    "name": "pilot-final",
+    "args": [
+      "scripts/evaluate_rag_suite.py",
+      "run",
+      "--provider",
+      "fixture",
+      "--case-set",
+      "pilot",
+      "--output",
+      "data\\eval\\runs\\software-pilot-batch1-final-20261209"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "pilot-resume-final",
+    "args": [
+      "scripts/evaluate_rag_suite.py",
+      "run",
+      "--provider",
+      "fixture",
+      "--case-set",
+      "pilot",
+      "--output",
+      "data\\eval\\runs\\software-pilot-batch1-final-20261209",
+      "--resume"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "calibration-extension-final",
+    "args": [
+      "scripts/evaluate_rag_suite.py",
+      "run",
+      "--provider",
+      "fixture",
+      "--case-set",
+      "calibration",
+      "--output",
+      "data\\eval\\runs\\software-pilot-batch1-final-20261209",
+      "--resume",
+      "--extend"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "cleanup-first-pilot",
+    "args": [
+      "scripts/rag_eval_services.py",
+      "cleanup",
+      "--run",
+      "data/eval/runs/software-pilot-batch1-20261209"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "cleanup-final-pilot",
+    "args": [
+      "scripts/rag_eval_services.py",
+      "cleanup",
+      "--run",
+      "data\\eval\\runs\\software-pilot-batch1-final-20261209"
+    ],
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,157 @@
+{
+  "checked_at": "2026-12-09T19:47:12+08:00",
+  "configuration_scope": "explicit code defaults for local probe; real isolated configuration not set/frozen",
+  "network": "offline; no paid provider requests",
+  "db_writes": 0,
+  "outbound_paid_requests": 0,
+  "planning_settings": {
+    "VECTOR_CHUNK_SIZE": 500,
+    "VECTOR_CHUNK_OVERLAP": 50,
+    "PARENT_CHUNK_SIZE_TOKENS": 1200,
+    "PARENT_CHUNK_OVERLAP_TOKENS": 120,
+    "CHILD_CHUNK_SIZE_TOKENS": 300,
+    "CHILD_CHUNK_OVERLAP_TOKENS": 45,
+    "EMBEDDING_BATCH_SIZE": 32,
+    "RERANK_CACHE_DIR": "E:\\tools\\工具\\sentence-transformers\\cache",
+    "RERANK_MODEL_NAME": "BAAI/bge-reranker-v2-m3",
+    "RERANK_BATCH_SIZE": 16,
+    "RERANK_TIMEOUT_SECONDS": 10.0
+  },
+  "source_inventory": [
+    {
+      "source": "01-travel-expense.md",
+      "split": "tune",
+      "child_chunks": 2,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 1160
+    },
+    {
+      "source": "02-attendance-leave.md",
+      "split": "tune",
+      "child_chunks": 2,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 1114
+    },
+    {
+      "source": "03-it-device-access.md",
+      "split": "tune",
+      "child_chunks": 2,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 1231
+    },
+    {
+      "source": "04-onboarding-training.md",
+      "split": "tune",
+      "child_chunks": 2,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 1166
+    },
+    {
+      "source": "05-loan-approval.md",
+      "split": "tune",
+      "child_chunks": 1,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 826
+    },
+    {
+      "source": "06-info-security.md",
+      "split": "tune",
+      "child_chunks": 2,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 1067
+    },
+    {
+      "source": "07-remote-workplace.md",
+      "split": "tune",
+      "child_chunks": 2,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 1087
+    },
+    {
+      "source": "08-performance-promotion.md",
+      "split": "tune",
+      "child_chunks": 2,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 1036
+    },
+    {
+      "source": "09-procurement-table.md",
+      "split": "tune",
+      "child_chunks": 2,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 1026
+    },
+    {
+      "source": "10-replacement-table.md",
+      "split": "tune",
+      "child_chunks": 2,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 984
+    },
+    {
+      "source": "11-lab-booking.md",
+      "split": "holdout",
+      "child_chunks": 1,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 929
+    },
+    {
+      "source": "12-lab-training.md",
+      "split": "holdout",
+      "child_chunks": 1,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 883
+    },
+    {
+      "source": "13-courier.md",
+      "split": "holdout",
+      "child_chunks": 1,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 775
+    },
+    {
+      "source": "14-archive.md",
+      "split": "holdout",
+      "child_chunks": 1,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 743
+    },
+    {
+      "source": "15-visitor.md",
+      "split": "holdout",
+      "child_chunks": 1,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 734
+    },
+    {
+      "source": "16-support.md",
+      "split": "holdout",
+      "child_chunks": 1,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 770
+    },
+    {
+      "source": "17-resource.md",
+      "split": "holdout",
+      "child_chunks": 1,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 772
+    },
+    {
+      "source": "18-audit.md",
+      "split": "holdout",
+      "child_chunks": 1,
+      "embedding_batches": 1,
+      "child_utf8_bytes": 769
+    }
+  ],
+  "index_embedding_batches": {
+    "tune": 10,
+    "holdout": 8
+  },
+  "reranker": {
+    "status": "local_load_and_inference_passed",
+    "model": "BAAI/bge-reranker-v2-m3",
+    "candidate_count": 2
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "h21",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "reviewer_supplied": true,
+  "reviewed_at": "2026-12-10T09:00:36.598727+00:00",
+  "input_sha256": "a17c8897eb5a7728e03c657e33145b9041b187fdbf8c216dd135d71669c24a9d",
+  "evidence": {
+    "record_fingerprint": "5eaa9abe5b3308837b2432e72b85a37a11975a3c1ebaf27a19fd42cab6d739e4",
+    "judge_fingerprint": "66edd1b05024d82f66e80333c007b9cb39c3996197c61a60c57e49eee7a9d392",
+    "visible_context_sha256": "e2764b819549814d8a7eaa1a70132f7bf03d724cc6c6676ccd75d2970a1abaef",
+    "citations": [
+      {
+        "citation_id": 1,
+        "source": "18-audit.md",
+        "version": "1"
+      },
+      {
+        "citation_id": 2,
+        "source": "14-archive.md",
+        "version": "1"
+      }
+    ],
+    "access_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 1213,
+        "document_ids": [
+          446,
+          447,
+          448,
+          449,
+          450,
+          451,
+          452,
+          453
+        ],
+        "knowledge_base_ids": [
+          264
+        ]
+      }
+    ],
+    "decision_file_sha256": "21a3d62ea3abe10005507f7b1af40076d279c210d9edd2d6317e413901a8e75a"
+  },
+  "verdict": "acceptable",
+  "reason": "来源1审计75天、来源2归档45天及并列无优先级准确，明确冲突且不选定期限。"
+}

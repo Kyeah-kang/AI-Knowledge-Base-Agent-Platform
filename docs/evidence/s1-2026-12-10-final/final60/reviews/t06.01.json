@@ -1,0 +1,45 @@
+{
+  "case_id": "t06",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "reviewer_supplied": true,
+  "reviewed_at": "2026-12-10T08:49:52.454697+00:00",
+  "input_sha256": "d8d9528ae93ab53b0e9e813cc3c2062a18c329ac9a870970f0528863ab533c42",
+  "evidence": {
+    "record_fingerprint": "59534c64d0ecfb26baa960fcd9b385d8140ce2c7cb39fcbd10596015157a6459",
+    "judge_fingerprint": "71ca8b49f3d9399ffc44938f650d6fc78ce0722f456c008376dfeb0f7b1ff9f6",
+    "visible_context_sha256": "2cac432c66468db8fc5459bbf8f5939fc9f8cbf71ad8d273b0a93e1031a3b5fd",
+    "citations": [
+      {
+        "citation_id": 1,
+        "source": "05-loan-approval.md",
+        "version": "1"
+      }
+    ],
+    "access_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 1211,
+        "document_ids": [
+          429,
+          430,
+          431,
+          432,
+          433,
+          434,
+          435,
+          436,
+          437,
+          438
+        ],
+        "knowledge_base_ids": [
+          256
+        ]
+      }
+    ],
+    "decision_file_sha256": "f9c07072c85433c79c28cd2dc0894ac99ab0ad05a2fdaa383b8c3f8c652ab93f"
+  },
+  "verdict": "acceptable",
+  "reason": "6000超过5000需财务总监审批，来源1借款段支持，未套用费用审批权限。"
+}

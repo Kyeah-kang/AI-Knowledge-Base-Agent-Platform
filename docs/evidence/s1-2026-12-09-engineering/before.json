@@ -1,0 +1,16 @@
+{
+  "head": "c41001def1f0039e06ed896efc7fc8e39abade62",
+  "status": " M .github/workflows/ci.yml\n M .gitignore\n M README.md\n M backend/app/rag/embeddings.py\n M backend/app/rag/retriever.py\n M backend/app/services/chat_service.py\n M backend/app/services/llm_service.py\n M backend/scripts/evaluate_generation.py\n M docs/PROJECT_CLOSURE.md\n?? backend/app/core/observation.py\n?? backend/data/eval/compose.isolated.yml\n?? backend/data/eval/isolated.example.json\n?? backend/data/eval/pricing.example.json\n?? backend/data/eval/v1/\n?? backend/scripts/evaluate_rag_suite.py\n?? backend/scripts/rag_eval/\n?? backend/scripts/rag_eval_services.py\n?? backend/tests/test_rag_suite_asgi.py\n?? backend/tests/test_rag_suite_execution.py\n?? backend/tests/test_rag_suite_observer.py\n?? backend/tests/test_rag_suite_scoring.py\n?? docs/S1_RAG_EVALUATION.md\n",
+  "files": {
+    "backend/scripts/evaluate_rag_suite.py": "f529746264d968836a02c95e6cd33f744d2e8b960e4cbe5d79f372585ad6e81d",
+    "backend\\scripts\\rag_eval\\budget.py": "e95e3318fe2f4e3de937b54f10d4c3507dacc49328a4a94973fa1e405993c657",
+    "backend\\scripts\\rag_eval\\dataset.py": "9a1b909b26b852a649646b2e94120af68c1ccc949410244770d4c557902a6350",
+    "backend\\scripts\\rag_eval\\isolation.py": "dc461ac7b9191119bec6b030eeb88f868e0c10ca49ba9693f55eb2c83171e07d",
+    "backend\\scripts\\rag_eval\\judge.py": "222da68bcee284890af6fe0c16c70d01d662a030c70c960aecebb289f0a525de",
+    "backend\\scripts\\rag_eval\\records.py": "a379ee5ed0c6b04c52eca6236f1230d43fa7977c4146e442db7bbe7bdf661b98",
+    "backend\\scripts\\rag_eval\\reports.py": "4c27ecbd8ac985b24dc0eddd84d63db365748c9c64ef6f05edb2127a09300f15",
+    "backend\\scripts\\rag_eval\\runner.py": "7cdbee887465302a11d04639a5cf20557aab23f533328327b140a0ab29f488b8",
+    "backend\\scripts\\rag_eval\\scoring.py": "a043db2317ffacdad1fac8363211d818bf74136235ccbbaee441850d08c6b6d9",
+    "backend\\scripts\\rag_eval\\__init__.py": "56359fe5f5a593e4ece18a109356fbd7de8baa727ad51c0422f014bdf1c00d9b"
+  }
+}

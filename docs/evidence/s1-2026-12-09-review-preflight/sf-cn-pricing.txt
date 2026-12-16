@@ -1,0 +1,451 @@
+大模型 API 价格方案 - 硅基流动 SiliconFlow
+硅基流动产品上新：TokenPlus 词元优选，一站式 Token 智能调度与管理平台。主流模型 4.2 折起，调用稳定，企业级管理更省心，
+了解详情
+www.tokenplus.cn
+产品
+模型
+价格
+文档
+客户案例
+生态合作
+关于
+登录
+登录
+产品
+模型
+价格
+文档
+客户案例
+生态合作
+关于
+PRICING · 模型价格中心
+模型
+价格总览
+面向生产选型的模型价格页：一屏对比主流厂商与模型的输入、输出、缓存命中成本，帮助你快速判断性价比。
+搜索
+实时价格同步
+仅展示可用模型
+按厂商快速定位
+全部
+对话
+生图
+语音
+视频
+DeepSeek
+Qwen
+智谱
+Kimi
+蚂蚁百灵
+MiniMax
+腾讯混元
+百度
+智源研究院
+可图
+天翼 AI
+openmoss
+meituan-longcat
+Tongyi-MAI
+ByteDance
+FunAudioLLM
+对话模型
+厂商
+模型
+输入价格（M Tokens）
+输出价格（M Tokens）
+缓存价格（M Tokens）
+DeepSeek
+DeepSeek-V4.1-Flash
+deepseek-ai/DeepSeek-V4.1-Flash
+费用发生时段: 0点～2点/8点～24点
+¥ 2.00
+费用发生时段: 0点～2点/8点～24点
+¥ 8.00
+费用发生时段: 0点～2点/8点～24点
+¥ 0.04
+费用发生时段: 2点～8点
+¥ 1.00
+费用发生时段: 2点～8点
+¥ 4.00
+费用发生时段: 2点～8点
+¥ 0.02
+DeepSeek-V4-Flash
+deepseek-ai/DeepSeek-V4-Flash
+费用发生时段: 2点～8点
+¥ 1.50
+费用发生时段: 2点～8点
+¥ 4.50
+费用发生时段: 2点～8点
+¥ 0.15
+费用发生时段: 0点～2点/8点～24点
+¥ 3.00
+费用发生时段: 0点～2点/8点～24点
+¥ 9.00
+费用发生时段: 0点～2点/8点～24点
+¥ 0.30
+DeepSeek-V4-Pro
+deepseek-ai/DeepSeek-V4-Pro
+¥ 12.00
+¥ 24.00
+¥ 1.00
+DeepSeek-V3.2
+deepseek-ai/DeepSeek-V3.2
+¥ 4.00
+¥ 6.00
+¥ 0.40
+DeepSeek-V3.2 (Pro)
+Pro/deepseek-ai/DeepSeek-V3.2
+¥ 4.00
+¥ 6.00
+¥ 0.40
+DeepSeek-V3.1-Terminus
+deepseek-ai/DeepSeek-V3.1-Terminus
+¥ 4.00
+¥ 12.00
+¥ 0.40
+展开更多
+7
+个模型
+Qwen
+Qwen3.8-27B
+Qwen/Qwen3.8-27B
+¥ 3.00
+¥ 12.00
+-
+Qwen3.6-35B-A3B
+Qwen/Qwen3.6-35B-A3B
+¥ 1.80
+¥ 10.80
+-
+Qwen3.6-27B
+Qwen/Qwen3.6-27B
+¥ 3.00
+¥ 18.00
+-
+Qwen3.5-35B-A3B
+Qwen/Qwen3.5-35B-A3B
+输入 [0, 128k)
+¥ 0.40
+输入 [0, 128k)
+¥ 3.20
+-
+输入 [128k, +∞)
+¥ 1.60
+输入 [128k, +∞)
+¥ 12.80
+-
+Qwen3.5-27B
+Qwen/Qwen3.5-27B
+输入 [0, 128k)
+¥ 0.60
+输入 [0, 128k)
+¥ 4.80
+-
+输入 [128k, +∞)
+¥ 1.80
+输入 [128k, +∞)
+¥ 14.40
+-
+Qwen3.5-9B
+Qwen/Qwen3.5-9B
+输入 [0, 128k)
+¥ 0.50
+输入 [0, 128k)
+¥ 4.00
+-
+输入 [128k, +∞)
+¥ 1.50
+输入 [128k, +∞)
+¥ 12.00
+-
+展开更多
+28
+个模型
+智谱
+GLM-5.3-Flash
+zai-org/GLM-5.3-Flash
+¥ 0.80
+¥ 2.80
+¥ 0.23
+GLM-5.3
+zai-org/GLM-5.3
+¥ 8.00
+¥ 28.00
+¥ 2.00
+GLM-5.2
+zai-org/GLM-5.2
+¥ 8.00
+¥ 28.00
+¥ 2.00
+GLM-4.5-Air
+zai-org/GLM-4.5-Air
+¥ 1.00
+¥ 6.00
+-
+GLM-4-32B-0414
+THUDM/GLM-4-32B-0414
+¥ 1.89
+¥ 1.89
+-
+GLM-Z1-9B-0414
+THUDM/GLM-Z1-9B-0414
+免费
+免费
+-
+展开更多
+1
+个模型
+Kimi
+Kimi-K2.7-Code
+moonshotai/Kimi-K2.7-Code
+¥ 6.50
+¥ 27.00
+¥ 1.30
+Kimi-K2.6 (Pro)
+Pro/moonshotai/Kimi-K2.6
+¥ 6.50
+¥ 27.00
+¥ 1.10
+蚂蚁百灵
+Ling-flash-2.0
+inclusionAI/Ling-flash-2.0
+¥ 1.00
+¥ 4.00
+-
+腾讯混元
+Hunyuan-MT-7B
+tencent/Hunyuan-MT-7B
+免费
+免费
+-
+百度
+PaddleOCR-VL-1.5
+PaddlePaddle/PaddleOCR-VL-1.5
+免费
+免费
+-
+智源研究院
+bge-m3
+BAAI/bge-m3
+免费
+-
+-
+bge-reranker-v2-m3
+BAAI/bge-reranker-v2-m3
+免费
+-
+-
+bge-large-en-v1.5
+BAAI/bge-large-en-v1.5
+免费
+-
+-
+bge-large-zh-v1.5
+BAAI/bge-large-zh-v1.5
+免费
+-
+-
+bge-m3 (Pro)
+Pro/BAAI/bge-m3
+¥ 0.07
+-
+-
+bge-reranker-v2-m3 (Pro)
+Pro/BAAI/bge-reranker-v2-m3
+¥ 0.07
+-
+-
+天翼 AI
+Xing4.1-Preview
+XingChenAGI/Xing4.1-Preview
+免费
+免费
+免费
+meituan-longcat
+LongCat-2.0
+meituan-longcat/LongCat-2.0
+¥ 5.00
+¥ 20.00
+¥ 0.10
+ByteDance
+Seed-OSS-36B-Instruct
+ByteDance-Seed/Seed-OSS-36B-Instruct
+¥ 1.50
+¥ 4.00
+-
+生图模型
+厂商
+模型
+计费项 / 价格
+Qwen
+Qwen-Image-Edit-2509
+Qwen/Qwen-Image-Edit-2509
+生成图片
+每图片
+¥ 0.30
+Qwen-Image-Edit
+Qwen/Qwen-Image-Edit
+生成图片
+每图片
+¥ 0.30
+Qwen-Image
+Qwen/Qwen-Image
+生成图片
+每图片
+¥ 0.30
+可图
+Kolors
+Kwai-Kolors/Kolors
+生成图片
+每图片
+免费
+openmoss
+MOSS-Image
+OpenMOSS-Team/MOSS-Image
+生成图片
+每图片
+¥ 0.30
+Tongyi-MAI
+Z-Image-Turbo
+Tongyi-MAI/Z-Image-Turbo
+生成图片
+每图片
+¥ 0.10
+Z-Image
+Tongyi-MAI/Z-Image
+生成图片
+每图片
+¥ 0.30
+语音模型
+厂商
+模型
+计费项 / 价格
+Qwen
+Qwen3-ASR-1.7B
+Qwen/Qwen3-ASR-1.7B
+输入音频时长（s）
+每秒
+¥ 0.00022
+天翼 AI
+Xing-Audio4.0-ASR-Preview
+XingChenAGI/Xing-Audio4.0-ASR-Preview
+输入音频时长（s）
+每秒
+¥ 0.000168
+XingChenASR V3.2-Ultra
+XingChenAGI/XingChenASR-V3.2-Ultra
+输入音频时长（s）
+每秒
+免费
+XingChenGSR V1.0
+XingChenAGI/XingChenGSR-V1.0
+输入音频时长（s）
+每秒
+免费
+XingChenASR-Diarize-V3.0
+XingChenAGI/XingChenASR-Diarize-V3.0
+输入音频时长（s）
+每秒
+免费
+XingChenASR V3.2
+XingChenAGI/XingChenASR-V3.2
+输入音频时长（s）
+每秒
+免费
+openmoss
+MOSS-TTSD-v0.5
+fnlp/MOSS-TTSD-v0.5
+输入 UTF-8 字节
+每千字符（UTF-8）
+¥ 0.05
+FunAudioLLM
+FunAudioLLM/CosyVoice2-0.5B
+FunAudioLLM/CosyVoice2-0.5B
+输入 UTF-8 字节
+每千字符（UTF-8）
+¥ 0.05
+SenseVoiceSmall
+FunAudioLLM/SenseVoiceSmall
+输入 UTF-8 字节
+每千字符（UTF-8）
+免费
+视频模型
+厂商
+模型
+计费项 / 价格
+MiniMax
+MiniMax-H3
+MiniMaxAI/MiniMax-H3
+请求视频秒数
+每秒
+¥ 0.50
+常见问题
+硅基流动的模型计费方式是怎样的？
+支持按量计费与企业定制，价格按模型类别分别计价。
+对话模型按 M Tokens 计价（输入 / 输出 / 缓存分别计价），部分模型采用分时计价、阶梯计价，并非所有模型均支持缓存命中，以模型详情页显示为准。
+生图模型按“每图片”计价。
+语音模型按“每千字符”（输入 UTF-8 字节）与“每秒”（输入音频时长）计价。
+视频模型按“每秒”（请求视频秒数）计价。
+价格页能看到哪些信息？
+一屏对比主流厂商与模型的输入价、输出价与缓存命中价，帮助快速判断性价比。
+实时价格同步，以页面实时口径为准。
+仅展示当前可用模型。
+支持按厂商快速定位。
+什么是“缓存价格”？能省多少？
+缓存命中部分按远低于普通输入的价格计费，是降本的关键杠杆。
+示例：DeepSeek-V3.2 输入 ¥4.00 / M Tokens，缓存价 ¥0.40 / M Tokens，约为普通输入的 1/10，具体价格以页面实时展示为准。
+对客服、RAG 等“前缀固定、query 多变”场景降本效果显著。
+什么是分时（峰谷）计价？
+部分模型区分高峰与低谷时段，低谷时段单价更低。
+以 DeepSeek-V4.1-Flash 的输入价格为例，费用发生时段在 0 点～2 点/8 点～24 点为 ¥ 2.00/M Tokens，在 2 点～8 点为 ¥ 1.00/M Tokens，等于低谷时段价格享五折优惠。具体价格以页面实时展示为准。
+把离线批处理、数据清洗等非实时任务调度到低谷时段，整体成本更省。
+什么是阶梯计价？
+部分模型按上下文长度分段定价，长度越长、单价越高。
+以 Qwen3.5-27B 的输入价格为例，输入长度 [0, 128k) 为 ¥ 0.60/M Tokens，输入长度 [128k, +∞) 为 ¥ 1.80/M Tokens。具体价格以页面实时展示为准。
+对于支持分段定价的模型，合理管理上下文，通过分段等方式可有效降低 Token 消耗。
+有免费额度或免费模型吗？
+有，硅基流动平台有多个模型免费，新用户通常还享有注册赠送额度。
+免费模型示例：Xing4.0-29B、Hunyuan-MT-7B、PaddleOCR-VL-1.5、bge-m3、bge-reranker-v2-m3、Kolors、SenseVoiceSmall，覆盖对话与翻译、向量与重排、图像与语音等场景。
+免费档适合试错与兜底，按场景选择合适的模型，比如文档解析需求，可调用 PaddleOCR-VL-1.5，专门用于处理扫描件、表格、多语言文档等任务，在很多场景下已够用，根据实际情况评估。
+企业采购有专门价格或方案吗？
+有，支持企业定制，可结合预留实例等方案。
+企业级稳定需求可参考
+预留实例
+与
+私有化方案
+。
+具体报价可
+预约咨询
+。
+加速 AGI 普惠人类
+SiliconFlow 国际站
+页面
+价格
+文档
+客户案例
+生态合作
+公司介绍
+开发者说
+产品
+大模型云服务
+AI 算力运营服务
+TokenPlus 词元优选
+预留实例
+私有化大模型服务平台
+私有化大模型服务网关
+法律
+用户协议
+隐私协议
+关注官方公众号
+微信交流群
+联系我们
+业务咨询：
+需求反馈
+市场合作：
+contact@siliconflow.cn
+地址：
+北京市海淀区中关村东路 1 号院 8 号楼 D 座 23 层 2301
+© 北京硅基流动科技股份有限公司 2026 版权所有
+京公网安备11010802044458
+京ICP备2024051511号-1
+增值电信业务经营许可证:京B2-20242084
+Beijing-GuiJiLiuDongAIYunFuWu-20251201S0112

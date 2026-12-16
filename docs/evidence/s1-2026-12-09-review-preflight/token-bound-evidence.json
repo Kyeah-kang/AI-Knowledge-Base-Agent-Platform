@@ -1,0 +1,13 @@
+{
+  "verified_at": "2026-12-09T21:13:48+08:00",
+  "source_url": "https://api-docs.deepseek.com/zh-cn/quick_start/token_usage/",
+  "artifact_url": "https://cdn.deepseek.com/api-docs/deepseek_v4_tokenizer.zip",
+  "archive_sha256": "e7310d1dafe0a86d8a5629fe78a7c763760f651db9b8682718a1781dcd6fe495",
+  "tokenizer_json_sha256": "89085f12ef79460ac5f66d1119325ddfc694b4ab209d80bbd81d35f081dc9614",
+  "scope": "text-only, fresh session, one system and one user message; no tools/images/reasoning",
+  "method": "For the vendor-linked tokenizer: no expanding normalizer; ByteLevel maps each UTF-8 byte to one initial symbol; all 256 symbols exist; BPE merges cannot increase token count. Compact JSON includes at least all content bytes. Reserve another 4096 tokens for framing and server-side template overhead.",
+  "interpretation": "Verified locally from a vendor-published artifact, not a statement that the vendor guarantees this formula. Actual usage exceeding any reservation stops further execution.",
+  "embedding_scope": "Free BAAI/bge-m3 only; actual queries and small index batches fit bytes+4096; verify reported usage and dimension on first authorized response; no automatic Pro fallback.",
+  "max_tokens_per_utf8_byte": 1,
+  "framing_tokens": 4096
+}

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+    "scripts/evaluate_rag_suite.py",
+    "judge",
+    "--retry-failed",
+    "--profile",
+    "isolated",
+    "--profile-file",
+    "data/eval/isolated.candidate.local.json",
+    "--pricing-quote",
+    "data/eval/pricing.final.local.json",
+    "--max-cost-cny",
+    "14",
+    "--output",
+    "data/eval/runs/real-candidate-holdout-2026-12-10"
+  ],
+  "exit_code": 2,
+  "finished_at": "2026-12-10T08:55:39.121415+00:00"
+}

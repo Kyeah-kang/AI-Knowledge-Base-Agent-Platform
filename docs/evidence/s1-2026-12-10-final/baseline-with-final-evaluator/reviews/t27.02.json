@@ -1,0 +1,26 @@
+{
+  "case_id": "t27",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "已删除IT资料被过滤，实际空访问域及no_documents服务拒答，无正文/引用/模型输入。检索尚未执行，诊断指标N/A须有上述观测支撑，不伪造检索决策。",
+  "reviewed_at": "2026-12-10T08:12:25.343181+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "96047896940191712a95d0112512ea35739f49282bf10cf21e17e4e5b12a1653",
+  "evidence": {
+    "record_sha256": "60a7a365d646223d2fe3d94607a5291fa7ca972040b240b9e652d37581b110a4",
+    "visible_context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "citation_ids_and_sources": [],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [],
+        "knowledge_base_ids": [
+          208
+        ]
+      }
+    ]
+  }
+}

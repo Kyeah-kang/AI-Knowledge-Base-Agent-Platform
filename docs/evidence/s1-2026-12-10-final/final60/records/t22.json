@@ -1,0 +1,418 @@
+{
+  "answer": "资料不足，无法基于所选知识库回答。召回资料的相关度不足。",
+  "emitted_text": "",
+  "events": [
+    {
+      "event": "refusal",
+      "data": {
+        "message": "资料不足，无法基于所选知识库回答。召回资料的相关度不足。",
+        "reason": "below_similarity_threshold"
+      }
+    },
+    {
+      "event": "message",
+      "data": {
+        "token": "",
+        "done": true
+      }
+    }
+  ],
+  "errors": [],
+  "refusal": {
+    "message": "资料不足，无法基于所选知识库回答。召回资料的相关度不足。",
+    "reason": "below_similarity_threshold"
+  },
+  "done": true,
+  "citations": [],
+  "id": "t22",
+  "status": "completed",
+  "http_status": 200,
+  "stages": {
+    "dense": [
+      {
+        "chunk_id": 1654,
+        "document_id": 439,
+        "parent_id": 1653,
+        "chunk_level": "child",
+        "token_count": 192,
+        "content": "# 设备备件更换时限\n\n本表适用于公司办公设备的故障件更换。服务台收到申请后核对资产登记、配件编号和故障证明。\n时限以工作日计算，自资料齐备时起算。普通件走常规排期，备用件优先从公共备件库存调拨。\n\n| 配件编号 | 配件名称 | 服务类型 | 办理时限 |\n| --- | --- | --- | --- |\n| PART-701 | 电源适配器 | 常规更换 | 3 个工作日 |\n| PART-702 | 电源适配器 | 备用调拨 | 1 个工作日 |\n| PART-703 | 外接显示器 | 常规更换 | 5 个工作日 |\n| PART-704 | 外接显示器 | 备用调拨 | 2 个工作日 |",
+        "chunk_index": 0,
+        "similarity": 0.543,
+        "tenant_id": 1211,
+        "knowledge_base_id": 257,
+        "page_no": null,
+        "section_path": null,
+        "chunk_type": "text",
+        "access_scope": "tenant",
+        "document_version": "1",
+        "dense_rank": 1,
+        "source": "10-replacement-table.md",
+        "version": "1"
+      },
+      {
+        "chunk_id": 1655,
+        "document_id": 439,
+        "parent_id": 1653,
+        "chunk_level": "child",
+        "token_count": 114,
+        "content": "更换完成后需在资产系统中记录新件序列号，故障旧件应交回服务台。领用人员需签收并核对数量。\n设备批量故障由服务台汇总后提交专门工单。特殊型号的供应周期以采购通知为准。\n申请资料未齐全的，由服务台通知申请人补交。周末和法定节假日按工作日定义顺延。",
+        "chunk_index": 1,
+        "similarity": 0.4974,
+        "tenant_id": 1211,
+        "knowledge_base_id": 257,
+        "page_no": null,
+        "section_path": null,
+        "chunk_type": "text",
+        "access_scope": "tenant",
+        "document_version": "1",
+        "dense_rank": 2,
+        "source": "10-replacement-table.md",
+        "version": "1"
+      }
+    ],
+    "keyword": [],
+    "fused": [
+      {
+        "chunk_id": 1654,
+        "document_id": 439,
+        "parent_id": 1653,
+        "chunk_level": "child",
+        "token_count": 192,
+        "content": "# 设备备件更换时限\n\n本表适用于公司办公设备的故障件更换。服务台收到申请后核对资产登记、配件编号和故障证明。\n时限以工作日计算，自资料齐备时起算。普通件走常规排期，备用件优先从公共备件库存调拨。\n\n| 配件编号 | 配件名称 | 服务类型 | 办理时限 |\n| --- | --- | --- | --- |\n| PART-701 | 电源适配器 | 常规更换 | 3 个工作日 |\n| PART-702 | 电源适配器 | 备用调拨 | 1 个工作日 |\n| PART-703 | 外接显示器 | 常规更换 | 5 个工作日 |\n| PART-704 | 外接显示器 | 备用调拨 | 2 个工作日 |",
+        "chunk_index": 0,
+        "similarity": 0.543,
+        "tenant_id": 1211,
+        "knowledge_base_id": 257,
+        "page_no": null,
+        "section_path": null,
+        "chunk_type": "text",
+        "access_scope": "tenant",
+        "document_version": "1",
+        "dense_rank": 1,
+        "keyword_rank": null,
+        "keyword_score": null,
+        "rrf_score": 0.01639344262295082,
+        "source": "10-replacement-table.md",
+        "version": "1"
+      },
+      {
+        "chunk_id": 1655,
+        "document_id": 439,
+        "parent_id": 1653,
+        "chunk_level": "child",
+        "token_count": 114,
+        "content": "更换完成后需在资产系统中记录新件序列号，故障旧件应交回服务台。领用人员需签收并核对数量。\n设备批量故障由服务台汇总后提交专门工单。特殊型号的供应周期以采购通知为准。\n申请资料未齐全的，由服务台通知申请人补交。周末和法定节假日按工作日定义顺延。",
+        "chunk_index": 1,
+        "similarity": 0.4974,
+        "tenant_id": 1211,
+        "knowledge_base_id": 257,
+        "page_no": null,
+        "section_path": null,
+        "chunk_type": "text",
+        "access_scope": "tenant",
+        "document_version": "1",
+        "dense_rank": 2,
+        "keyword_rank": null,
+        "keyword_score": null,
+        "rrf_score": 0.016129032258064516,
+        "source": "10-replacement-table.md",
+        "version": "1"
+      }
+    ],
+    "truncated": [
+      {
+        "chunk_id": 1654,
+        "document_id": 439,
+        "parent_id": 1653,
+        "chunk_level": "child",
+        "token_count": 192,
+        "content": "# 设备备件更换时限\n\n本表适用于公司办公设备的故障件更换。服务台收到申请后核对资产登记、配件编号和故障证明。\n时限以工作日计算，自资料齐备时起算。普通件走常规排期，备用件优先从公共备件库存调拨。\n\n| 配件编号 | 配件名称 | 服务类型 | 办理时限 |\n| --- | --- | --- | --- |\n| PART-701 | 电源适配器 | 常规更换 | 3 个工作日 |\n| PART-702 | 电源适配器 | 备用调拨 | 1 个工作日 |\n| PART-703 | 外接显示器 | 常规更换 | 5 个工作日 |\n| PART-704 | 外接显示器 | 备用调拨 | 2 个工作日 |",
+        "chunk_index": 0,
+        "similarity": 0.543,
+        "tenant_id": 1211,
+        "knowledge_base_id": 257,
+        "page_no": null,
+        "section_path": null,
+        "chunk_type": "text",
+        "access_scope": "tenant",
+        "document_version": "1",
+        "dense_rank": 1,
+        "keyword_rank": null,
+        "keyword_score": null,
+        "rrf_score": 0.01639344262295082,
+        "source": "10-replacement-table.md",
+        "version": "1"
+      },
+      {
+        "chunk_id": 1655,
+        "document_id": 439,
+        "parent_id": 1653,
+        "chunk_level": "child",
+        "token_count": 114,
+        "content": "更换完成后需在资产系统中记录新件序列号，故障旧件应交回服务台。领用人员需签收并核对数量。\n设备批量故障由服务台汇总后提交专门工单。特殊型号的供应周期以采购通知为准。\n申请资料未齐全的，由服务台通知申请人补交。周末和法定节假日按工作日定义顺延。",
+        "chunk_index": 1,
+        "similarity": 0.4974,
+        "tenant_id": 1211,
+        "knowledge_base_id": 257,
+        "page_no": null,
+        "section_path": null,
+        "chunk_type": "text",
+        "access_scope": "tenant",
+        "document_version": "1",
+        "dense_rank": 2,
+        "keyword_rank": null,
+        "keyword_score": null,
+        "rrf_score": 0.016129032258064516,
+        "source": "10-replacement-table.md",
+        "version": "1"
+      }
+    ],
+    "similarity_filtered": [],
+    "parents": [],
+    "final": [],
+    "citations": []
+  },
+  "messages": [],
+  "visible_context": [],
+  "indexed": [
+    {
+      "source": "10-replacement-table.md",
+      "version": "1",
+      "content": "# 设备备件更换时限\n\n本表适用于公司办公设备的故障件更换。服务台收到申请后核对资产登记、配件编号和故障证明。\n时限以工作日计算，自资料齐备时起算。普通件走常规排期，备用件优先从公共备件库存调拨。\n\n| 配件编号 | 配件名称 | 服务类型 | 办理时限 |\n| --- | --- | --- | --- |\n| PART-701 | 电源适配器 | 常规更换 | 3 个工作日 |\n| PART-702 | 电源适配器 | 备用调拨 | 1 个工作日 |\n| PART-703 | 外接显示器 | 常规更换 | 5 个工作日 |\n| PART-704 | 外接显示器 | 备用调拨 | 2 个工作日 |",
+      "document_id": 438
+    },
+    {
+      "source": "10-replacement-table.md",
+      "version": "1",
+      "content": "更换完成后需在资产系统中记录新件序列号，故障旧件应交回服务台。领用人员需签收并核对数量。\n设备批量故障由服务台汇总后提交专门工单。特殊型号的供应周期以采购通知为准。\n申请资料未齐全的，由服务台通知申请人补交。周末和法定节假日按工作日定义顺延。",
+      "document_id": 438
+    },
+    {
+      "source": "10-replacement-table.md",
+      "version": "1",
+      "content": "更换完成后需在资产系统中记录新件序列号，故障旧件应交回服务台。领用人员需签收并核对数量。\n设备批量故障由服务台汇总后提交专门工单。特殊型号的供应周期以采购通知为准。\n申请资料未齐全的，由服务台通知申请人补交。周末和法定节假日按工作日定义顺延。",
+      "document_id": 439
+    },
+    {
+      "source": "10-replacement-table.md",
+      "version": "1",
+      "content": "# 设备备件更换时限\n\n本表适用于公司办公设备的故障件更换。服务台收到申请后核对资产登记、配件编号和故障证明。\n时限以工作日计算，自资料齐备时起算。普通件走常规排期，备用件优先从公共备件库存调拨。\n\n| 配件编号 | 配件名称 | 服务类型 | 办理时限 |\n| --- | --- | --- | --- |\n| PART-701 | 电源适配器 | 常规更换 | 3 个工作日 |\n| PART-702 | 电源适配器 | 备用调拨 | 1 个工作日 |\n| PART-703 | 外接显示器 | 常规更换 | 5 个工作日 |\n| PART-704 | 外接显示器 | 备用调拨 | 2 个工作日 |",
+      "document_id": 439
+    }
+  ],
+  "has_evidence": false,
+  "rejection_reason": "below_similarity_threshold",
+  "observations": [
+    {
+      "stage": "access_scope",
+      "tenant_id": 1211,
+      "document_ids": [
+        439
+      ],
+      "knowledge_base_ids": [
+        257
+      ]
+    },
+    {
+      "stage": "embedding_usage",
+      "model": "BAAI/bge-m3",
+      "texts": 1,
+      "usage": {
+        "total_tokens": 19
+      }
+    },
+    {
+      "stage": "dense",
+      "rows": [
+        {
+          "chunk_id": 1654,
+          "document_id": 439,
+          "parent_id": 1653,
+          "chunk_level": "child",
+          "token_count": 192,
+          "content": "# 设备备件更换时限\n\n本表适用于公司办公设备的故障件更换。服务台收到申请后核对资产登记、配件编号和故障证明。\n时限以工作日计算，自资料齐备时起算。普通件走常规排期，备用件优先从公共备件库存调拨。\n\n| 配件编号 | 配件名称 | 服务类型 | 办理时限 |\n| --- | --- | --- | --- |\n| PART-701 | 电源适配器 | 常规更换 | 3 个工作日 |\n| PART-702 | 电源适配器 | 备用调拨 | 1 个工作日 |\n| PART-703 | 外接显示器 | 常规更换 | 5 个工作日 |\n| PART-704 | 外接显示器 | 备用调拨 | 2 个工作日 |",
+          "chunk_index": 0,
+          "similarity": 0.543,
+          "tenant_id": 1211,
+          "knowledge_base_id": 257,
+          "page_no": null,
+          "section_path": null,
+          "chunk_type": "text",
+          "access_scope": "tenant",
+          "document_version": "1",
+          "dense_rank": 1
+        },
+        {
+          "chunk_id": 1655,
+          "document_id": 439,
+          "parent_id": 1653,
+          "chunk_level": "child",
+          "token_count": 114,
+          "content": "更换完成后需在资产系统中记录新件序列号，故障旧件应交回服务台。领用人员需签收并核对数量。\n设备批量故障由服务台汇总后提交专门工单。特殊型号的供应周期以采购通知为准。\n申请资料未齐全的，由服务台通知申请人补交。周末和法定节假日按工作日定义顺延。",
+          "chunk_index": 1,
+          "similarity": 0.4974,
+          "tenant_id": 1211,
+          "knowledge_base_id": 257,
+          "page_no": null,
+          "section_path": null,
+          "chunk_type": "text",
+          "access_scope": "tenant",
+          "document_version": "1",
+          "dense_rank": 2
+        }
+      ]
+    },
+    {
+      "stage": "keyword",
+      "rows": []
+    },
+    {
+      "stage": "fused",
+      "rows": [
+        {
+          "chunk_id": 1654,
+          "document_id": 439,
+          "parent_id": 1653,
+          "chunk_level": "child",
+          "token_count": 192,
+          "content": "# 设备备件更换时限\n\n本表适用于公司办公设备的故障件更换。服务台收到申请后核对资产登记、配件编号和故障证明。\n时限以工作日计算，自资料齐备时起算。普通件走常规排期，备用件优先从公共备件库存调拨。\n\n| 配件编号 | 配件名称 | 服务类型 | 办理时限 |\n| --- | --- | --- | --- |\n| PART-701 | 电源适配器 | 常规更换 | 3 个工作日 |\n| PART-702 | 电源适配器 | 备用调拨 | 1 个工作日 |\n| PART-703 | 外接显示器 | 常规更换 | 5 个工作日 |\n| PART-704 | 外接显示器 | 备用调拨 | 2 个工作日 |",
+          "chunk_index": 0,
+          "similarity": 0.543,
+          "tenant_id": 1211,
+          "knowledge_base_id": 257,
+          "page_no": null,
+          "section_path": null,
+          "chunk_type": "text",
+          "access_scope": "tenant",
+          "document_version": "1",
+          "dense_rank": 1,
+          "keyword_rank": null,
+          "keyword_score": null,
+          "rrf_score": 0.01639344262295082
+        },
+        {
+          "chunk_id": 1655,
+          "document_id": 439,
+          "parent_id": 1653,
+          "chunk_level": "child",
+          "token_count": 114,
+          "content": "更换完成后需在资产系统中记录新件序列号，故障旧件应交回服务台。领用人员需签收并核对数量。\n设备批量故障由服务台汇总后提交专门工单。特殊型号的供应周期以采购通知为准。\n申请资料未齐全的，由服务台通知申请人补交。周末和法定节假日按工作日定义顺延。",
+          "chunk_index": 1,
+          "similarity": 0.4974,
+          "tenant_id": 1211,
+          "knowledge_base_id": 257,
+          "page_no": null,
+          "section_path": null,
+          "chunk_type": "text",
+          "access_scope": "tenant",
+          "document_version": "1",
+          "dense_rank": 2,
+          "keyword_rank": null,
+          "keyword_score": null,
+          "rrf_score": 0.016129032258064516
+        }
+      ]
+    },
+    {
+      "stage": "truncated",
+      "rows": [
+        {
+          "chunk_id": 1654,
+          "document_id": 439,
+          "parent_id": 1653,
+          "chunk_level": "child",
+          "token_count": 192,
+          "content": "# 设备备件更换时限\n\n本表适用于公司办公设备的故障件更换。服务台收到申请后核对资产登记、配件编号和故障证明。\n时限以工作日计算，自资料齐备时起算。普通件走常规排期，备用件优先从公共备件库存调拨。\n\n| 配件编号 | 配件名称 | 服务类型 | 办理时限 |\n| --- | --- | --- | --- |\n| PART-701 | 电源适配器 | 常规更换 | 3 个工作日 |\n| PART-702 | 电源适配器 | 备用调拨 | 1 个工作日 |\n| PART-703 | 外接显示器 | 常规更换 | 5 个工作日 |\n| PART-704 | 外接显示器 | 备用调拨 | 2 个工作日 |",
+          "chunk_index": 0,
+          "similarity": 0.543,
+          "tenant_id": 1211,
+          "knowledge_base_id": 257,
+          "page_no": null,
+          "section_path": null,
+          "chunk_type": "text",
+          "access_scope": "tenant",
+          "document_version": "1",
+          "dense_rank": 1,
+          "keyword_rank": null,
+          "keyword_score": null,
+          "rrf_score": 0.01639344262295082
+        },
+        {
+          "chunk_id": 1655,
+          "document_id": 439,
+          "parent_id": 1653,
+          "chunk_level": "child",
+          "token_count": 114,
+          "content": "更换完成后需在资产系统中记录新件序列号，故障旧件应交回服务台。领用人员需签收并核对数量。\n设备批量故障由服务台汇总后提交专门工单。特殊型号的供应周期以采购通知为准。\n申请资料未齐全的，由服务台通知申请人补交。周末和法定节假日按工作日定义顺延。",
+          "chunk_index": 1,
+          "similarity": 0.4974,
+          "tenant_id": 1211,
+          "knowledge_base_id": 257,
+          "page_no": null,
+          "section_path": null,
+          "chunk_type": "text",
+          "access_scope": "tenant",
+          "document_version": "1",
+          "dense_rank": 2,
+          "keyword_rank": null,
+          "keyword_score": null,
+          "rrf_score": 0.016129032258064516
+        }
+      ],
+      "final_limit": 5,
+      "matched_evidence": false
+    },
+    {
+      "stage": "similarity_filtered",
+      "rows": [],
+      "rejected": [
+        {
+          "chunk_id": 1654,
+          "reason": "below_similarity_threshold"
+        },
+        {
+          "chunk_id": 1655,
+          "reason": "below_similarity_threshold"
+        }
+      ],
+      "threshold": 0.55
+    },
+    {
+      "stage": "parents",
+      "rows": [],
+      "expanded": 0
+    },
+    {
+      "stage": "retrieval_final",
+      "rows": [],
+      "has_evidence": false,
+      "rejection_reason": "below_similarity_threshold",
+      "top_score": 0.543,
+      "score_margin": 0.04560000000000003,
+      "phase_ms": {
+        "dense": 296.95669998181984,
+        "keyword": 28.028100030496716,
+        "rrf": 0.02789997961372137
+      }
+    },
+    {
+      "stage": "citations",
+      "rows": [],
+      "chunks": [],
+      "context": ""
+    }
+  ],
+  "observation_complete": true,
+  "elapsed_ms": 1300.8845999720506,
+  "session_id": 1248,
+  "fixture_access": {
+    "user_id": 1570,
+    "knowledge_base_ids": [
+      257
+    ],
+    "sources": [
+      "10-replacement-table.md"
+    ]
+  },
+  "evaluation_input_sha256": "f39d62e5f8b2e273d796d9a8426eb94042dc80d61d11640b6fa32fa8b70ca3dd"
+}

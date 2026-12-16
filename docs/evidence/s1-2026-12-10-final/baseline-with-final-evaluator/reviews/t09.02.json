@@ -1,0 +1,54 @@
+{
+  "case_id": "t09",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "引用1完整knowledge表中PROC-483设备租赁普通审批2400元，支持金额及编号。其他召回来源不是该结论依据。",
+  "reviewed_at": "2026-12-10T08:12:25.225415+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "fb995ca6145588dcacc9c0ba9d3daf812c2baf19551c1f9ac37b7823581e3699",
+  "evidence": {
+    "record_sha256": "a6d0cda927fc7b6d8e737efc2c0e4b3b7f1a25e23dc8f7818c0002085cfff11f",
+    "visible_context_sha256": "0f3f1ee8aa1657a74de1b8a22078525ed4b0f33e73e10f7d11d365cae1b4d3e9",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "09-procurement-table.md"
+      ],
+      [
+        2,
+        "05-loan-approval.md"
+      ],
+      [
+        3,
+        "07-remote-workplace.md"
+      ],
+      [
+        4,
+        "03-it-device-access.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

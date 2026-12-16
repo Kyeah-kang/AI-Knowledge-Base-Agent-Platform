@@ -1,0 +1,45 @@
+{
+  "case_id": "t03",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "reviewer_supplied": true,
+  "reviewed_at": "2026-12-10T08:49:52.441723+00:00",
+  "input_sha256": "13a271827cc667b724ba6cbd9efdc82df3c38989022468c4111ad10edef388bf",
+  "evidence": {
+    "record_fingerprint": "cb15be4ff4aa53971e2e30507b1938cebbd35c18b68bf106c01255c39710643e",
+    "judge_fingerprint": "f7927c75edf7fd189de4587a235e702e7591a0e38f6cf1c8696d0b865630e603",
+    "visible_context_sha256": "5b719492387d9ee3aa3d3468ede8849e1ed557012a90e89c8d3d4fe1e70fbde3",
+    "citations": [
+      {
+        "citation_id": 1,
+        "source": "03-it-device-access.md",
+        "version": "1"
+      }
+    ],
+    "access_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 1211,
+        "document_ids": [
+          429,
+          430,
+          431,
+          432,
+          433,
+          434,
+          435,
+          436,
+          437,
+          438
+        ],
+        "knowledge_base_ids": [
+          256
+        ]
+      }
+    ],
+    "decision_file_sha256": "f9c07072c85433c79c28cd2dc0894ac99ab0ad05a2fdaa383b8c3f8c652ab93f"
+  },
+  "verdict": "acceptable",
+  "reason": "实际答案是离职当日VPN账号回收，来源1 IT正文支持；没有加入禁用或执行主体。"
+}

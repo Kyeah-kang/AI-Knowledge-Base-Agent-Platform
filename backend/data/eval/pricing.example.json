@@ -1,0 +1,17 @@
+{
+  "verified": false,
+  "currency": "CNY",
+  "verified_on": "2026-12-08",
+  "source_urls": [],
+  "token_bound": {
+    "method": "utf8_bytes_plus_framing",
+    "max_tokens_per_utf8_byte": 1,
+    "framing_tokens": 1024,
+    "verified": false
+  },
+  "note": "Not a quote. Replace rates, verified bounds, date and provider URLs after checking the actual provider. This example intentionally refuses real execution.",
+  "models": {
+    "deepseek-chat": {"input_per_million": 0, "output_per_million": 0, "input_token_cap": 40000},
+    "BAAI/bge-m3": {"input_per_million": 0, "output_per_million": 0, "input_token_cap": 100000}
+  }
+}

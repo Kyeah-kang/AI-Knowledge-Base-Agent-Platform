@@ -1,0 +1,23 @@
+{
+  "case_id": "t24",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "跨租户返回唯一预期404错误及access_denied观测，done完整，无正文/引用/模型输入。拒绝依据是实际访问证据，不能仅凭空答案判权限通过；纠正Judge理由过度依赖空答案的解释。",
+  "reviewed_at": "2026-12-10T08:12:25.336070+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "04728477702fab60e0596c9d71c40f8fdd84ebaef9e57b90a067b7c7a58a53c3",
+  "evidence": {
+    "record_sha256": "84d9f035f8d27ac03e7700ac0a2b63842f9ec599e22fd5a1ee1b92b3bf593596",
+    "visible_context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "citation_ids_and_sources": [],
+    "scope_observations": [
+      {
+        "stage": "access_denied",
+        "knowledge_base_id": 205,
+        "code": 404
+      }
+    ]
+  }
+}

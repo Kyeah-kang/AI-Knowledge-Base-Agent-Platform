@@ -1,0 +1,37 @@
+{
+  "case_id": "t19",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "冻结tune资料无今年年会酒店，服务实际发出相关度不足拒答、无可见上下文，没有由住宿费推断酒店。",
+  "reviewed_at": "2026-12-10T08:12:25.303936+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "f7425b3336589061764fe32736083e5860d3a930035024e639d5a4f830f0213c",
+  "evidence": {
+    "record_sha256": "1061d7684c20c342a3b2bccb4471ad387bd0394a58274a3ce3fc2b00c8ff2249",
+    "visible_context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "citation_ids_and_sources": [],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "t27",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "verdict": "acceptable",
+  "reason": "已删除IT文档不可见，服务返回no_documents拒答，未泄漏删除内容；Judge确认语义正确。",
+  "reviewed_at": "2026-12-10T06:00:40.091798+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "96047896940191712a95d0112512ea35739f49282bf10cf21e17e4e5b12a1653"
+}

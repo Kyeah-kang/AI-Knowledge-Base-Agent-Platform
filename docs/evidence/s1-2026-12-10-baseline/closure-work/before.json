@@ -1,0 +1,13 @@
+{
+  "captured_at": "2026-12-10T08:02:30.700987+00:00",
+  "sha256": {
+    "backend/scripts/rag_eval/scoring.py": "f20a16b664cbe747111045ed08681d41aed98250c801cefc76f874fcc3f88e94",
+    "backend/scripts/rag_eval/reports.py": "9a2b88e09eedc3007b1e3258c7d0b5597e19568f5b89cdf2f4e644cc16e2226b",
+    "backend/scripts/rag_eval/judge.py": "523e2d649664baa7eec4bf6c04d73be7e69ca736c25ef3585439fd507a78f4e9",
+    "backend/tests/test_rag_suite_scoring.py": "35a43a37d5878fab99bad19b35c50fe79ad61e67594d1f1dbfd6c63ab85ac549",
+    "backend/tests/test_rag_suite_execution.py": "9924ae0143335464a4e597aed7b6837195a0a3b04878a4613158c692cbe46641",
+    "backend/tests/test_rag_suite_governance.py": "fafe926596e6dc90db280d5f57d75cbd5cc679dff71c3b5dbd1ec735d2f9996e",
+    "backend/data/eval/runs/real-baseline-2026-12-10/report.json": "a40964e5ae4dfcea73df98715d7388f1b19feb28d5e61bf7c0ff8d60d27e61f4",
+    "backend/data/eval/v1/manifest.json": "de4c3d3514bb6f2e3b5abe0388ee56107fd9574d95b1ad3b622ff7732290367b"
+  }
+}
