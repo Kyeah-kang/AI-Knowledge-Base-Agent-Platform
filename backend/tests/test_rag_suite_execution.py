@@ -9,6 +9,8 @@ from types import SimpleNamespace
 import httpx
 import pytest
 
+from app.core.config import settings
+from app.rag.embeddings import EmbeddingService
 from scripts.evaluate_generation import judge_item, local_citation_score
 from scripts.evaluate_rag_suite import main, replay
 from scripts.rag_eval.budget import BudgetStopped, BudgetTransport, Ledger, request_context
@@ -17,6 +19,7 @@ from scripts.rag_eval.isolation import activate, load_profile
 from scripts.rag_eval.judge import judge_case, parse_verdict
 from scripts.rag_eval.records import actual_visible_context, build_record, parse_sse
 from scripts.rag_eval.reports import compare, markdown, run_manifest, summarize, write_json
+from scripts.rag_eval.runner import clients
 from scripts.rag_eval.scoring import score_case
 
 pytestmark = pytest.mark.unit
@@ -30,6 +33,28 @@ def test_replay_and_cli_offline(tmp_path):
     assert main(["replay", "--suite", str(SUITE), "--output", str(tmp_path / "run")]) == 0
     assert main(["replay", "--suite", str(SUITE), "--output", str(tmp_path / "run")]) == 2
     assert not json.loads((tmp_path / "run/report.json").read_text())["quality_status"] == "passed"
+
+
+@pytest.mark.asyncio
+async def test_fixture_embedding_client_does_not_require_configured_provider_url(monkeypatch):
+    monkeypatch.setattr(settings, "LLM_API_KEY", "fixture")
+    monkeypatch.setattr(settings, "LLM_API_BASE", "https://api.deepseek.com/v1")
+    monkeypatch.setattr(settings, "EMBEDDING_API_KEY", "fixture")
+    monkeypatch.setattr(settings, "EMBEDDING_API_BASE", "")
+
+    llm, embedding = clients("fixture")
+    service = EmbeddingService()
+    await service.client.close()
+    service.client = embedding
+    try:
+        vectors = await service.embed_batch(["fixture text"])
+    finally:
+        await llm.close()
+        await embedding.close()
+
+    assert len(vectors) == 1
+    assert len(vectors[0]) == settings.EMBEDDING_DIMENSION
+    assert vectors[0][0] == 1.0
 
 
 def test_sse_errors_partial_tokens_and_malformed_payload():

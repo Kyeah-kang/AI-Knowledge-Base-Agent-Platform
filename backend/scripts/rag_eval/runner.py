@@ -549,6 +549,11 @@ def clients(provider, ledger=None):
     from scripts.rag_eval.budget import BudgetTransport
 
     def create(key, base):
+        if provider == "fixture":
+            # Fixture clients must not inherit workstation/provider endpoints.
+            # CI intentionally has no real model URL, and OpenAI SDK rejects an
+            # empty base URL before the MockTransport can serve the request.
+            base = "https://fixture.invalid/v1"
         transport = (
             httpx.MockTransport(fixture_response)
             if provider == "fixture"
