@@ -1,0 +1,46 @@
+{
+  "case_id": "t08",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "实际回答评审委员会三分之二以上同意，与引用1晋升投票段一致；保留原文‘以上’。",
+  "reviewed_at": "2026-12-10T08:12:25.217587+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "82ceb7f7bc6ce81a372dd773055050c760baceba98bfaa0d85892855d286f61c",
+  "evidence": {
+    "record_sha256": "32da8064b38867b2599289d8a72a1341a98ada8f181e95da998280b273bbe9fa",
+    "visible_context_sha256": "eb6ecd6e112f44956be52bcee191b23e1bf1450e07b39f2d16cba4ea8a6fe3a4",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "08-performance-promotion.md"
+      ],
+      [
+        2,
+        "04-onboarding-training.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

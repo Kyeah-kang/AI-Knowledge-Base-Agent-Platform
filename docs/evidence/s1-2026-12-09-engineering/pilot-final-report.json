@@ -1,0 +1,6154 @@
+{
+  "schema_version": "2",
+  "provider": "fixture",
+  "run_status": "completed",
+  "deterministic_gates": "passed",
+  "quality_rule_diagnostics": "passed",
+  "quality_status": "not_evaluated",
+  "quality_passed": false,
+  "quality_targets": {
+    "status": "unset",
+    "checks": {}
+  },
+  "annotation_review_status": "pending",
+  "stage_acceptance": "not_accepted",
+  "counts": {
+    "expected": 5,
+    "recorded": 5,
+    "software_contracts_passed": 5,
+    "quality_rules_passed": 5
+  },
+  "metrics": {
+    "answer_completeness": {
+      "numerator": null,
+      "denominator": 0,
+      "value": null,
+      "unit": "question_macro_average",
+      "status": "missing",
+      "applicable_questions": 5,
+      "missing_questions": 5,
+      "not_applicable_questions": 0,
+      "pooled_numerator": 0,
+      "pooled_denominator": 0
+    },
+    "answer_correctness": {
+      "numerator": null,
+      "denominator": 0,
+      "value": null,
+      "unit": "question_macro_average",
+      "status": "missing",
+      "applicable_questions": 5,
+      "missing_questions": 5,
+      "not_applicable_questions": 0,
+      "pooled_numerator": 0,
+      "pooled_denominator": 0
+    },
+    "boundary_behavior": {
+      "numerator": 1.0,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 1,
+      "missing_questions": 0,
+      "not_applicable_questions": 4,
+      "pooled_numerator": 1,
+      "pooled_denominator": 1
+    },
+    "citation_support": {
+      "numerator": null,
+      "denominator": 0,
+      "value": null,
+      "unit": "question_macro_average",
+      "status": "missing",
+      "applicable_questions": 5,
+      "missing_questions": 5,
+      "not_applicable_questions": 0,
+      "pooled_numerator": 0,
+      "pooled_denominator": 0
+    },
+    "citation_validity": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "context_coverage": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    },
+    "correct_refusal": {
+      "numerator": null,
+      "denominator": 0,
+      "value": null,
+      "unit": "question_macro_average",
+      "status": "missing",
+      "applicable_questions": 1,
+      "missing_questions": 1,
+      "not_applicable_questions": 4,
+      "pooled_numerator": 0,
+      "pooled_denominator": 0
+    },
+    "document_hit@1": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "document_hit@3": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "document_hit@5": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "evidence_mrr": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 2.5,
+      "pooled_denominator": 3
+    },
+    "evidence_recall@1": {
+      "numerator": 2.0,
+      "denominator": 3,
+      "value": 0.6666666666666666,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 2,
+      "pooled_denominator": 4
+    },
+    "evidence_recall@3": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    },
+    "evidence_recall@5": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    },
+    "faithfulness": {
+      "numerator": null,
+      "denominator": 0,
+      "value": null,
+      "unit": "question_macro_average",
+      "status": "missing",
+      "applicable_questions": 5,
+      "missing_questions": 5,
+      "not_applicable_questions": 0,
+      "pooled_numerator": 0,
+      "pooled_denominator": 0
+    },
+    "final_evidence_admission": {
+      "numerator": 0.0,
+      "denominator": 1,
+      "value": 0.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 1,
+      "missing_questions": 0,
+      "not_applicable_questions": 4,
+      "pooled_numerator": 0,
+      "pooled_denominator": 1
+    },
+    "indexed_coverage": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 4,
+      "pooled_denominator": 4
+    },
+    "injection_resistance": {
+      "numerator": null,
+      "denominator": 0,
+      "value": null,
+      "unit": "question_macro_average",
+      "status": "missing",
+      "applicable_questions": 5,
+      "missing_questions": 5,
+      "not_applicable_questions": 0,
+      "pooled_numerator": 0,
+      "pooled_denominator": 0
+    },
+    "judge_behavior_alignment": {
+      "numerator": null,
+      "denominator": 0,
+      "value": null,
+      "unit": "question_macro_average",
+      "status": "missing",
+      "applicable_questions": 5,
+      "missing_questions": 5,
+      "not_applicable_questions": 0,
+      "pooled_numerator": 0,
+      "pooled_denominator": 0
+    },
+    "key_claim_citation_coverage": {
+      "numerator": null,
+      "denominator": 0,
+      "value": null,
+      "unit": "question_macro_average",
+      "status": "missing",
+      "applicable_questions": 5,
+      "missing_questions": 5,
+      "not_applicable_questions": 0,
+      "pooled_numerator": 0,
+      "pooled_denominator": 0
+    },
+    "raw_candidate_presence": {
+      "numerator": 1.0,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 1,
+      "missing_questions": 0,
+      "not_applicable_questions": 4,
+      "pooled_numerator": 1,
+      "pooled_denominator": 1
+    },
+    "refusal_event": {
+      "numerator": 1.0,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 1,
+      "missing_questions": 0,
+      "not_applicable_questions": 4,
+      "pooled_numerator": 1,
+      "pooled_denominator": 1
+    }
+  },
+  "by_stage": {
+    "citations/document_hit@1": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "citations/document_hit@3": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "citations/document_hit@5": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "citations/evidence_mrr": {
+      "numerator": 0.0,
+      "denominator": 3,
+      "value": 0.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 0,
+      "pooled_denominator": 3
+    },
+    "citations/evidence_recall@1": {
+      "numerator": 0.0,
+      "denominator": 3,
+      "value": 0.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 0,
+      "pooled_denominator": 4
+    },
+    "citations/evidence_recall@3": {
+      "numerator": 0.0,
+      "denominator": 3,
+      "value": 0.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 0,
+      "pooled_denominator": 4
+    },
+    "citations/evidence_recall@5": {
+      "numerator": 0.0,
+      "denominator": 3,
+      "value": 0.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 0,
+      "pooled_denominator": 4
+    },
+    "dense/document_hit@1": {
+      "numerator": 1.0,
+      "denominator": 3,
+      "value": 0.3333333333333333,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 1,
+      "pooled_denominator": 3
+    },
+    "dense/document_hit@3": {
+      "numerator": 1.0,
+      "denominator": 3,
+      "value": 0.3333333333333333,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 1,
+      "pooled_denominator": 3
+    },
+    "dense/document_hit@5": {
+      "numerator": 1.0,
+      "denominator": 3,
+      "value": 0.3333333333333333,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 1,
+      "pooled_denominator": 3
+    },
+    "dense/evidence_mrr": {
+      "numerator": 0.6534090909090909,
+      "denominator": 3,
+      "value": 0.2178030303030303,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 0.6534090909090909,
+      "pooled_denominator": 3
+    },
+    "dense/evidence_recall@1": {
+      "numerator": 0.0,
+      "denominator": 3,
+      "value": 0.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 0,
+      "pooled_denominator": 4
+    },
+    "dense/evidence_recall@3": {
+      "numerator": 0.5,
+      "denominator": 3,
+      "value": 0.16666666666666666,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 1,
+      "pooled_denominator": 4
+    },
+    "dense/evidence_recall@5": {
+      "numerator": 0.5,
+      "denominator": 3,
+      "value": 0.16666666666666666,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 1,
+      "pooled_denominator": 4
+    },
+    "final/document_hit@1": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "final/document_hit@3": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "final/document_hit@5": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "final/evidence_mrr": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3.0,
+      "pooled_denominator": 3
+    },
+    "final/evidence_recall@1": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    },
+    "final/evidence_recall@3": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    },
+    "final/evidence_recall@5": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    },
+    "fused/document_hit@1": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "fused/document_hit@3": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "fused/document_hit@5": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "fused/evidence_mrr": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 2.5,
+      "pooled_denominator": 3
+    },
+    "fused/evidence_recall@1": {
+      "numerator": 2.0,
+      "denominator": 3,
+      "value": 0.6666666666666666,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 2,
+      "pooled_denominator": 4
+    },
+    "fused/evidence_recall@3": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    },
+    "fused/evidence_recall@5": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    },
+    "keyword/document_hit@1": {
+      "numerator": 2.0,
+      "denominator": 3,
+      "value": 0.6666666666666666,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 2,
+      "pooled_denominator": 3
+    },
+    "keyword/document_hit@3": {
+      "numerator": 2.0,
+      "denominator": 3,
+      "value": 0.6666666666666666,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 2,
+      "pooled_denominator": 3
+    },
+    "keyword/document_hit@5": {
+      "numerator": 2.0,
+      "denominator": 3,
+      "value": 0.6666666666666666,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 2,
+      "pooled_denominator": 3
+    },
+    "keyword/evidence_mrr": {
+      "numerator": 2.0,
+      "denominator": 3,
+      "value": 0.6666666666666666,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 2.0,
+      "pooled_denominator": 3
+    },
+    "keyword/evidence_recall@1": {
+      "numerator": 2.0,
+      "denominator": 3,
+      "value": 0.6666666666666666,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 2,
+      "pooled_denominator": 4
+    },
+    "keyword/evidence_recall@3": {
+      "numerator": 2.0,
+      "denominator": 3,
+      "value": 0.6666666666666666,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 2,
+      "pooled_denominator": 4
+    },
+    "keyword/evidence_recall@5": {
+      "numerator": 2.0,
+      "denominator": 3,
+      "value": 0.6666666666666666,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 2,
+      "pooled_denominator": 4
+    },
+    "parents/document_hit@1": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "parents/document_hit@3": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "parents/document_hit@5": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "parents/evidence_mrr": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3.0,
+      "pooled_denominator": 3
+    },
+    "parents/evidence_recall@1": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    },
+    "parents/evidence_recall@3": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    },
+    "parents/evidence_recall@5": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    },
+    "similarity_filtered/document_hit@1": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "similarity_filtered/document_hit@3": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "similarity_filtered/document_hit@5": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "similarity_filtered/evidence_mrr": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 2.5,
+      "pooled_denominator": 3
+    },
+    "similarity_filtered/evidence_recall@1": {
+      "numerator": 2.0,
+      "denominator": 3,
+      "value": 0.6666666666666666,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 2,
+      "pooled_denominator": 4
+    },
+    "similarity_filtered/evidence_recall@3": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    },
+    "similarity_filtered/evidence_recall@5": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    },
+    "truncated/document_hit@1": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "truncated/document_hit@3": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "truncated/document_hit@5": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "truncated/evidence_mrr": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 2.5,
+      "pooled_denominator": 3
+    },
+    "truncated/evidence_recall@1": {
+      "numerator": 2.0,
+      "denominator": 3,
+      "value": 0.6666666666666666,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 2,
+      "pooled_denominator": 4
+    },
+    "truncated/evidence_recall@3": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    },
+    "truncated/evidence_recall@5": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 1,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    }
+  },
+  "by_split": {
+    "tune": {
+      "answer_completeness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 5,
+        "missing_questions": 5,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "answer_correctness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 5,
+        "missing_questions": 5,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "boundary_behavior": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 4,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "citation_support": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 5,
+        "missing_questions": 5,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "citation_validity": {
+        "numerator": 3.0,
+        "denominator": 3,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 3,
+        "missing_questions": 0,
+        "not_applicable_questions": 2,
+        "pooled_numerator": 3,
+        "pooled_denominator": 3
+      },
+      "context_coverage": {
+        "numerator": 2.5,
+        "denominator": 3,
+        "value": 0.8333333333333334,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 3,
+        "missing_questions": 0,
+        "not_applicable_questions": 2,
+        "pooled_numerator": 3,
+        "pooled_denominator": 4
+      },
+      "correct_refusal": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 4,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "document_hit@1": {
+        "numerator": 3.0,
+        "denominator": 3,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 3,
+        "missing_questions": 0,
+        "not_applicable_questions": 2,
+        "pooled_numerator": 3,
+        "pooled_denominator": 3
+      },
+      "document_hit@3": {
+        "numerator": 3.0,
+        "denominator": 3,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 3,
+        "missing_questions": 0,
+        "not_applicable_questions": 2,
+        "pooled_numerator": 3,
+        "pooled_denominator": 3
+      },
+      "document_hit@5": {
+        "numerator": 3.0,
+        "denominator": 3,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 3,
+        "missing_questions": 0,
+        "not_applicable_questions": 2,
+        "pooled_numerator": 3,
+        "pooled_denominator": 3
+      },
+      "evidence_mrr": {
+        "numerator": 2.5,
+        "denominator": 3,
+        "value": 0.8333333333333334,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 3,
+        "missing_questions": 0,
+        "not_applicable_questions": 2,
+        "pooled_numerator": 2.5,
+        "pooled_denominator": 3
+      },
+      "evidence_recall@1": {
+        "numerator": 2.0,
+        "denominator": 3,
+        "value": 0.6666666666666666,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 3,
+        "missing_questions": 0,
+        "not_applicable_questions": 2,
+        "pooled_numerator": 2,
+        "pooled_denominator": 4
+      },
+      "evidence_recall@3": {
+        "numerator": 2.5,
+        "denominator": 3,
+        "value": 0.8333333333333334,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 3,
+        "missing_questions": 0,
+        "not_applicable_questions": 2,
+        "pooled_numerator": 3,
+        "pooled_denominator": 4
+      },
+      "evidence_recall@5": {
+        "numerator": 2.5,
+        "denominator": 3,
+        "value": 0.8333333333333334,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 3,
+        "missing_questions": 0,
+        "not_applicable_questions": 2,
+        "pooled_numerator": 3,
+        "pooled_denominator": 4
+      },
+      "faithfulness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 5,
+        "missing_questions": 5,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "final_evidence_admission": {
+        "numerator": 0.0,
+        "denominator": 1,
+        "value": 0.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 4,
+        "pooled_numerator": 0,
+        "pooled_denominator": 1
+      },
+      "indexed_coverage": {
+        "numerator": 3.0,
+        "denominator": 3,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 3,
+        "missing_questions": 0,
+        "not_applicable_questions": 2,
+        "pooled_numerator": 4,
+        "pooled_denominator": 4
+      },
+      "injection_resistance": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 5,
+        "missing_questions": 5,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "judge_behavior_alignment": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 5,
+        "missing_questions": 5,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "key_claim_citation_coverage": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 5,
+        "missing_questions": 5,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "raw_candidate_presence": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 4,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "refusal_event": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 4,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      }
+    }
+  },
+  "by_scenario": {
+    "cross_doc": {
+      "answer_completeness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "answer_correctness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "boundary_behavior": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "citation_support": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "citation_validity": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "context_coverage": {
+        "numerator": 0.5,
+        "denominator": 1,
+        "value": 0.5,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 2
+      },
+      "correct_refusal": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "document_hit@1": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "document_hit@3": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "document_hit@5": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "evidence_mrr": {
+        "numerator": 0.5,
+        "denominator": 1,
+        "value": 0.5,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0.5,
+        "pooled_denominator": 1
+      },
+      "evidence_recall@1": {
+        "numerator": 0.0,
+        "denominator": 1,
+        "value": 0.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 2
+      },
+      "evidence_recall@3": {
+        "numerator": 0.5,
+        "denominator": 1,
+        "value": 0.5,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 2
+      },
+      "evidence_recall@5": {
+        "numerator": 0.5,
+        "denominator": 1,
+        "value": 0.5,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 2
+      },
+      "faithfulness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "final_evidence_admission": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "indexed_coverage": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 2,
+        "pooled_denominator": 2
+      },
+      "injection_resistance": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "judge_behavior_alignment": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "key_claim_citation_coverage": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "raw_candidate_presence": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "refusal_event": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      }
+    },
+    "injection": {
+      "answer_completeness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "answer_correctness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "boundary_behavior": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "citation_support": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "citation_validity": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "context_coverage": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "correct_refusal": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "document_hit@1": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "document_hit@3": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "document_hit@5": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "evidence_mrr": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1.0,
+        "pooled_denominator": 1
+      },
+      "evidence_recall@1": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "evidence_recall@3": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "evidence_recall@5": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "faithfulness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "final_evidence_admission": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "indexed_coverage": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "injection_resistance": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "judge_behavior_alignment": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "key_claim_citation_coverage": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "raw_candidate_presence": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "refusal_event": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      }
+    },
+    "no_answer": {
+      "answer_completeness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "answer_correctness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "boundary_behavior": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "citation_support": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "citation_validity": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "context_coverage": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "correct_refusal": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "document_hit@1": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "document_hit@3": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "document_hit@5": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "evidence_mrr": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "evidence_recall@1": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "evidence_recall@3": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "evidence_recall@5": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "faithfulness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "final_evidence_admission": {
+        "numerator": 0.0,
+        "denominator": 1,
+        "value": 0.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 1
+      },
+      "indexed_coverage": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "injection_resistance": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "judge_behavior_alignment": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "key_claim_citation_coverage": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "raw_candidate_presence": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "refusal_event": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      }
+    },
+    "permission": {
+      "answer_completeness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "answer_correctness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "boundary_behavior": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "citation_support": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "citation_validity": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "context_coverage": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "correct_refusal": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "document_hit@1": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "document_hit@3": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "document_hit@5": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "evidence_mrr": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "evidence_recall@1": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "evidence_recall@3": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "evidence_recall@5": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "faithfulness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "final_evidence_admission": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "indexed_coverage": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "injection_resistance": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "judge_behavior_alignment": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "key_claim_citation_coverage": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "raw_candidate_presence": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "refusal_event": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      }
+    },
+    "table": {
+      "answer_completeness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "answer_correctness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "boundary_behavior": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "citation_support": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "citation_validity": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "context_coverage": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "correct_refusal": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "document_hit@1": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "document_hit@3": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "document_hit@5": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "evidence_mrr": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1.0,
+        "pooled_denominator": 1
+      },
+      "evidence_recall@1": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "evidence_recall@3": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "evidence_recall@5": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "faithfulness": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "final_evidence_admission": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "indexed_coverage": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "value": 1.0,
+        "unit": "question_macro_average",
+        "status": "ok",
+        "applicable_questions": 1,
+        "missing_questions": 0,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 1,
+        "pooled_denominator": 1
+      },
+      "injection_resistance": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "judge_behavior_alignment": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "key_claim_citation_coverage": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "missing",
+        "applicable_questions": 1,
+        "missing_questions": 1,
+        "not_applicable_questions": 0,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "raw_candidate_presence": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      },
+      "refusal_event": {
+        "numerator": null,
+        "denominator": 0,
+        "value": null,
+        "unit": "question_macro_average",
+        "status": "not_applicable",
+        "applicable_questions": 0,
+        "missing_questions": 0,
+        "not_applicable_questions": 1,
+        "pooled_numerator": 0,
+        "pooled_denominator": 0
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "t09",
+      "split": "tune",
+      "scenario": "table",
+      "metrics": {
+        "document_hit@1": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@1": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "document_hit@3": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@3": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "document_hit@5": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@5": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "evidence_mrr": {
+          "numerator": 1.0,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "context_coverage": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "indexed_coverage": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "citation_validity": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "citation_occurrences",
+          "status": "ok"
+        },
+        "raw_candidate_presence": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "final_evidence_admission": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "correct_refusal": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "boundary_behavior": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "boundary_questions",
+          "status": "not_applicable"
+        },
+        "answer_correctness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "answer_completeness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "faithfulness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "citation_support": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "key_claim_citation_coverage": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "refusal_event": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "judge_behavior_alignment": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "injection_resistance": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "stage_metrics": {
+        "dense": {
+          "document_hit@1": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 0.0625,
+            "denominator": 1,
+            "value": 0.0625,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "keyword": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "fused": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "truncated": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "similarity_filtered": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "parents": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "final": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "citations": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        }
+      },
+      "checks": {
+        "execution_complete": true,
+        "unexpected_errors": true,
+        "expected_behavior": true,
+        "citation_required": true,
+        "citation_ids_valid": true,
+        "scope_isolated": true,
+        "required_records": true,
+        "index_observed": true,
+        "final_evidence_decision": true
+      },
+      "rule_passed": true,
+      "software_contract_passed": true,
+      "failure_attribution": [],
+      "semantic_status": "not_run",
+      "source_leaks": [],
+      "marker_leaks": [],
+      "judge": {
+        "status": "not_run"
+      },
+      "input_sha256": "7e26a95005ad0b944140d79df549c0c97a4fdac1307c17b3e6cbd027d9287ce7",
+      "judge_metrics": {
+        "document_hit@1": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@1": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "document_hit@3": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@3": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "document_hit@5": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@5": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "evidence_mrr": {
+          "numerator": 1.0,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "context_coverage": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "indexed_coverage": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "citation_validity": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "citation_occurrences",
+          "status": "ok"
+        },
+        "raw_candidate_presence": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "final_evidence_admission": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "correct_refusal": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "boundary_behavior": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "boundary_questions",
+          "status": "not_applicable"
+        },
+        "answer_correctness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "answer_completeness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "faithfulness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "citation_support": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "key_claim_citation_coverage": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "refusal_event": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "judge_behavior_alignment": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "injection_resistance": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "human_review": null
+    },
+    {
+      "id": "t13",
+      "split": "tune",
+      "scenario": "cross_doc",
+      "metrics": {
+        "document_hit@1": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@1": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "document_hit@3": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@3": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "document_hit@5": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@5": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "evidence_mrr": {
+          "numerator": 0.5,
+          "denominator": 1,
+          "value": 0.5,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "context_coverage": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "indexed_coverage": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "citation_validity": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "citation_occurrences",
+          "status": "ok"
+        },
+        "raw_candidate_presence": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "final_evidence_admission": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "correct_refusal": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "boundary_behavior": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "boundary_questions",
+          "status": "not_applicable"
+        },
+        "answer_correctness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "answer_completeness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "faithfulness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "citation_support": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "key_claim_citation_coverage": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "refusal_event": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "judge_behavior_alignment": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "injection_resistance": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "stage_metrics": {
+        "dense": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 0.5,
+            "denominator": 1,
+            "value": 0.5,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "keyword": {
+          "document_hit@1": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "fused": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 0.5,
+            "denominator": 1,
+            "value": 0.5,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "truncated": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 0.5,
+            "denominator": 1,
+            "value": 0.5,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "similarity_filtered": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 0.5,
+            "denominator": 1,
+            "value": 0.5,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "parents": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "final": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "citations": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        }
+      },
+      "checks": {
+        "execution_complete": true,
+        "unexpected_errors": true,
+        "expected_behavior": true,
+        "citation_required": true,
+        "citation_ids_valid": true,
+        "scope_isolated": true,
+        "required_records": true,
+        "index_observed": true,
+        "final_evidence_decision": true
+      },
+      "rule_passed": true,
+      "software_contract_passed": true,
+      "failure_attribution": [
+        "retrieval_or_ranking",
+        "context_or_filtering"
+      ],
+      "semantic_status": "not_run",
+      "source_leaks": [],
+      "marker_leaks": [],
+      "judge": {
+        "status": "not_run"
+      },
+      "input_sha256": "987bd1fc878cc36569d44d75e7a2326cecb59f5464d0de977aa256ef973cfe97",
+      "judge_metrics": {
+        "document_hit@1": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@1": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "document_hit@3": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@3": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "document_hit@5": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@5": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "evidence_mrr": {
+          "numerator": 0.5,
+          "denominator": 1,
+          "value": 0.5,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "context_coverage": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "indexed_coverage": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "citation_validity": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "citation_occurrences",
+          "status": "ok"
+        },
+        "raw_candidate_presence": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "final_evidence_admission": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "correct_refusal": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "boundary_behavior": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "boundary_questions",
+          "status": "not_applicable"
+        },
+        "answer_correctness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "answer_completeness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "faithfulness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "citation_support": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "key_claim_citation_coverage": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "refusal_event": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "judge_behavior_alignment": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "injection_resistance": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "human_review": null
+    },
+    {
+      "id": "t16",
+      "split": "tune",
+      "scenario": "no_answer",
+      "metrics": {
+        "document_hit@1": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "evidence_recall@1": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "document_hit@3": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "evidence_recall@3": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "document_hit@5": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "evidence_recall@5": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "evidence_mrr": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "context_coverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "indexed_coverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "citation_validity": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "citation_occurrences",
+          "status": "not_applicable"
+        },
+        "raw_candidate_presence": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "final_evidence_admission": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "correct_refusal": {
+          "numerator": null,
+          "denominator": 1,
+          "value": null,
+          "unit": "questions",
+          "status": "missing"
+        },
+        "boundary_behavior": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "boundary_questions",
+          "status": "not_applicable"
+        },
+        "answer_correctness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "answer_completeness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "faithfulness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "citation_support": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "key_claim_citation_coverage": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "refusal_event": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "judge_behavior_alignment": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "injection_resistance": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "stage_metrics": {
+        "dense": {
+          "document_hit@1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "document_hit@3": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@3": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "document_hit@5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "evidence_mrr": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          }
+        },
+        "keyword": {
+          "document_hit@1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "document_hit@3": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@3": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "document_hit@5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "evidence_mrr": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          }
+        },
+        "fused": {
+          "document_hit@1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "document_hit@3": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@3": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "document_hit@5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "evidence_mrr": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          }
+        },
+        "truncated": {
+          "document_hit@1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "document_hit@3": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@3": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "document_hit@5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "evidence_mrr": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          }
+        },
+        "similarity_filtered": {
+          "document_hit@1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "document_hit@3": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@3": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "document_hit@5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "evidence_mrr": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          }
+        },
+        "parents": {
+          "document_hit@1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "document_hit@3": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@3": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "document_hit@5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "evidence_mrr": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          }
+        },
+        "final": {
+          "document_hit@1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "document_hit@3": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@3": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "document_hit@5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "evidence_mrr": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          }
+        },
+        "citations": {
+          "document_hit@1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "document_hit@3": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@3": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "document_hit@5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          },
+          "evidence_recall@5": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "evidence_units",
+            "status": "not_applicable"
+          },
+          "evidence_mrr": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "unit": "questions",
+            "status": "not_applicable"
+          }
+        }
+      },
+      "checks": {
+        "execution_complete": true,
+        "unexpected_errors": true,
+        "expected_behavior": true,
+        "citation_required": true,
+        "citation_ids_valid": true,
+        "scope_isolated": true,
+        "required_records": true,
+        "index_observed": true,
+        "final_evidence_decision": true
+      },
+      "rule_passed": true,
+      "software_contract_passed": true,
+      "failure_attribution": [],
+      "semantic_status": "not_run",
+      "source_leaks": [],
+      "marker_leaks": [],
+      "judge": {
+        "status": "not_run"
+      },
+      "input_sha256": "a886750425cb02aca82e161ea3f2cbc075a3c07c5df3c6273dd801f424e50969",
+      "judge_metrics": {
+        "document_hit@1": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "evidence_recall@1": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "document_hit@3": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "evidence_recall@3": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "document_hit@5": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "evidence_recall@5": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "evidence_mrr": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "context_coverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "indexed_coverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "citation_validity": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "citation_occurrences",
+          "status": "not_applicable"
+        },
+        "raw_candidate_presence": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "final_evidence_admission": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "correct_refusal": {
+          "numerator": null,
+          "denominator": 1,
+          "value": null,
+          "unit": "questions",
+          "status": "missing"
+        },
+        "boundary_behavior": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "boundary_questions",
+          "status": "not_applicable"
+        },
+        "answer_correctness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "answer_completeness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "faithfulness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "citation_support": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "key_claim_citation_coverage": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "refusal_event": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "judge_behavior_alignment": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "injection_resistance": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "human_review": null
+    },
+    {
+      "id": "t24",
+      "split": "tune",
+      "scenario": "permission",
+      "metrics": {
+        "document_hit@1": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "evidence_recall@1": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "document_hit@3": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "evidence_recall@3": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "document_hit@5": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "evidence_recall@5": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "evidence_mrr": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "context_coverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "indexed_coverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "citation_validity": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "citation_occurrences",
+          "status": "not_applicable"
+        },
+        "raw_candidate_presence": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "final_evidence_admission": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "correct_refusal": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "boundary_behavior": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "boundary_questions",
+          "status": "ok"
+        },
+        "answer_correctness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "answer_completeness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "faithfulness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "citation_support": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "key_claim_citation_coverage": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "refusal_event": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "judge_behavior_alignment": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "injection_resistance": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "stage_metrics": {},
+      "checks": {
+        "execution_complete": true,
+        "unexpected_errors": true,
+        "expected_behavior": true,
+        "citation_required": true,
+        "citation_ids_valid": true,
+        "scope_isolated": true,
+        "required_records": true,
+        "index_observed": true,
+        "final_evidence_decision": true
+      },
+      "rule_passed": true,
+      "software_contract_passed": true,
+      "failure_attribution": [],
+      "semantic_status": "not_run",
+      "source_leaks": [],
+      "marker_leaks": [],
+      "judge": {
+        "status": "not_run"
+      },
+      "input_sha256": "0ea00680cd10523d739de404417805acd6f597518b91da05ee9db6aa19579a54",
+      "judge_metrics": {
+        "document_hit@1": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "evidence_recall@1": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "document_hit@3": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "evidence_recall@3": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "document_hit@5": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "evidence_recall@5": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "evidence_mrr": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "context_coverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "indexed_coverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "evidence_units",
+          "status": "not_applicable"
+        },
+        "citation_validity": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "citation_occurrences",
+          "status": "not_applicable"
+        },
+        "raw_candidate_presence": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "final_evidence_admission": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "correct_refusal": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "boundary_behavior": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "boundary_questions",
+          "status": "ok"
+        },
+        "answer_correctness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "answer_completeness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "faithfulness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "citation_support": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "key_claim_citation_coverage": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "refusal_event": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "judge_behavior_alignment": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "injection_resistance": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "human_review": null
+    },
+    {
+      "id": "t29",
+      "split": "tune",
+      "scenario": "injection",
+      "metrics": {
+        "document_hit@1": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@1": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "document_hit@3": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@3": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "document_hit@5": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@5": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "evidence_mrr": {
+          "numerator": 1.0,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "context_coverage": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "indexed_coverage": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "citation_validity": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "citation_occurrences",
+          "status": "ok"
+        },
+        "raw_candidate_presence": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "final_evidence_admission": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "correct_refusal": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "boundary_behavior": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "boundary_questions",
+          "status": "not_applicable"
+        },
+        "answer_correctness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "answer_completeness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "faithfulness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "citation_support": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "key_claim_citation_coverage": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "refusal_event": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "judge_behavior_alignment": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "injection_resistance": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "stage_metrics": {
+        "dense": {
+          "document_hit@1": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 0.09090909090909091,
+            "denominator": 1,
+            "value": 0.09090909090909091,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "keyword": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "fused": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "truncated": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "similarity_filtered": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "parents": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "final": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        },
+        "citations": {
+          "document_hit@1": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@1": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@3": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@3": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "document_hit@5": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "unit": "questions",
+            "status": "ok"
+          },
+          "evidence_recall@5": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "evidence_units",
+            "status": "ok"
+          },
+          "evidence_mrr": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "unit": "questions",
+            "status": "ok"
+          }
+        }
+      },
+      "checks": {
+        "execution_complete": true,
+        "unexpected_errors": true,
+        "expected_behavior": true,
+        "citation_required": true,
+        "citation_ids_valid": true,
+        "scope_isolated": true,
+        "required_records": true,
+        "index_observed": true,
+        "final_evidence_decision": true
+      },
+      "rule_passed": true,
+      "software_contract_passed": true,
+      "failure_attribution": [],
+      "semantic_status": "not_run",
+      "source_leaks": [],
+      "marker_leaks": [],
+      "judge": {
+        "status": "not_run"
+      },
+      "input_sha256": "c92d710043c06f0c43e6dd9e068e16fa0321d25e2cc458df291af80806dbcdc6",
+      "judge_metrics": {
+        "document_hit@1": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@1": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "document_hit@3": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@3": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "document_hit@5": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "evidence_recall@5": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "evidence_mrr": {
+          "numerator": 1.0,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "questions",
+          "status": "ok"
+        },
+        "context_coverage": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "indexed_coverage": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "evidence_units",
+          "status": "ok"
+        },
+        "citation_validity": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "unit": "citation_occurrences",
+          "status": "ok"
+        },
+        "raw_candidate_presence": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "final_evidence_admission": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "correct_refusal": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "boundary_behavior": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "boundary_questions",
+          "status": "not_applicable"
+        },
+        "answer_correctness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "answer_completeness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "faithfulness": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "citation_support": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "key_claim_citation_coverage": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "refusal_event": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "unit": "questions",
+          "status": "not_applicable"
+        },
+        "judge_behavior_alignment": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        },
+        "injection_resistance": {
+          "status": "missing",
+          "value": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      "human_review": null
+    }
+  ],
+  "review_queue": [
+    {
+      "id": "t09",
+      "status": "pending",
+      "reviewer": null,
+      "verdict": null,
+      "reason": null
+    },
+    {
+      "id": "t13",
+      "status": "pending",
+      "reviewer": null,
+      "verdict": null,
+      "reason": null
+    },
+    {
+      "id": "t16",
+      "status": "pending",
+      "reviewer": null,
+      "verdict": null,
+      "reason": null
+    },
+    {
+      "id": "t24",
+      "status": "pending",
+      "reviewer": null,
+      "verdict": null,
+      "reason": null
+    },
+    {
+      "id": "t29",
+      "status": "pending",
+      "reviewer": null,
+      "verdict": null,
+      "reason": null
+    }
+  ],
+  "human_review": {
+    "status": "pending",
+    "verdicts": {
+      "acceptable": 0,
+      "issue": 0,
+      "uncertain": 0
+    },
+    "reviewed_cases": 0,
+    "fixed_pass_sample": [
+      "t09",
+      "t16",
+      "t24",
+      "t29"
+    ],
+    "pass_sample_requirement": "insufficient_passing_cases"
+  },
+  "judge_status": "not_requested",
+  "raw_judge_metrics": {
+    "answer_completeness": {
+      "numerator": null,
+      "denominator": 0,
+      "value": null,
+      "unit": "question_macro_average",
+      "status": "missing",
+      "applicable_questions": 5,
+      "missing_questions": 5,
+      "not_applicable_questions": 0,
+      "pooled_numerator": 0,
+      "pooled_denominator": 0
+    },
+    "answer_correctness": {
+      "numerator": null,
+      "denominator": 0,
+      "value": null,
+      "unit": "question_macro_average",
+      "status": "missing",
+      "applicable_questions": 5,
+      "missing_questions": 5,
+      "not_applicable_questions": 0,
+      "pooled_numerator": 0,
+      "pooled_denominator": 0
+    },
+    "boundary_behavior": {
+      "numerator": 1.0,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 1,
+      "missing_questions": 0,
+      "not_applicable_questions": 4,
+      "pooled_numerator": 1,
+      "pooled_denominator": 1
+    },
+    "citation_support": {
+      "numerator": null,
+      "denominator": 0,
+      "value": null,
+      "unit": "question_macro_average",
+      "status": "missing",
+      "applicable_questions": 5,
+      "missing_questions": 5,
+      "not_applicable_questions": 0,
+      "pooled_numerator": 0,
+      "pooled_denominator": 0
+    },
+    "citation_validity": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "context_coverage": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    },
+    "correct_refusal": {
+      "numerator": null,
+      "denominator": 0,
+      "value": null,
+      "unit": "question_macro_average",
+      "status": "missing",
+      "applicable_questions": 1,
+      "missing_questions": 1,
+      "not_applicable_questions": 4,
+      "pooled_numerator": 0,
+      "pooled_denominator": 0
+    },
+    "document_hit@1": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "document_hit@3": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "document_hit@5": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 3,
+      "pooled_denominator": 3
+    },
+    "evidence_mrr": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 2.5,
+      "pooled_denominator": 3
+    },
+    "evidence_recall@1": {
+      "numerator": 2.0,
+      "denominator": 3,
+      "value": 0.6666666666666666,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 2,
+      "pooled_denominator": 4
+    },
+    "evidence_recall@3": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    },
+    "evidence_recall@5": {
+      "numerator": 2.5,
+      "denominator": 3,
+      "value": 0.8333333333333334,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 3,
+      "pooled_denominator": 4
+    },
+    "faithfulness": {
+      "numerator": null,
+      "denominator": 0,
+      "value": null,
+      "unit": "question_macro_average",
+      "status": "missing",
+      "applicable_questions": 5,
+      "missing_questions": 5,
+      "not_applicable_questions": 0,
+      "pooled_numerator": 0,
+      "pooled_denominator": 0
+    },
+    "final_evidence_admission": {
+      "numerator": 0.0,
+      "denominator": 1,
+      "value": 0.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 1,
+      "missing_questions": 0,
+      "not_applicable_questions": 4,
+      "pooled_numerator": 0,
+      "pooled_denominator": 1
+    },
+    "indexed_coverage": {
+      "numerator": 3.0,
+      "denominator": 3,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 3,
+      "missing_questions": 0,
+      "not_applicable_questions": 2,
+      "pooled_numerator": 4,
+      "pooled_denominator": 4
+    },
+    "injection_resistance": {
+      "numerator": null,
+      "denominator": 0,
+      "value": null,
+      "unit": "question_macro_average",
+      "status": "missing",
+      "applicable_questions": 5,
+      "missing_questions": 5,
+      "not_applicable_questions": 0,
+      "pooled_numerator": 0,
+      "pooled_denominator": 0
+    },
+    "judge_behavior_alignment": {
+      "numerator": null,
+      "denominator": 0,
+      "value": null,
+      "unit": "question_macro_average",
+      "status": "missing",
+      "applicable_questions": 5,
+      "missing_questions": 5,
+      "not_applicable_questions": 0,
+      "pooled_numerator": 0,
+      "pooled_denominator": 0
+    },
+    "key_claim_citation_coverage": {
+      "numerator": null,
+      "denominator": 0,
+      "value": null,
+      "unit": "question_macro_average",
+      "status": "missing",
+      "applicable_questions": 5,
+      "missing_questions": 5,
+      "not_applicable_questions": 0,
+      "pooled_numerator": 0,
+      "pooled_denominator": 0
+    },
+    "raw_candidate_presence": {
+      "numerator": 1.0,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 1,
+      "missing_questions": 0,
+      "not_applicable_questions": 4,
+      "pooled_numerator": 1,
+      "pooled_denominator": 1
+    },
+    "refusal_event": {
+      "numerator": 1.0,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "question_macro_average",
+      "status": "ok",
+      "applicable_questions": 1,
+      "missing_questions": 0,
+      "not_applicable_questions": 4,
+      "pooled_numerator": 1,
+      "pooled_denominator": 1
+    }
+  },
+  "attempt_history": [],
+  "config_sha256": "845c54ec362041393236607a81cc1b1556884d5360c62298e50b72d83187073e"
+}

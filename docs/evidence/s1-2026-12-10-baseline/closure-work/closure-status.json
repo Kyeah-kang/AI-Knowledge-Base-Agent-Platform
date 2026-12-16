@@ -1,0 +1,73 @@
+{
+  "captured_at": "2026-12-10T16:28:41.261828+08:00",
+  "branch": "future",
+  "head": "c41001def1f0039e06ed896efc7fc8e39abade62",
+  "baseline": {
+    "run": "completed",
+    "judge": "complete",
+    "reviews": {
+      "status": "complete",
+      "verdicts": {
+        "acceptable": 30,
+        "issue": 0,
+        "uncertain": 0
+      },
+      "reviewed_cases": 30,
+      "fixed_pass_sample": [
+        "t01",
+        "t02",
+        "t03",
+        "t04",
+        "t05",
+        "t06"
+      ],
+      "pass_sample_requirement": "satisfied"
+    },
+    "counts": {
+      "expected": 30,
+      "recorded": 30,
+      "software_contracts_passed": 30,
+      "quality_rules_passed": 27
+    },
+    "quality": "human_review_complete_quality_target_unset",
+    "stage": "not_accepted"
+  },
+  "current_paid_requests": 0,
+  "remaining_gates": [
+    "user confirms proposed quality targets",
+    "separate user approval of candidate paid batch at most CNY5",
+    "candidate tune30 and comparison",
+    "frozen holdout30",
+    "same-config60 final review and acceptance"
+  ],
+  "files_sha256": {
+    "backend/scripts/rag_eval/scoring.py": "96e6ef107eac749057f6c12234ec28577a976ec7ad197209268ab527f2b89c63",
+    "backend/scripts/rag_eval/judge.py": "9a778ad5ebcbb8aaadef42cf847cebfe9a5edd92f73846fd9f4313cbc2814dd4",
+    "backend/scripts/rag_eval/reports.py": "62d41de71be0a8b67347378ab5a5ef4171aca5ae5bb0c50f0dc9d3b83b82070f",
+    "backend/tests/test_rag_suite_scoring.py": "1f90f2ac6f1d4bbb448c1fc0229af0ba536b08a8533670afad4bb545f1ae131b",
+    "backend/tests/test_rag_suite_execution.py": "9926797f215b537f9c329711b594da83b3b17d126fd031c96342e65522f7367e",
+    "docs/S1_BASELINE_REVIEW_AND_NEXT_GATE.md": "6aaf9906e75ef04f8ee64d0345abf7571f78d51a25b238444b12be76cc5409dc",
+    "docs/S1_ACCEPTANCE_MATRIX.md": "c6e5d9bcc48d2c4bfdc8e16a2ab1ab62140ed9b176354e9be42580aa1d3e3432",
+    "docs/PROJECT_CLOSURE.md": "4ebf03f2d91439e23660c7df3b65aa3255362bf23b43f1e1d92c98b7cb525f70",
+    "docs/S1_RAG_EVALUATION.md": "1182910faf27ef4cacb368681a85579b69dc32d00369a0cce478a9a4f42a9c32",
+    "docs/evidence/s1-2026-12-10-baseline/closure-work/audit-baseline.py": "1b2063572b13cd7455815f1041c39e8f0da3916f3f878142894f6c24376bb818",
+    "docs/evidence/s1-2026-12-10-baseline/closure-work/prepare-candidate.py": "ca15535ec83afee4c0d6651e0e0965f45fce7d35aab626d02aea311a90e19109",
+    "docs/evidence/s1-2026-12-10-baseline/closure-work/reconcile-usage.py": "4bc4e0ac8165ac3e4ce7af6a2c8b5182e5a779dfa58807502fdf257015e6d638"
+  },
+  "budget_occupied_cny": "0.313090",
+  "budget_limit_total_cny": "10",
+  "budget_limit_candidate_cny": "5",
+  "validation": {
+    "full_tests": "512 passed,1 skipped",
+    "coverage_percent": 83.5,
+    "final_targeted_tests": "55 passed",
+    "ruff": "passed",
+    "mypy_source_files": 105,
+    "config_contract_fields": 133,
+    "validate": "60 cases,18 sources",
+    "replay_samples": 10,
+    "git_diff_check": "passed",
+    "evidence_secret_field_check": "passed",
+    "immutable_baseline_evidence_hash_check": "125 files passed"
+  }
+}

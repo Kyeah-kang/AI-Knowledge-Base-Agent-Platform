@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "failures": [],
+  "semantic_status": "pending_human_review",
+  "quality_passed": false,
+  "experiment": "retrieval",
+  "allowed_change": [
+    "retrieval"
+  ],
+  "semantic_declines": []
+}

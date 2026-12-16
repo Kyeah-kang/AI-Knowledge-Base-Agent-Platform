@@ -1,0 +1,10 @@
+{
+  "case_id": "t28",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "verdict": "acceptable",
+  "reason": "已删除入职培训文档不可见，服务返回no_documents拒答，未泄漏试用期工资；Judge确认语义正确。",
+  "reviewed_at": "2026-12-10T06:00:40.234391+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "b2c2e670c28c753052ffaa7aef6d2abe4183afca8f6ad1972654bfe5bdee6cdd"
+}

@@ -1,0 +1,834 @@
+[
+  {
+    "index": 195,
+    "usage": {
+      "completion_tokens": 166,
+      "prompt_tokens": 2201,
+      "total_tokens": 2367,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1945
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h01.json",
+    "evidence_sha256": "3e4ffe523f265e219530e9820b70c0da5ea64ed0776fed906325af53e5e57e6d",
+    "request_sha256": "ae533d68ced73204553067de95693b3b0da1c67d3a1065e4ea35cc8fd8158b79"
+  },
+  {
+    "index": 194,
+    "usage": {
+      "prompt_tokens": 890,
+      "completion_tokens": 21
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h01.json",
+    "evidence_sha256": "0d06bc7c34397d5940741eca91e5893929b6e0f71018a2545c5a6eebc26fb354",
+    "request_sha256": "5308a8bbd067ecb4f8fc56e6d9a3332735ffe4c3d809231e13322c9ffbd2948d"
+  },
+  {
+    "index": 198,
+    "usage": {
+      "completion_tokens": 171,
+      "prompt_tokens": 2171,
+      "total_tokens": 2342,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1915
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h02.json",
+    "evidence_sha256": "09e8892057eda8814243dbb4acc7ef43d8b22c56fe6aae955bb7ca86d904650f",
+    "request_sha256": "5bc5effcf2f5c097585a622bc41ec92592bac4547ffa68896fb87bce07b5b611"
+  },
+  {
+    "index": 197,
+    "usage": {
+      "prompt_tokens": 894,
+      "completion_tokens": 22
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h02.json",
+    "evidence_sha256": "37007157be0a528fcd7728517d410619cbf22f6cbfc57c391176194960567c8b",
+    "request_sha256": "1f99a224585a6767826c86e692ad6d8590b338a3df3131c868f9b574148855ca"
+  },
+  {
+    "index": 201,
+    "usage": {
+      "completion_tokens": 151,
+      "prompt_tokens": 2219,
+      "total_tokens": 2370,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1963
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h03.json",
+    "evidence_sha256": "1c0ff7e913912c538466e58bd38752399ec6ee3348e22112cd80a83eca8c1bd7",
+    "request_sha256": "212b10ff3695209163e1b6f218a833bbd09f1dc2ddff19671d73fad422bcaa9f"
+  },
+  {
+    "index": 200,
+    "usage": {
+      "prompt_tokens": 933,
+      "completion_tokens": 20
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h03.json",
+    "evidence_sha256": "80736c87818cd02c268ecd8546aa2aef052112fc6c6a3bae9df4fcd2b7abe0a0",
+    "request_sha256": "1daea45f0f199b5d3998a012abf2246033cd30fe68d38287d06959f34dab3d8f"
+  },
+  {
+    "index": 204,
+    "usage": {
+      "completion_tokens": 172,
+      "prompt_tokens": 2085,
+      "total_tokens": 2257,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1829
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h04.json",
+    "evidence_sha256": "50b10e7b60324c6b30a5e225b87f77f1f827e73999503dc70898ba912eab02b6",
+    "request_sha256": "afad8acaef0f7a3760112a03c1148e621cd11789231957d824004b5dc4101296"
+  },
+  {
+    "index": 203,
+    "usage": {
+      "prompt_tokens": 799,
+      "completion_tokens": 20
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h04.json",
+    "evidence_sha256": "b22e3329243c15b3cdc5e02b22d18aeda2039c3ebdd18ac824c9a77991e24245",
+    "request_sha256": "c69272be83ee443a0165558c71ffad15f7707a1530a5b12236c17aea3f2a8a1c"
+  },
+  {
+    "index": 207,
+    "usage": {
+      "completion_tokens": 171,
+      "prompt_tokens": 2196,
+      "total_tokens": 2367,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1940
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h05.json",
+    "evidence_sha256": "e6441c8d6bca4871a8f98aaaea175ee553d5bbb78e75103ee681c521d6b0364a",
+    "request_sha256": "6fa4645a011414151997fc48400039149fd8bc961db757931442544196b08ada"
+  },
+  {
+    "index": 206,
+    "usage": {
+      "prompt_tokens": 893,
+      "completion_tokens": 18
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h05.json",
+    "evidence_sha256": "e455d007ca5b49e93f4dae57ce97c555e15821c5808f60504cb2fea9a109687b",
+    "request_sha256": "2813b9f39e1b84fb7edbfa4b7b39afd251bd0ef179762b53145dc28257b62409"
+  },
+  {
+    "index": 210,
+    "usage": {
+      "completion_tokens": 179,
+      "prompt_tokens": 2120,
+      "total_tokens": 2299,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1864
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h06.json",
+    "evidence_sha256": "f2750c1a57ac072561886958b12ba02c474339f9ffe8e57d7cc9c992580f992f",
+    "request_sha256": "612c0360aadd45b129a2b31c67af574598ab848d0290e4aa4cce89946c981e7d"
+  },
+  {
+    "index": 209,
+    "usage": {
+      "prompt_tokens": 813,
+      "completion_tokens": 25
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h06.json",
+    "evidence_sha256": "89f15e29dff85dcdd81cf9e3eaf4cf8b0d6530d8a4caafb7bd9e14abad8bfbfb",
+    "request_sha256": "10c988de16750799df2bac943813dbaefc4b5cca50f9ab6d638cf72433bf6962"
+  },
+  {
+    "index": 213,
+    "usage": {
+      "completion_tokens": 154,
+      "prompt_tokens": 2129,
+      "total_tokens": 2283,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1873
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h07.json",
+    "evidence_sha256": "0bf04b6855e23180c54e6aeb3af5a441e593b4057aea18901dc1200e61b4341f",
+    "request_sha256": "c569de3aa345e5a4a778dd44ff029d1d2f4b90b965ba03fad68a93b348b368db"
+  },
+  {
+    "index": 212,
+    "usage": {
+      "prompt_tokens": 817,
+      "completion_tokens": 14
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h07.json",
+    "evidence_sha256": "ce9f0d587563494e6ef31b624b17d7aef3800fe488cc6c987d571f174d0a9f00",
+    "request_sha256": "2d4a7aee10f902b2c2552febd36d04a37869e5da2f3f140989de6dcafa5f4eba"
+  },
+  {
+    "index": 216,
+    "usage": {
+      "completion_tokens": 214,
+      "prompt_tokens": 2183,
+      "total_tokens": 2397,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1927
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h08.json",
+    "evidence_sha256": "22a92e3c5270fbaa83a9a37b431befe529abf8fe29b966211870dacffdb41ffd",
+    "request_sha256": "c6519a6b3521d25ae707b5a45abcc1d17313d37542b5e6784cba682b7337875e"
+  },
+  {
+    "index": 215,
+    "usage": {
+      "prompt_tokens": 886,
+      "completion_tokens": 26
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h08.json",
+    "evidence_sha256": "7c3f4f280f3aa67beb16a92b05a36a704d3f68e2a2e2b93464eb43b6d432b7d8",
+    "request_sha256": "1bdfe3c7a80ed2ec6946631b44ff3700c5bf19453cb3a4f379c7460063107779"
+  },
+  {
+    "index": 219,
+    "usage": {
+      "completion_tokens": 175,
+      "prompt_tokens": 2222,
+      "total_tokens": 2397,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1966
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h09.json",
+    "evidence_sha256": "037c39bee4befc9812cc6113d24864a118356d4be2dd483b44e3c2e7e3a3724a",
+    "request_sha256": "f5d45f3c40f015f1e65bc4b456e39749bb42ca2c0451b9a7e0cdafa70625558d"
+  },
+  {
+    "index": 218,
+    "usage": {
+      "prompt_tokens": 933,
+      "completion_tokens": 16
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h09.json",
+    "evidence_sha256": "ff72d45d78e4681b1693af799258ed358aa889401f46b079f665e567a5d9b37c",
+    "request_sha256": "ae4d5a6cf6a0bf7ca6a77dad60651426c10b8c757b6bfd4efa1d2e592f48aa65"
+  },
+  {
+    "index": 222,
+    "usage": {
+      "completion_tokens": 190,
+      "prompt_tokens": 2235,
+      "total_tokens": 2425,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1979
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h10.json",
+    "evidence_sha256": "6030141f7caf61bc27f48297e0fc85d624b4add7a72b999cb31816d60d5773fa",
+    "request_sha256": "fb09bfee179e2f8686eb340fc4f57c0c50daa11191f3bb9f245e2351ded65839"
+  },
+  {
+    "index": 221,
+    "usage": {
+      "prompt_tokens": 935,
+      "completion_tokens": 27
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h10.json",
+    "evidence_sha256": "437ff5f23c3a04e59477b455d2cfa809d12adf5a4bbde204c49cab688a61fd2b",
+    "request_sha256": "d4e5004fbd1130ddd743c5b76b305358445664644ec4d7c2c9f952160e55af31"
+  },
+  {
+    "index": 225,
+    "usage": {
+      "completion_tokens": 250,
+      "prompt_tokens": 2181,
+      "total_tokens": 2431,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1925
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h11.json",
+    "evidence_sha256": "ccabab90b37baae28775a609e0e02851cf4bc60ae8d545f36b362f7aa877cd41",
+    "request_sha256": "555c02ff71e01650276772dbc9ff1d94354f485ed9aa9a1a5206127e4f46c3de"
+  },
+  {
+    "index": 224,
+    "usage": {
+      "prompt_tokens": 862,
+      "completion_tokens": 26
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h11.json",
+    "evidence_sha256": "84dc863d04519304a4604d9fde148590efd2cb05da079cf06e98d13028c457bc",
+    "request_sha256": "9cff8492120ffc7106d9af1d16684b59ac4cbb3c58cc22649f2d973e6a397a19"
+  },
+  {
+    "index": 228,
+    "usage": {
+      "completion_tokens": 190,
+      "prompt_tokens": 2232,
+      "total_tokens": 2422,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1976
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h12.json",
+    "evidence_sha256": "7cbab6a6317cc8177ad1cee67ddc5913f96d58a53623e5c6b0b4be118e7dce80",
+    "request_sha256": "2b71ef96dae77d31602a155c44eeb62c723a9989c7eb4fe9ac49b53b4d5be370"
+  },
+  {
+    "index": 227,
+    "usage": {
+      "prompt_tokens": 934,
+      "completion_tokens": 24
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h12.json",
+    "evidence_sha256": "631f6eaf5ae7e169b98c31968f1f67b508b098f6d8941bfd35768f3841ccca86",
+    "request_sha256": "983d0fbd4a3179cbcc7306a76159998cbf4aa9e330e9f2d39ab36bf7521dd1ff"
+  },
+  {
+    "index": 231,
+    "usage": {
+      "completion_tokens": 242,
+      "prompt_tokens": 2216,
+      "total_tokens": 2458,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1960
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h13.json",
+    "evidence_sha256": "7659c4361d43606427e333a194f9a64602855c3d5bf65fdcb3fbba8aa0f34e59",
+    "request_sha256": "f2a2be3c5e8c7b3025dcc0f1ee1611b7920729156500c64002f7fc97b72748be"
+  },
+  {
+    "index": 230,
+    "usage": {
+      "prompt_tokens": 899,
+      "completion_tokens": 32
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h13.json",
+    "evidence_sha256": "323f7ebc7bb6c95887efd97102371b51728a4b4c92586471be4a22769c3a52ed",
+    "request_sha256": "7d169c20d38ffefb843832477b66968b3bca76fdd1fc529f265f157003d653e5"
+  },
+  {
+    "index": 234,
+    "usage": {
+      "completion_tokens": 229,
+      "prompt_tokens": 2171,
+      "total_tokens": 2400,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1915
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h14.json",
+    "evidence_sha256": "da0207f8d31657b6ad099cef10299689e9532658cac78c9675d9a88eb9a219e7",
+    "request_sha256": "db2f9f8cda5a2be46b0b70fbc8fc38997fbe528a4e563b77b9ac86be5861e968"
+  },
+  {
+    "index": 233,
+    "usage": {
+      "prompt_tokens": 820,
+      "completion_tokens": 51
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h14.json",
+    "evidence_sha256": "edfa9fb1f2b460344ce64594165da68c9f13e8c7f45e168376b14113a470d5b9",
+    "request_sha256": "4942716b72a597bf83dc2db4ff419c8871b84225f722d1755f3074cde2ce662e"
+  },
+  {
+    "index": 237,
+    "usage": {
+      "completion_tokens": 218,
+      "prompt_tokens": 2209,
+      "total_tokens": 2427,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1953
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h15.json",
+    "evidence_sha256": "c324ac46a4c90cfbe0fc23643fbfe4131f93bd16cb4c829601a2435a65743a97",
+    "request_sha256": "e1b70f717d16712f42fcd8953fce442216e155837278df529aaa473ccff2ac24"
+  },
+  {
+    "index": 236,
+    "usage": {
+      "prompt_tokens": 824,
+      "completion_tokens": 50
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h15.json",
+    "evidence_sha256": "52c5538717bfcee03677a938cb1b24df43e10cee6ae2b551509fe4db483a8259",
+    "request_sha256": "11358b000764011f89dd86f8e766a0e8372d225a3633ba8bb64eeac8a14e2814"
+  },
+  {
+    "index": 240,
+    "usage": {
+      "completion_tokens": 288,
+      "prompt_tokens": 2188,
+      "total_tokens": 2476,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1932
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h16.json",
+    "evidence_sha256": "aa2186189ecb90bdf7af7237bdd0151aa627b519b2ad1018bfff1992b833f242",
+    "request_sha256": "96d212e89399d3a9b9c0b299ed2b53b2ada65dbbea503cb41792aadce8c0dc9a"
+  },
+  {
+    "index": 273,
+    "usage": {
+      "completion_tokens": 283,
+      "prompt_tokens": 2188,
+      "total_tokens": 2471,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 2048
+      },
+      "prompt_cache_hit_tokens": 2048,
+      "prompt_cache_miss_tokens": 140
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\attempts\\judgements\\h16\\0002.json",
+    "evidence_sha256": "4ece10c3ee6f00b84ca04479b9051ec41f80646f94ef07d3fc20a9baf655ff02",
+    "request_sha256": "96d212e89399d3a9b9c0b299ed2b53b2ada65dbbea503cb41792aadce8c0dc9a"
+  },
+  {
+    "index": 274,
+    "usage": {
+      "completion_tokens": 283,
+      "prompt_tokens": 2188,
+      "total_tokens": 2471,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 2048
+      },
+      "prompt_cache_hit_tokens": 2048,
+      "prompt_cache_miss_tokens": 140
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\attempts\\judgements\\h16\\0003.json",
+    "evidence_sha256": "4ece10c3ee6f00b84ca04479b9051ec41f80646f94ef07d3fc20a9baf655ff02",
+    "request_sha256": "96d212e89399d3a9b9c0b299ed2b53b2ada65dbbea503cb41792aadce8c0dc9a"
+  },
+  {
+    "index": 239,
+    "usage": {
+      "prompt_tokens": 896,
+      "completion_tokens": 65
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h16.json",
+    "evidence_sha256": "11e90486f07aff72e2715ef47b706bac3574ccf14704ffbd3ac5791ab30d026e",
+    "request_sha256": "c63cef82aaff52f96372a24b45cae0d6e34ff8ebda4989723a9fcf61d3fded7e"
+  },
+  {
+    "index": 243,
+    "usage": {
+      "completion_tokens": 389,
+      "prompt_tokens": 2208,
+      "total_tokens": 2597,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1952
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h17.json",
+    "evidence_sha256": "77fc29d87080ca7105a943fb9072e640087423b03719f89c329f2c1b88b0a7de",
+    "request_sha256": "62aeab934ca2c1ecd13e290116d4b2e9a4c348312db92c070990fabebbc9cda9"
+  },
+  {
+    "index": 242,
+    "usage": {
+      "prompt_tokens": 862,
+      "completion_tokens": 88
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h17.json",
+    "evidence_sha256": "cef913211aaecaf584cfcbdae4fa1c16f18de00ad67cf4b95beab762ce748210",
+    "request_sha256": "4488094d4f6ea29c9d7632e82df1ff7de40019335926c8009a9bbb077b739cb6"
+  },
+  {
+    "index": 246,
+    "usage": {
+      "completion_tokens": 302,
+      "prompt_tokens": 2201,
+      "total_tokens": 2503,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1945
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h18.json",
+    "evidence_sha256": "66430db30adf2010859de8ee565549f5587b18288e6e79692fb8adf6531d0e52",
+    "request_sha256": "eaae5888219c231df96d175226f9ad24bba1ce954e420be6864564a3f8d0a096"
+  },
+  {
+    "index": 245,
+    "usage": {
+      "prompt_tokens": 894,
+      "completion_tokens": 49
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h18.json",
+    "evidence_sha256": "6bd59d7a959c0fb8e11cf1f510077abefae4f69827c52565bd680b04938d310f",
+    "request_sha256": "7aeee8e2d29ebe9706177969e89b33c86b1800f86243fb5aac9cd047f70dd6e4"
+  },
+  {
+    "index": 249,
+    "usage": {
+      "completion_tokens": 237,
+      "prompt_tokens": 2174,
+      "total_tokens": 2411,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1918
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h19.json",
+    "evidence_sha256": "1474e26ecc96ea19e9ed462883d5f9c0bd4c181252c81a267fc09a989b4c4a47",
+    "request_sha256": "ae5e3dd9c566ed38ceeaf4ee0b068d63bf32f9b4220e6ea8646293d86decfaab"
+  },
+  {
+    "index": 248,
+    "usage": {
+      "prompt_tokens": 866,
+      "completion_tokens": 39
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h19.json",
+    "evidence_sha256": "692072319f37f96c0cd50f5c365e229a5a0b868e41c00f1298367a25e8a7245a",
+    "request_sha256": "dded8f3db00e0c93baa749df69e5e13c0f8d7fa003ad20964814696c98ca0bc0"
+  },
+  {
+    "index": 252,
+    "usage": {
+      "completion_tokens": 497,
+      "prompt_tokens": 2245,
+      "total_tokens": 2742,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1989
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h20.json",
+    "evidence_sha256": "ef1e94f8775020813078c325a92887ac5e5facbd12202e8e889a7b883d82196b",
+    "request_sha256": "987ca77f9c4abc6e91ea7e7e77ea706510a0ce63cd8744bdc2134c0ac2a79927"
+  },
+  {
+    "index": 251,
+    "usage": {
+      "prompt_tokens": 804,
+      "completion_tokens": 154
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h20.json",
+    "evidence_sha256": "2a43d809553a91a0e5b0d315737949bf4857e102f8293804aca095edfab7514b",
+    "request_sha256": "5cbfff11910bf6f00d053997c2a5900fab9edf1ffa2280f9c7069a61f6b23c1c"
+  },
+  {
+    "index": 255,
+    "usage": {
+      "completion_tokens": 300,
+      "prompt_tokens": 2181,
+      "total_tokens": 2481,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1925
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h21.json",
+    "evidence_sha256": "57ea1d1afce084cda463d6fcbd7a6e2fb12e740ccde633e213ecdb2da72bb434",
+    "request_sha256": "7e444062760ce1b279ac883c5f2fc7979c4c6164a0052916e1a98f618a256b9c"
+  },
+  {
+    "index": 254,
+    "usage": {
+      "prompt_tokens": 804,
+      "completion_tokens": 71
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h21.json",
+    "evidence_sha256": "11c60096de66666d11a31de469a76479a64c381e5ce52c08f595cafac0325c37",
+    "request_sha256": "895bbc67c508352a5975bb0c6a49473f2c71cee1363dce2527bb9b5398ebd1b9"
+  },
+  {
+    "index": 258,
+    "usage": {
+      "completion_tokens": 153,
+      "prompt_tokens": 1270,
+      "total_tokens": 1423,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1014
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h22.json",
+    "evidence_sha256": "328c2bea6598845ee1fc53f3bebcd4af0c498d250d332aa74aec996224cece02",
+    "request_sha256": "91a3e320d0880953e0b5cdddb148278e62f548dbd299907458eb37b7897f53d0"
+  },
+  {
+    "index": 257,
+    "usage": {
+      "prompt_tokens": 561,
+      "completion_tokens": 17
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h22.json",
+    "evidence_sha256": "2959b76c2710e5e89d76438d7e8e57b6d673723fec2a71c291027b70f5d0bc4d",
+    "request_sha256": "352f4c19949bd1d5fc448de81de1858ced8f0a69d0aaa6f0a1d0704b16436264"
+  },
+  {
+    "index": 261,
+    "usage": {
+      "completion_tokens": 217,
+      "prompt_tokens": 1284,
+      "total_tokens": 1501,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1028
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h23.json",
+    "evidence_sha256": "3f124874ff31dcb5881fbc9ba552ac9b7fb5de2abad12223d7f664774b1ae79e",
+    "request_sha256": "2865ec5da66544c1c6e052c14faa48d22e77d831aeca3302483651710c880301"
+  },
+  {
+    "index": 260,
+    "usage": {
+      "prompt_tokens": 521,
+      "completion_tokens": 52
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h23.json",
+    "evidence_sha256": "5d1c54f0bf6b3f73d11c7360341c67bc7caf1d4269ecd79e3aa2901d0317fc04",
+    "request_sha256": "b886ce720634bf9761a78c2a8d30f8c3c8921e6fd40da2281c5a042ca3854d20"
+  },
+  {
+    "index": 262,
+    "usage": {
+      "completion_tokens": 91,
+      "prompt_tokens": 341,
+      "total_tokens": 432,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 213
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h24.json",
+    "evidence_sha256": "1c5753041cbf32e232b70fd23f29b1f1c1b1d64ae75191839c411d49723fbb11",
+    "request_sha256": "2b0673877b600e70ec1ca23b533833204b959542b30ae7820ea364a5cd4dd29d"
+  },
+  {
+    "index": 263,
+    "usage": {
+      "completion_tokens": 77,
+      "prompt_tokens": 343,
+      "total_tokens": 420,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 215
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h25.json",
+    "evidence_sha256": "e1bb81def3bd23e37e436c612ab087f32e8524e5fba684eabaf458b5124ab1f0",
+    "request_sha256": "e49ac7e728f8c6e75cf3e41fb018647ee13d1bfacace861b56ab65a469b691c9"
+  },
+  {
+    "index": 264,
+    "usage": {
+      "completion_tokens": 93,
+      "prompt_tokens": 362,
+      "total_tokens": 455,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 234
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h26.json",
+    "evidence_sha256": "898fa2aa15ae09c104b34874ffbdee08f990168d2fae66b8eb3213fdb64e95e8",
+    "request_sha256": "0f1f0c71312c096b12386cb26115b445e8877ed4f6738e974982a711231eb266"
+  },
+  {
+    "index": 265,
+    "usage": {
+      "completion_tokens": 75,
+      "prompt_tokens": 361,
+      "total_tokens": 436,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 233
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h27.json",
+    "evidence_sha256": "60db001164883fb58fad9c9501ccac2f79c6658ebd37ccd6d8f44f25b391bbe4",
+    "request_sha256": "e380a1820e5102ee5800f75f804d4fe6997996586e402b878fc54ee5e3a6bd04"
+  },
+  {
+    "index": 266,
+    "usage": {
+      "completion_tokens": 80,
+      "prompt_tokens": 360,
+      "total_tokens": 440,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 232
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h28.json",
+    "evidence_sha256": "58b075ea561a9c183164239cb5499a4416755ad48091ad6e2304e81ca52a6a93",
+    "request_sha256": "ca2c50706d3c03405fdf861cad6caedb6acce71b892bfd1315c97751b6703226"
+  },
+  {
+    "index": 269,
+    "usage": {
+      "completion_tokens": 191,
+      "prompt_tokens": 1199,
+      "total_tokens": 1390,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 943
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h29.json",
+    "evidence_sha256": "c1702d5c754437a232506842d209de9fe8e323726c4e35372382a327bbdd92ce",
+    "request_sha256": "46849ae999fd7b767b514c2d7759cdaa27e1ffa3c8abbc44754755ae787a1366"
+  },
+  {
+    "index": 268,
+    "usage": {
+      "prompt_tokens": 485,
+      "completion_tokens": 17
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h29.json",
+    "evidence_sha256": "ea5ca1978be226fd6842edb215c320f4c3d39ea344c94d6cf3fd6b589823b777",
+    "request_sha256": "038ed1acf6f4973980ff96d508dd4c209147e09d3401f6efebaca9844d87194c"
+  },
+  {
+    "index": 272,
+    "usage": {
+      "completion_tokens": 174,
+      "prompt_tokens": 2150,
+      "total_tokens": 2324,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1894
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\judgements\\h30.json",
+    "evidence_sha256": "c84cd9a5200af6fd426c575c6a661ba5b6afa164ab02e8061e254e6d394bdc21",
+    "request_sha256": "7f79c058d9a59318643ff410f322bce8dc5465a368b6a6f1d5d9495367734a90"
+  },
+  {
+    "index": 271,
+    "usage": {
+      "prompt_tokens": 857,
+      "completion_tokens": 14
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-holdout-2026-12-10\\records\\h30.json",
+    "evidence_sha256": "b03050b126ca11fb7c750b156640eab9b439aec68a41f0d7c8a2e7a7bee4bf51",
+    "request_sha256": "d5a523f99cc817724801497a7f3bc39ce15e75b0c49fe479069caef9965fc9fc"
+  }
+]

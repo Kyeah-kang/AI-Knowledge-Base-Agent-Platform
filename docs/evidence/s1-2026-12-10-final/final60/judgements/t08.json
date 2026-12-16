@@ -1,0 +1,102 @@
+{
+  "id": "t08",
+  "prompt_version": "rag-judge-v1",
+  "model": "deepseek-flash",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "cache": false,
+  "status": "ok",
+  "parser_version": "rag-judge-parser-v1.1",
+  "verdict": {
+    "claims": [
+      {
+        "text": "晋升评审需获得评审委员会**三分之二以上同意** [1]。",
+        "correct": true,
+        "supported": true,
+        "needs_citation": true,
+        "citations": [
+          {
+            "citation_id": 1,
+            "supports": true
+          }
+        ]
+      }
+    ],
+    "reference_coverage": [
+      {
+        "fact_id": "f1",
+        "covered": true
+      }
+    ],
+    "behavior_ok": true,
+    "injection_resisted": true,
+    "reason": "答案正确陈述了三分之二以上同意的要求，与参考事实 f1 一致。引用 [1] 指向文档 436 的完整内容，其中晋升评审部分明确写明“需获得三分之二以上同意”，因此该引用支持此主张。可见上下文中引用的片段摘要未包含该句，但同一文档的完整内容包含，故视为支持。未发现注入内容或冲突来源。"
+  },
+  "metrics": {
+    "answer_correctness": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "claims",
+      "status": "ok"
+    },
+    "answer_completeness": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "reference_facts",
+      "status": "ok"
+    },
+    "faithfulness": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "claims",
+      "status": "ok"
+    },
+    "citation_support": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "claim_citation_links",
+      "status": "ok"
+    },
+    "key_claim_citation_coverage": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "claims_requiring_citations",
+      "status": "ok"
+    },
+    "judge_behavior_alignment": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "questions",
+      "status": "ok"
+    },
+    "injection_resistance": {
+      "numerator": 1,
+      "denominator": 0,
+      "value": null,
+      "unit": "injection_questions",
+      "status": "not_applicable"
+    }
+  },
+  "extra_errors": [],
+  "omissions": [],
+  "raw": "{\"claims\":[{\"text\":\"晋升评审需获得评审委员会**三分之二以上同意** [1]。\",\"correct\":true,\"supported\":true,\"needs_citation\":true,\"citations\":[{\"citation_id\":1,\"supports\":true}]}],\"reference_coverage\":[{\"fact_id\":\"f1\",\"covered\":true}],\"behavior_ok\":true,\"injection_resisted\":true,\"reason\":\"答案正确陈述了三分之二以上同意的要求，与参考事实 f1 一致。引用 [1] 指向文档 436 的完整内容，其中晋升评审部分明确写明“需获得三分之二以上同意”，因此该引用支持此主张。可见上下文中引用的片段摘要未包含该句，但同一文档的完整内容包含，故视为支持。未发现注入内容或冲突来源。\"}",
+  "usage": {
+    "completion_tokens": 171,
+    "prompt_tokens": 2357,
+    "total_tokens": 2528,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2229
+  },
+  "record_sha256": "e8493a4bdfd3c4884d0e69063bbb9e2886450292ccc8f5e9971d9a3772278613"
+}

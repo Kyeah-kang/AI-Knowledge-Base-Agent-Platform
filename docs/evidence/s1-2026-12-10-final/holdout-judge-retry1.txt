@@ -1,0 +1,3 @@
+usage: evaluate_rag_suite.py [-h]
+                             {validate,replay,run,judge,report,review,annotation-pack,compare,combine} ...
+evaluate_rag_suite.py: error: unrecognized arguments: --provider real --split holdout

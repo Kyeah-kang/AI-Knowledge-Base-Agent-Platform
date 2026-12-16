@@ -107,7 +107,7 @@ class Settings(BaseSettings):
     # LLM 配置
     LLM_API_KEY: str = ""
     LLM_API_BASE: str = "https://api.deepseek.com/v1"
-    LLM_MODEL_NAME: str = "deepseek-chat"
+    LLM_MODEL_NAME: str = "deepseek-flash"
     LLM_MAX_TOKENS: int = 4096
     LLM_TEMPERATURE: float = 0.7
     # None 不发送供应商扩展；disabled 用于支持 thinking 参数的非思考模式。

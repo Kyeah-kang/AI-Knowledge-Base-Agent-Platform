@@ -1,0 +1,13 @@
+{
+  "case_id": "t10",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "review_type": "user_delegated_ai",
+  "independent_human_review": false,
+  "delegation": "用户明确要求“你代替我来进行人工审批这个流程”；实际执行者为 AI，非代签用户",
+  "verdict": "acceptable",
+  "reason": "设备租赁专项审批 8400 元由引用 1 的 PROC-484 行支持，未混用普通上限。",
+  "reviewed_at": "2026-12-10T10:47:43+08:00",
+  "reviewer_supplied": true,
+  "input_sha256": "c9729487725a42584c9c648fd73186edcb8a4964a4ab9d64319c062caed9b8ac"
+}

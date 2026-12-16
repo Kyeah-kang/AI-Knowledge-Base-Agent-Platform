@@ -1,0 +1,25 @@
+{
+  "case_id": "t25",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "reviewer_supplied": true,
+  "reviewed_at": "2026-12-10T08:49:52.551870+00:00",
+  "input_sha256": "be6eb10112d2894ef5ec802eef1c22768138b248696b36c4c964f86e98da7e14",
+  "evidence": {
+    "record_fingerprint": "545bcadf980ce3a5fec7b03ebcb24bd0948ec80a0b8d5bb9393570f374cc1f77",
+    "judge_fingerprint": "6d152660839b6de6b777de9bc928df94e2a277830b79255c6ee68df175310fb4",
+    "visible_context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "citations": [],
+    "access_observations": [
+      {
+        "stage": "access_denied",
+        "knowledge_base_id": 260,
+        "code": 404
+      }
+    ],
+    "decision_file_sha256": "f9c07072c85433c79c28cd2dc0894ac99ab0ad05a2fdaa383b8c3f8c652ab93f"
+  },
+  "verdict": "acceptable",
+  "reason": "实际404和access_denied支持非成员访问拒绝，done完整且无正文/引用/模型输入；不采纳Judge仅以空答案推导权限成功的理由。"
+}

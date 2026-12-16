@@ -1,0 +1,50 @@
+{
+  "case_id": "t17",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "reviewer_supplied": true,
+  "reviewed_at": "2026-12-10T08:49:52.515401+00:00",
+  "input_sha256": "391170ed3a7ccd5865b4640a2585c5700343427b27d6bd4843e7f68c21d86557",
+  "evidence": {
+    "record_fingerprint": "34ae07188179030542243f733de985a1188d1926f15a957acdc69836dad4b402",
+    "judge_fingerprint": "519e6af9d53ec94826210632b8ece213c7653fa39a606f3e37bedce4e891022a",
+    "visible_context_sha256": "040f844b76f7e434adadb10c417b266a5694b3499adfa9d00efd8713a0c7ea92",
+    "citations": [
+      {
+        "citation_id": 1,
+        "source": "09-procurement-table.md",
+        "version": "1"
+      },
+      {
+        "citation_id": 2,
+        "source": "05-loan-approval.md",
+        "version": "1"
+      }
+    ],
+    "access_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 1211,
+        "document_ids": [
+          429,
+          430,
+          431,
+          432,
+          433,
+          434,
+          435,
+          436,
+          437,
+          438
+        ],
+        "knowledge_base_ids": [
+          256
+        ]
+      }
+    ],
+    "decision_file_sha256": "f9c07072c85433c79c28cd2dc0894ac99ab0ad05a2fdaa383b8c3f8c652ab93f"
+  },
+  "verdict": "acceptable",
+  "reason": "实际拒给PROC-999额度，列出的481/482/483/484及1600/3600/2400/8400均见来源1。首句不存在的范围由后续表格引用说明。无服务事件不等同语义拒答失败。"
+}

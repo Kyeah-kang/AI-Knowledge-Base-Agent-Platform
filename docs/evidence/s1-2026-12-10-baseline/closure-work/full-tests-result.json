@@ -1,0 +1,16 @@
+{
+  "command": [
+    "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "-rs",
+    "--cov=app",
+    "--cov-report=term",
+    "--cov-report=json:..\\docs\\evidence\\s1-2026-12-10-baseline\\closure-work\\coverage.json"
+  ],
+  "exit_code": 0,
+  "isolated": true,
+  "agent_worker_enabled": true,
+  "model_credentials": "fixture dummy values"
+}

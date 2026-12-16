@@ -1,0 +1,108 @@
+{
+  "source_url": "https://www.siliconflow.cn/pricing",
+  "checked_at": "2026-12-09T21:09:16+08:00",
+  "scope": "public page server-rendered exact modelName data",
+  "model": {
+    "mf": "BAAI",
+    "vlm": false,
+    "desc": "BGE-M3 是一个多功能、多语言、多粒度的文本嵌入模型。它支持三种常见的检索功能：密集检索、多向量检索和稀疏检索。该模型可以处理超过100种语言，并且能够处理从短句到长达8192个词元的长文档等不同粒度的输入。BGE-M3在多语言和跨语言检索任务中表现出色，在 MIRACL 和 MKQA 等基准测试中取得了领先结果。它还具有处理长文档检索的能力，在 MLDR 和 NarritiveQA 等数据集上展现了优秀性能",
+    "icon": "https://sf-maas-uat-prod.oss-cn-shanghai.aliyuncs.com/Model_LOGO/BAAI.svg",
+    "size": 0,
+    "sort": 33960,
+    "tags": [
+      "多语言",
+      "1024 维",
+      "8K",
+      "RAG"
+    ],
+    "type": "text",
+    "price": "0",
+    "status": "normal",
+    "filling": "{\"说明\":\"非生成式人工智能服务\"}",
+    "modelId": "17885302559",
+    "pricing": [
+      {
+        "price": "0",
+        "unitOfGood": "/ M Tokens",
+        "specification": "completion"
+      },
+      {
+        "price": "0",
+        "unitOfGood": "/ M Tokens",
+        "specification": "prompt"
+      }
+    ],
+    "subType": "embedding",
+    "currency": "¥",
+    "language": [],
+    "needAuth": false,
+    "modelInfo": [
+      {
+        "IPD": -1,
+        "IPM": -1,
+        "RPM": 2000,
+        "TPM": 500000,
+        "Level": 0
+      },
+      {
+        "IPD": -1,
+        "IPM": -1,
+        "RPM": 2000,
+        "TPM": 500000,
+        "Level": 1
+      },
+      {
+        "IPD": -1,
+        "IPM": -1,
+        "RPM": 2000,
+        "TPM": 500000,
+        "Level": 2
+      },
+      {
+        "IPD": -1,
+        "IPM": -1,
+        "RPM": 2000,
+        "TPM": 500000,
+        "Level": 3
+      },
+      {
+        "IPD": -1,
+        "IPM": -1,
+        "RPM": 2000,
+        "TPM": 500000,
+        "Level": 4
+      },
+      {
+        "IPD": -1,
+        "IPM": -1,
+        "RPM": 2000,
+        "TPM": 500000,
+        "Level": 5
+      }
+    ],
+    "modelName": "BAAI/bge-m3",
+    "priceUnit": "/ M Tokens",
+    "supportFT": false,
+    "contextLen": 8192,
+    "onlineDemo": false,
+    "sameSeries": [],
+    "DisplayName": "bge-m3",
+    "publishTime": {
+      "seconds": 1706371200
+    },
+    "deprecatedTime": {},
+    "operationLabel": [],
+    "jsonModeSupport": false,
+    "targetModelName": "BAAI/bge-m3",
+    "functionCallSupport": false,
+    "onlyByChargeBalance": false,
+    "fimCompletionSupport": false,
+    "chatPrefixCompletionSupport": false,
+    "manufacturerName": "智源研究院",
+    "manufacturerPriority": 8899,
+    "_func": [],
+    "fillingJson": {
+      "说明": "非生成式人工智能服务"
+    }
+  }
+}

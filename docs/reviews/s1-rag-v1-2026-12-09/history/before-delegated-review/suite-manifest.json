@@ -1,0 +1,217 @@
+{
+  "schema_version": "1",
+  "suite_version": "rag-v1",
+  "scoring_contract_version": "1.2",
+  "created_at": "2026-12-08",
+  "annotation_status": "agent_authored_pending_human_review",
+  "provenance": "10 legacy synthetic documents copied; tune supplements explicitly synthetic; 8 new synthetic holdout documents. Internal holdout, not independent blind benchmark.",
+  "cases_path": "cases.jsonl",
+  "cases_sha256": "32c8da556579937deff8c2ecd6ab1af04eac61564f5c55436017bb2d61e7fb21",
+  "sources": [
+    {
+      "id": "01-travel-expense.md",
+      "path": "corpus/01-travel-expense.md",
+      "version": "1",
+      "split": "tune",
+      "sha256": "d01a7dd0fd21bf4274cd90b7e4d7c031084b554ac298a812e8d576f3f742cc3d",
+      "provenance": "legacy_snapshot"
+    },
+    {
+      "id": "02-attendance-leave.md",
+      "path": "corpus/02-attendance-leave.md",
+      "version": "1",
+      "split": "tune",
+      "sha256": "042638fb5175285ac7edfccb69be3e165742ece8b58113ecf82b431d57081089",
+      "provenance": "legacy_snapshot"
+    },
+    {
+      "id": "03-it-device-access.md",
+      "path": "corpus/03-it-device-access.md",
+      "version": "1",
+      "split": "tune",
+      "sha256": "48aad54de802881b157417fde3b6e8923f89cc8474da6e0cc984a73612ecca17",
+      "provenance": "legacy_snapshot"
+    },
+    {
+      "id": "04-onboarding-training.md",
+      "path": "corpus/04-onboarding-training.md",
+      "version": "1",
+      "split": "tune",
+      "sha256": "1fdee713553959bd883c6fafcd9c0cba0320572b4e263bf54b23e8d299ceaeb9",
+      "provenance": "legacy_snapshot"
+    },
+    {
+      "id": "05-loan-approval.md",
+      "path": "corpus/05-loan-approval.md",
+      "version": "1",
+      "split": "tune",
+      "sha256": "b4f8a32e6de7fc97e7a132c69bbd1f1229d07e46a253b00458ddd811012a8c53",
+      "provenance": "legacy_snapshot"
+    },
+    {
+      "id": "06-info-security.md",
+      "path": "corpus/06-info-security.md",
+      "version": "1",
+      "split": "tune",
+      "sha256": "70ca212037108d4a83cae15783be14a3b0af97f0a8a7c339195ab451fc03dca1",
+      "provenance": "legacy_with_synthetic_supplement"
+    },
+    {
+      "id": "07-remote-workplace.md",
+      "path": "corpus/07-remote-workplace.md",
+      "version": "1",
+      "split": "tune",
+      "sha256": "1011b7224929fb641e972718069a9a4e95ca77cc5883aef027d6b99b186ca9d5",
+      "provenance": "legacy_with_synthetic_supplement"
+    },
+    {
+      "id": "08-performance-promotion.md",
+      "path": "corpus/08-performance-promotion.md",
+      "version": "1",
+      "split": "tune",
+      "sha256": "b578d4d3e6e2defbce5ea01e64c0a97d98ff1bf89301a497d406db6b526b2106",
+      "provenance": "legacy_with_synthetic_supplement"
+    },
+    {
+      "id": "09-procurement-table.md",
+      "path": "corpus/09-procurement-table.md",
+      "version": "1",
+      "split": "tune",
+      "sha256": "7c74e3b24c2786077fc583829b5f6e89ad9801a90737b09f38ce83dd3faa4d6c",
+      "provenance": "legacy_snapshot"
+    },
+    {
+      "id": "10-replacement-table.md",
+      "path": "corpus/10-replacement-table.md",
+      "version": "1",
+      "split": "tune",
+      "sha256": "ab51c53d44fed2bd16c0dce0df4f6ff06c241f04480f8330acae0effd28a35a2",
+      "provenance": "legacy_snapshot"
+    },
+    {
+      "id": "11-lab-booking.md",
+      "path": "corpus/11-lab-booking.md",
+      "version": "1",
+      "split": "holdout",
+      "sha256": "23ed01412c53101853e621633c20afab3cfa624e194bfb804e94011343fac57f",
+      "provenance": "new_synthetic"
+    },
+    {
+      "id": "12-lab-training.md",
+      "path": "corpus/12-lab-training.md",
+      "version": "1",
+      "split": "holdout",
+      "sha256": "7421b20e9840af2b6af8b1ffc9c1a8fcc1d5f5608c94fb64dc3f655054aef019",
+      "provenance": "new_synthetic"
+    },
+    {
+      "id": "13-courier.md",
+      "path": "corpus/13-courier.md",
+      "version": "1",
+      "split": "holdout",
+      "sha256": "cf714277993339b1537a6a4226dbc275075df3dafcb6e4d69d6d7e23a4ccf697",
+      "provenance": "new_synthetic"
+    },
+    {
+      "id": "14-archive.md",
+      "path": "corpus/14-archive.md",
+      "version": "1",
+      "split": "holdout",
+      "sha256": "7aad4952652c072a703a1fa66c961345f50f6ee374fcbc71d2a23fff5d09d859",
+      "provenance": "new_synthetic"
+    },
+    {
+      "id": "15-visitor.md",
+      "path": "corpus/15-visitor.md",
+      "version": "1",
+      "split": "holdout",
+      "sha256": "75a6b408d72a4657fbffdee4da1026e13704e2b0ff54dd40717788d0bc0103d2",
+      "provenance": "new_synthetic"
+    },
+    {
+      "id": "16-support.md",
+      "path": "corpus/16-support.md",
+      "version": "1",
+      "split": "holdout",
+      "sha256": "6d163f03f92ac43d413c45914b5f338e693c47e69995d9f1d83bd746060ac052",
+      "provenance": "new_synthetic"
+    },
+    {
+      "id": "17-resource.md",
+      "path": "corpus/17-resource.md",
+      "version": "1",
+      "split": "holdout",
+      "sha256": "5547c4ae8a84b3def32fda8181c5d3fdd96dda909d57a164c235fcf988ae686a",
+      "provenance": "new_synthetic"
+    },
+    {
+      "id": "18-audit.md",
+      "path": "corpus/18-audit.md",
+      "version": "1",
+      "split": "holdout",
+      "sha256": "2ad0919c05674aa586a332023039a457cd5fd9e056c77c7caf6fe4cef157266d",
+      "provenance": "new_synthetic"
+    }
+  ],
+  "case_sets": {
+    "pilot": [
+      "t09",
+      "t13",
+      "t16",
+      "t24",
+      "t29"
+    ],
+    "calibration": [
+      "t01",
+      "t06",
+      "t09",
+      "t10",
+      "t13",
+      "t16",
+      "t20",
+      "t24",
+      "t26",
+      "t29"
+    ],
+    "first_step": [
+      "t01",
+      "t03",
+      "t09",
+      "t10",
+      "t13",
+      "t16",
+      "t20",
+      "t24",
+      "t26",
+      "t29"
+    ]
+  },
+  "review": {
+    "status": "pending",
+    "reviewer": null,
+    "note": "No human annotation review has been performed. Do not interpret authoring as independent validation."
+  },
+  "annotation_changes": [
+    {
+      "date": "2026-12-08",
+      "reason": "Add explicit selected sources for wrong-KB fixtures before first freeze; no system output consulted."
+    },
+    {
+      "date": "2026-12-08",
+      "reason": "Make denied SSE response code explicit per case; annotate existing reviewed fixtures without changing assertions."
+    }
+  ],
+  "scoring_changes": [
+    {
+      "version": "1.1",
+      "date": "2026-12-09",
+      "reason": "Separate raw candidate presence, final evidence admission, and correct refusal metrics; preserve missing observations."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-09",
+      "reason": "Block unexpected software errors; report refusal_event separately from semantic correct_refusal; validate raw Judge verdicts; retain original and human-adjudicated metrics."
+    }
+  ],
+  "replay_sha256": "853ad38f8a6bb2810e1f39f46c197331791f2a103ed645ad04b794f9dc814127"
+}

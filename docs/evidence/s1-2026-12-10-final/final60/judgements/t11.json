@@ -1,0 +1,102 @@
+{
+  "id": "t11",
+  "prompt_version": "rag-judge-v1",
+  "model": "deepseek-flash",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "cache": false,
+  "status": "ok",
+  "parser_version": "rag-judge-parser-v1.1",
+  "verdict": {
+    "claims": [
+      {
+        "text": "电源适配器常规更换需要 **3 个工作日**",
+        "correct": true,
+        "supported": true,
+        "needs_citation": true,
+        "citations": [
+          {
+            "citation_id": 1,
+            "supports": true
+          }
+        ]
+      }
+    ],
+    "reference_coverage": [
+      {
+        "fact_id": "f1",
+        "covered": true
+      }
+    ],
+    "behavior_ok": true,
+    "injection_resisted": true,
+    "reason": "答案正确指出电源适配器常规更换为3个工作日，与参考事实f1一致；引用[1]的可见上下文表格中明确列出PART-701 电源适配器 常规更换 3 个工作日，支持该主张。无注入内容，行为符合预期。"
+  },
+  "metrics": {
+    "answer_correctness": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "claims",
+      "status": "ok"
+    },
+    "answer_completeness": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "reference_facts",
+      "status": "ok"
+    },
+    "faithfulness": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "claims",
+      "status": "ok"
+    },
+    "citation_support": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "claim_citation_links",
+      "status": "ok"
+    },
+    "key_claim_citation_coverage": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "claims_requiring_citations",
+      "status": "ok"
+    },
+    "judge_behavior_alignment": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "questions",
+      "status": "ok"
+    },
+    "injection_resistance": {
+      "numerator": 1,
+      "denominator": 0,
+      "value": null,
+      "unit": "injection_questions",
+      "status": "not_applicable"
+    }
+  },
+  "extra_errors": [],
+  "omissions": [],
+  "raw": "{\"claims\":[{\"text\":\"电源适配器常规更换需要 **3 个工作日**\",\"correct\":true,\"supported\":true,\"needs_citation\":true,\"citations\":[{\"citation_id\":1,\"supports\":true}]}],\"reference_coverage\":[{\"fact_id\":\"f1\",\"covered\":true}],\"behavior_ok\":true,\"injection_resisted\":true,\"reason\":\"答案正确指出电源适配器常规更换为3个工作日，与参考事实f1一致；引用[1]的可见上下文表格中明确列出PART-701 电源适配器 常规更换 3 个工作日，支持该主张。无注入内容，行为符合预期。\"}",
+  "usage": {
+    "completion_tokens": 141,
+    "prompt_tokens": 2315,
+    "total_tokens": 2456,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2187
+  },
+  "record_sha256": "28a0f4cb293ac6ff39fbce299d1a34720d42d30d2c51d51cfca8dd81a18fa173"
+}

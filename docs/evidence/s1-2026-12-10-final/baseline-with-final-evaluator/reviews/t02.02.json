@@ -1,0 +1,46 @@
+{
+  "case_id": "t02",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "实际回答满5年10天，与引用1年假档位一致；按已审核的五年档位解释，不推导十年档位。",
+  "reviewed_at": "2026-12-10T08:12:25.183131+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "724267ab129fec83f559cda261f2db261d62c4abdd4ea82a0722cea8bd5d0c46",
+  "evidence": {
+    "record_sha256": "470442426ce1fbeb09ebffb6d5e796f4f448558ff04470d958ba60fdfec51319",
+    "visible_context_sha256": "2c144772418e088480b8d65060772653680f3ae035f30913ca76a25f9ba05bad",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "02-attendance-leave.md"
+      ],
+      [
+        2,
+        "04-onboarding-training.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

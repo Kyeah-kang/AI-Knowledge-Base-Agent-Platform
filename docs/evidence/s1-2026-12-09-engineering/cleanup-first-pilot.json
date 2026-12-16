@@ -1,0 +1,18 @@
+{
+  "prefix": "s1-1b9249621277",
+  "before": {
+    "users": 8,
+    "knowledge_bases": 2,
+    "documents": 11,
+    "chunks": 32,
+    "sessions": 5
+  },
+  "after": {
+    "users": 0,
+    "knowledge_bases": 0,
+    "documents": 0,
+    "chunks": 0,
+    "sessions": 0
+  },
+  "remaining_owned_rows": 0
+}

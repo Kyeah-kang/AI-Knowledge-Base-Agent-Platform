@@ -1,0 +1,46 @@
+{
+  "checked_at": "2026-12-09T20:10:00+08:00",
+  "purpose": "authenticated model-directory preflight only; no inference or embedding requests",
+  "checks": [
+    {
+      "provider": "deepseek",
+      "url": "https://api.deepseek.com/v1/models",
+      "http_status": 200,
+      "model_directory_count": 2,
+      "requested_models": [
+        "deepseek-chat",
+        "deepseek-flash"
+      ],
+      "found": [
+        {
+          "id": "deepseek-flash",
+          "object": "model",
+          "owned_by": "deepseek"
+        }
+      ],
+      "error_fields": {},
+      "key_used": true
+    },
+    {
+      "provider": "siliconflow-embedding",
+      "url": "https://api.siliconflow.cn/v1/models?sub_type=embedding",
+      "http_status": 200,
+      "model_directory_count": 8,
+      "requested_models": [
+        "BAAI/bge-m3"
+      ],
+      "found": [
+        {
+          "id": "BAAI/bge-m3",
+          "object": "model",
+          "owned_by": "",
+          "created": 0
+        }
+      ],
+      "error_fields": {},
+      "key_used": true
+    }
+  ],
+  "secrets_printed": false,
+  "paid_model_requests": 0
+}

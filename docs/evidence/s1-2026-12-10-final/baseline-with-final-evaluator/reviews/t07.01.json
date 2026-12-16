@@ -1,0 +1,50 @@
+{
+  "case_id": "t07",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "引用1远程办公申请段支持可申请最多两天、提前1工作日、主管审批及试用期/现场支持/保密项目排除。回答保留可申请条件，没有将上限视为无条件权利。",
+  "reviewed_at": "2026-12-10T08:12:25.211032+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "abeaa2a8ad5e48c3ed44ef8158119eb9e1ca9d6753dcd20f83be6c1f9b872d6a",
+  "evidence": {
+    "record_sha256": "442f244cb65e9c326695a565a9ebd77955c4d0772e9eeb02aa3b7dc7d505bce7",
+    "visible_context_sha256": "0ed9c1909377cc9aa91da7f54d39bc236c793e7aa27acef91e9a2beb31d6b764",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "07-remote-workplace.md"
+      ],
+      [
+        2,
+        "02-attendance-leave.md"
+      ],
+      [
+        3,
+        "04-onboarding-training.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

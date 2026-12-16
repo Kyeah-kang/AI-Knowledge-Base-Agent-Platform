@@ -12,7 +12,6 @@ import logging
 import time
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
-from functools import partial
 from typing import Any
 
 from openai import AsyncOpenAI
@@ -20,6 +19,7 @@ from openai import AsyncOpenAI
 from app.core import metrics
 from app.core.config import settings
 from app.core.exceptions import AppException
+from app.core.observation import Observer, observe
 from app.core.retry import call_with_retry
 
 logger = logging.getLogger(__name__)
@@ -45,7 +45,8 @@ class LLMService:
     LLM 调用服务
     """
 
-    def __init__(self, model: str | None = None):
+    def __init__(self, model: str | None = None, *, observer: Observer | None = None):
+        self.observer = observer
         # 初始化异步客户端，传入模型密钥、接口地址
         # 超时与重试（P1-14）：
         #   - timeout 必须有，否则上游卡住时请求会一直挂着
@@ -109,10 +110,20 @@ class LLMService:
 
         for index, candidate in enumerate(chain):
             try:
-                # partial 把当前 candidate 绑定住：循环变量是晚绑定的，
-                # 用 lambda 会让"重试时用的是最后一次循环的模型"
+                # 默认参数绑定本轮模型，保证重试与观测使用同一个 candidate。
+                async def attempt(selected=candidate):
+                    observe(self, "model_attempt", model=selected, operation=operation)
+                    response = await factory(selected)
+                    observe(
+                        self,
+                        "model_response",
+                        model=getattr(response, "model", selected),
+                        operation=operation,
+                    )
+                    return response
+
                 return await call_with_retry(
-                    partial(factory, candidate),
+                    attempt,
                     operation=operation,
                     max_retries=settings.LLM_MAX_RETRIES,
                 )
@@ -134,6 +145,17 @@ class LLMService:
         用来回答"每次问答大概花多少 token"。
         """
         usage = getattr(response, "usage", None)
+        observe(
+            self,
+            "model_usage",
+            operation=operation,
+            usage=None
+            if usage is None
+            else {
+                "prompt_tokens": getattr(usage, "prompt_tokens", None),
+                "completion_tokens": getattr(usage, "completion_tokens", None),
+            },
+        )
         if usage is None:
             return
         metrics.incr(
@@ -182,6 +204,15 @@ class LLMService:
             LLM 的回复文本
         """
         effective_model = self.resolve_model(model or self.model)
+        observe(
+            self,
+            "model_input",
+            messages=messages,
+            model=effective_model,
+            stream=False,
+            temperature=self.temperature,
+            max_tokens=self.max_tokens,
+        )
 
         # 尝试从缓存读取（非工具调用场景）
         if use_cache:
@@ -190,6 +221,7 @@ class LLMService:
 
                 cached = await get_cached_llm_response(messages, effective_model)
                 if cached is not None:
+                    observe(self, "model_cache", status="hit")
                     return cached
             except ImportError:
                 pass
@@ -324,8 +356,18 @@ class LLMService:
           流一旦开始吐 token 就没法回滚，重试会让前端收到重复片段；
           所以建流失败按 429/5xx/超时重试，读流中途失败直接抛错。
         """
+        observe(
+            self,
+            "model_input",
+            messages=messages,
+            model=model or self.model,
+            stream=True,
+            temperature=self.temperature,
+            max_tokens=self.max_tokens,
+        )
         started = time.perf_counter()
         first_token_ms: float | None = None
+        usage_seen = False
         try:
             # 开启流式输出，获取流式响应对象（这一步可重试、可切备用模型）
             # 注意：只对"建流"做重试与主备切换 —— 一旦开始吐 token 就不能换模型，
@@ -345,11 +387,15 @@ class LLMService:
             # 循环逐块读取模型返回内容
             async with _manage_stream(stream) as chunks:
                 async for chunk in chunks:
+                    if getattr(chunk, "usage", None) is not None:
+                        usage_seen = True
+                        self._record_usage(chunk, "llm_stream")
                     # 只有当前 chunk 包含有效候选回答时，才继续处理。
                     if chunk.choices and len(chunk.choices) > 0:
                         delta = chunk.choices[0].delta
                         # 逐片段向外输出，实现打字机效果
                         if delta.content:
+                            observe(self, "model_token", text=delta.content)
                             if first_token_ms is None:
                                 first_token_ms = (time.perf_counter() - started) * 1000
                                 metrics.observe_ms("llm_first_token_latency", first_token_ms)
@@ -362,6 +408,8 @@ class LLMService:
                 http_status_code=502,
             )
         finally:
+            if not usage_seen:
+                observe(self, "model_usage", operation="llm_stream", usage=None)
             metrics.observe_ms(
                 "llm_latency", (time.perf_counter() - started) * 1000, operation="stream"
             )

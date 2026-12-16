@@ -1,0 +1,19 @@
+{
+  "cases": 60,
+  "sources": 18,
+  "status": "approved",
+  "suite_manifest_sha256": "ce5297db0818e7f9dedbfa6c0200b90254b0d07b6228c1e000af2e50d57015a9",
+  "files": {
+    "batch-01-t01-t10.md": "27e431fdd9c2201ba3fcb9306bb2326671c40b040901fe28928a091cf5d9eb3d",
+    "batch-02-t11-t20.md": "28a726dad52596498a1e42032b41e07e51feeb6bb9ee6d008692b1e89aff1ba3",
+    "batch-03-t21-t30.md": "6d9d978adf00e23578eb7a4b72361e7e7d673fa4677c2b1c4a93cc1f1b6e86f8",
+    "batch-04-h01-h10.md": "cedac4d41094016ed4ae8ed9d60b80455ab24ce16c541709d9f5866341d3cc6b",
+    "batch-05-h11-h20.md": "dd86529547e0b4072e70709e4f620a38a07b929fce4286eec563b8be551f3e04",
+    "batch-06-h21-h30.md": "24f1ff7819346664cf0256ff5dce343ee6b3be5c312871d15b1db8f51de28e15",
+    "README.md": "1e860d8b4c5d53e7e8cf1d39bfd3fa36092fefc84efbefc3a158f8e59bb3f507",
+    "review-summary.md": "4faeffc7f97fdb6bc5ffda8454e4f8f6b35d6dfb9e29512d2c9d9a28dc9eeb19"
+  },
+  "review_type": "mixed_human_and_user_delegated_ai",
+  "original_suite_manifest_sha256": "74b6356fbfe49b572d255e205d9fa8f80b9a0ad1b34a3d9e91c66d387530bed6",
+  "decisions_sha256": "36067e71de5135ccfd396d24bed5f378fe3cb14dd2790627dec0c3f4fb6446c6"
+}

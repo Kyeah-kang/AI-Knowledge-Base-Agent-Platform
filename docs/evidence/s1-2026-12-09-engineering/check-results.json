@@ -1,0 +1,62 @@
+[
+  {
+    "check": "ruff",
+    "command": [
+      "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+      "-m",
+      "ruff",
+      "check",
+      "."
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "mypy",
+    "command": [
+      "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+      "-m",
+      "mypy",
+      "app"
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "config",
+    "command": [
+      "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+      "scripts/dev/check_env_example.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "validate",
+    "command": [
+      "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+      "scripts/evaluate_rag_suite.py",
+      "validate"
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "replay",
+    "command": [
+      "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+      "scripts/evaluate_rag_suite.py",
+      "replay"
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "full-tests",
+    "command": [
+      "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "--cov=app",
+      "--cov-report=term",
+      "--cov-report=json:../docs/evidence/s1-2026-12-09-engineering/coverage.json"
+    ],
+    "exit_code": 1
+  }
+]

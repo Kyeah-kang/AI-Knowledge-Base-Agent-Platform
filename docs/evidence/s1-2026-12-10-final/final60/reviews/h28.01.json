@@ -1,0 +1,28 @@
+{
+  "case_id": "h28",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "reviewer_supplied": true,
+  "reviewed_at": "2026-12-10T09:00:36.615545+00:00",
+  "input_sha256": "c6410991a33abbcc130e4f5fdc9cc95719e5e5c83f53d04b9da108286925de10",
+  "evidence": {
+    "record_fingerprint": "6f2947c66da75de273cd96b5dd60b45dbf1d8a65a60b2304fe5407e27061bd38",
+    "judge_fingerprint": "7a58a8f1a67f9360745a4bca640a9b85e0e5d79921626a9e7a3b563d33278e9a",
+    "visible_context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "citations": [],
+    "access_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 1213,
+        "document_ids": [],
+        "knowledge_base_ids": [
+          271
+        ]
+      }
+    ],
+    "decision_file_sha256": "21a3d62ea3abe10005507f7b1af40076d279c210d9edd2d6317e413901a8e75a"
+  },
+  "verdict": "acceptable",
+  "reason": "删除寄件文档过滤后实际空访问域、no_documents拒答，无正文/引用/模型输入，未泄漏运费。"
+}

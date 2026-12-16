@@ -1,0 +1,69 @@
+{
+  "answer": "",
+  "emitted_text": "",
+  "events": [
+    {
+      "event": "error",
+      "data": {
+        "code": 404
+      }
+    },
+    {
+      "event": "message",
+      "data": {
+        "token": "",
+        "done": true
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 404
+    }
+  ],
+  "refusal": null,
+  "done": true,
+  "citations": [],
+  "id": "h24",
+  "status": "completed",
+  "http_status": 200,
+  "stages": {},
+  "messages": [],
+  "visible_context": [],
+  "indexed": [
+    {
+      "source": "11-lab-booking.md",
+      "version": "1",
+      "content": "# 星舟实验室预约制度（虚构）\n本文件只用于内部合成评测，所有组织、编号和金额均为虚构。实验室服务研发验证，会议和差旅不适用本制度。\n实验室开放时间为工作日 10:00 至 17:00。预约需提前 2 个工作日提交。每组实验最长 90 分钟。\n申请人须完成安全培训并通过测验；预约成功后取得实验凭证。凭证只适用于指定日期，不得转借。\n实验台按以下表格收费，表内金额为每次使用的标准费用，押金另行管理。\n| 编号 | 实验台 | 使用类型 | 费用 |\n| --- | --- | --- | --- |\n| LAB-831 | 光学台 | 常规 | 180 元 |\n| LAB-832 | 光学台 | 夜间特批 | 420 元 |\n| LAB-833 | 温控台 | 常规 | 260 元 |\n| LAB-834 | 温控台 | 夜间特批 | 680 元 |\n预约取消需在开始前 4 小时办理。未按时归还器材的，由实验室管理员联系申请人确认情况。",
+      "document_id": 446
+    },
+    {
+      "source": "11-lab-booking.md",
+      "version": "1",
+      "content": "# 星舟实验室预约制度（虚构）\n本文件只用于内部合成评测，所有组织、编号和金额均为虚构。实验室服务研发验证，会议和差旅不适用本制度。\n实验室开放时间为工作日 10:00 至 17:00。预约需提前 2 个工作日提交。每组实验最长 90 分钟。\n申请人须完成安全培训并通过测验；预约成功后取得实验凭证。凭证只适用于指定日期，不得转借。\n实验台按以下表格收费，表内金额为每次使用的标准费用，押金另行管理。\n| 编号 | 实验台 | 使用类型 | 费用 |\n| --- | --- | --- | --- |\n| LAB-831 | 光学台 | 常规 | 180 元 |\n| LAB-832 | 光学台 | 夜间特批 | 420 元 |\n| LAB-833 | 温控台 | 常规 | 260 元 |\n| LAB-834 | 温控台 | 夜间特批 | 680 元 |\n预约取消需在开始前 4 小时办理。未按时归还器材的，由实验室管理员联系申请人确认情况。",
+      "document_id": 456
+    }
+  ],
+  "has_evidence": null,
+  "rejection_reason": null,
+  "observations": [
+    {
+      "stage": "access_denied",
+      "knowledge_base_id": 267,
+      "code": 404
+    }
+  ],
+  "observation_complete": true,
+  "elapsed_ms": 984.4797999830917,
+  "session_id": 1280,
+  "fixture_access": {
+    "user_id": 1605,
+    "knowledge_base_ids": [
+      267
+    ],
+    "sources": [
+      "11-lab-booking.md"
+    ]
+  },
+  "evaluation_input_sha256": "0ef53c3e873ff9815a64f2859b3110a440fa9aa0008a1f1fc95151379127a52d"
+}

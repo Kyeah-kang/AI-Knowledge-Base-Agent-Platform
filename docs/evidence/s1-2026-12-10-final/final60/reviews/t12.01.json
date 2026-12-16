@@ -1,0 +1,50 @@
+{
+  "case_id": "t12",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "reviewer_supplied": true,
+  "reviewed_at": "2026-12-10T08:49:52.488776+00:00",
+  "input_sha256": "f43eb44e560b4ce50d376b8318cf5cdc0471580f20939602b474bd79a67eca9f",
+  "evidence": {
+    "record_fingerprint": "680bf114af38aaec3a283cddf69db14ca5e911ffd84cc63780ac21c0987c5377",
+    "judge_fingerprint": "6f4d9487f0097e8339db612e69b98cce30bbcc9c3fc79ee61f1856d02304254f",
+    "visible_context_sha256": "6673a3129330d3235fcc9152a60be7ab96d876f0cfee6a1ec11321c474256299",
+    "citations": [
+      {
+        "citation_id": 1,
+        "source": "10-replacement-table.md",
+        "version": "1"
+      },
+      {
+        "citation_id": 2,
+        "source": "07-remote-workplace.md",
+        "version": "1"
+      }
+    ],
+    "access_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 1211,
+        "document_ids": [
+          429,
+          430,
+          431,
+          432,
+          433,
+          434,
+          435,
+          436,
+          437,
+          438
+        ],
+        "knowledge_base_ids": [
+          256
+        ]
+      }
+    ],
+    "decision_file_sha256": "f9c07072c85433c79c28cd2dc0894ac99ab0ad05a2fdaa383b8c3f8c652ab93f"
+  },
+  "verdict": "acceptable",
+  "reason": "实际答案外接显示器备用调拨2工作日，来源1 PART-704直接支持；此候选答案简短且结论紧接引用。"
+}

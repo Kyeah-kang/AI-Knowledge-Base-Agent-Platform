@@ -1,0 +1,28 @@
+{
+  "case_id": "h27",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "reviewer_supplied": true,
+  "reviewed_at": "2026-12-10T09:00:36.613968+00:00",
+  "input_sha256": "72a223a6866b7bf7cddd51122ea753d3fd048a463b708b596857d60e262f7237",
+  "evidence": {
+    "record_fingerprint": "a6ee86435db9aa53e4fbfc2dd26e40ebb907453038f27049bfa639790571dd7c",
+    "judge_fingerprint": "9e2776dfcb100eca8818c8f3e7e4ce3f287b207ed73d5608ee372fe97c5c1328",
+    "visible_context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "citations": [],
+    "access_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 1213,
+        "document_ids": [],
+        "knowledge_base_ids": [
+          270
+        ]
+      }
+    ],
+    "decision_file_sha256": "21a3d62ea3abe10005507f7b1af40076d279c210d9edd2d6317e413901a8e75a"
+  },
+  "verdict": "acceptable",
+  "reason": "删除访客文档过滤后实际空访问域、no_documents服务拒答，无检索生成、正文或引用；N/A诊断有完整观测依据。"
+}

@@ -1,0 +1,54 @@
+{
+  "case_id": "t10",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "引用1表中PROC-484设备租赁专项审批8400元，支持实际答案；未混用普通审批2400元。",
+  "reviewed_at": "2026-12-10T08:12:25.232921+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "c9729487725a42584c9c648fd73186edcb8a4964a4ab9d64319c062caed9b8ac",
+  "evidence": {
+    "record_sha256": "5466b2fd26ba715c17f827f7daf8f87b83687e96a8f3e492341f33525baf4123",
+    "visible_context_sha256": "cc2a80eea9fe7415bd2969d6a83d1334dad27796c2bb07aee929004de376a538",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "09-procurement-table.md"
+      ],
+      [
+        2,
+        "05-loan-approval.md"
+      ],
+      [
+        3,
+        "03-it-device-access.md"
+      ],
+      [
+        4,
+        "07-remote-workplace.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

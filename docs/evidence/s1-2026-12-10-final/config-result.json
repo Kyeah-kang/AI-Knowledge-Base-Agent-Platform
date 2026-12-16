@@ -1,0 +1,10 @@
+{
+  "command": [
+    "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+    "scripts/dev/check_env_example.py"
+  ],
+  "exit_code": 0,
+  "isolated": true,
+  "provider": "fixture dummy credentials",
+  "at": "2026-12-10T08:41:10.872117+00:00"
+}

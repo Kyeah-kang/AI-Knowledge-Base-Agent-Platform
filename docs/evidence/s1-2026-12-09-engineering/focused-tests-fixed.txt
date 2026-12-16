@@ -1,0 +1,23 @@
+..........................F..........                                    [100%]
+================================== FAILURES ===================================
+______ test_shared_budget_reloads_across_runs_batches_and_stale_clients _______
+
+tmp_path = WindowsPath('C:/Users/10767/AppData/Local/Temp/pytest-of-10767/pytest-41/test_shared_budget_reloads_acr0')
+
+    def test_shared_budget_reloads_across_runs_batches_and_stale_clients(tmp_path):
+        path = tmp_path / "shared.local.json"
+        first = Ledger(path, quote(), 0.04, batch="baseline")
+        other = Ledger(path, quote(), 0.04, batch="baseline")
+        body = {"model": "test", "messages": [], "max_tokens": 100}
+        a = first.reserve(body)
+        other.reserve(body)
+        first.settle(a, None)
+        assert len(first.entries) == 2  # settlement cannot erase the other process's reservation
+>       with pytest.raises(BudgetStopped):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BudgetStopped
+
+tests\test_rag_suite_governance.py:59: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_rag_suite_governance.py::test_shared_budget_reloads_across_runs_batches_and_stale_clients
+1 failed, 36 passed in 16.58s

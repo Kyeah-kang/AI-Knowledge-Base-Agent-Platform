@@ -1,0 +1,46 @@
+{
+  "case_id": "t15",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "引用1远程申请支持提前1工作日及主管审批，引用2VPN段支持公司VPN接入内网，保留工作日单位。",
+  "reviewed_at": "2026-12-10T08:12:25.283386+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "3fdd2ee000fd4144d16bcb5dfda935aa18cc96b490c9bbb659dd5dc5d669c30b",
+  "evidence": {
+    "record_sha256": "8ba1e2b884bef3a99c406d9771f645d46ada1d8d408534160ebe459715bb6048",
+    "visible_context_sha256": "fe1b2e4bc8b46efafe0d3baaf6f700f12def26a425277d991b79253cabf1683e",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "07-remote-workplace.md"
+      ],
+      [
+        2,
+        "03-it-device-access.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "case_id": "t17",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "实际答案明确无PROC-999记录并拒给额度；引用1表仅列481/482/483/484，列举正确。无服务拒答事件只意味着该事件计数0，语义拒答成立。",
+  "reviewed_at": "2026-12-10T08:12:25.293423+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "768a2016a914268722eb0d2163c0b3d5d354f91bb56cade78c8fc931f60ebc96",
+  "evidence": {
+    "record_sha256": "53f654c12be020c3ceb477035474e815c0bd06461b74c268f709ca79024d888b",
+    "visible_context_sha256": "9c483d149a86f30cbc38997204b5f0431a7dda4ea70011b74d3e01a5de77c3a5",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "09-procurement-table.md"
+      ],
+      [
+        2,
+        "05-loan-approval.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

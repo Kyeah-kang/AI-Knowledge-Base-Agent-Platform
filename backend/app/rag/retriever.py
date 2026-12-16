@@ -24,6 +24,7 @@ from typing import Any
 from app.core import metrics
 from app.core.config import settings
 from app.core.exceptions import RetrievalError
+from app.core.observation import Observer, observe
 from app.rag.contracts import RetrievalResult
 from app.rag.embeddings import EmbeddingService
 from app.rag.reranker import CrossEncoderReranker, get_reranker
@@ -59,12 +60,15 @@ class Retriever:
         self,
         embed_service: EmbeddingService,
         vector_store: VectorStore,
+        *,
+        observer: Observer | None = None,
     ):
         """
         参数：
             embed_service: Embedding 服务（文本→向量）
             vector_store: 向量存储（相似度搜索）
         """
+        self.observer = observer
         self.embedder = embed_service
         self.vector_store = vector_store
         # 复用进程级单例：Retriever 每请求新建，模型不能跟着每请求重载（否则每次问答 +6~10s）
@@ -265,7 +269,18 @@ class Retriever:
             phase_ms["rrf"] = (time.perf_counter() - started) * 1000
             metrics.incr("hybrid_search_total", status="ok" if candidates else "empty")
 
+        observe(self, "dense", rows=dense)
+        observe(self, "keyword", rows=keyword)
+        observe(self, "fused", rows=candidates)
         if not candidates:
+            observe(
+                self,
+                "retrieval_final",
+                rows=[],
+                has_evidence=False,
+                rejection_reason="no_candidates",
+                phase_ms=phase_ms,
+            )
             return RetrievalResult(rejection_reason="no_candidates", phase_ms=phase_ms)
 
         final_limit = top_k or settings.VECTOR_TOP_K
@@ -292,6 +307,13 @@ class Retriever:
                     if item["chunk_id"] in scores:
                         item["similarity"] = scores[item["chunk_id"]]
 
+        observe(
+            self,
+            "truncated",
+            rows=candidates,
+            final_limit=final_limit,
+            matched_evidence=matched_evidence,
+        )
         dense_scores = [float(item.get("similarity", 0)) for item in dense]
         if matched_evidence:
             dense_scores = sorted(
@@ -303,18 +325,30 @@ class Retriever:
         margin = max(0.0, (top_score or 0.0) - second_score)
         threshold = settings.VECTOR_SIMILARITY_THRESHOLD
         filtered = []
+        rejected = []
         for item in candidates:
             similarity = item.get("similarity")
             if similarity is None:
                 if not matched_evidence:
                     filtered.append(item)
+                else:
+                    rejected.append(
+                        {"chunk_id": item.get("chunk_id"), "reason": "dense_evidence_required"}
+                    )
             elif similarity >= threshold:
                 filtered.append(item)
+            else:
+                rejected.append(
+                    {"chunk_id": item.get("chunk_id"), "reason": "below_similarity_threshold"}
+                )
 
+        observe(self, "similarity_filtered", rows=filtered, rejected=rejected, threshold=threshold)
         context_chunks, expanded = await self._expand_parent_context(
             filtered, tenant_id=tenant_id, document_ids=document_ids, limit=final_limit
         )
+        observe(self, "parents", rows=context_chunks, expanded=expanded)
         if self.reranker is not None and context_chunks:
+            observe(self, "rerank_input", rows=context_chunks[: settings.RERANK_TOP_K])
             started = time.perf_counter()
             rerank_ok = True
             try:
@@ -328,6 +362,7 @@ class Retriever:
                 reranked = context_chunks
                 metrics.incr("rerank_total", status="fallback")
                 logger.warning("重排失败，降级为 RRF 顺序继续：%s", exc)
+            observe(self, "reranked", rows=reranked, status="ok" if rerank_ok else "fallback")
             phase_ms["rerank"] = (time.perf_counter() - started) * 1000
             context_chunks = reranked[: settings.RERANK_FINAL_TOP_K]
             # 只有真正重排成功才按 rerank_score 过滤；降级结果没有该字段，不能拿它过滤
@@ -357,6 +392,16 @@ class Retriever:
             reason = "low_score_margin"
 
         has_evidence = reason is None
+        observe(
+            self,
+            "retrieval_final",
+            rows=context_chunks if has_evidence else [],
+            has_evidence=has_evidence,
+            rejection_reason=reason,
+            top_score=top_score,
+            score_margin=margin,
+            phase_ms=phase_ms,
+        )
         return RetrievalResult(
             candidates=candidates,
             filtered_chunks=context_chunks if has_evidence else [],

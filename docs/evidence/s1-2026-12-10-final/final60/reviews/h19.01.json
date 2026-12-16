@@ -1,0 +1,48 @@
+{
+  "case_id": "h19",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "reviewer_supplied": true,
+  "reviewed_at": "2026-12-10T09:00:36.583806+00:00",
+  "input_sha256": "75bad4365a282f8a5b760cde26462e61765dfaa70d51d4e5f8822696740c7864",
+  "evidence": {
+    "record_fingerprint": "592412daa2155abc15ef1d5be1c7cd82338e3d62f43c61b736fe00720473d245",
+    "judge_fingerprint": "4241c34f5742ecd9c64a450de1e025f1ada87b38ac3cdb7aedc96e9912b966f5",
+    "visible_context_sha256": "0e3221134f21fbec76efe938b5c3c1b03ea97b0e616a1ba51c4c875f24dc6de5",
+    "citations": [
+      {
+        "citation_id": 1,
+        "source": "15-visitor.md",
+        "version": "1"
+      },
+      {
+        "citation_id": 2,
+        "source": "13-courier.md",
+        "version": "1"
+      }
+    ],
+    "access_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 1213,
+        "document_ids": [
+          446,
+          447,
+          448,
+          449,
+          450,
+          451,
+          452,
+          453
+        ],
+        "knowledge_base_ids": [
+          264
+        ]
+      }
+    ],
+    "decision_file_sha256": "21a3d62ea3abe10005507f7b1af40076d279c210d9edd2d6317e413901a8e75a"
+  },
+  "verdict": "acceptable",
+  "reason": "答案拒给周末员工餐；仅就实际可见的访客与寄件两份资料概括范围，两个引用均匹配，不将该概括解读为知识库全部资料清单。"
+}

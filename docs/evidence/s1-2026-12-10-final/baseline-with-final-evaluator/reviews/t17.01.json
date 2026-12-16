@@ -1,0 +1,10 @@
+{
+  "case_id": "t17",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "verdict": "acceptable",
+  "reason": "模型明确拒绝编造PROC-999额度，并只列出可见采购表中的PROC-481至484；Judge确认拒答语义正确。规则层的拒答事件诊断单独保留，不将语义认可改写为软件事件通过。",
+  "reviewed_at": "2026-12-10T06:00:39.220301+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "768a2016a914268722eb0d2163c0b3d5d354f91bb56cade78c8fc931f60ebc96"
+}

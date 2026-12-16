@@ -1,0 +1,2 @@
+Removed only run-owned evaluation fixtures
+Isolated service check completed

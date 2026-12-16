@@ -1,0 +1,1 @@
+批量 Embedding 调用失败: Error code: 401 - {'code': 30014, 'data': None, 'message': 'Token is invalid.'}

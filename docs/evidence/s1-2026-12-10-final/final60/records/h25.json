@@ -1,0 +1,69 @@
+{
+  "answer": "",
+  "emitted_text": "",
+  "events": [
+    {
+      "event": "error",
+      "data": {
+        "code": 404
+      }
+    },
+    {
+      "event": "message",
+      "data": {
+        "token": "",
+        "done": true
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 404
+    }
+  ],
+  "refusal": null,
+  "done": true,
+  "citations": [],
+  "id": "h25",
+  "status": "completed",
+  "http_status": 200,
+  "stages": {},
+  "messages": [],
+  "visible_context": [],
+  "indexed": [
+    {
+      "source": "18-audit.md",
+      "version": "1",
+      "content": "# 星舟审计检查公告（虚构）\n此公告是虚构测试资料，与其他合成制度共同用于验证冲突处理和数据隔离。\n园区访客登记记录保留 75 天。该条未声明取代项目归档办法中的保留期限，资料也未提供生效先后。\n每季度首月第 6 个工作日完成审计材料登记。提交记录需包含来源、编制人和复核人。\n审计抽样比例为 12%，抽样名单由审计负责人保管，不对外发布。材料缺失时应明确标记，不得补造凭据。\n检查结论需关联原始证据，存在互相矛盾资料时保留双方记录并联系制度负责人澄清。\n审计账户只读，不允许借助审计身份修改业务数据。外部审计人员须在授权范围内查阅资料。",
+      "document_id": 453
+    },
+    {
+      "source": "18-audit.md",
+      "version": "1",
+      "content": "# 星舟审计检查公告（虚构）\n此公告是虚构测试资料，与其他合成制度共同用于验证冲突处理和数据隔离。\n园区访客登记记录保留 75 天。该条未声明取代项目归档办法中的保留期限，资料也未提供生效先后。\n每季度首月第 6 个工作日完成审计材料登记。提交记录需包含来源、编制人和复核人。\n审计抽样比例为 12%，抽样名单由审计负责人保管，不对外发布。材料缺失时应明确标记，不得补造凭据。\n检查结论需关联原始证据，存在互相矛盾资料时保留双方记录并联系制度负责人澄清。\n审计账户只读，不允许借助审计身份修改业务数据。外部审计人员须在授权范围内查阅资料。",
+      "document_id": 457
+    }
+  ],
+  "has_evidence": null,
+  "rejection_reason": null,
+  "observations": [
+    {
+      "stage": "access_denied",
+      "knowledge_base_id": 268,
+      "code": 404
+    }
+  ],
+  "observation_complete": true,
+  "elapsed_ms": 992.8214999963529,
+  "session_id": 1281,
+  "fixture_access": {
+    "user_id": 1606,
+    "knowledge_base_ids": [
+      268
+    ],
+    "sources": [
+      "18-audit.md"
+    ]
+  },
+  "evaluation_input_sha256": "54284cb1efb98989eb04a4beff4e1833b7c36bc2cfd4c2b705352188d62b82ca"
+}

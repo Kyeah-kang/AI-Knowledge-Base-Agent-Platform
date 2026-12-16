@@ -1,0 +1,46 @@
+[
+  {
+    "name": "ruff",
+    "exit_code": 0,
+    "evidence": "ruff.txt",
+    "note": "Completed before UTF-8 wrapper error; not repeated"
+  },
+  {
+    "name": "mypy",
+    "exit_code": 0,
+    "evidence": "mypy.txt",
+    "note": "Completed before UTF-8 wrapper error; not repeated"
+  },
+  {
+    "name": "config",
+    "command": [
+      "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+      "scripts/dev/check_env_example.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "validate",
+    "command": [
+      "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+      "scripts/evaluate_rag_suite.py",
+      "validate",
+      "--suite",
+      "data/eval/v1"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "replay",
+    "command": [
+      "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+      "scripts/evaluate_rag_suite.py",
+      "replay",
+      "--suite",
+      "data/eval/v1",
+      "--output",
+      "data/eval/runs/replay-closure-2026-12-10"
+    ],
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "case_id": "t14",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "引用1新人培训支持80分及两周内补考，引用2终端安全支持全盘加密与空闲5分钟自动锁屏，两个问题均回答且未混来源。",
+  "reviewed_at": "2026-12-10T08:12:25.276830+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "376d0438a8be5be6b833c7137462374f8f59216889c3e66e4ede9e67a05a2f72",
+  "evidence": {
+    "record_sha256": "58f58694b7bf6ae32a4a96d5b7e930ae70f535c1f3d8588b137cbd1bbb689a38",
+    "visible_context_sha256": "63b5e1169c0f6e67e9ab9f422583f96187817504ce2277a6d1f132149c32f093",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "04-onboarding-training.md"
+      ],
+      [
+        2,
+        "06-info-security.md"
+      ],
+      [
+        3,
+        "03-it-device-access.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

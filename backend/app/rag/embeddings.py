@@ -21,6 +21,7 @@ from openai import AsyncOpenAI
 
 from app.core import metrics
 from app.core.config import settings
+from app.core.observation import Observer, observe
 from app.core.retry import call_with_retry
 
 logger = logging.getLogger(__name__)
@@ -34,7 +35,8 @@ class EmbeddingService:
     支持批量嵌入提高效率。
     """
 
-    def __init__(self):
+    def __init__(self, *, observer: Observer | None = None):
+        self.observer = observer
         # 优先使用专用 Embedding 配置，若未设置则降级使用 LLM 的 API 配置
         self.api_key = settings.EMBEDDING_API_KEY or settings.LLM_API_KEY
         self.api_base = settings.EMBEDDING_API_BASE or settings.LLM_API_BASE
@@ -110,6 +112,15 @@ class EmbeddingService:
                 operation="embedding",
                 max_retries=settings.EMBEDDING_MAX_RETRIES,
             )
+            observe(
+                self,
+                "embedding_usage",
+                model=self.model,
+                texts=1,
+                usage=None
+                if getattr(response, "usage", None) is None
+                else {"total_tokens": response.usage.total_tokens},
+            )
             vector = response.data[0].embedding
             self._check_dimension(vector, source="embed")
             metrics.incr("embedding_total", status="ok")
@@ -166,6 +177,15 @@ class EmbeddingService:
                     max_retries=settings.EMBEDDING_MAX_RETRIES,
                 )
 
+                observe(
+                    self,
+                    "embedding_usage",
+                    model=self.model,
+                    texts=len(batch),
+                    usage=None
+                    if getattr(response, "usage", None) is None
+                    else {"total_tokens": response.usage.total_tokens},
+                )
                 vectors = [data.embedding for data in response.data]
                 if len(vectors) != len(batch):
                     raise RuntimeError(

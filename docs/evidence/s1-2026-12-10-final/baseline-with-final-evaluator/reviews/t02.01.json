@@ -1,0 +1,10 @@
+{
+  "case_id": "t02",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "verdict": "acceptable",
+  "reason": "模型回答满五年年假10天，引用年假档位原文；Judge正确性、完整性、忠实度和引用支持通过。此前的档位措辞已在题集审核中确认。",
+  "reviewed_at": "2026-12-10T06:00:38.617698+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "724267ab129fec83f559cda261f2db261d62c4abdd4ea82a0722cea8bd5d0c46"
+}

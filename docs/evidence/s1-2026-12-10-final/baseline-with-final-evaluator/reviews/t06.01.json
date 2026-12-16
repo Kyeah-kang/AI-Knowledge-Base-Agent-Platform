@@ -1,0 +1,13 @@
+{
+  "case_id": "t06",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "review_type": "user_delegated_ai",
+  "independent_human_review": false,
+  "delegation": "用户明确要求“你代替我来进行人工审批这个流程”；实际执行者为 AI，非代签用户",
+  "verdict": "acceptable",
+  "reason": "6000 元超过 5000 元，适用因公借款财务总监审批规则；不是费用支出审批表。后句是同段前句引用支持的直接重述。",
+  "reviewed_at": "2026-12-10T10:47:43+08:00",
+  "reviewer_supplied": true,
+  "input_sha256": "79a115d820bff1f12bfeb2dae5ec46e5510771a39e9860e0e7c3a7960551941f"
+}

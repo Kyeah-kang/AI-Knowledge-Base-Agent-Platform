@@ -1,0 +1,10 @@
+{
+  "case_id": "t18",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "verdict": "acceptable",
+  "reason": "模型明确拒绝回答资料未规定的缺货补货期限，并将PART-702的一日常规更换信息标为不同事项；Judge确认没有可覆盖的参考事实，未把相关信息当作题目答案。",
+  "reviewed_at": "2026-12-10T06:00:39.372242+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "b13be582055fa2a8a2589f31f0402b715b387ac3498a316e9b01febad3982bcd"
+}

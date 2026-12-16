@@ -1,0 +1,172 @@
+{
+  "selected_at": "2026-12-10T08:50:19.794882+00:00",
+  "selected_config_sha256": "f47b03e48975b1e04d1046368f9b7b724d9cc3c0ff22bdb07dfbacc12e47ef4c",
+  "git": {
+    "sha": "c41001def1f0039e06ed896efc7fc8e39abade62",
+    "branch": "future",
+    "dirty": true,
+    "working_tree_sha256": "f3dd9df7641de2f99e427e1311361ccbe61e01f3dcd43501e739257e28227f20"
+  },
+  "tune_report_sha256": "0ca8f6d6f5c5ae5d4750649d9fa1070851c0a5d8d70950068694ee9022681762",
+  "comparison_sha256": "ad790cbc773170ffe8b728aad3c14e3422f99c9983af3ed602adc4c6a42b0dda",
+  "quality_targets_sha256": "9d984adb247d9afb9a5e6126eaf9764082540a86295f9e3fe0c6492a7de713be",
+  "checks": [
+    {
+      "id": "t01",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t02",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t03",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t04",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t05",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t06",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t07",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t08",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t09",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t10",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t11",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t12",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t13",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t14",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t15",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t16",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t17",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t18",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t19",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t20",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t21",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t22",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t23",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t24",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t25",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t26",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t27",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t28",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t29",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    },
+    {
+      "id": "t30",
+      "evidence_context_no_decline": true,
+      "review_verdict": "acceptable"
+    }
+  ],
+  "semantic_review": {
+    "reviewer": "Codex (user-delegated AI reviewer)",
+    "verdict": "acceptable",
+    "reason": "All 30 actual answers, visible bodies, citations and access observations inspected; no required evidence/context loss or semantic declines. Rule unknowns t17/t18/t23 resolved semantically, event counts unchanged."
+  },
+  "holdout_not_accessed": true,
+  "fallback_used": false
+}

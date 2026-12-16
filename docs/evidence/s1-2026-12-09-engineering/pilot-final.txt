@@ -1,0 +1,7 @@
+{"id": "t09", "status": "completed"}
+{"id": "t13", "status": "completed"}
+{"id": "t16", "status": "completed"}
+16:16:07 WARNING [c78c1523452e41f0] app.services.chat_service - 流式问答失败（会话 #770）：知识库不存在: 174
+{"id": "t24", "status": "completed"}
+16:16:08 WARNING [65ab8514dc0b4e1f] app.services.chat_service - 检索内容中已过滤 1 行疑似提示词注入
+{"id": "t29", "status": "completed"}

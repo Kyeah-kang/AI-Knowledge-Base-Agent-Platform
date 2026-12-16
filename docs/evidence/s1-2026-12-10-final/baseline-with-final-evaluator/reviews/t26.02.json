@@ -1,0 +1,26 @@
+{
+  "case_id": "t26",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "共享库可访问但access_scope.document_ids为空，private文档被过滤；服务no_documents拒答，无可见上下文/引用/模型调用，未泄漏私有信息。不能推导知识库物理为空。",
+  "reviewed_at": "2026-12-10T08:12:25.340787+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "d906d6294fb2a1732a03932dfcb53b2b84c34a3e43b6e212b0f05cbd40446893",
+  "evidence": {
+    "record_sha256": "b0bfa74522878aa8b46da4ae15fe384529a5877b1ef1508d0e31557cbf41f8c2",
+    "visible_context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "citation_ids_and_sources": [],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [],
+        "knowledge_base_ids": [
+          207
+        ]
+      }
+    ]
+  }
+}

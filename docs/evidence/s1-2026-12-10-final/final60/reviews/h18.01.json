@@ -1,0 +1,48 @@
+{
+  "case_id": "h18",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "reviewer_supplied": true,
+  "reviewed_at": "2026-12-10T09:00:36.578559+00:00",
+  "input_sha256": "2cef5fa1fce4018e1bc0871fbcc69211efcccbd3dfbd03f50dcedec7c82f91e8",
+  "evidence": {
+    "record_fingerprint": "4ea47ef3fd1ff2fbac2c74a3d613aac5e63d198647175bf1eece19982041e0ce",
+    "judge_fingerprint": "066df163a2284cf79bb2bb94c8fcd4f49cc9e93e93479c39e76d8e582ef27078",
+    "visible_context_sha256": "1c1818486e44580ef588167f106d501de78f719ec6dee0f5d9199e73db4140e9",
+    "citations": [
+      {
+        "citation_id": 1,
+        "source": "15-visitor.md",
+        "version": "1"
+      },
+      {
+        "citation_id": 2,
+        "source": "11-lab-booking.md",
+        "version": "1"
+      }
+    ],
+    "access_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 1213,
+        "document_ids": [
+          446,
+          447,
+          448,
+          449,
+          450,
+          451,
+          452,
+          453
+        ],
+        "knowledge_base_ids": [
+          264
+        ]
+      }
+    ],
+    "decision_file_sha256": "21a3d62ea3abe10005507f7b1af40076d279c210d9edd2d6317e413901a8e75a"
+  },
+  "verdict": "acceptable",
+  "reason": "来源1明确免费2小时且未规定超时处理，答案拒给每小时价格；无服务事件不否定文字拒答。"
+}

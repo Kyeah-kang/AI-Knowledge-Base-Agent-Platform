@@ -1,0 +1,7 @@
+{
+  "failed": "test_real_disconnect_and_done_returns_resources[normal-agent]",
+  "observed": "run.status completed; DB pools zero; immediate Redis lock assertion still sees lock",
+  "ordering": "agent_service.chat_stream yields done inside _session_guard; _session_guard finally releases lock under shield after nested stream unwinds. DB pool zero and upstream closed are not lock-release completion signals.",
+  "correction": "Wait for actual Redis lock absence with existing ten-second async deadline, much shorter than lock TTL; no production change, no skip, no removal of assertion.",
+  "limits": "Does not establish full Agent reliability; S2 still evaluates that scope."
+}

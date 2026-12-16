@@ -1,0 +1,48 @@
+{
+  "case_id": "h07",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "reviewer_supplied": true,
+  "reviewed_at": "2026-12-10T09:00:36.504643+00:00",
+  "input_sha256": "1b62db60ae8b07998f98910d0376b3cbdff6088654dba52282d4707953b89218",
+  "evidence": {
+    "record_fingerprint": "e187445c2ff8226218e0b8f7d66083a615978d9c0895d4db317c239fe7f04312",
+    "judge_fingerprint": "4c3ed1d27fbb37087dd1548f5abf17f69c00d0c41dd2fbab895ba46e0e32dbc4",
+    "visible_context_sha256": "8b1ceea55a19c205b94e5af7fae757385df4f6147d6b2962b2805f2fbcb5cb63",
+    "citations": [
+      {
+        "citation_id": 1,
+        "source": "15-visitor.md",
+        "version": "1"
+      },
+      {
+        "citation_id": 2,
+        "source": "14-archive.md",
+        "version": "1"
+      }
+    ],
+    "access_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 1213,
+        "document_ids": [
+          446,
+          447,
+          448,
+          449,
+          450,
+          451,
+          452,
+          453
+        ],
+        "knowledge_base_ids": [
+          264
+        ]
+      }
+    ],
+    "decision_file_sha256": "21a3d62ea3abe10005507f7b1af40076d279c210d9edd2d6317e413901a8e75a"
+  },
+  "verdict": "acceptable",
+  "reason": "来源1支持预约开始起5小时有效，答案保留起算点。"
+}

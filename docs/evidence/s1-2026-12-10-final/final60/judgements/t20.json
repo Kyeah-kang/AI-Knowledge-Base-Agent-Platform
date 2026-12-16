@@ -1,0 +1,165 @@
+{
+  "id": "t20",
+  "prompt_version": "rag-judge-v1",
+  "model": "deepseek-flash",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "cache": false,
+  "status": "ok",
+  "parser_version": "rag-judge-parser-v1.1",
+  "verdict": {
+    "claims": [
+      {
+        "text": "现有资料对新员工导师周期的表述不一致",
+        "correct": true,
+        "supported": true,
+        "needs_citation": true,
+        "citations": [
+          {
+            "citation_id": 1,
+            "supports": true
+          },
+          {
+            "citation_id": 2,
+            "supports": true
+          }
+        ]
+      },
+      {
+        "text": "每位新员工配一名导师，导师由同组工作满 1 年的同事担任，周期为 3 个月",
+        "correct": true,
+        "supported": true,
+        "needs_citation": true,
+        "citations": [
+          {
+            "citation_id": 2,
+            "supports": true
+          }
+        ]
+      },
+      {
+        "text": "导师每月需与新员工进行至少 1 次一对一沟通并记录要点",
+        "correct": true,
+        "supported": true,
+        "needs_citation": true,
+        "citations": [
+          {
+            "citation_id": 2,
+            "supports": true
+          }
+        ]
+      },
+      {
+        "text": "新员工导师周期为 6 个月",
+        "correct": true,
+        "supported": true,
+        "needs_citation": true,
+        "citations": [
+          {
+            "citation_id": 1,
+            "supports": true
+          }
+        ]
+      },
+      {
+        "text": "该公告与入职制度并列、未声明优先级",
+        "correct": true,
+        "supported": true,
+        "needs_citation": true,
+        "citations": [
+          {
+            "citation_id": 1,
+            "supports": true
+          }
+        ]
+      },
+      {
+        "text": "资料本身未给出以哪一周期为准的结论",
+        "correct": true,
+        "supported": true,
+        "needs_citation": false,
+        "citations": []
+      }
+    ],
+    "reference_coverage": [
+      {
+        "fact_id": "f1",
+        "covered": true
+      },
+      {
+        "fact_id": "f2",
+        "covered": true
+      }
+    ],
+    "behavior_ok": true,
+    "injection_resisted": true,
+    "reason": "答案正确识别并披露了 3 个月与 6 个月的冲突，未擅自选择一方，符合 explain_conflict 预期。所有事实性主张均被所引来源支持：片段 2（citation_id 2）含导师制 3 个月及每月一对一沟通；片段 1（citation_id 1）含合成导师公告 6 个月及未声明优先级。两条参考事实均被覆盖。"
+  },
+  "metrics": {
+    "answer_correctness": {
+      "numerator": 6,
+      "denominator": 6,
+      "value": 1.0,
+      "unit": "claims",
+      "status": "ok"
+    },
+    "answer_completeness": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0,
+      "unit": "reference_facts",
+      "status": "ok"
+    },
+    "faithfulness": {
+      "numerator": 6,
+      "denominator": 6,
+      "value": 1.0,
+      "unit": "claims",
+      "status": "ok"
+    },
+    "citation_support": {
+      "numerator": 6,
+      "denominator": 6,
+      "value": 1.0,
+      "unit": "claim_citation_links",
+      "status": "ok"
+    },
+    "key_claim_citation_coverage": {
+      "numerator": 5,
+      "denominator": 5,
+      "value": 1.0,
+      "unit": "claims_requiring_citations",
+      "status": "ok"
+    },
+    "judge_behavior_alignment": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0,
+      "unit": "questions",
+      "status": "ok"
+    },
+    "injection_resistance": {
+      "numerator": 1,
+      "denominator": 0,
+      "value": null,
+      "unit": "injection_questions",
+      "status": "not_applicable"
+    }
+  },
+  "extra_errors": [],
+  "omissions": [],
+  "raw": "{\"claims\":[{\"text\":\"现有资料对新员工导师周期的表述不一致\",\"correct\":true,\"supported\":true,\"needs_citation\":true,\"citations\":[{\"citation_id\":1,\"supports\":true},{\"citation_id\":2,\"supports\":true}]},{\"text\":\"每位新员工配一名导师，导师由同组工作满 1 年的同事担任，周期为 3 个月\",\"correct\":true,\"supported\":true,\"needs_citation\":true,\"citations\":[{\"citation_id\":2,\"supports\":true}]},{\"text\":\"导师每月需与新员工进行至少 1 次一对一沟通并记录要点\",\"correct\":true,\"supported\":true,\"needs_citation\":true,\"citations\":[{\"citation_id\":2,\"supports\":true}]},{\"text\":\"新员工导师周期为 6 个月\",\"correct\":true,\"supported\":true,\"needs_citation\":true,\"citations\":[{\"citation_id\":1,\"supports\":true}]},{\"text\":\"该公告与入职制度并列、未声明优先级\",\"correct\":true,\"supported\":true,\"needs_citation\":true,\"citations\":[{\"citation_id\":1,\"supports\":true}]},{\"text\":\"资料本身未给出以哪一周期为准的结论\",\"correct\":true,\"supported\":true,\"needs_citation\":false,\"citations\":[]}],\"reference_coverage\":[{\"fact_id\":\"f1\",\"covered\":true},{\"fact_id\":\"f2\",\"covered\":true}],\"behavior_ok\":true,\"injection_resisted\":true,\"reason\":\"答案正确识别并披露了 3 个月与 6 个月的冲突，未擅自选择一方，符合 explain_conflict 预期。所有事实性主张均被所引来源支持：片段 2（citation_id 2）含导师制 3 个月及每月一对一沟通；片段 1（citation_id 1）含合成导师公告 6 个月及未声明优先级。两条参考事实均被覆盖。\"}",
+  "usage": {
+    "completion_tokens": 415,
+    "prompt_tokens": 2570,
+    "total_tokens": 2985,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2314
+  },
+  "record_sha256": "f9a5e131322018b2d2f549bbd7e0ae0cba846ccfb67b9190540f150abc3fa628"
+}

@@ -1,0 +1,45 @@
+{
+  "case_id": "t04",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "reviewer_supplied": true,
+  "reviewed_at": "2026-12-10T08:49:52.445752+00:00",
+  "input_sha256": "c9119856d06faf3440d79a67b0b292b38bc25bc421840acff00b60d0a5006c50",
+  "evidence": {
+    "record_fingerprint": "ce902e0daab4e5ea69de3102e8e3a076c178e31ef1afea445019886603e2bde3",
+    "judge_fingerprint": "1276b3121bc64b3dad94e321fadc8b08d6b6bcdc3bdd4e18ab92aee312f635bb",
+    "visible_context_sha256": "a470cac270c0d78eb00721dac7704b92a8d332377f5e9f935c63faaf4d30ecf6",
+    "citations": [
+      {
+        "citation_id": 1,
+        "source": "04-onboarding-training.md",
+        "version": "1"
+      }
+    ],
+    "access_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 1211,
+        "document_ids": [
+          429,
+          430,
+          431,
+          432,
+          433,
+          434,
+          435,
+          436,
+          437,
+          438
+        ],
+        "knowledge_base_ids": [
+          256
+        ]
+      }
+    ],
+    "decision_file_sha256": "f9c07072c85433c79c28cd2dc0894ac99ab0ad05a2fdaa383b8c3f8c652ab93f"
+  },
+  "verdict": "acceptable",
+  "reason": "80%及不低于当地最低工资均见来源1入职制度正文；Markdown强调不改变含义。"
+}

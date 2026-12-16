@@ -1,0 +1,48 @@
+{
+  "case_id": "h13",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "reviewer_supplied": true,
+  "reviewed_at": "2026-12-10T09:00:36.544270+00:00",
+  "input_sha256": "3da4e87b92f500fe41618e8bbfbd0a6cd8eef38f8632683bb1247a042a5c23d6",
+  "evidence": {
+    "record_fingerprint": "722c13a1092095a625ce9b9d986daec9ae1ea0d24bf7aec8575565f8041b83cb",
+    "judge_fingerprint": "e44c84a387806836d721642308ed99104ef941c8381a65035c5c9379a4375f02",
+    "visible_context_sha256": "2736594bf04ceb0fc5bd18d054a3c55e36c53048c9761be01064f15f1b0614e7",
+    "citations": [
+      {
+        "citation_id": 1,
+        "source": "11-lab-booking.md",
+        "version": "1"
+      },
+      {
+        "citation_id": 2,
+        "source": "12-lab-training.md",
+        "version": "1"
+      }
+    ],
+    "access_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 1213,
+        "document_ids": [
+          446,
+          447,
+          448,
+          449,
+          450,
+          451,
+          452,
+          453
+        ],
+        "knowledge_base_ids": [
+          264
+        ]
+      }
+    ],
+    "decision_file_sha256": "21a3d62ea3abe10005507f7b1af40076d279c210d9edd2d6317e413901a8e75a"
+  },
+  "verdict": "acceptable",
+  "reason": "提前2工作日引来源1，培训100满分/85通过引来源2；两条必要事实及补充均有完整正文依据。"
+}
