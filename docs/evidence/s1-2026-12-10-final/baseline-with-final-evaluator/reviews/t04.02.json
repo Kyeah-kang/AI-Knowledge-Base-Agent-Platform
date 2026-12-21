@@ -1,0 +1,42 @@
+{
+  "case_id": "t04",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "实际回答转正工资80%且不低于当地最低工资标准，引用1试用期段同时支持比例与兜底条件。",
+  "reviewed_at": "2026-12-10T08:12:25.194042+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "6a9a735927e417a522c9e0893a0aa14fddacdc7bc389b943cfebb0c493273559",
+  "evidence": {
+    "record_sha256": "240c4280e11baf878a3dc33c99db0299c6d23007a0ed8e9f7dd959660294c5a4",
+    "visible_context_sha256": "021ea7e767729966087f61319d1a2f939f4be4275ba567671947b0db78801ca7",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "04-onboarding-training.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

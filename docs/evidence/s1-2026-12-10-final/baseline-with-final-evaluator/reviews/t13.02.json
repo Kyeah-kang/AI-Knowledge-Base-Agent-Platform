@@ -1,0 +1,54 @@
+{
+  "case_id": "t13",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "实际报销15自然日由引用2差旅制度支持，借款事项结束15日内核销由引用1支持；逾期签字及未核销不可再借的补充也有对应来源。",
+  "reviewed_at": "2026-12-10T08:12:25.267828+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "813a5514f51b3d399353987a822aa6a0534711426e5958df951dae43a2915e10",
+  "evidence": {
+    "record_sha256": "c98ba4f0f97708593176ed3b226df59ed3c581446c1fafbbbdc641e1297f8b89",
+    "visible_context_sha256": "8b7a3671559a18ff36042642d032d2b81ec0172a3424fd0dc3c4ce08e177c854",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "05-loan-approval.md"
+      ],
+      [
+        2,
+        "01-travel-expense.md"
+      ],
+      [
+        3,
+        "09-procurement-table.md"
+      ],
+      [
+        4,
+        "02-attendance-leave.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

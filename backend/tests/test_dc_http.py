@@ -111,7 +111,15 @@ async def check_run(user, expected):
             .order_by(AgentRun.id.desc())
         )
         assert run is not None and run.status == expected
-    assert await redis_manager.get(f"agent:session-lock:{user.tenant_id}:{user.session_id}") is None
+    # The terminal SSE and DB return precede the outer session guard's finally.
+    # Wait for that actual cleanup signal, well before the lock's expiry; a
+    # leaked lock still fails this test instead of depending on scheduling.
+    async with asyncio.timeout(10):
+        while (
+            await redis_manager.get(f"agent:session-lock:{user.tenant_id}:{user.session_id}")
+            is not None
+        ):
+            await asyncio.sleep(0.01)
 
 
 @pytest.mark.asyncio

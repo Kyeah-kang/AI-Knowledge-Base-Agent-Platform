@@ -1,0 +1,18 @@
+{
+  "prefix": "s1-738aeb69ce3d",
+  "before": {
+    "users": 33,
+    "knowledge_bases": 8,
+    "documents": 17,
+    "chunks": 50,
+    "sessions": 30
+  },
+  "after": {
+    "users": 0,
+    "knowledge_bases": 0,
+    "documents": 0,
+    "chunks": 0,
+    "sessions": 0
+  },
+  "remaining_owned_rows": 0
+}

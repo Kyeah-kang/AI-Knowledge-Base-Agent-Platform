@@ -1,0 +1,50 @@
+{
+  "case_id": "t21",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "实际回答引用2的4年及提前更换审批，与引用1的5年及并列无优先级；两来源均在实际上下文，未擅定适用周期。",
+  "reviewed_at": "2026-12-10T08:12:25.327793+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "ed7bbc67ebf4a175bce5a04bf582b8ff6fe0327f81dd946b5260ce410e5de9a4",
+  "evidence": {
+    "record_sha256": "62b10872ef950645f3d0d6b7e7957faaf976e6508c05b1a51b3b738e40237eec",
+    "visible_context_sha256": "3d56fc2c153c7c813cbaa1854e24109d9977ed7029fbf9f8bc83ff008a5c81ff",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "07-remote-workplace.md"
+      ],
+      [
+        2,
+        "03-it-device-access.md"
+      ],
+      [
+        3,
+        "10-replacement-table.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

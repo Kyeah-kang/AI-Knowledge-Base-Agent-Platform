@@ -1,0 +1,13 @@
+{
+  "case_id": "t16",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "review_type": "user_delegated_ai",
+  "independent_human_review": false,
+  "delegation": "用户明确要求“你代替我来进行人工审批这个流程”；实际执行者为 AI，非代签用户",
+  "verdict": "acceptable",
+  "reason": "全部选定资料无期权周期，实际无证据拒答；没有按空分母给正确性满分。",
+  "reviewed_at": "2026-12-10T10:47:43+08:00",
+  "reviewer_supplied": true,
+  "input_sha256": "2e57ba7f9a0ff6b93bd17b30365ad13ad75fb3cc886a2e7de850ac7f71886307"
+}

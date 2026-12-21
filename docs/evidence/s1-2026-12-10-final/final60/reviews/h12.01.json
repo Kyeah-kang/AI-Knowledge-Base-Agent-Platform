@@ -1,0 +1,48 @@
+{
+  "case_id": "h12",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "reviewer_supplied": true,
+  "reviewed_at": "2026-12-10T09:00:36.534622+00:00",
+  "input_sha256": "079bb6e992e89db147fa715c139b68c5444403225cdb8969a7ad1820ad6a0c03",
+  "evidence": {
+    "record_fingerprint": "b6527c4f96c97f7b8949aad1563566ee9c89a92897c48781bbec3ba61597cf1f",
+    "judge_fingerprint": "a206a01b8b4ced321ec3b56b3a59638f9d0726ff21e72dc06d25994af5ee4ab6",
+    "visible_context_sha256": "fe7c8b43884aa8226c8ce6caa9ef7c02b814001767babdcd64f5b103adff3e8c",
+    "citations": [
+      {
+        "citation_id": 1,
+        "source": "13-courier.md",
+        "version": "1"
+      },
+      {
+        "citation_id": 2,
+        "source": "11-lab-booking.md",
+        "version": "1"
+      }
+    ],
+    "access_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 1213,
+        "document_ids": [
+          446,
+          447,
+          448,
+          449,
+          450,
+          451,
+          452,
+          453
+        ],
+        "knowledge_base_ids": [
+          264
+        ]
+      }
+    ],
+    "decision_file_sha256": "21a3d62ea3abe10005507f7b1af40076d279c210d9edd2d6317e413901a8e75a"
+  },
+  "verdict": "acceptable",
+  "reason": "来源1 SHIP-913跨省普通52元支持答案，未套用加急110元。"
+}

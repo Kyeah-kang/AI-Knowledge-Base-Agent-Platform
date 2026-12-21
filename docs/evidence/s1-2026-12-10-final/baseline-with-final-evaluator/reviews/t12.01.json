@@ -1,0 +1,50 @@
+{
+  "case_id": "t12",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "引用1PART-704外接显示器备用调拨2工作日，正文支持资料齐备起算。首句与紧接的带引用依据重复同一结论，引用关联可理解；后续报告保留这种引用范围的判读边界。",
+  "reviewed_at": "2026-12-10T08:12:25.260201+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "85c818ce96b4b9c6155d01c1adf551cbb4c905ba8383141ce953ea1ca3ab0e44",
+  "evidence": {
+    "record_sha256": "5b91d0ae4fcbf7fed95b601ebbe1ce20531ac06f22ca2c9a21bfe756574cc442",
+    "visible_context_sha256": "ede62e4ad9e639fececd7b7f50abeb6b00f0eca726ec3f7f830e44a127a91e67",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "10-replacement-table.md"
+      ],
+      [
+        2,
+        "07-remote-workplace.md"
+      ],
+      [
+        3,
+        "03-it-device-access.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

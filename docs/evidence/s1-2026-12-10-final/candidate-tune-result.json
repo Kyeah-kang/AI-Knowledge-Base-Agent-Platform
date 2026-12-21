@@ -1,0 +1,31 @@
+{
+  "command": [
+    "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+    "scripts/evaluate_rag_suite.py",
+    "run",
+    "--provider",
+    "real",
+    "--split",
+    "tune",
+    "--judge",
+    "same-model",
+    "--profile",
+    "isolated",
+    "--profile-file",
+    "data/eval/isolated.candidate.local.json",
+    "--pricing-quote",
+    "data/eval/pricing.final.local.json",
+    "--max-cost-cny",
+    "14",
+    "--budget-batch",
+    "candidate",
+    "--quality-targets",
+    "data/eval/quality-targets.final.local.json",
+    "--baseline-run",
+    "data/eval/runs/real-baseline-2026-12-10",
+    "--output",
+    "data/eval/runs/real-candidate-tune-2026-12-10"
+  ],
+  "exit_code": 2,
+  "finished_at": "2026-12-10T08:47:41.732836+00:00"
+}

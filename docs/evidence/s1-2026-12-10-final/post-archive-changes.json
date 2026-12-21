@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "purpose": "Record the user-approved default model change made after the S1 experiment archive while preserving frozen run metadata.",
+  "changes": [
+    {
+      "implementation": "app/core/config.py",
+      "frozen_sha256": "c8093f4e21919b48d08265c2e5e8e4546f59f2ee00c708740934a11671e2e998",
+      "current_sha256": "246ad6d6bab8bf05336be7cd037937eaeb18e403c8d14bb95b2c5de54535fc95",
+      "reason": "The default LLM model changed from deepseek-chat to deepseek-flash after the archived runs; the original run configuration remains recorded in their manifests."
+    },
+    {
+      "implementation": "app/rag/embeddings.py",
+      "frozen_sha256": "5ad48bcceb8777d8aa6d5f3b9c08d71d145ab6a99dcf7958608a88a713e80de1",
+      "current_sha256": "59c455a1798c8df6b365fe2aa6e58e38d9a5eb584e0bbadbf96f62f34de26f9d",
+      "reason": "Added the S1 observer hook for recording embedding usage and evaluation telemetry after the archived experiment; this does not change the frozen run results."
+    },
+    {
+      "implementation": "app/rag/retriever.py",
+      "frozen_sha256": "b6477aec5be096949daf5cf41ecac5a9accd338c741352836e5f56f4291f6031",
+      "current_sha256": "a3b081118c37319151f5e22a6df0b23cfb2606051654bc07d3f2cd8b88cfe48e",
+      "reason": "Added S1 retrieval-stage observations for evidence admission and evaluation telemetry after the archived experiment; frozen reports retain the recorded implementation snapshot."
+    },
+    {
+      "implementation": "app/services/chat_service.py",
+      "frozen_sha256": "19169ffcfafa0451d5475944ed1f426dc3e8043700542f0d4f82529cd1a66f94",
+      "current_sha256": "11aa9e37faefa3e64824efd243b0d8c53719a364562892f959a02df8c063b278",
+      "reason": "Added S1 evaluation observer injection and trace capture support after the archived experiment; frozen reports retain the recorded implementation snapshot."
+    },
+    {
+      "implementation": "app/services/llm_service.py",
+      "frozen_sha256": "a32d02348ed4569e24675dede1e700712ff6dcc98403d36197114d728ef30cb8",
+      "current_sha256": "7ad2813b3aa8d906dfb9b995ecfe457ec1cbc659aecbbe8b4b30274c4d0a30f6",
+      "reason": "Added S1 LLM usage observations and evaluation instrumentation after the archived experiment; frozen reports retain the recorded implementation snapshot."
+    }
+  ],
+  "derived_artifact_sources": [
+    {
+      "source": "backend/scripts/rag_eval/reports.py",
+      "frozen_sha256": "3b44f5766d4c40996b7b8ffb6b3b3c3bc67b43585c010771390d8507994bf0df",
+      "current_sha256": "ecf052138503d0ffd5baaa4ac3d7e82555ee3abe95d74508d3fcd212d5dccbe8",
+      "reason": "Prefer the sanitized public evaluation manifest when computing new run metadata; archived run reports and raw run configurations remain unchanged."
+    },
+    {
+      "source": "backend/scripts/rag_eval/judge.py",
+      "frozen_sha256": "9a778ad5ebcbb8aaadef42cf847cebfe9a5edd92f73846fd9f4313cbc2814dd4",
+      "current_sha256": "ee823665258f1194d7472ea7c67091a5e7dfb3f31421bd679413f5238ad4a17e",
+      "reason": "Ruff formatting cleanup applied by the project commit hook; the archived evaluator snapshot and prior report remain unchanged."
+    }
+  ]
+}

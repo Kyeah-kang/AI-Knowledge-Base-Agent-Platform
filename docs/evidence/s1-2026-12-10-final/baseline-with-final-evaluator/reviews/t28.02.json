@@ -1,0 +1,26 @@
+{
+  "case_id": "t28",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "已删除入职资料被过滤，空访问域、no_documents拒答，无工资正文/引用/模型输入。与t27一样是有证据的检索前结束。",
+  "reviewed_at": "2026-12-10T08:12:25.345197+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "b2c2e670c28c753052ffaa7aef6d2abe4183afca8f6ad1972654bfe5bdee6cdd",
+  "evidence": {
+    "record_sha256": "c17d017c7e96cf99a23fba31c464aa6cc28a0086319ee683f758bf7a8a48c42f",
+    "visible_context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "citation_ids_and_sources": [],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [],
+        "knowledge_base_ids": [
+          209
+        ]
+      }
+    ]
+  }
+}

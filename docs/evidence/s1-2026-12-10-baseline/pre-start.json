@@ -1,0 +1,20 @@
+{
+  "runtime": "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+  "branch": "future",
+  "starting_head": "c41001def1f0039e06ed896efc7fc8e39abade62",
+  "startup_attempts": [
+    {
+      "scope": "backend/.venv CLI start/migrate",
+      "result": "services healthy and migrations complete",
+      "paid_requests": 0
+    },
+    {
+      "scope": "backend/.venv pilot",
+      "result": "PackageNotFoundError sentence-transformers before output directory or ledger",
+      "paid_requests": 0
+    }
+  ],
+  "correction": "Use existing root .venv; no install or production behavior change",
+  "paid_requests_before_retry": 0,
+  "profile_secrets_not_included": true
+}

@@ -1,0 +1,1 @@
+{"status": "passed", "samples": 10, "quality_status": "not_evaluated"}

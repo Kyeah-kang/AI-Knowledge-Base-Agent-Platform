@@ -1,0 +1,10 @@
+{
+  "case_id": "t23",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "verdict": "acceptable",
+  "reason": "模型拒绝从采购资料推断因公借款审批人，并明确采购表不覆盖该事项；Judge确认拒答语义正确。规则层answer_behavior诊断保留，不能与语义结论混同。",
+  "reviewed_at": "2026-12-10T06:00:39.807775+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "b094ca96ba90191eca30e2bbb7aeaffeed36067bb843b60e38cb5c0f2e6d10a8"
+}

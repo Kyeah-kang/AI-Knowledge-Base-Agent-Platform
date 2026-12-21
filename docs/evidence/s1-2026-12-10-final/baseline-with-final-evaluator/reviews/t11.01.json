@@ -1,0 +1,54 @@
+{
+  "case_id": "t11",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "引用1PART-701电源适配器常规更换3工作日，正文支持资料齐备起算；答案没有将备用调拨1日混用。",
+  "reviewed_at": "2026-12-10T08:12:25.241216+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "f73fe39e70d435c708258cb7b4f1234d9e449db52b681ce3b371f1d2f7c3cb31",
+  "evidence": {
+    "record_sha256": "74efed37b9a2071f331e3bd9202890fb22eee710206fd76ea3a4e968b827ca20",
+    "visible_context_sha256": "34f3bded36dfb1631cefb1538550009b46ab8231ccb1a2bc1d812c5517f73db5",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "10-replacement-table.md"
+      ],
+      [
+        2,
+        "03-it-device-access.md"
+      ],
+      [
+        3,
+        "04-onboarding-training.md"
+      ],
+      [
+        4,
+        "02-attendance-leave.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

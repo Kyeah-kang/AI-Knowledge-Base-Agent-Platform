@@ -1,0 +1,16 @@
+{
+  "command": [
+    "D:\\python\\AI Knowledge Base Agent Platform\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "-rs",
+    "--cov=app",
+    "--cov-report=term",
+    "--cov-report=json:D:\\python\\AI Knowledge Base Agent Platform\\docs\\evidence\\s1-2026-12-10-final\\evaluator-correction\\coverage.json"
+  ],
+  "exit_code": 1,
+  "isolated": true,
+  "provider": "fixture dummy credentials",
+  "at": "2026-12-10T09:27:06.352510+00:00"
+}

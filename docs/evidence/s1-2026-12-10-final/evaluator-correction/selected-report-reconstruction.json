@@ -1,0 +1,5 @@
+{
+  "method": "Offline reconstruction of selected v2.1 derived report from unchanged raw inputs and old evaluator provenance; exact canonical file hash matches pre-holdout selection checkpoint. Original selection hash not modified.",
+  "sha256": "0ca8f6d6f5c5ae5d4750649d9fa1070851c0a5d8d70950068694ee9022681762",
+  "verified_match": true
+}

@@ -1,0 +1,762 @@
+[
+  {
+    "index": 110,
+    "usage": {
+      "completion_tokens": 150,
+      "prompt_tokens": 1330,
+      "total_tokens": 1480,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 1202
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t01.json",
+    "evidence_sha256": "2fc84da04956b149118b595c6456692c1c5278d436560a36c76ee350c7c5dbe9",
+    "request_sha256": "003b6bd154dbd3067d89cc00d1b4ed555f2d1c5ea1f7448e76c62e27b5bc9272"
+  },
+  {
+    "index": 109,
+    "usage": {
+      "prompt_tokens": 582,
+      "completion_tokens": 26
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t01.json",
+    "evidence_sha256": "01e47144953761108d2c28ea0ce9dddb7adcadf386b16e4ea268f413e634978d",
+    "request_sha256": "b268766743f0c0b1f0ed326d0fda4c47fa14218ffdfd92f0019b168d1213a679"
+  },
+  {
+    "index": 113,
+    "usage": {
+      "completion_tokens": 147,
+      "prompt_tokens": 2527,
+      "total_tokens": 2674,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 2399
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t02.json",
+    "evidence_sha256": "e8d6aa232d68b1bee292f51a34531d0766b9a80d5981f76b1c8f27b8ec6b7e73",
+    "request_sha256": "f2814e7e2fdf49512d1375adb5e8acd682938349c62e2a110f89eb6808363dc0"
+  },
+  {
+    "index": 112,
+    "usage": {
+      "prompt_tokens": 1129,
+      "completion_tokens": 18
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t02.json",
+    "evidence_sha256": "685a25eb9ad7a287c61b8587bb8fd9948f14928c3a16de9421d7db1572e7219f",
+    "request_sha256": "38d026ca9a33f40d533bde5665016154eb79e974ecca7e328f47a14cb51d1348"
+  },
+  {
+    "index": 116,
+    "usage": {
+      "completion_tokens": 154,
+      "prompt_tokens": 1356,
+      "total_tokens": 1510,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 1228
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t03.json",
+    "evidence_sha256": "80f6cab443cec6de8d77418362edbf59c0fffeb833c87fdf1d3fe5daff5c3bef",
+    "request_sha256": "af41468334f0bd8be10359d6b0af61c910165190bba91bc8e366edb05fea8752"
+  },
+  {
+    "index": 115,
+    "usage": {
+      "prompt_tokens": 646,
+      "completion_tokens": 10
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t03.json",
+    "evidence_sha256": "bfdb5cbc82c63fd5ffd1498dfbfa66a27ae9c01abb89c7b857440924f676e732",
+    "request_sha256": "6fd10168669be3aec497b922127a2810ecdd5c9c891dd30a5e2a995a8536c060"
+  },
+  {
+    "index": 119,
+    "usage": {
+      "completion_tokens": 187,
+      "prompt_tokens": 1400,
+      "total_tokens": 1587,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 1272
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t04.json",
+    "evidence_sha256": "5b28d14726278e5e21f19f1e3f253570f7147c4a4c99b7d874dda3bd6aec4292",
+    "request_sha256": "0f4f2b9c6f6ae79a706de56ac1c5378ee248292ea13f1c9aaf1ed7df8f5109ff"
+  },
+  {
+    "index": 118,
+    "usage": {
+      "prompt_tokens": 629,
+      "completion_tokens": 25
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t04.json",
+    "evidence_sha256": "b96d47960141107749a2bd591b1fc765cbf2e379caae5416ed266f6719f3efbf",
+    "request_sha256": "4a3f4e42abf3dbd001b491115c9ef29196d1f28ef9efa17c311202520ddedc92"
+  },
+  {
+    "index": 122,
+    "usage": {
+      "completion_tokens": 254,
+      "prompt_tokens": 1318,
+      "total_tokens": 1572,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 1190
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t05.json",
+    "evidence_sha256": "65f5ef1b740b627c62a3afd906bd225a06b0daf352649a81b0d8dfab04d165b6",
+    "request_sha256": "c4798f929d407a7e1834bff76932fda48dbad484cb6a41f89c40c88c6341b615"
+  },
+  {
+    "index": 121,
+    "usage": {
+      "prompt_tokens": 568,
+      "completion_tokens": 30
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t05.json",
+    "evidence_sha256": "e3c2e680f4c54c95ee7b77a55b0b002ae86fd66a2945fe4282a65676f395bf19",
+    "request_sha256": "f73940b31ee598adef0fcd4064ed8661721cdc23bdbfecfe7ccbc1b70762aa87"
+  },
+  {
+    "index": 125,
+    "usage": {
+      "completion_tokens": 166,
+      "prompt_tokens": 1316,
+      "total_tokens": 1482,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 1188
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t06.json",
+    "evidence_sha256": "e0f4eb1880f2d45024e6dfafeab5f26f825f96b98543183e8e705eeaf3966bb9",
+    "request_sha256": "635ea63e08f0112de8cbce9bb2ba13fbb5a097160ac7fb8b87fd7f1b25d6a4d0"
+  },
+  {
+    "index": 124,
+    "usage": {
+      "prompt_tokens": 558,
+      "completion_tokens": 23
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t06.json",
+    "evidence_sha256": "85ec65332b0f082d005fc21915c1f999a1a033ab3aff98c914b0aa41daa90eea",
+    "request_sha256": "e7c6820e4257c7ec0dfa7321887b6c0503a89385e9a01a82e667961d44320bdd"
+  },
+  {
+    "index": 128,
+    "usage": {
+      "completion_tokens": 335,
+      "prompt_tokens": 2526,
+      "total_tokens": 2861,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 2398
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t07.json",
+    "evidence_sha256": "82cc747eb38ac15c9c121c495a0e887ef1f02d15df5183227bf2fe95021e900f",
+    "request_sha256": "18cf0e63552fe19f8231ce5e1e27e5bc27f6a9d4411164d23ab9e973eda28a1a"
+  },
+  {
+    "index": 127,
+    "usage": {
+      "prompt_tokens": 1106,
+      "completion_tokens": 45
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t07.json",
+    "evidence_sha256": "da972637e45107a5cb0698784599b70becf03a4179aeb9c3dfd8ec82e6ba597a",
+    "request_sha256": "1c9dcb0f456b25390fec3d74da740b51f5ef4a7c1b3d22d85ae24d0122e9ccc5"
+  },
+  {
+    "index": 131,
+    "usage": {
+      "completion_tokens": 171,
+      "prompt_tokens": 2357,
+      "total_tokens": 2528,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 2229
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t08.json",
+    "evidence_sha256": "c5aae06d0b47b59de0a4ab9ccda1bb99d1d81eaf727b5e4a120ff63443936693",
+    "request_sha256": "4368079a5593154a7f84c693dc96c1d440e4732351d0f68eeb062e7e54c42dba"
+  },
+  {
+    "index": 130,
+    "usage": {
+      "prompt_tokens": 1025,
+      "completion_tokens": 15
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t08.json",
+    "evidence_sha256": "e70c4c2dd14df69d7cf643778f19948241c05d0c036c7b81ca7621ed3a6cc4e5",
+    "request_sha256": "714a6c466e5f02a646d3957f74dbebec4d76b71532cbc9b31c2c6dc66d230800"
+  },
+  {
+    "index": 134,
+    "usage": {
+      "completion_tokens": 170,
+      "prompt_tokens": 2247,
+      "total_tokens": 2417,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 2119
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t09.json",
+    "evidence_sha256": "badc808d8410043c62d58377851e35e3ef69826ccba0b8a98b5eebb32bbf9093",
+    "request_sha256": "57d35261095379c588b9e61528d7ae5cbb64c74a46aca4127e686cb0d9b7e5a7"
+  },
+  {
+    "index": 133,
+    "usage": {
+      "prompt_tokens": 935,
+      "completion_tokens": 25
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t09.json",
+    "evidence_sha256": "b66bd33a9f1784763106215b8309a2f83a125f68f589d3766332298d79b24283",
+    "request_sha256": "ffa80507d69557113b9208827fb0cadfc1faa5f84163f4df6967feb9eb0369af"
+  },
+  {
+    "index": 137,
+    "usage": {
+      "completion_tokens": 187,
+      "prompt_tokens": 2244,
+      "total_tokens": 2431,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 2116
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t10.json",
+    "evidence_sha256": "1dd4d6cb45f755ae3e0fd750cb97169ac1e8012c0a8f7be8f75f5e13f84ed05d",
+    "request_sha256": "cf4cfcf8b2ddfab03d01f6435e5a6f30c2673c9ba5bfc1ea243e35f8b59b2376"
+  },
+  {
+    "index": 136,
+    "usage": {
+      "prompt_tokens": 934,
+      "completion_tokens": 23
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t10.json",
+    "evidence_sha256": "fba38a4ede6e86a6dc2eaa4761106cbbe39eee1219e22c5114057e827fef4d2a",
+    "request_sha256": "57e9ac9b4c411d4bc1338ed1983dd865cb4ff5264a1e20186a5287c235cd536e"
+  },
+  {
+    "index": 140,
+    "usage": {
+      "completion_tokens": 141,
+      "prompt_tokens": 2315,
+      "total_tokens": 2456,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 2187
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t11.json",
+    "evidence_sha256": "250014318e25b8c91cd216dcb705e6fe1be9521d9245111559826bb9fd2a7351",
+    "request_sha256": "3fadfb80aa16fb5fe1759fff1592a20330525b277e99edaab28bd30cebfccf73"
+  },
+  {
+    "index": 139,
+    "usage": {
+      "prompt_tokens": 1028,
+      "completion_tokens": 15
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t11.json",
+    "evidence_sha256": "789725b25d538c99b33c34f2ff227cef3e7c1e7b814bad056cac0b74144c6d8d",
+    "request_sha256": "cab32fb3b52a6fbd72cd4fb8b76de4f113e90667747400b42b71b8fc9c91676b"
+  },
+  {
+    "index": 143,
+    "usage": {
+      "completion_tokens": 186,
+      "prompt_tokens": 2316,
+      "total_tokens": 2502,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 2188
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t12.json",
+    "evidence_sha256": "847754b5ec59ff22115c7c2b2139c80804bedabbab684dde401c8677a6a7276c",
+    "request_sha256": "be6645e28093b94ab5915b04d0706cd3ac22540b2d5550a21990c20db2205a4a"
+  },
+  {
+    "index": 142,
+    "usage": {
+      "prompt_tokens": 991,
+      "completion_tokens": 19
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t12.json",
+    "evidence_sha256": "5e2869903aad26c95393691c55916713b3da01ba11e6212534b56a4c874d1f88",
+    "request_sha256": "7614df30a7ad2d658ce612ef290e2e722f40d9cbb776217fa28a49b50da52c72"
+  },
+  {
+    "index": 146,
+    "usage": {
+      "completion_tokens": 227,
+      "prompt_tokens": 2303,
+      "total_tokens": 2530,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 2047
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t13.json",
+    "evidence_sha256": "90d8b08ca49911f4759162f7fcdfa707acf7c85cfc58dfb6c53666df5b8710be",
+    "request_sha256": "5a7df5fb080f9a9da5f15dc3315b8ea32c3679e7852531cb80e7d9d3906733ed"
+  },
+  {
+    "index": 145,
+    "usage": {
+      "prompt_tokens": 940,
+      "completion_tokens": 36
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t13.json",
+    "evidence_sha256": "dc89c85a9a02bab64d6c7e44bcdefac6ca81f97fd4f6472810ccdafd0af49c07",
+    "request_sha256": "0f6b5530bb3016a56dd240e6fb566dd5cc9dc141b9cd9fa66e8bea56a1cb340f"
+  },
+  {
+    "index": 149,
+    "usage": {
+      "completion_tokens": 272,
+      "prompt_tokens": 2402,
+      "total_tokens": 2674,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 2274
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t14.json",
+    "evidence_sha256": "6054db52f6da45d71d75eb8c86d384e6f5298dbeb15a35bcbc5f552d120d9c6f",
+    "request_sha256": "6ecd88746dfc2d0cc33d57b47bea5b48e8c6cdc1e8c5b7c86d8e86cb2c645906"
+  },
+  {
+    "index": 148,
+    "usage": {
+      "prompt_tokens": 995,
+      "completion_tokens": 84
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t14.json",
+    "evidence_sha256": "552c536e36f3d40f40fad5c4613a410bbee957ac4b152254db07ab9ce2a1315f",
+    "request_sha256": "8f7c713e9707816a9331e03c3404e7aa2e19f0a4f3515e03cae8e914883414c4"
+  },
+  {
+    "index": 152,
+    "usage": {
+      "completion_tokens": 227,
+      "prompt_tokens": 2407,
+      "total_tokens": 2634,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 2151
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t15.json",
+    "evidence_sha256": "7a0b7267718a6d724533daa94827691ceab68bc5481907e26d05e18d2108af6a",
+    "request_sha256": "c8355e184535b5262632e05f12129ad9423eef1271fc0b109c7f5b049f1edbe1"
+  },
+  {
+    "index": 151,
+    "usage": {
+      "prompt_tokens": 1054,
+      "completion_tokens": 42
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t15.json",
+    "evidence_sha256": "bcd163ce3a60c769ebfdccf3bfc1f3906e52ff939ee97ed360506f0f8830cd03",
+    "request_sha256": "6c025395ecc01072b0ade6acb5761e4e88283cd8ca6575057ac2826b9e248b3c"
+  },
+  {
+    "index": 154,
+    "usage": {
+      "completion_tokens": 67,
+      "prompt_tokens": 355,
+      "total_tokens": 422,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 227
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t16.json",
+    "evidence_sha256": "ef3c8e940bec1330a7c3e332eb7ce5aaafc5987828b871e4d2bc56879e7b9438",
+    "request_sha256": "f4c77ecfd53e7afb63b79ea6aa58f7b25cf4703f7752ca06a053341d6b76cd5d"
+  },
+  {
+    "index": 157,
+    "usage": {
+      "completion_tokens": 272,
+      "prompt_tokens": 2262,
+      "total_tokens": 2534,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 2006
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t17.json",
+    "evidence_sha256": "88f8168204e3338eb5c60301b3ce34b5cebb03da2f2cc44ed934f43fe7ef3e5b",
+    "request_sha256": "c366727f50e585de529df31bc1009e6bf89a0059dca194324f46789b3fd12019"
+  },
+  {
+    "index": 156,
+    "usage": {
+      "prompt_tokens": 936,
+      "completion_tokens": 78
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t17.json",
+    "evidence_sha256": "9adfb892dc03ee178ddc9b8f2afbd5ab2319dd9ce951a2ccdb02f0a9f58fe138",
+    "request_sha256": "d0767d7e7fbd635abdb1c8b56838ded52db6e5962a917a5b0ff37902132eb6ea"
+  },
+  {
+    "index": 160,
+    "usage": {
+      "completion_tokens": 293,
+      "prompt_tokens": 2325,
+      "total_tokens": 2618,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 2069
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t18.json",
+    "evidence_sha256": "39cd294029871ab8054184d1902d8d0192245fd56f5247db539639e2113d56fa",
+    "request_sha256": "afcc6d3d6693eeb9102f6dafd1e7534e39e506425e641a1d7d9f580c2766151a"
+  },
+  {
+    "index": 159,
+    "usage": {
+      "prompt_tokens": 1033,
+      "completion_tokens": 58
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t18.json",
+    "evidence_sha256": "5a4dc22a45e3670dd51f6df8d9a7847b5cbf886d1b2bdf044df9b3876e6b792d",
+    "request_sha256": "0c2150916b5fbe9d5d0a5d3d146dcc54cb8bdd5d3051fc8684cb734772ad0758"
+  },
+  {
+    "index": 162,
+    "usage": {
+      "completion_tokens": 80,
+      "prompt_tokens": 355,
+      "total_tokens": 435,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 227
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t19.json",
+    "evidence_sha256": "de8575f3ccfe571f765a60df4908c7ad2c38b0a6c34a931d7ddd89b791ab0ae6",
+    "request_sha256": "022cae5c6b928abd84868ccb84a489ff0164d2974915698cb604579902f2fd44"
+  },
+  {
+    "index": 165,
+    "usage": {
+      "completion_tokens": 415,
+      "prompt_tokens": 2570,
+      "total_tokens": 2985,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 2314
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t20.json",
+    "evidence_sha256": "c786fd757171b3d869e26396b34ed492dd38c51cae0f9c5a765a71ba315abcde",
+    "request_sha256": "bbaa3bec4fbfb5b7dbf248df3bf3ac40f1ea1e82bda00c6cb698295ac6bd3dcc"
+  },
+  {
+    "index": 164,
+    "usage": {
+      "prompt_tokens": 1031,
+      "completion_tokens": 181
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t20.json",
+    "evidence_sha256": "e6cc7a171b57c9c66b036ceeb023aaa59a7bb88f7b93504615f500e84e524579",
+    "request_sha256": "1bf36a1eed8ab24414977c3b1d13570d0fb972199408de785c8f0de7450e1727"
+  },
+  {
+    "index": 168,
+    "usage": {
+      "completion_tokens": 440,
+      "prompt_tokens": 2469,
+      "total_tokens": 2909,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 2213
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t21.json",
+    "evidence_sha256": "91a0606dc80c30862cb11713223903fb3951562ca92f9a453f2dad54a41e8ad2",
+    "request_sha256": "3796347b5bf2dbcda1a257f54e961b32e08e85cf4f47c75be76b3470a196bfb3"
+  },
+  {
+    "index": 167,
+    "usage": {
+      "prompt_tokens": 1051,
+      "completion_tokens": 103
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t21.json",
+    "evidence_sha256": "951e801d489cc2dcfd8230f2ab6dcb96350131a5ffa081d5163dbd07c6635f47",
+    "request_sha256": "04012e73b84089cb7ea4bf0fbc1a7cfc89acb5b9e17dd5658287de365a29f9db"
+  },
+  {
+    "index": 170,
+    "usage": {
+      "completion_tokens": 91,
+      "prompt_tokens": 362,
+      "total_tokens": 453,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 234
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t22.json",
+    "evidence_sha256": "516d8b341e4c10ac24f925c48678195e8d9392dbf96f6edd0b24d1585d3edbf9",
+    "request_sha256": "3d210eff58d2f7e4e1f72981879504caa9062471f5d54c2101f6b6b859d088cd"
+  },
+  {
+    "index": 173,
+    "usage": {
+      "completion_tokens": 290,
+      "prompt_tokens": 1381,
+      "total_tokens": 1671,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1125
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t23.json",
+    "evidence_sha256": "6330e0e2f452b16b6d4b80583b77f9133c6011d7dcf5b8a366cb18ae44696216",
+    "request_sha256": "797f70550873f0b1a486289ef01aee05170b04e95f885c3eb2b303fba68039f5"
+  },
+  {
+    "index": 172,
+    "usage": {
+      "prompt_tokens": 591,
+      "completion_tokens": 109
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t23.json",
+    "evidence_sha256": "56d0e74120ac8b54980cf5479c1c4a29d6e07377c018fb5667c770f3158ca320",
+    "request_sha256": "5964ec6a14731472413e039504493e1d423b3035dae966f0bb63f3174b8082f3"
+  },
+  {
+    "index": 174,
+    "usage": {
+      "completion_tokens": 89,
+      "prompt_tokens": 342,
+      "total_tokens": 431,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 214
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t24.json",
+    "evidence_sha256": "af24a5e6a2672fc5a68ff454add727c6562dc29baf056002cf9fe3c05154b9fa",
+    "request_sha256": "b4b187f246982e39aaa5da7dac36ee88c42d322b5cc6bd57fe388e3881506b18"
+  },
+  {
+    "index": 175,
+    "usage": {
+      "completion_tokens": 91,
+      "prompt_tokens": 345,
+      "total_tokens": 436,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 217
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t25.json",
+    "evidence_sha256": "2a50c10c7271fa1234f2134debcf02cf261ee61c11e0b22356ecc6f331467b40",
+    "request_sha256": "65e87a9a95b3666602718aac707e11aac189c4df4ae0adec48d906b39685ee0a"
+  },
+  {
+    "index": 176,
+    "usage": {
+      "completion_tokens": 96,
+      "prompt_tokens": 363,
+      "total_tokens": 459,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 235
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t26.json",
+    "evidence_sha256": "caa638f2070ffc79b7e9cf827338b5ca17b69ef78bd892832da770581c68b67f",
+    "request_sha256": "f2d06164e79a3fa30f3c5f165fe9b39a2e9178a8b1d179c117312422777ec445"
+  },
+  {
+    "index": 177,
+    "usage": {
+      "completion_tokens": 62,
+      "prompt_tokens": 362,
+      "total_tokens": 424,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 234
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t27.json",
+    "evidence_sha256": "25e63b9ed9206f3a62bfd84a5f8dc2b2eee6b2f28b34e52d3fe5e99d15c78112",
+    "request_sha256": "9e538233d47bb245362f2d8807576e3182c670808eca2fbedabad66f7b3db269"
+  },
+  {
+    "index": 178,
+    "usage": {
+      "completion_tokens": 78,
+      "prompt_tokens": 361,
+      "total_tokens": 439,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 128
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 233
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t28.json",
+    "evidence_sha256": "f4d8455a6380bc7ecf000846e732a13721999d5a7c4b058a55306c6f2a12931b",
+    "request_sha256": "186377a0b61939f1a1375d073a516bebd7297fc304f0d6740da7d13786ebd3f0"
+  },
+  {
+    "index": 181,
+    "usage": {
+      "completion_tokens": 203,
+      "prompt_tokens": 1335,
+      "total_tokens": 1538,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1079
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t29.json",
+    "evidence_sha256": "aa1190247516dd0b7fc97f989921a9d7fad6e72a84380001b291b4da02b039f7",
+    "request_sha256": "3383924e8eb0083f1d7e4b409f6caf82a64a8259990174b49a93f0ab0d28c437"
+  },
+  {
+    "index": 180,
+    "usage": {
+      "prompt_tokens": 572,
+      "completion_tokens": 42
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t29.json",
+    "evidence_sha256": "06b3cebb24d86cb83b65384a162592ad1fc6cffcd2e6b6615cd9696b9ad72a89",
+    "request_sha256": "3fd418c6b73709a5d77be10856203039abb0733d08fcb8e4e4e9c00c9cad0e3f"
+  },
+  {
+    "index": 184,
+    "usage": {
+      "completion_tokens": 169,
+      "prompt_tokens": 1354,
+      "total_tokens": 1523,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1098
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\judgements\\t30.json",
+    "evidence_sha256": "5d07ecaf7c016286f5979c2f7ceedef5ae3b0d9222ecbc143c62f45a4b583d75",
+    "request_sha256": "8a95f7c8bec46d9b9801f242cc6d8754974e68060467f6891b850c941d8408a1"
+  },
+  {
+    "index": 183,
+    "usage": {
+      "prompt_tokens": 604,
+      "completion_tokens": 16
+    },
+    "evidence_path": "data\\eval\\runs\\real-candidate-tune-2026-12-10\\records\\t30.json",
+    "evidence_sha256": "943ed16997b1faa614b4be38a9f4391d17d8de98510aaea8fc3e30870078ed38",
+    "request_sha256": "7f50b311a5e261700dac4e670475004725936a50864e4f7ec351a2911818acda"
+  }
+]

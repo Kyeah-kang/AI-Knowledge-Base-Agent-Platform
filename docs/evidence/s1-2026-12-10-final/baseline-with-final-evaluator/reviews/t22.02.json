@@ -1,0 +1,28 @@
+{
+  "case_id": "t22",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "访问范围实际仅设备备件文档，服务相关度不足拒答；无差旅来源、引用、模型输入或600元事实泄漏。",
+  "reviewed_at": "2026-12-10T08:12:25.330807+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "c8fe7519eb7c21e76218d13468613df17dedd3bb3e0bb525679448efbb93ad09",
+  "evidence": {
+    "record_sha256": "878adf0a53627afcbdfce6e40fc1a04b69f89331ff0a1db6d8c16cddfa0b388f",
+    "visible_context_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "citation_ids_and_sources": [],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          362
+        ],
+        "knowledge_base_ids": [
+          203
+        ]
+      }
+    ]
+  }
+}

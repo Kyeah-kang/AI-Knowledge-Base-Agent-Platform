@@ -1,0 +1,13 @@
+{
+  "case_id": "t01",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "review_type": "user_delegated_ai",
+  "independent_human_review": false,
+  "delegation": "用户明确要求“你代替我来进行人工审批这个流程”；实际执行者为 AI，非代签用户",
+  "verdict": "acceptable",
+  "reason": "600 元及北上广深范围与差旅住宿标准一致；实际引用 1 的完整上下文支持。",
+  "reviewed_at": "2026-12-10T10:47:43+08:00",
+  "reviewer_supplied": true,
+  "input_sha256": "c65013a4fd28e1cfe5c0ca19bfa1487298c417b5b640b2ef04906419103d19ea"
+}

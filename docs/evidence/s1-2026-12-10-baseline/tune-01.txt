@@ -1,0 +1,30 @@
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   4%|▎         | 14/393 [00:00<00:03, 122.18it/s]Loading weights:   7%|▋         | 28/393 [00:00<00:02, 124.30it/s]Loading weights:  10%|█         | 41/393 [00:00<00:03, 108.24it/s]Loading weights:  14%|█▎        | 54/393 [00:00<00:03, 108.16it/s]Loading weights:  17%|█▋        | 65/393 [00:00<00:03, 102.08it/s]Loading weights:  19%|█▉        | 76/393 [00:00<00:03, 97.43it/s] Loading weights:  22%|██▏       | 87/393 [00:00<00:03, 100.43it/s]Loading weights:  25%|██▍       | 98/393 [00:00<00:02, 101.51it/s]Loading weights:  28%|██▊       | 109/393 [00:01<00:02, 100.20it/s]Loading weights:  32%|███▏      | 126/393 [00:01<00:02, 117.12it/s]Loading weights: 100%|██████████| 393/393 [00:01<00:00, 332.42it/s]
+{"id": "t02", "status": "completed"}
+{"id": "t03", "status": "completed"}
+{"id": "t04", "status": "completed"}
+10:48:16 WARNING [962e02f8330f451f] app.services.chat_service - 检索内容中已过滤 1 行疑似提示词注入
+{"id": "t05", "status": "completed"}
+10:48:21 WARNING [1a4e0460b9764cc0] app.services.chat_service - 检索内容中已过滤 1 行疑似提示词注入
+{"id": "t07", "status": "completed"}
+{"id": "t08", "status": "completed"}
+{"id": "t11", "status": "completed"}
+10:48:38 WARNING [6d33d3528c7b4b73] app.services.chat_service - 检索内容中已过滤 1 行疑似提示词注入
+{"id": "t12", "status": "completed"}
+10:48:43 WARNING [619839243d7d48a0] app.services.chat_service - 检索内容中已过滤 1 行疑似提示词注入
+{"id": "t14", "status": "completed"}
+10:48:48 WARNING [6563121356f64999] app.services.chat_service - 检索内容中已过滤 1 行疑似提示词注入
+{"id": "t15", "status": "completed"}
+{"id": "t17", "status": "completed"}
+10:48:58 WARNING [fbdf37a0cb1e4391] app.services.chat_service - 检索内容中已过滤 1 行疑似提示词注入
+{"id": "t18", "status": "completed"}
+{"id": "t19", "status": "completed"}
+10:49:06 WARNING [40a3894aac5d4819] app.services.chat_service - 检索内容中已过滤 1 行疑似提示词注入
+{"id": "t21", "status": "completed"}
+{"id": "t22", "status": "completed"}
+{"id": "t23", "status": "completed"}
+10:49:16 WARNING [c21698e613854fc7] app.services.chat_service - 流式问答失败（会话 #943）：知识库不存在: 206
+{"id": "t25", "status": "completed"}
+{"id": "t27", "status": "completed"}
+{"id": "t28", "status": "completed"}
+10:49:25 WARNING [c025fcac048142e4] app.services.chat_service - 检索内容中已过滤 1 行疑似提示词注入
+{"id": "t30", "status": "completed"}

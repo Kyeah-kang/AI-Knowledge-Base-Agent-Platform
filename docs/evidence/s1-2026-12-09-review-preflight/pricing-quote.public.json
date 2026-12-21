@@ -1,0 +1,50 @@
+{
+  "verified": true,
+  "currency": "CNY",
+  "verified_on": "2026-12-09",
+  "source_urls": [
+    "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "https://www.siliconflow.cn/pricing",
+    "https://api-docs.deepseek.com/zh-cn/quick_start/token_usage/"
+  ],
+  "token_bound": {
+    "method": "utf8_bytes_plus_framing",
+    "max_tokens_per_utf8_byte": 1,
+    "framing_tokens": 4096,
+    "verified": true,
+    "verification_basis": "token-bound-evidence.json; vendor-published tokenizer inspected locally; text-only requests"
+  },
+  "models": {
+    "deepseek-flash": {
+      "input_per_million": 2,
+      "output_per_million": 8,
+      "input_token_cap": 65536
+    },
+    "BAAI/bge-m3": {
+      "input_per_million": 0,
+      "output_per_million": 0,
+      "input_token_cap": 100000
+    }
+  },
+  "pricing_policy": "Use peak-hour uncached DeepSeek rates for all times; ignore cache/off-peak discounts. SiliconFlow exact free model only; no Pro switch.",
+  "providers": {
+    "deepseek-flash": "https://api.deepseek.com/v1",
+    "BAAI/bge-m3": "https://api.siliconflow.cn/v1"
+  },
+  "scope": "Only approved isolated S1 requests. Unknown usage keeps reservations; every retry must reserve against the same batch/total ledger.",
+  "budget_allocation": {
+    "baseline": "9.0112",
+    "candidate": "5",
+    "total": "10",
+    "confirmed_by": "user",
+    "confirmed_at": "2026-12-10T10:37:45+08:00",
+    "authorization": "User-authorized budget allocation; original wording omitted from this public copy."
+  },
+  "public_redactions": {
+    "source_sha256": "1ac863494dabaf9862619cbd483d5cbd6b7700fd75b62c0ec9a0b41998af8d7c",
+    "fields": [
+      "/budget_allocation/authorization"
+    ],
+    "note": "Original user authorization wording is retained only in the local ignored source file."
+  }
+}

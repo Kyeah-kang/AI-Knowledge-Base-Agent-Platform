@@ -47,3 +47,40 @@ htmlcov/
 .mypy_cache/
 .ruff_cache/
 backend/.coverage
+# S1 local credentials and reproducible run artifacts (publish only reviewed evidence)
+backend/data/eval/*.local.json
+backend/data/eval/runs/
+/backend/data/eval/v1/manifest.json
+/docs/evidence/s1-2026-12-10-final/budget-after-revision.json
+/docs/evidence/s1-2026-12-10-final/budget-final.json
+/docs/evidence/s1-2026-12-10-final/tune-usage/budget-before-reconciliation.json
+/docs/evidence/s1-2026-12-10-final/tune-usage/budget-after-reconciliation.json
+/docs/evidence/s1-2026-12-10-final/holdout-usage/budget-before-reconciliation.json
+/docs/evidence/s1-2026-12-10-final/holdout-usage/budget-after-reconciliation.json
+/docs/evidence/s1-2026-12-09-review-preflight/pricing-quote.json
+/docs/evidence/s1-2026-12-10-baseline/closure-work/budget-before-reconciliation.json
+/docs/evidence/s1-2026-12-10-baseline/closure-work/budget-after-reconciliation.json
+
+# S1 raw workstation logs and provider account data; retain only locally
+/docs/evidence/s1-2026-12-09-engineering/full-tests-final.txt
+/docs/evidence/s1-2026-12-09-engineering/focused-tests.txt
+/docs/evidence/s1-2026-12-10-final/balance-before.json
+/docs/evidence/s1-2026-12-10-final/balance-after.json
+
+# S1 private approval excerpts; public audit package uses sanitized counterparts
+/docs/evidence/s1-2026-12-10-baseline/authorization.json
+/docs/evidence/s1-2026-12-10-final/authorization.json
+/docs/reviews/s1-rag-v1-2026-12-09/decisions.json
+/docs/reviews/s1-rag-v1-2026-12-09/review-log.jsonl
+/docs/evidence/s1-2026-12-10-baseline/pilot-snapshot/manifest.json
+/docs/evidence/s1-2026-12-10-final/baseline-with-final-evaluator/extensions/0001.json
+/docs/evidence/s1-2026-12-10-final/baseline-with-final-evaluator/extensions/0002.json
+/docs/evidence/s1-2026-12-10-final/baseline-with-final-evaluator/manifest.json
+/docs/evidence/s1-2026-12-10-final/evaluator-correction/before.json
+/docs/evidence/s1-2026-12-10-final/final60/manifest.json
+/docs/evidence/s1-2026-12-10-final/real-candidate-holdout-2026-12-10/manifest.json
+/docs/evidence/s1-2026-12-10-final/real-candidate-tune-2026-12-10/manifest.json
+
+# S1 console captures excluded until their recorded hashes can be reconciled
+/docs/evidence/s1-2026-12-10-final/candidate-tune.txt
+/docs/evidence/s1-2026-12-10-final/candidate-holdout.txt

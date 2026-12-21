@@ -1,0 +1,10 @@
+{
+  "case_id": "t03",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "verdict": "acceptable",
+  "reason": "模型回答离职后VPN账号被禁用并回收，引用IT制度原文；Judge各项语义指标通过。",
+  "reviewed_at": "2026-12-10T06:00:38.777225+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "bd687a085f1c17d9bf5fe726b57a5a97227a523dd7ff5a37aad36991199f2565"
+}

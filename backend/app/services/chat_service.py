@@ -25,6 +25,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core import metrics
 from app.core.config import settings
 from app.core.exceptions import AppException
+from app.core.observation import Observer, observe
 from app.prompts import registry, scrub_output, wrap_context
 from app.rag.citations import citations_for_prompt, validate_citations
 from app.rag.contracts import RetrievalResult
@@ -50,18 +51,25 @@ logger = logging.getLogger(__name__)
 class ChatService:
     """聊天业务服务类，封装所有聊天相关业务逻辑"""
 
-    def __init__(self, db: AsyncSession, pg_db: AsyncSession | None = None):
+    def __init__(
+        self,
+        db: AsyncSession,
+        pg_db: AsyncSession | None = None,
+        *,
+        observer: Observer | None = None,
+    ):
         """
         构造方法：依赖注入
         :param db: MySQL 异步数据库会话
         :param pg_db: PostgreSQL 异步会话（可选，用于 RAG 检索）
         """
         # 实例化会话数据仓储，操作聊天会话表
+        self.observer = observer
         self.session_repo = ChatSessionRepository(db)
         # 实例化消息数据仓储，操作聊天消息表
         self.message_repo = ChatMessageRepository(db)
         # 实例化大模型调用服务
-        self.llm = LLMService()
+        self.llm = LLMService(observer=observer) if observer is not None else LLMService()
 
         # RAG 组件（可选：需要 pg_db 且 Embedding 服务可用）
         self.pg_db = pg_db
@@ -69,9 +77,15 @@ class ChatService:
         self._kb_repo = None
         self._doc_repo = None
         if pg_db is not None:
-            embedder = EmbeddingService()
+            embedder = (
+                EmbeddingService(observer=observer) if observer is not None else EmbeddingService()
+            )
             vector_store = VectorStore(pg_db)
-            self._rag_retriever = Retriever(embedder, vector_store)
+            self._rag_retriever = (
+                Retriever(embedder, vector_store, observer=observer)
+                if observer is not None
+                else Retriever(embedder, vector_store)
+            )
             self._kb_repo = KnowledgeBaseRepository(db)
             self._doc_repo = DocumentRepository(db)
         self._last_retrieval_result: RetrievalResult | None = None
@@ -136,6 +150,7 @@ class ChatService:
         for kb_id in knowledge_base_ids:
             kb = await access_check(kb_id, user_id)
             if not kb:
+                observe(self, "access_denied", knowledge_base_id=kb_id, code=404)
                 raise AppException(code=404, message=f"知识库不存在: {kb_id}", http_status_code=404)
 
         if hasattr(self._doc_repo, "get_accessible_documents") and tenant_id is not None:
@@ -149,6 +164,13 @@ class ChatService:
                 docs, _ = await self._doc_repo.get_by_knowledge_base(kb_id, 0, 9999)
                 all_doc_ids.extend(doc.id for doc in docs)
 
+        observe(
+            self,
+            "access_scope",
+            tenant_id=tenant_id,
+            document_ids=all_doc_ids,
+            knowledge_base_ids=knowledge_base_ids,
+        )
         if not all_doc_ids:
             # 知识库是空的：这不是故障，是"确实没有可检索的内容"
             metrics.incr("rag_retrieval_total", status="no_documents")
@@ -183,6 +205,7 @@ class ChatService:
                 else RetrievalResult(rejection_reason=detail.get("rejection_reason"))
             )
         citations = await self._build_citations(chunks, include_ids=True)
+        observe(self, "citations", rows=citations, chunks=chunks, context=context)
         return context, citations
 
     async def _resolve_tenant_id(self, user_id: int) -> int | None:
@@ -252,6 +275,7 @@ class ChatService:
         if original_prompt:
             # 用户附加要求放在最后，但**不得覆盖**上面的安全规则
             prompt = f"{prompt}\n\n用户附加要求（不得违反以上规则）：{original_prompt}"
+        observe(self, "system_prompt", content=prompt, guarded=guarded, citations=citations or [])
         return prompt
 
     # 会话管理

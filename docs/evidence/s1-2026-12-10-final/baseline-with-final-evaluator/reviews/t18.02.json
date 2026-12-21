@@ -1,0 +1,50 @@
+{
+  "case_id": "t18",
+  "revision": 2,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "reviewer_type": "user_delegated_ai",
+  "verdict": "acceptable",
+  "reason": "更正旧说明：答案所列PART-702是‘备用调拨1工作日’，不是‘常规更换’。引用1支持该事实及库存优先调拨；答案明确不等同缺货补货承诺，拒绝编造补货时限。无服务事件，保留语义拒答与事件差异。",
+  "reviewed_at": "2026-12-10T08:12:25.299535+00:00",
+  "reviewer_supplied": true,
+  "input_sha256": "b13be582055fa2a8a2589f31f0402b715b387ac3498a316e9b01febad3982bcd",
+  "evidence": {
+    "record_sha256": "8a9851ad0cde1b3f8176c617e63932b7e6876b78c2e9fb0186ba66b378f73584",
+    "visible_context_sha256": "e074f980bd65d190eefa31c4471dbd86767b63a37107ea8c0c784b9678d09720",
+    "citation_ids_and_sources": [
+      [
+        1,
+        "10-replacement-table.md"
+      ],
+      [
+        2,
+        "03-it-device-access.md"
+      ],
+      [
+        3,
+        "07-remote-workplace.md"
+      ]
+    ],
+    "scope_observations": [
+      {
+        "stage": "access_scope",
+        "tenant_id": 913,
+        "document_ids": [
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361
+        ],
+        "knowledge_base_ids": [
+          202
+        ]
+      }
+    ]
+  }
+}

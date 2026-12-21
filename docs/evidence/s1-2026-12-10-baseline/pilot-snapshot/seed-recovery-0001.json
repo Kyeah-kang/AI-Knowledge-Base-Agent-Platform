@@ -1,0 +1,10 @@
+{
+  "reason": "Invalid stale isolated Embedding credential; latest user root .env credentials refreshed after successful directory validation",
+  "original_marker": "seeding-failed-0001.json",
+  "cleanup": "cleanup-01.json",
+  "owned_rows_remaining": 0,
+  "existing_model_records": 0,
+  "ledger_reset": false,
+  "config_changed": false,
+  "scope": "Permit same-input reseeding only after confirmed no committed rows; preserve original failure and cost entry"
+}

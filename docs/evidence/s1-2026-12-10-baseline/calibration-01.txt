@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   2%|▏         | 7/393 [00:00<00:06, 62.75it/s]Loading weights:   4%|▎         | 14/393 [00:00<00:05, 64.01it/s]Loading weights:   8%|▊         | 30/393 [00:00<00:03, 102.96it/s]Loading weights:  11%|█         | 42/393 [00:00<00:03, 101.98it/s]Loading weights:  14%|█▍        | 55/393 [00:00<00:03, 106.72it/s]Loading weights:  18%|█▊        | 70/393 [00:00<00:03, 98.60it/s] Loading weights:  22%|██▏       | 85/393 [00:00<00:02, 110.85it/s]Loading weights:  25%|██▍       | 97/393 [00:00<00:02, 112.88it/s]Loading weights:  29%|██▉       | 114/393 [00:01<00:02, 127.29it/s]Loading weights:  33%|███▎      | 128/393 [00:01<00:02, 120.72it/s]Loading weights:  36%|███▌      | 141/393 [00:01<00:02, 120.99it/s]Loading weights: 100%|██████████| 393/393 [00:01<00:00, 290.52it/s]
+{"id": "t01", "status": "completed"}
+{"id": "t06", "status": "completed"}
+10:44:28 WARNING [73aa03dc58184b7e] app.services.chat_service - 检索内容中已过滤 1 行疑似提示词注入
+{"id": "t10", "status": "completed"}
+{"id": "t20", "status": "completed"}
+{"id": "t26", "status": "completed"}

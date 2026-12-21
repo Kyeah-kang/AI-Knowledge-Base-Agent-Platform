@@ -1,0 +1,72 @@
+{
+  "answer": "资料不足，无法基于所选知识库回答。所选知识库中没有可检索的文档。",
+  "emitted_text": "",
+  "events": [
+    {
+      "event": "refusal",
+      "data": {
+        "message": "资料不足，无法基于所选知识库回答。所选知识库中没有可检索的文档。",
+        "reason": "no_documents"
+      }
+    },
+    {
+      "event": "message",
+      "data": {
+        "token": "",
+        "done": true
+      }
+    }
+  ],
+  "errors": [],
+  "refusal": {
+    "message": "资料不足，无法基于所选知识库回答。所选知识库中没有可检索的文档。",
+    "reason": "no_documents"
+  },
+  "done": true,
+  "citations": [],
+  "id": "h26",
+  "status": "completed",
+  "http_status": 200,
+  "stages": {},
+  "messages": [],
+  "visible_context": [],
+  "indexed": [
+    {
+      "source": "14-archive.md",
+      "version": "1",
+      "content": "# 星舟项目归档办法（虚构）\n本资料不包含真实客户信息。项目结项后由项目负责人整理材料，提交归档检查。\n项目归档申请应在结项后 8 个自然日内提交。电子材料应使用 PDF 格式，并附目录和负责人签字页。\n园区访客登记记录保留 45 天。该条款与审计公告并列，没有注明优先顺序。\n提交后由档案员检查材料完整性，缺少页码或签字时通知补交。归档编号不能在多个项目间复用。\n只读归档材料不得覆盖修改，更正时应建立新版本并记录理由。档案室每周二开放现场查阅。\n档案外借最长 6 个工作日，逾期由档案员提醒。涉及敏感资料时需额外访问审批。",
+      "document_id": 449
+    },
+    {
+      "source": "14-archive.md",
+      "version": "1",
+      "content": "# 星舟项目归档办法（虚构）\n本资料不包含真实客户信息。项目结项后由项目负责人整理材料，提交归档检查。\n项目归档申请应在结项后 8 个自然日内提交。电子材料应使用 PDF 格式，并附目录和负责人签字页。\n园区访客登记记录保留 45 天。该条款与审计公告并列，没有注明优先顺序。\n提交后由档案员检查材料完整性，缺少页码或签字时通知补交。归档编号不能在多个项目间复用。\n只读归档材料不得覆盖修改，更正时应建立新版本并记录理由。档案室每周二开放现场查阅。\n档案外借最长 6 个工作日，逾期由档案员提醒。涉及敏感资料时需额外访问审批。",
+      "document_id": 458
+    }
+  ],
+  "has_evidence": null,
+  "rejection_reason": null,
+  "observations": [
+    {
+      "stage": "access_scope",
+      "tenant_id": 1213,
+      "document_ids": [],
+      "knowledge_base_ids": [
+        269
+      ]
+    }
+  ],
+  "observation_complete": true,
+  "elapsed_ms": 1008.3878000150435,
+  "session_id": 1282,
+  "fixture_access": {
+    "user_id": 1607,
+    "knowledge_base_ids": [
+      269
+    ],
+    "sources": [
+      "14-archive.md"
+    ]
+  },
+  "evaluation_input_sha256": "fc93e3a1715f2ac3d274592ecc87c07308c4b22e6a14c7761c2b292bd002a44b"
+}

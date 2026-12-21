@@ -1,0 +1,13 @@
+{
+  "case_id": "t13",
+  "revision": 1,
+  "reviewer": "Codex (user-delegated AI reviewer)",
+  "review_type": "user_delegated_ai",
+  "independent_human_review": false,
+  "delegation": "用户明确要求“你代替我来进行人工审批这个流程”；实际执行者为 AI，非代签用户",
+  "verdict": "acceptable",
+  "reason": "报销 15 个自然日和借款事项结束后 15 日核销分别由引用 2、1 支持；附加逾期签字和未核销不得再借也有原文依据。",
+  "reviewed_at": "2026-12-10T10:47:43+08:00",
+  "reviewer_supplied": true,
+  "input_sha256": "813a5514f51b3d399353987a822aa6a0534711426e5958df951dae43a2915e10"
+}

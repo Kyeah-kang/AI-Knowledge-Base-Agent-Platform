@@ -1,0 +1,8 @@
+{
+  "actual_answer": "资料中没有关于补考收费的规定，无法回答这个问题。\n\n关于培训测验，资料只明确说明：满分为 100 分，达到 85 分才算通过；未通过者须在 7 日内重新预约培训 [2]。其中并未提及补考或重新预约是否需要缴费、费用多少。",
+  "nonverbatim_claims": [
+    "实验培训测验满分为 100 分，达到 85 分才算通过"
+  ],
+  "cause": "Judge prefixes the actual span 满分为... with 实验培训测验; not formatting-only. Parser correctly rejects paraphrase. No answer/config/parser/scoring change.",
+  "action": "One further technical retry (two paid retries total), keep original and retry records; no semantic score selection."
+}

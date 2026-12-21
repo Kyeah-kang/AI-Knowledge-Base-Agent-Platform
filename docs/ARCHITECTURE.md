@@ -69,7 +69,7 @@
 | MySQL | 本机服务 `:3306` | `mysql:8.2` 容器 |
 | PostgreSQL | 本机/容器 `:5432`（pgvector 0.8.3） | `pgvector/pgvector:pg16` 容器 |
 | Redis | 本机/容器 `:6379` | `redis:7-alpine` 容器 |
-| LLM | 公网 DeepSeek（`deepseek-chat`） | 同左，或私有化端点 |
+| LLM | 公网 DeepSeek（`deepseek-flash`） | 同左，或私有化端点 |
 | Embedding | 公网 SiliconFlow（`bge-m3`，1024 维） | 同左，或私有化端点 |
 
 > 向量链路现状（2026-12-01）：ORM `embedding` 为 `Vector(1024)`，启动探测 DB 列维度；存量切片可用 `scripts/backfill_embeddings.py` 回填。GAP-001/002 已关闭。

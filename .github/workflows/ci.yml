@@ -128,8 +128,10 @@ jobs:
       - name: PostgreSQL migration drift check
         run: alembic -n postgres check
 
-      - name: RAG evaluation smoke gate
-        run: python scripts/evaluate_generation.py --output "$RUNNER_TEMP/judge-smoke.json"
+      - name: RAG offline data and scorer contract gate (no paid calls)
+        run: |
+          python scripts/evaluate_rag_suite.py validate --suite data/eval/v1
+          python scripts/evaluate_rag_suite.py replay --suite data/eval/v1 --output "$RUNNER_TEMP/rag-replay"
 
   frontend:
     runs-on: ubuntu-latest
