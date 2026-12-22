@@ -19,6 +19,7 @@ import type { ToolCallItem } from "../lib/agentStreamState";
 import { getAgentTools } from "../api/agent";
 import type { AgentTool } from "../api/agent";
 import { getSessionDetail } from "../api/chat";
+import "./AgentChat.css";
 
 const { TextArea } = Input;
 const { Text } = Typography;
@@ -263,12 +264,12 @@ export default function AgentChat() {
   };
 
   return (
-    <div style={{ display: "flex", height: "calc(100vh - 112px)", gap: 16 }}>
+    <div className="agent-chat-page">
       {/* 左侧工具信息 */}
       <Card
+        className="agent-tools-card"
         title="可用工具"
-        style={{ width: 240, flexShrink: 0, overflow: "auto" }}
-        styles={{ body: { padding: 12 } }}
+        styles={{ body: { flex: 1, minHeight: 0, padding: 12, overflowY: "auto" } }}
       >
         {tools.map((tool) => (
           <div
@@ -298,7 +299,7 @@ export default function AgentChat() {
 
       {/* 右侧对话区 */}
       <Card
-        style={{ flex: 1, minWidth: 0, minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}
+        className="agent-conversation-card"
         styles={{ body: { flex: 1, minHeight: 0, display: "flex", flexDirection: "column", padding: 16 } }}
       >
         {/* 知识库选择 */}

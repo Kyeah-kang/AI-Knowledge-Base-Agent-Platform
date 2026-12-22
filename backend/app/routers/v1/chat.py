@@ -7,6 +7,8 @@ GET    /api/v1/chat/sessions                          → 会话列表
 GET    /api/v1/chat/sessions/{id}                     → 会话详情+历史消息
 PUT    /api/v1/chat/sessions/{id}                     → 修改标题
 DELETE /api/v1/chat/sessions/{id}                     → 删除会话
+DELETE /api/v1/chat/sessions/{id}/messages/{message_id} → 删除用户消息及其后续内容
+POST   /api/v1/chat/sessions/{id}/messages/{message_id}/edit/stream → 编辑并重新生成回答
 
 POST   /api/v1/chat/sessions/{id}/messages            → 发送消息（非流式）
 POST   /api/v1/chat/sessions/{id}/messages/stream     → 发送消息（SSE 流式，消息走 body）
@@ -148,6 +150,62 @@ async def delete_session(
     """删除会话（级联删除所有消息）"""
     await service.delete_session(session_id, current_user.id)
     return Response(data=None)
+
+
+@router.delete(
+    "/sessions/{session_id}/messages/{message_id}",
+    summary="删除用户消息及其后续消息",
+    response_model=Response[None],
+)
+async def delete_message(
+    session_id: int,
+    message_id: int,
+    current_user: User = Depends(get_current_user),
+    service: ChatService = Depends(get_chat_service),
+):
+    """删除当前用户会话中的一条用户消息和其后续消息。"""
+    await service.delete_message(session_id, message_id, current_user.id)
+    return Response(data=None)
+
+
+@router.post(
+    "/sessions/{session_id}/messages/{message_id}/edit/stream",
+    summary="编辑用户消息并重新生成回答",
+    response_class=ClosingStreamingResponse,
+)
+async def edit_message_stream(
+    session_id: int,
+    message_id: int,
+    request: SendMessageRequest,
+    current_user: User = Depends(get_current_user),
+    service: ChatService = Depends(get_chat_service),
+):
+    """替换会话中的用户消息，删除其后续内容并以标准 SSE 格式重答。"""
+
+    async def event_generator():
+        async with aclosing(
+            service.edit_message_stream(
+                session_id=session_id,
+                message_id=message_id,
+                user_id=current_user.id,
+                content=request.content,
+                system_prompt=request.system_prompt,
+                knowledge_base_ids=request.knowledge_base_ids,
+                model_name=request.model_name,
+            )
+        ) as events:
+            async for event in events:
+                yield event
+
+    return ClosingStreamingResponse(
+        event_generator(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
 
 
 # 消息发送（非流式）
