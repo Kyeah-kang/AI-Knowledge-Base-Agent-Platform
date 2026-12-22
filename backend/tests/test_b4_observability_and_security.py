@@ -4,7 +4,7 @@ B4 回归测试 — 可观测性与安全（P1-9 / P1-10 / P1-12 / P1-13）
 四个契约：
   1. 每个请求都有 request_id，并出现在响应头与日志里
   2. /health 真的探活依赖：MySQL/PG down → 503；Redis down → degraded 但仍 200
-  3. refresh token 一次性使用（轮换），登出即吊销；Redis 不可用时降级放行
+  3. refresh token 一次性使用（轮换）；access 登出吊销并 fail-closed；refresh 仍 fail-open
   4. 限流用双窗口加权（交界处不双倍放行），Redis 不可用时 fail-open；登录失败会锁定
 
 不依赖数据库 / Redis / 网络。
@@ -23,7 +23,7 @@ from app.core.config import settings
 from app.core.exceptions import AppException
 from app.core.logging import JsonFormatter, RequestIdFilter
 from app.core.request_context import get_request_id
-from app.core.security import create_refresh_token, verify_token
+from app.core.security import create_access_token, create_refresh_token, verify_token
 from app.services import auth_service as auth_mod
 from app.services.auth_service import AuthService
 
@@ -355,6 +355,109 @@ async def test_logout_revokes_refresh_jti(monkeypatch):
     await AuthService(FakeUserRepo(_active_user())).logout(token)
 
     assert revoked == [payload["jti"]]
+
+
+def test_access_token_carries_jti():
+    payload = verify_token(create_access_token({"sub": "1"}), expected_type="access")
+    assert payload is not None
+    assert payload["jti"]
+
+
+@pytest.mark.asyncio
+async def test_access_revocation_is_checked(monkeypatch):
+    class Redis:
+        async def get_client(self):
+            return self
+
+        async def exists(self, key):
+            return key.endswith("revoked")
+
+    monkeypatch.setattr(token_store, "redis_manager", Redis())
+    assert await token_store.check_access("revoked") == (True, True)
+    assert await token_store.check_access("active") == (True, False)
+
+
+@pytest.mark.asyncio
+async def test_access_revocation_fails_closed_when_redis_unavailable(monkeypatch):
+    class Redis:
+        async def get_client(self):
+            return None
+
+    monkeypatch.setattr(token_store, "redis_manager", Redis())
+    assert await token_store.check_access("any") == (False, False)
+
+
+@pytest.mark.asyncio
+async def test_revoke_access_stores_key_with_token_ttl(monkeypatch):
+    calls = []
+
+    class Redis:
+        async def get_client(self):
+            return self
+
+        async def set(self, key, value, px):
+            calls.append((key, value, px))
+
+    monkeypatch.setattr(token_store, "redis_manager", Redis())
+    assert await token_store.revoke_access("access-jti", 90.25)
+    assert calls == [("auth:access:revoked:access-jti", "1", 90250)]
+
+
+@pytest.mark.asyncio
+async def test_access_revocation_redis_error_is_unavailable(monkeypatch):
+    class Redis:
+        async def get_client(self):
+            return self
+
+        async def exists(self, key):
+            raise ConnectionError("redis unavailable")
+
+    monkeypatch.setattr(token_store, "redis_manager", Redis())
+    assert await token_store.check_access("any") == (False, False)
+
+
+@pytest.mark.asyncio
+async def test_logout_revokes_access_and_refresh(monkeypatch):
+    access = create_access_token({"sub": "1"})
+    refresh = create_refresh_token({"sub": "1"})
+    revoked_access: list[tuple[str, int]] = []
+    revoked_refresh: list[str] = []
+
+    async def fake_access(jti, ttl):
+        revoked_access.append((jti, ttl))
+        return True
+
+    async def fake_refresh(jti):
+        revoked_refresh.append(jti)
+        return True
+
+    monkeypatch.setattr(auth_mod, "revoke_access", fake_access)
+    monkeypatch.setattr(auth_mod, "revoke_refresh", fake_refresh)
+    await AuthService(FakeUserRepo(_active_user())).logout(refresh, access)
+    assert len(revoked_access) == 1 and revoked_access[0][1] > 0
+    assert len(revoked_refresh) == 1
+
+
+@pytest.mark.asyncio
+async def test_logout_returns_503_when_access_revocation_store_unavailable(monkeypatch):
+    access = create_access_token({"sub": "1"})
+    refresh = create_refresh_token({"sub": "1"})
+
+    refresh_revoked = []
+
+    async def unavailable(jti, ttl):
+        return False
+
+    async def fake_refresh(jti):
+        refresh_revoked.append(jti)
+        return True
+
+    monkeypatch.setattr(auth_mod, "revoke_access", unavailable)
+    monkeypatch.setattr(auth_mod, "revoke_refresh", fake_refresh)
+    with pytest.raises(AppException) as exc_info:
+        await AuthService(FakeUserRepo(_active_user())).logout(refresh, access)
+    assert exc_info.value.http_status_code == 503
+    assert len(refresh_revoked) == 1
 
 
 @pytest.mark.asyncio

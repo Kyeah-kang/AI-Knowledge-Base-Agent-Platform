@@ -12,6 +12,7 @@ from app.core.config import settings
 from app.core.deps import get_db
 from app.core.rate_limiter import RateLimiter
 from app.core.security import verify_token
+from app.core.token_store import check_access
 from app.models.user import User
 from app.repositories.user_repo import UserRepository
 
@@ -40,6 +41,20 @@ async def get_current_user(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="无效的访问令牌",
         )
+
+    jti = payload.get("jti")
+    if jti:
+        store_available, revoked = await check_access(jti)
+        if not store_available:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="认证服务暂时不可用，请稍后重试",
+            )
+        if revoked:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="访问令牌已吊销",
+            )
 
     subject = payload.get("sub")
     if subject is None:

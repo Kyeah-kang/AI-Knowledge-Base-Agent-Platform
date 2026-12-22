@@ -154,6 +154,33 @@ def test_app_routes_are_registered():
         assert expected in paths, f"缺少路由 {expected}"
 
 
+@pytest.mark.asyncio
+async def test_logout_route_passes_optional_bearer_token_to_service(anon_client):
+    from app.main import app as fastapi_app
+    from app.routers.v1.auth import get_auth_service
+
+    class AuthServiceStub:
+        def __init__(self):
+            self.arguments = None
+
+        async def logout(self, refresh_token, access_token):
+            self.arguments = (refresh_token, access_token)
+
+    service = AuthServiceStub()
+    fastapi_app.dependency_overrides[get_auth_service] = lambda: service
+    try:
+        async with anon_client as client:
+            response = await client.post(
+                "/api/v1/auth/logout",
+                json={"refresh_token": "refresh-test"},
+                headers={"Authorization": "Bearer access-test"},
+            )
+        assert response.status_code == 200
+        assert service.arguments == ("refresh-test", "access-test")
+    finally:
+        fastapi_app.dependency_overrides.pop(get_auth_service, None)
+
+
 def _routes():
     from app.main import app as fastapi_app
 

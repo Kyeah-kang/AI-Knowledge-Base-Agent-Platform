@@ -1,14 +1,13 @@
 """
-Refresh Token 的服务端状态 —— 轮换与吊销（P1-12）。
+Token 的服务端状态 —— Refresh Token 轮换与 Access Token 吊销。
 
 解决两个问题：
   1. **refresh 不轮换**：一张 refresh token 泄露后可以长期复用。现在每次刷新都会
      消费掉旧的 jti 并签发新的（一次性使用），重放旧 token 直接 401。
-  2. **登出无效**：JWT 无状态，登出后 token 仍然有效。现在把 jti 记在 Redis，
-     登出即删；access token 因为是 30 分钟短票，不在本轮做黑名单（见 FIX_PLAN）。
+  2. 登出会把当前 Access Token 的 jti 加入 Redis 撤销表，直到其自然过期。
 
-降级策略：Redis 不可用时**无法判定**，此时放行（fail-open）并记指标。
-  理由：把"Redis 挂了"变成"所有人都无法刷新登录"，损失远大于收益。
+Access Token 撤销检查在 Redis 不可用时 fail-closed；Refresh Token 轮换继续沿用
+既有 fail-open 策略。
 """
 
 import logging
@@ -19,10 +18,50 @@ from app.core.redis_client import redis_manager
 logger = logging.getLogger(__name__)
 
 _KEY_PREFIX = "auth:refresh:"
+_ACCESS_KEY_PREFIX = "auth:access:revoked:"
 
 
 def _key(jti: str) -> str:
     return f"{_KEY_PREFIX}{jti}"
+
+
+def _access_key(jti: str) -> str:
+    return f"{_ACCESS_KEY_PREFIX}{jti}"
+
+
+async def revoke_access(jti: str, ttl_seconds: float) -> bool:
+    """记录 Access Token 吊销状态，直到该 token 自然过期。"""
+    if not jti or ttl_seconds <= 0:
+        return True
+    client = await redis_manager.get_client()
+    if client is None:
+        metrics.incr("access_token_store_total", status="unavailable")
+        return False
+    try:
+        # Millisecond precision avoids expiring the denylist entry before JWT exp.
+        await client.set(_access_key(jti), "1", px=max(1, int(ttl_seconds * 1000)))
+    except Exception:
+        logger.warning("写入 access jti 吊销状态失败")
+        metrics.incr("access_token_store_total", status="error")
+        return False
+    metrics.incr("access_token_store_total", status="revoked")
+    return True
+
+
+async def check_access(jti: str) -> tuple[bool, bool]:
+    """返回 (存储可用, 是否已吊销)，存储不可用时由调用方拒绝请求。"""
+    client = await redis_manager.get_client()
+    if client is None:
+        metrics.incr("access_token_store_total", status="unavailable")
+        return False, False
+    try:
+        revoked = bool(await client.exists(_access_key(jti)))
+    except Exception:
+        logger.warning("检查 access jti 吊销状态失败")
+        metrics.incr("access_token_store_total", status="error")
+        return False, False
+    metrics.incr("access_token_store_total", status="revoked" if revoked else "active")
+    return True, revoked
 
 
 async def register_refresh(jti: str, user_id: int, ttl_seconds: int) -> bool:

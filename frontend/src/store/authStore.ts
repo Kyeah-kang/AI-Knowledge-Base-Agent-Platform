@@ -55,11 +55,12 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
 
   logout: () => {
-    // 先让服务端吊销 refresh token（P1-12），失败也不阻塞本地登出
+    // 在清理本地凭据前固定传入两张 token，避免请求拦截器读取不到 access token。
     const refresh = getRefreshToken();
+    const access = getAccessToken();
     if (refresh) {
-      void logoutRequest(refresh).catch(() => {
-        /* 网络失败时本地仍然登出，服务端那张票会在 7 天后自然过期 */
+      void logoutRequest(refresh, access ?? undefined).catch(() => {
+        /* 服务端不可用时仍然清理本地登录状态。 */
       });
     }
     clearAuth();

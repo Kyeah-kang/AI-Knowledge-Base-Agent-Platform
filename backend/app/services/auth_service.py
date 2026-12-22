@@ -7,6 +7,8 @@
   3. 刷新：验证 Refresh Token → 签发新 Access Token
 """
 
+from datetime import UTC, datetime
+
 from app.core import metrics
 from app.core.config import settings
 from app.core.exceptions import AppException
@@ -19,7 +21,7 @@ from app.core.security import (
     verify_password,
     verify_token,
 )
-from app.core.token_store import consume_refresh, register_refresh, revoke_refresh
+from app.core.token_store import consume_refresh, register_refresh, revoke_access, revoke_refresh
 from app.repositories.tenant_repo import TenantRepository
 from app.repositories.user_repo import UserRepository
 from app.schemas.user import LoginRequest, RegisterRequest, TokenResponse, UserResponse
@@ -141,17 +143,33 @@ class AuthService:
 
         return await self._generate_tokens(user)
 
-    async def logout(self, refresh_token: str) -> None:
+    async def logout(self, refresh_token: str, access_token: str | None = None) -> None:
         """
-        登出：吊销这张 refresh token。
+        登出时吊销当前 access token 与 refresh token。
 
-        说明：access token 是无状态短票（默认 30 分钟），本轮不做黑名单，
-        因此登出后 access 在过期前仍可用 —— 这是明确取舍，写在 FIX_PLAN 里。
+        同时吊销当前 access token（如果客户端提供）和 refresh token。
         """
+        access_revocation_failed = False
+        if access_token:
+            access_payload = verify_token(access_token, expected_type="access")
+            jti = access_payload.get("jti") if access_payload else None
+            if access_payload and jti:
+                now = datetime.now(UTC).timestamp()
+                expires_at = float(access_payload["exp"])
+                ttl_seconds = max(0.0, expires_at - now)
+                if not await revoke_access(jti, ttl_seconds):
+                    access_revocation_failed = True
+
         payload = verify_token(refresh_token, expected_type="refresh")
         jti = (payload or {}).get("jti")
         if jti:
             await revoke_refresh(jti)
+        if access_revocation_failed:
+            raise AppException(
+                code=503,
+                message="登出服务暂时不可用，请稍后重试",
+                http_status_code=503,
+            )
 
     async def _generate_tokens(self, user) -> TokenResponse:
         """生成 Token 对（access + refresh）"""
