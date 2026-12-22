@@ -412,6 +412,20 @@ class ChatService:
         # 调用仓储层删除会话（级联删除消息）
         await self.session_repo.delete(session_id)
 
+    async def delete_message(self, session_id: int, message_id: int, user_id: int) -> None:
+        """删除用户消息及其后的对话内容。"""
+        session = await self.session_repo.verify_owner(session_id, user_id)
+        if not session:
+            raise AppException(code=404, message="会话不存在")
+
+        target = await self.message_repo.get_in_session(session_id, message_id)
+        if not target:
+            raise AppException(code=404, message="消息不存在")
+        if target.role != "user":
+            raise AppException(code=400, message="只能删除用户消息")
+
+        await self.message_repo.delete_from_message(session_id, message_id)
+
     # 消息发送（非流式）
     async def send_message(
         self,
@@ -526,6 +540,8 @@ class ChatService:
         system_prompt: str | None = None,
         knowledge_base_ids: list[int] | None = None,
         model_name: str | None = None,
+        *,
+        edit_message_id: int | None = None,
     ) -> AsyncGenerator[str]:
         """
         SSE 流式问答（对外入口）。
@@ -537,6 +553,22 @@ class ChatService:
           保证"失败"一定以事件形式送达客户端。
         """
         try:
+            existing_user_message_id = None
+            if edit_message_id is not None:
+                session = await self.session_repo.verify_owner(session_id, user_id)
+                if not session:
+                    raise AppException(code=404, message="会话不存在")
+
+                target = await self.message_repo.get_in_session(session_id, edit_message_id)
+                if not target:
+                    raise AppException(code=404, message="消息不存在")
+                if target.role != "user":
+                    raise AppException(code=400, message="只能编辑用户消息")
+
+                await self.message_repo.edit_from_message(session_id, edit_message_id, content)
+                await self.session_repo.touch(session_id)
+                existing_user_message_id = edit_message_id
+
             async with aclosing(
                 self._stream_events(
                     session_id=session_id,
@@ -545,6 +577,7 @@ class ChatService:
                     system_prompt=system_prompt,
                     knowledge_base_ids=knowledge_base_ids,
                     model_name=model_name,
+                    existing_user_message_id=existing_user_message_id,
                 )
             ) as events:
                 async for event in events:
@@ -570,6 +603,28 @@ class ChatService:
             yield self._sse_error("服务暂时不可用，请稍后重试", 500)
             yield self._sse_done()
 
+    async def edit_message_stream(
+        self,
+        session_id: int,
+        message_id: int,
+        user_id: int,
+        content: str,
+        system_prompt: str | None = None,
+        knowledge_base_ids: list[int] | None = None,
+        model_name: str | None = None,
+    ) -> AsyncGenerator[str]:
+        """编辑一条用户消息，截断后续历史并使用现有 SSE 流重答。"""
+        async for event in self.send_message_stream(
+            session_id=session_id,
+            user_id=user_id,
+            content=content,
+            system_prompt=system_prompt,
+            knowledge_base_ids=knowledge_base_ids,
+            model_name=model_name,
+            edit_message_id=message_id,
+        ):
+            yield event
+
     async def _stream_events(
         self,
         session_id: int,
@@ -578,6 +633,7 @@ class ChatService:
         system_prompt: str | None = None,
         knowledge_base_ids: list[int] | None = None,
         model_name: str | None = None,
+        existing_user_message_id: int | None = None,
     ) -> AsyncGenerator[str]:
         """
         发送消息并流式获取 AI 回复（SSE 逐 token 推送）。
@@ -609,13 +665,21 @@ class ChatService:
             )
 
         # 3. 保存用户消息
-        user_msg = await self.message_repo.create(
-            session_id=session_id,
-            role="user",
-            content=content,
-        )
-        # 会话列表按 updated_at 排序；不更新它，刚聊过的会话永远排不到最前（P1-4）
-        await self.session_repo.touch(session_id)
+        if existing_user_message_id is None:
+            user_msg = await self.message_repo.create(
+                session_id=session_id,
+                role="user",
+                content=content,
+            )
+            # 会话列表按 updated_at 排序；不更新它，刚聊过的会话永远排不到最前（P1-4）
+            await self.session_repo.touch(session_id)
+        else:
+            existing_user_msg = await self.message_repo.get_in_session(
+                session_id, existing_user_message_id
+            )
+            if not existing_user_msg or existing_user_msg.role != "user":
+                raise AppException(code=404, message="消息不存在")
+            user_msg = existing_user_msg
 
         retrieval = getattr(self, "_last_retrieval_result", None)
         if retrieval is not None and not retrieval.has_evidence:

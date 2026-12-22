@@ -1,6 +1,6 @@
 // Chat API
 
-import client from "./client";
+import client, { API_BASE } from "./client";
 import type { PaginatedData } from "./knowledgeBase";
 
 export interface ChatSession {
@@ -75,6 +75,14 @@ export const updateSession = (id: number, title: string) =>
 
 export const deleteSession = (id: number) =>
   client.delete<{ code: number }>(`/chat/sessions/${id}`);
+
+export const deleteMessage = (sessionId: number, messageId: number) =>
+  client.delete<{ code: number; data: null }>(
+    `/chat/sessions/${sessionId}/messages/${messageId}`
+  );
+
+export const editMessageStreamUrl = (sessionId: number, messageId: number) =>
+  `${API_BASE}/chat/sessions/${sessionId}/messages/${messageId}/edit/stream`;
 
 export const sendMessage = (
   sessionId: number,

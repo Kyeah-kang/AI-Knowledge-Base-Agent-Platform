@@ -1,0 +1,35 @@
+.chat-page {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  gap: 16px;
+}
+
+.chat-session-card {
+  width: clamp(180px, 22vw, 260px);
+  flex: 0 0 auto;
+}
+
+.chat-main-card {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+
+@media (max-width: 640px) {
+  .chat-page {
+    gap: 12px;
+  }
+
+  .chat-page > .chat-session-card {
+    width: clamp(116px, 28vw, 170px);
+    flex: 0 0 auto;
+  }
+
+  .chat-page > .chat-main-card {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+  }
+}

@@ -29,13 +29,16 @@ React + TypeScript + Vite 实现的管理后台与对话界面：登录/注册�
 cd frontend
 npm install
 
-# 开发期用 3000 端口，匹配后端默认 CORS（5173 需后端加白名单）
-npm run dev -- --port 3000
+# 开发期通过 Vite 同源代理访问本机 Docker Nginx（默认 80 端口）
+npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-打开 <http://localhost:3000>。
+打开 <http://localhost:5173>。开发模式下 API 使用 `/api/v1`，由 Vite 代理到
+`http://127.0.0.1`；如果 Nginx 不在本机 80 端口，可在 `frontend/.env` 中设置
+`VITE_DEV_API_PROXY_TARGET`。变量示例见 [.env.example](.env.example)。
+生产构建继续使用 `VITE_API_BASE_URL`。
 
-`.env`：
+`.env` 中可为生产构建设置 API 地址：
 
 ```env
 VITE_API_BASE_URL=http://localhost:8000/api/v1

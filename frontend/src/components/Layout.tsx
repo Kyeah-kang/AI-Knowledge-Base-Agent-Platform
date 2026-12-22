@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Outlet, useNavigate, useLocation } from "react-router-dom";
 import { Layout as AntLayout, Menu, Button, Dropdown, Avatar } from "antd";
 import {
@@ -18,10 +18,17 @@ import { APP_NAME } from "../utils/constants";
 const { Header, Sider, Content } = AntLayout;
 
 export default function Layout() {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => window.innerWidth <= 768);
   const navigate = useNavigate();
   const location = useLocation();
   const { user, isAdmin, logout } = useAuthStore();
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 768px)");
+    const updateCollapsed = (event: MediaQueryListEvent) => setCollapsed(event.matches);
+    media.addEventListener("change", updateCollapsed);
+    return () => media.removeEventListener("change", updateCollapsed);
+  }, []);
 
   // 根据权限过滤菜单
   const menuItems = [
@@ -46,7 +53,7 @@ export default function Layout() {
   ];
 
   return (
-    <AntLayout style={{ minHeight: "100vh" }}>
+    <AntLayout style={{ height: "100vh", overflow: "hidden" }}>
       <Sider trigger={null} collapsible collapsed={collapsed} theme="dark">
         <div style={{ height: 64, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: collapsed ? 14 : 18, fontWeight: "bold" }}>
           {collapsed ? "AI" : APP_NAME}
@@ -59,12 +66,13 @@ export default function Layout() {
           onClick={({ key }) => navigate(key)}
         />
       </Sider>
-      <AntLayout>
+      <AntLayout style={{ minWidth: 0, minHeight: 0, overflow: "hidden" }}>
         <Header
           style={{
             padding: "0 24px",
             background: "#fff",
             display: "flex",
+            flex: "0 0 64px",
             alignItems: "center",
             justifyContent: "space-between",
             boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
@@ -82,7 +90,17 @@ export default function Layout() {
             </div>
           </Dropdown>
         </Header>
-        <Content style={{ margin: 16, minHeight: 280 }}>
+        <Content
+          style={{
+            display: "flex",
+            flex: 1,
+            minWidth: 0,
+            minHeight: 0,
+            margin: 16,
+            overflowX: "hidden",
+            overflowY: location.pathname === "/chat" || location.pathname === "/agent" ? "hidden" : "auto",
+          }}
+        >
           <Outlet />
         </Content>
       </AntLayout>

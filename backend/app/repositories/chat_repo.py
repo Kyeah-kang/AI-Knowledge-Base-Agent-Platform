@@ -89,6 +89,41 @@ class ChatMessageRepository(BaseRepository[ChatMessage]):
         # 初始化：绑定数据库会话与消息模型
         super().__init__(db, ChatMessage)
 
+    async def get_in_session(self, session_id: int, message_id: int) -> ChatMessage | None:
+        """按会话范围读取消息，避免把其他会话的消息用于操作。"""
+        result = await self.db.execute(
+            select(self.model).where(
+                self.model.session_id == session_id,
+                self.model.id == message_id,
+            )
+        )
+        return result.scalar_one_or_none()
+
+    async def delete_from_message(self, session_id: int, message_id: int) -> None:
+        """删除目标消息及同一会话中 ID 更大的后续消息。"""
+        await self.db.execute(
+            delete(self.model).where(
+                self.model.session_id == session_id,
+                self.model.id >= message_id,
+            )
+        )
+        await self.db.flush()
+
+    async def edit_from_message(self, session_id: int, message_id: int, content: str) -> None:
+        """替换目标消息，并删除同一会话中依赖它的后续消息。"""
+        await self.db.execute(
+            update(self.model)
+            .where(self.model.session_id == session_id, self.model.id == message_id)
+            .values(content=content)
+        )
+        await self.db.execute(
+            delete(self.model).where(
+                self.model.session_id == session_id,
+                self.model.id > message_id,
+            )
+        )
+        await self.db.flush()
+
     async def get_by_session(
         self, session_id: int, skip: int = 0, limit: int = 100
     ) -> tuple[list[ChatMessage], int]:

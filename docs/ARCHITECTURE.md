@@ -765,8 +765,10 @@ event: error       data: {"message":"..."}
 | | `GET /chat/sessions/{id}` | 会话详情 + 消息 |
 | | `PUT /chat/sessions/{id}` | 改标题 |
 | | `DELETE /chat/sessions/{id}` | 删会话 |
+| | `DELETE /chat/sessions/{id}/messages/{message_id}` | 删除用户消息及之后的对话 |
 | | `POST /chat/sessions/{id}/messages` | 非流式消息 |
 | | `POST /chat/sessions/{id}/messages/stream` | SSE 流式（POST body） |
+| | `POST /chat/sessions/{id}/messages/{message_id}/edit/stream` | 编辑用户消息并 SSE 重答 |
 | Agent | `POST /agent/chat` | 非流式 Agent |
 | | `POST /agent/chat/stream` | SSE Agent（POST body） |
 | | `GET /agent/tools` | 工具列表 |
