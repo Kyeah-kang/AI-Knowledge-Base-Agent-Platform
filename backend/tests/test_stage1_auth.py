@@ -22,6 +22,22 @@ async def test_refresh_consumption_is_atomic_under_twenty_contenders():
         await token_store.revoke_refresh(jti)
 
 
+@pytest.mark.integration
+@pytest.mark.asyncio
+async def test_access_revocation_is_visible_in_redis_until_ttl_expires():
+    client = await redis_manager.get_client()
+    assert client is not None, "This acceptance test requires isolated Redis"
+    jti = f"stage1-access-{uuid4().hex}"
+    key = f"auth:access:revoked:{jti}"
+    try:
+        assert await token_store.revoke_access(jti, 60)
+        assert await token_store.check_access(jti) == (True, True)
+        ttl_ms = await client.pttl(key)
+        assert 0 < ttl_ms <= 60_000
+    finally:
+        await client.delete(key)
+
+
 @pytest.mark.unit
 @pytest.mark.asyncio
 async def test_corrupt_refresh_value_is_invalid_not_an_outage(monkeypatch):

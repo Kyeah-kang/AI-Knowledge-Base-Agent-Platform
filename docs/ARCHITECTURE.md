@@ -125,8 +125,8 @@ utils/       时间等小工具
 | `backend/app/main.py` | FastAPI 实例、lifespan（启动 Worker + 审批清扫）、CORS、限流中间件、请求上下文中间件、异常注册、路由注册、`/health` 真实探活、`/metrics` |
 | `backend/app/core/config.py` | `pydantic-settings` 单例，绝对路径 `backend/.env`；DB/JWT/LLM/Embedding/检索/限流/成本/Agent/连接池 |
 | `backend/app/core/exceptions.py` | `AppException` + 4 类全局处理器 + `RetrievalError` |
-| `backend/app/core/security.py` | bcrypt 哈希、JWT 签发/校验（access/refresh、`type` 防混用、refresh 带 `jti`） |
-| `backend/app/core/token_store.py` | refresh `jti` 轮换与登出吊销（Redis，fail-open + 计数） |
+| `backend/app/core/security.py` | bcrypt 哈希、JWT 签发/校验（access/refresh、`type` 防混用、两类 token 均带 `jti`） |
+| `backend/app/core/token_store.py` | Redis 保存 access 吊销状态、refresh `jti` 轮换与吊销；access 检查 fail-closed、refresh 沿用 fail-open |
 | `backend/app/core/deps.py` | `get_db` / `get_vector_db` 统一出口；PG 不可用时下游显式报错而非静默 |
 | `backend/app/core/rate_limiter.py` | Redis **双窗口加权滑窗** + 中间件（全局/IP）+ 用户级检查 |
 | `backend/app/core/cache.py` | LLM 响应缓存、文档切片缓存、通用 `@cached` |
@@ -245,7 +245,7 @@ sequenceDiagram
 - 密码只存 bcrypt 哈希；登录失败统一提示“用户名或密码错误”。
 - Access 30 分钟、Refresh 7 天；payload 含 `sub` 与 `type`，校验时防混用。
 - 前端 `Authorization: Bearer <access>`；普通 Axios 请求的同页并发 401 共用刷新 Promise，保存新 access 与 refresh，最多重放一次；登录状态变化会丢弃旧刷新及旧请求重放。
-- 已实现：refresh jti 轮换 + 登出吊销（`core/token_store.py`）、登录失败锁定（5 次/15 分钟）；access token 暂无黑名单（30 分钟短票，有意取舍）。
+- 已实现：access jti 登出吊销及受保护请求检查、refresh jti 轮换 + 登出吊销（`core/token_store.py`）、登录失败锁定（5 次/15 分钟）。
 - Redis 正常时通过 `GETDEL` 原子消费 refresh jti；空值/格式错误视为无效。Redis 故障沿用放行策略，此时无法保证单次消费。流式 POST 的 401 不自动刷新重发。
 
 ### 6.2 普通聊天（非流式 / SSE）
@@ -568,7 +568,7 @@ stateDiagram-v2
     AccessValid --> LoggedOut: 前端清除
 ```
 
-已具备：服务端吊销、refresh 旋转、失败锁定；仍缺 access token 黑名单（有意取舍）。
+已具备：access token 登出吊销、refresh 旋转及吊销、失败锁定。Access 撤销状态无法从 Redis 确认时受保护请求返回 503；refresh 轮换的现有 fail-open 策略不变。
 
 ---
 
@@ -642,7 +642,7 @@ event: error       data: {"message":"..."}
 | 配置 | `pydantic-settings` 单例，绝对路径 `.env` | `core/config.py` | 已改为 `Path(__file__).resolve().parents[2]/".env"`，与 CWD 无关；维度默认 1024 |
 | 异常 | `AppException` + 全局处理器 | `core/exceptions.py` | 未显式传时 `http_status_code` 取 `code`；新增 `RetrievalError`；流式异常在 service 层翻译成 `event: error` |
 | 响应 | `Response[T]` / `PaginationResponse[T]` | `schemas/common.py` | 统一错误码表见 `docs/API_ERRORS.md`，`main.py` 挂到所有路由 |
-| 认证 | OAuth2PasswordBearer + JWT | `core/security.py`、`core/token_store.py` | 非 DEBUG 默认 secret 拒绝启动；refresh jti 轮换+登出吊销；登录失败锁定 |
+| 认证 | OAuth2PasswordBearer + JWT | `core/security.py`、`core/token_store.py` | 非 DEBUG 默认 secret 拒绝启动；access/refresh jti；登出吊销两类 token；受保护请求检查 access 撤销状态，Redis 故障 fail-closed；refresh 轮换仍 fail-open |
 | 限流 | Redis 双窗口加权滑窗 + 中间件 + 依赖 | `core/rate_limiter.py` | 注释与实现一致（双窗口加权）；fail-open 保留；中间件做全局/IP，`get_current_user` 做用户级（分层非重复） |
 | 缓存 | LLM 响应、文档切片、通用装饰器 | `core/cache.py` | 键设计/失效策略仍需按业务复核 |
 | 数据库 | 双 engine + sessionmaker + yield commit/rollback | `database/session.py` | `get_vector_db` 拿不到会话仍 yield None，但下游统一显式报错（不再吞异常） |

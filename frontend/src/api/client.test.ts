@@ -2,6 +2,7 @@ import axios, { AxiosError, AxiosHeaders } from "axios";
 import type { InternalAxiosRequestConfig } from "axios";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import client from "./client";
+import { logout } from "./auth";
 import { clearAuth, getAccessToken, getRefreshToken, setAccessToken, setRefreshToken } from "../utils/token";
 
 const tokens = (n: number) => ({ access_token: `access-${n}`, refresh_token: `refresh-${n}`, user: { id: 7 } });
@@ -61,6 +62,19 @@ it("does not resurrect credentials after logout", async () => {
   await expect(request).rejects.toThrow();
   expect(getAccessToken()).toBeNull();
   expect(getRefreshToken()).toBeNull();
+});
+
+it("sends the captured access token with logout after local credentials are cleared", async () => {
+  let sent: InternalAxiosRequestConfig | undefined;
+  client.defaults.adapter = async (config) => {
+    sent = config;
+    return response(config);
+  };
+  const request = logout("refresh-0", getAccessToken() ?? undefined);
+  clearAuth();
+  await request;
+  expect(sent?.headers.Authorization).toBe("Bearer access-0");
+  expect(JSON.parse(sent?.data as string)).toEqual({ refresh_token: "refresh-0" });
 });
 
 it("keeps credentials on a transient refresh failure", async () => {

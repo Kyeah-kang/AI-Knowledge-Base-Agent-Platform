@@ -34,6 +34,7 @@ export const register = (data: RegisterRequest) =>
 export const refreshToken = (refresh_token: string) =>
   client.post<{ code: number; message: string; data: TokenData }>("/auth/refresh", { refresh_token });
 
-/** 登出：服务端吊销这张 refresh token（P1-12） */
-export const logout = (refreshToken: string) =>
-  client.post<{ code: number }>("/auth/logout", { refresh_token: refreshToken });
+/** 登出：服务端吊销当前 access token 与 refresh token。 */
+export const logout = (refreshToken: string, accessToken?: string) =>
+  client.post<{ code: number }>("/auth/logout", { refresh_token: refreshToken },
+    accessToken ? { headers: { Authorization: `Bearer ${accessToken}` } } : undefined);

@@ -7,6 +7,7 @@ POST /api/v1/auth/refresh
 """
 
 from fastapi import APIRouter, Depends
+from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.deps import get_db
@@ -21,6 +22,7 @@ from app.schemas.user import (
 from app.services.auth_service import AuthService
 
 router = APIRouter(prefix="/auth", tags=["认证"])
+optional_oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login", auto_error=False)
 
 
 def get_auth_service(db: AsyncSession = Depends(get_db)) -> AuthService:
@@ -73,18 +75,19 @@ async def refresh_token(
 
 @router.post(
     "/logout",
-    summary="登出（吊销 refresh）",
+    summary="登出（吊销当前 access 和 refresh）",
     response_model=Response[None],
 )
 async def logout(
     request: RefreshTokenRequest,
     service: AuthService = Depends(get_auth_service),
+    access_token: str | None = Depends(optional_oauth2_scheme),
 ):
     """
-    登出：吊销当前 refresh token。
+    登出：吊销当前 access token 与 refresh token。
 
     不要求有效的 access token —— 登出本身应该是"总能成功"的操作，
-    无效 token 直接当成功处理，避免暴露 token 是否有效。
+    无效 access token 直接当不存在处理，并继续处理 refresh 吊销，避免暴露 token 状态。
     """
-    await service.logout(request.refresh_token)
+    await service.logout(request.refresh_token, access_token)
     return Response(data=None)

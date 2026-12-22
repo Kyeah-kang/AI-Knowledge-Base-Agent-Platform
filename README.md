@@ -536,7 +536,7 @@ Base URL：`http://localhost:8000/api/v1` · 交互文档：`/docs` · 鉴权：
 | 认证 | `POST /auth/register` | 注册并直接返回 token 对 |
 | | `POST /auth/login` | 登录 |
 | | `POST /auth/refresh` | 刷新并轮换；Redis 正常时旧 refresh 仅能消费一次，故障放行期间无法保证 |
-| | `POST /auth/logout` | 登出：吊销 refresh token |
+| | `POST /auth/logout` | 登出：吊销当前 access token 与 refresh token；新签发 access 按 `jti` 在 Redis 撤销检查 |
 | 聊天 | `GET /chat/models` | 可用模型列表（前端下拉框的数据源） |
 | 统计 | `GET /stats/overview` | 当前用户的知识库/文档/失败文档/会话/消息数 |
 | 用户 | `GET /users/me` · `PUT /users/me` | 当前用户信息 / 修改资料 |
@@ -726,7 +726,7 @@ npm run build     # tsc -b && vite build
 | **文档任务存在恢复边界** | 默认 202 + pending，后台租约 Worker 准备并发布；关闭 Worker 才同步回退 | 失租旧结果不可发布，但恢复可能重复 Embedding，双库提交仍有窗口 |
 | **动态工具只能展示** | 管理端"新增工具"只存 schema；没有 executor 的工具已不再交给 LLM | 想真正新增工具仍需在 `_TOOL_EXECUTORS` 登记实现（P1-7 的过滤方案已落地） |
 | **前端地址需要匹配 CORS** | 按实际前端 origin 配置 CORS_ORIGINS | 自定义端口需显式配置 |
-| **登出后 access token 仍有效** | 只吊销 refresh；access 是无状态短票 | 最坏情况有 ≤30 分钟窗口（access 无法吊销是因为没做黑名单） |
+| **Redis 故障时受保护接口返回 503** | access token 撤销状态无法确认，认证采用 fail-closed | Redis 恢复后接口恢复；Refresh Token 轮换继续沿用现有 fail-open 策略 |
 | **token 仍在 localStorage** | 已修 SSE 走 POST，但 token 存储方式未变 | XSS 可窃取；需配合 refresh-on-boot 与 CSRF 策略 |
 | **断线不能续传** | 断流会报错并可重试，但没有 `Last-Event-ID` 断点续传（重试是整轮重发） | 超长回答在弱网下要重新生成；续传需后端支持按事件 ID 回放 |
 | **备份与业务库同机** | 备份文件在 `database-backups/`，没有异地副本、未加密 | 磁盘坏了备份一起没；生产需异地存储 + 加密 |
