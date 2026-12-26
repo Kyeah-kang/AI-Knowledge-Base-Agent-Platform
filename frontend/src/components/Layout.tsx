@@ -1,109 +1,143 @@
-import { useEffect, useState } from "react";
-import { Outlet, useNavigate, useLocation } from "react-router-dom";
-import { Layout as AntLayout, Menu, Button, Dropdown, Avatar } from "antd";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Button, Drawer, Dropdown, Spin } from "antd";
 import {
-  DashboardOutlined,
-  MessageOutlined,
-  RobotOutlined,
-  BookOutlined,
-  UserOutlined,
-  SettingOutlined,
-  MenuFoldOutlined,
-  MenuUnfoldOutlined,
-  LogoutOutlined,
+  AppstoreOutlined, BookOutlined, CloseOutlined, DownOutlined, LogoutOutlined,
+  MenuFoldOutlined, MenuOutlined, MenuUnfoldOutlined, MessageOutlined, RobotOutlined,
+  SettingOutlined, TeamOutlined, ToolOutlined, UserOutlined,
 } from "@ant-design/icons";
 import { useAuthStore } from "../store/authStore";
-import { APP_NAME } from "../utils/constants";
+import Brand from "./Brand";
+import LibraryLinks from "./LibraryLinks";
+import { RefreshLibrariesContext } from "./LibraryShortcuts";
+import { SidebarContext } from "./SidebarSlot";
+import "./Layout.css";
 
-const { Header, Sider, Content } = AntLayout;
+const navigation = [
+  { to: "/dashboard", icon: <AppstoreOutlined />, label: "工作台" },
+  { to: "/chat", icon: <MessageOutlined />, label: "智能对话", short: "对话" },
+  { to: "/agent", icon: <RobotOutlined />, label: "Agent 对话", short: "Agent" },
+  { to: "/knowledge-bases", icon: <BookOutlined />, label: "知识库" },
+];
+
+function Navigation({ compact = false, mobile = false }) {
+  return (
+    <nav aria-label="主导航" className={mobile ? "mobile-tabs" : "side-nav"}>
+      {navigation.map(({ to, label, icon, short }) => (
+        <NavLink key={to} to={to} title={label} aria-label={label}>
+          {icon}{!compact && (mobile ? short ?? label : label)}
+        </NavLink>
+      ))}
+    </nav>
+  );
+}
+
+function Account({ compact = false }: { compact?: boolean }) {
+  const navigate = useNavigate();
+  const { user, logout } = useAuthStore();
+  const name = user?.nickname || user?.username || "用户";
+  const items = [
+    { key: "profile", icon: <UserOutlined />, label: "个人中心", onClick: () => navigate("/profile") },
+    { key: "logout", icon: <LogoutOutlined />, label: "退出登录", onClick: () => { logout(); navigate("/login"); } },
+  ];
+  return (
+    <Dropdown menu={{ items }} trigger={["click"]} placement="topLeft">
+      <button className="account-button" aria-label={name + "的账户菜单"} title={name}>
+        <span className="user-monogram">{Array.from(name)[0].toUpperCase()}</span>
+        {!compact && <><span className="ellipsis">{name}</span><DownOutlined /></>}
+      </button>
+    </Dropdown>
+  );
+}
 
 export default function Layout() {
-  const [collapsed, setCollapsed] = useState(() => window.innerWidth <= 768);
-  const navigate = useNavigate();
-  const location = useLocation();
-  const { user, isAdmin, logout } = useAuthStore();
+  const [mobile, setMobile] = useState(() => window.matchMedia("(max-width: 768px)").matches);
+  const [collapsed, setCollapsed] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [target, setTarget] = useState<HTMLDivElement | null>(null);
+  const [revision, setRevision] = useState(0);
+  const refreshLibraries = useCallback(() => setRevision((v) => v + 1), []);
+  const close = useCallback(() => setOpen(false), []);
+  const content = useRef<HTMLElement>(null);
+  const isAdmin = useAuthStore((s) => s.isAdmin);
+  const { pathname, key, state } = useLocation();
+  const compact = !mobile && collapsed;
+  const conversation = pathname === "/chat" || pathname === "/agent";
+  const admin = pathname.startsWith("/admin");
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 768px)");
-    const updateCollapsed = (event: MediaQueryListEvent) => setCollapsed(event.matches);
-    media.addEventListener("change", updateCollapsed);
-    return () => media.removeEventListener("change", updateCollapsed);
-  }, []);
+    const update = () => { setMobile(media.matches); close(); };
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, [close]);
 
-  // 根据权限过滤菜单
-  const menuItems = [
-    { key: "/dashboard", icon: <DashboardOutlined />, label: "仪表盘" },
-    { key: "/chat", icon: <MessageOutlined />, label: "智能对话" },
-    { key: "/agent", icon: <RobotOutlined />, label: "Agent 对话" },
-    { key: "/knowledge-bases", icon: <BookOutlined />, label: "知识库管理" },
-    { key: "/profile", icon: <UserOutlined />, label: "个人中心" },
-    ...(isAdmin ? [{ key: "/admin", icon: <SettingOutlined />, label: "管理后台" }] : []),
-  ];
+  useEffect(() => {
+    if (pathname === "/chat" && state?.showHistory) {
+      if (window.matchMedia("(max-width: 768px)").matches) setOpen(true);
+      else setCollapsed(false);
+    } else close();
+  }, [key, pathname, state, close]);
+  useEffect(() => { content.current?.scrollTo(0, 0); }, [pathname]);
 
-  const selectedKey = "/" + location.pathname.split("/")[1];
-
-  const handleLogout = () => {
-    logout();
-    navigate("/login");
-  };
-
-  const dropdownItems = [
-    { key: "profile", icon: <UserOutlined />, label: "个人中心", onClick: () => navigate("/profile") },
-    { key: "logout", icon: <LogoutOutlined />, label: "退出登录", onClick: handleLogout },
-  ];
+  const sidebar = (
+    <aside className={compact ? "workspace-sidebar compact" : "workspace-sidebar"}>
+      <div className="side-brand">
+        <Link to="/dashboard"><Brand compact={compact} /></Link>
+        {mobile && <Button type="text" aria-label="关闭导航" onClick={close} icon={<CloseOutlined />} />}
+      </div>
+      <div className="side-navigation">
+        <Navigation compact={compact} />
+        {isAdmin && (
+          <nav className="side-nav admin-nav" aria-label="管理后台">
+            <NavLink to="/admin" title="管理后台" aria-label="管理后台">
+              <SettingOutlined />{!compact && "管理后台"}
+            </NavLink>
+            {admin && <>
+              <NavLink to="/admin/users" title="用户管理" aria-label="用户管理"><TeamOutlined />{!compact && "用户管理"}</NavLink>
+              <NavLink to="/admin/tools" title="工具管理" aria-label="工具管理"><ToolOutlined />{!compact && "工具管理"}</NavLink>
+            </>}
+          </nav>
+        )}
+      </div>
+      <div className="sidebar-extra" ref={setTarget}>
+        {!conversation && !compact && <LibraryLinks revision={revision} />}
+      </div>
+      <div className="side-footer">
+        <Account compact={compact} />
+        {!mobile && (
+          <Button type="text" title={compact ? "展开侧栏" : "收起侧栏"} aria-label={compact ? "展开侧栏" : "收起侧栏"}
+            icon={compact ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />} onClick={() => setCollapsed(!collapsed)} />
+        )}
+      </div>
+    </aside>
+  );
 
   return (
-    <AntLayout style={{ height: "100vh", overflow: "hidden" }}>
-      <Sider trigger={null} collapsible collapsed={collapsed} theme="dark">
-        <div style={{ height: 64, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: collapsed ? 14 : 18, fontWeight: "bold" }}>
-          {collapsed ? "AI" : APP_NAME}
+    <RefreshLibrariesContext.Provider value={refreshLibraries}>
+      <SidebarContext.Provider value={{ target, close }}>
+        <div className="workspace-shell">
+          {mobile ? (
+            <header className="mobile-header">
+              <div className="mobile-bar">
+                <Button type="text" aria-label="打开导航" icon={<MenuOutlined />} onClick={() => setOpen(true)} />
+                <Link to="/dashboard"><Brand /></Link>
+                <Account compact />
+              </div>
+              {!conversation && <Navigation mobile />}
+              <Drawer placement="left" open={open} onClose={close} closable={false} destroyOnHidden size={272}
+                styles={{ body: { padding: 0 } }} aria-label="导航栏">
+                {sidebar}
+              </Drawer>
+            </header>
+          ) : sidebar}
+          <main ref={content} className={conversation ? "workspace-content conversation" : "workspace-content"}>
+            <Suspense fallback={<Spin className="page-spinner" delay={180} aria-label="加载页面" />}>
+              <Outlet />
+            </Suspense>
+          </main>
         </div>
-        <Menu
-          theme="dark"
-          mode="inline"
-          selectedKeys={[selectedKey]}
-          items={menuItems}
-          onClick={({ key }) => navigate(key)}
-        />
-      </Sider>
-      <AntLayout style={{ minWidth: 0, minHeight: 0, overflow: "hidden" }}>
-        <Header
-          style={{
-            padding: "0 24px",
-            background: "#fff",
-            display: "flex",
-            flex: "0 0 64px",
-            alignItems: "center",
-            justifyContent: "space-between",
-            boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
-          }}
-        >
-          <Button
-            type="text"
-            icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-            onClick={() => setCollapsed(!collapsed)}
-          />
-          <Dropdown menu={{ items: dropdownItems }} placement="bottomRight">
-            <div style={{ cursor: "pointer", display: "flex", alignItems: "center", gap: 8 }}>
-              <Avatar icon={<UserOutlined />} />
-              <span>{user?.username || "用户"}</span>
-            </div>
-          </Dropdown>
-        </Header>
-        <Content
-          style={{
-            display: "flex",
-            flex: 1,
-            minWidth: 0,
-            minHeight: 0,
-            margin: 16,
-            overflowX: "hidden",
-            overflowY: location.pathname === "/chat" || location.pathname === "/agent" ? "hidden" : "auto",
-          }}
-        >
-          <Outlet />
-        </Content>
-      </AntLayout>
-    </AntLayout>
+      </SidebarContext.Provider>
+    </RefreshLibrariesContext.Provider>
   );
 }

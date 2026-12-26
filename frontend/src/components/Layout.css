@@ -1,0 +1,101 @@
+.workspace-shell { display: flex; height: 100vh; height: 100dvh; overflow: hidden; }
+.workspace-content { min-width: 0; min-height: 0; flex: 1; overflow: auto; }
+.workspace-content.conversation { display: flex; flex-direction: column; overflow: hidden; background: var(--surface); }
+.workspace-content .page-spinner { display: block; margin: 15vh auto; }
+.workspace-sidebar {
+  width: 236px;
+  height: 100%;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  background: #fafbff;
+  border-right: 1px solid var(--line);
+  padding: 30px 18px 22px;
+  overflow-y: auto;
+}
+.side-brand, .side-brand a, .mobile-bar > a { display: flex; align-items: center; justify-content: center; }
+.side-navigation { margin-top: 40px; }
+.side-nav { display: flex; flex-direction: column; gap: 6px; }
+.side-nav a, .mobile-tabs a, .library-links a {
+  display: flex;
+  align-items: center;
+  color: var(--text);
+  height: 46px;
+  gap: 13px;
+  padding: 0 16px;
+  font-weight: 500;
+  border-radius: 11px;
+  transition: color .16s, background-color .16s;
+}
+.side-nav .anticon, .mobile-tabs .anticon { font-size: 18px; }
+.side-nav a:hover, .library-links a:hover, .account-button:hover { color: var(--primary); background: #eff4fc; }
+.side-nav a.active, .mobile-tabs a.active { background: var(--selected); font-weight: 650; color: var(--primary); }
+.admin-nav { margin-top: 6px; }
+.admin-nav a:not(:first-child) { font-size: 14px; height: 36px; padding-left: 35px; }
+.admin-nav a:not(:first-child) .anticon { font-size: 16px; }
+.admin-nav a:first-child.active { background: none; color: var(--text); }
+.sidebar-extra {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 112px;
+  overflow: hidden;
+  margin: 28px 0 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.library-links-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px 8px 14px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+.library-links-heading a { color: inherit; }
+.library-links-heading a:last-child { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; }
+.library-links-heading a:hover { color: var(--primary); }
+.library-links-heading a:last-child:hover { background: var(--selected); }
+.library-links { overflow-y: auto; }
+.library-links a { height: 43px; font-size: 14px; padding-inline: 15px; }
+.library-links a.active { background: #f1f5fc; color: var(--primary); font-weight: 600; }
+.library-links .anticon { font-size: 16px; }
+.side-footer { display: flex; align-items: center; gap: 4px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
+.side-footer .ant-btn { color: var(--muted); }
+.account-button {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  gap: 10px;
+  padding: 5px 8px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 550;
+  border: 0;
+  border-radius: 12px;
+}
+.account-button .anticon { font-size: 11px; margin-left: auto; color: var(--muted); }
+.workspace-sidebar.compact { width: 78px; padding-inline: 12px; }
+.compact .side-nav a { justify-content: center; padding: 0; }
+.compact .sidebar-extra { display: none; }
+.compact .side-footer { flex-direction: column-reverse; gap: 12px; }
+.mobile-header { background: #fff; border-bottom: 1px solid var(--line); }
+.mobile-bar { display: flex; align-items: center; padding: 0 14px 0 8px; gap: 6px; height: 56px; }
+.mobile-bar .account-button { flex: none; margin-left: auto; padding: 3px; }
+.mobile-tabs { display: flex; padding: 0 var(--gutter) 7px; gap: 5px; }
+.mobile-tabs a { flex: 1; justify-content: center; flex-direction: column; gap: 2px; font-size: 12px; padding: 0; height: 47px; }
+@media (max-height: 730px) {
+  .workspace-sidebar { padding-block: 18px 12px; }
+  .side-navigation { margin-top: 18px; }
+  .side-nav a { height: 39px; }
+  .sidebar-extra { margin: 15px 0 8px; padding-top: 8px; }
+  .side-footer { padding-top: 8px; }
+}
+@media (max-width: 768px) {
+  .workspace-shell { flex-direction: column; }
+  .workspace-sidebar { width: 100%; border: none; padding-top: 18px; }
+  .side-brand { justify-content: space-between; }
+  .side-navigation { margin-top: 18px; }
+}

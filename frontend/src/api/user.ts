@@ -5,7 +5,7 @@ import client from "./client";
 export interface UserInfo {
   id: number;
   username: string;
-  email: string;
+  nickname: string | null;
   avatar: string | null;
   is_admin: boolean;
   is_active: boolean;
@@ -15,7 +15,7 @@ export interface UserInfo {
 export const getProfile = () =>
   client.get<{ code: number; data: UserInfo }>("/users/me");
 
-export const updateProfile = (data: { username?: string; email?: string }) =>
+export const updateProfile = (data: { nickname: string }) =>
   client.put<{ code: number; data: UserInfo }>("/users/me", data);
 
 export const getUsers = (page = 1, pageSize = 20) =>

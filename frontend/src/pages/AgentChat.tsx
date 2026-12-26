@@ -1,56 +1,115 @@
 // Agent 对话页面 — 工具调用可视化 + SSE 流式
 
 import { useState, useRef, useEffect } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
+import { App, Input, Button, Select, Spin, Tooltip } from "antd";
 import {
-  Input, Button, Card, Select, Space, Typography, message, Spin, Collapse,
-} from "antd";
-import {
-  SendOutlined, RobotOutlined, GlobalOutlined, CalculatorOutlined, StopOutlined,
-  BookOutlined, LoadingOutlined,
+  ArrowUpOutlined, BookOutlined, CopyOutlined, PlusOutlined, ReloadOutlined,
+  RightOutlined, StopOutlined,
 } from "@ant-design/icons";
 import { getKnowledgeBases } from "../api/knowledgeBase";
 import { useSSE } from "../hooks/useSSE";
+import { useResource } from "../hooks/useResource";
 import { API_BASE } from "../api/client";
+import { SidebarSlot } from "../components/SidebarSlot";
 import MarkdownMessage from "../components/MarkdownMessage";
-import AgentToolStatus from "../components/AgentToolStatus";
+import { AgentToolCalls, AgentToolLabel } from "../components/AgentToolStatus";
 import { applyToolResult, finishAgentTurn, restoreToolCalls } from "../lib/agentStreamState";
 import type { ToolCallItem } from "../lib/agentStreamState";
-import { getAgentTools } from "../api/agent";
-import type { AgentTool } from "../api/agent";
-import { getSessionDetail } from "../api/chat";
+import { copyAnswer } from "../lib/copyAnswer";
+import { getAgentTools, hasKnownExecutor } from "../api/agent";
+import { getSessionDetail, type Citation } from "../api/chat";
+import "./Chat.css";
 import "./AgentChat.css";
-
-const { TextArea } = Input;
-const { Text } = Typography;
-const { Panel } = Collapse;
 
 interface MessageItem {
   id: number;
-  role: "user" | "assistant" | "tool_call";
+  role: "user" | "assistant";
   content: string;
   toolCalls?: ToolCallItem[];
+  citations?: Citation[];
   runId?: string;
 }
 
-const toolIcons: Record<string, React.ReactNode> = {
-  web_search: <GlobalOutlined />,
-  calculator: <CalculatorOutlined />,
-  knowledge_retrieval: <BookOutlined />,
-};
+async function loadLibraries() {
+  const { data } = await getKnowledgeBases(1, 50);
+  return data.data.items.map((kb) => ({ label: kb.name, value: kb.id }));
+}
 
-const toolNames: Record<string, string> = {
-  web_search: "联网搜索",
-  calculator: "计算器",
-  knowledge_retrieval: "知识库检索",
-};
+async function loadTools() {
+  const tools = (await getAgentTools(true)).data.data;
+  return tools.filter((tool) => tool.enabled && !tool.disabled_at && hasKnownExecutor(tool));
+}
+
+function ToolSidebar() {
+  const { data: tools, failed, reload } = useResource(loadTools);
+  return (
+    <SidebarSlot>
+      <div className="agent-tools-heading">可用工具</div>
+      <div className="agent-tools">
+        {failed ? (
+          <Button type="text" icon={<ReloadOutlined />} onClick={reload}>重新加载工具</Button>
+        ) : !tools ? (
+          <Spin size="small" />
+        ) : !tools.length ? (
+          <p>暂无可用工具</p>
+        ) : tools.map((tool) => (
+          <details key={tool.id}>
+            <summary>
+              <AgentToolLabel name={tool.name} label={tool.display_name} />
+              <RightOutlined />
+            </summary>
+            <p>{tool.description || "暂无工具描述"}</p>
+          </details>
+        ))}
+      </div>
+    </SidebarSlot>
+  );
+}
+
+type ReplyProps = Pick<MessageItem, "content" | "toolCalls" | "runId" | "citations"> & { streaming?: boolean };
+
+function AgentReply({ content, toolCalls, runId, citations, streaming }: ReplyProps) {
+  const { message } = App.useApp();
+  return (
+    <div className="chat-answer">
+      <div className="chat-author"><img src="/brand.svg" alt="" />Agent 助手</div>
+      {toolCalls && <AgentToolCalls calls={toolCalls} />}
+      {content && <MarkdownMessage content={content} sources={{ citations }} />}
+      {streaming && <Spin size="small" aria-label="生成中" />}
+      <div className="chat-message-tools">
+        {!streaming && content && (
+          <Tooltip title="复制回答">
+            <Button type="text" icon={<CopyOutlined />} aria-label="复制回答" onClick={() => copyAnswer(content, message)} />
+          </Tooltip>
+        )}
+        {runId && <span className="agent-run-id">运行 ID：{runId}</span>}
+      </div>
+    </div>
+  );
+}
 
 export default function AgentChat() {
+  const location = useLocation();
+  // 首次收到会话 ID 时只更新地址，继续接收当前流。主动导航时重新挂载并清理旧请求。
+  const conversationKey = location.state?.agentKey ?? location.key;
+  return (
+    <div className="chat-page">
+      <ToolSidebar />
+      <AgentConversation key={conversationKey} conversationKey={conversationKey} />
+    </div>
+  );
+}
+
+function AgentConversation({ conversationKey }: { conversationKey: string }) {
+  const { message } = App.useApp();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [sid] = useState(() => searchParams.get("session_id"));
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<MessageItem[]>([]);
-  const [kbOptions, setKbOptions] = useState<{ label: string; value: number }[]>([]);
+  const libraries = useResource(loadLibraries);
   const [selectedKbIds, setSelectedKbIds] = useState<number[]>([]);
-  const [tools, setTools] = useState<AgentTool[]>([]);
+  const [loadingHistory, setLoadingHistory] = useState(Boolean(sid));
   const [isStreaming, setIsStreaming] = useState(false);
   const [streamContent, setStreamContent] = useState("");
   const [currentToolCalls, setCurrentToolCalls] = useState<ToolCallItem[]>([]);
@@ -59,45 +118,26 @@ export default function AgentChat() {
   const { connect, stop } = useSSE();
   const msgIdRef = useRef(0);
 
-  const [searchParams] = useSearchParams();
   const [sessionId, setSessionId] = useState<number | null>(null);
   // 用 ref 保存"最新值"：onDone 是连接建立那一刻形成的闭包，读不到之后的 state 更新。
   // 这正是 P0-5「流式结束后答案变空」的根因。
   const streamContentRef = useRef("");
   const toolCallsRef = useRef<ToolCallItem[]>([]);
+  const citationsRef = useRef<Citation[]>([]);
   const runIdRef = useRef<string | undefined>(undefined);
   const turnStatusRef = useRef<string | undefined>(undefined);
 
   useEffect(() => {
-    const init = async () => {
-      try {
-        const [kbRes, toolRes] = await Promise.all([
-          getKnowledgeBases(1, 50),
-          getAgentTools(true),
-        ]);
-        setKbOptions(
-          kbRes.data.data.items.map((kb: any) => ({ label: kb.name, value: kb.id }))
-        );
-        setTools(toolRes.data.data);
-      } catch {
-        // ignore
-      }
-    };
-    init();
-  }, []);
-
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messagesEndRef.current?.scrollIntoView({ block: "end" });
   }, [messages, streamContent, currentToolCalls]);
 
-  // 从 URL 的 session_id 恢复历史（刷新页面后对话仍然在，而不是白屏）
   useEffect(() => {
-    const sid = searchParams.get("session_id");
     if (!sid) return;
-
+    let active = true;
     const loadHistory = async () => {
       try {
         const res = await getSessionDetail(Number(sid));
+        if (!active) return;
         const detail = res.data.data;
         setSessionId(detail.id);
         setMessages(
@@ -105,24 +145,30 @@ export default function AgentChat() {
             id: ++msgIdRef.current,
             role: m.role,
             content: m.content,
+            citations: m.citations ?? m.extra_meta?.citations,
             runId: m.extra_meta?.run_id ?? undefined,
             toolCalls: restoreToolCalls(m.extra_meta?.tool_calls),
           }))
         );
       } catch {
-        message.error("加载历史对话失败");
+        if (active) message.error("加载历史对话失败");
+      } finally {
+        if (active) setLoadingHistory(false);
       }
     };
-    loadHistory();
-  }, [searchParams]);
+    void loadHistory();
+    return () => { active = false; };
+  }, [sid, message]);
+
+  function newConversation() {
+    if (isStreaming) return;
+    setSearchParams({}, { replace: true });
+  }
 
   const nextId = () => ++msgIdRef.current;
 
-  const getToolIcon = (name: string) => toolIcons[name] || <RobotOutlined />;
-  const getToolName = (name: string) => toolNames[name] || name;
-
   const handleSend = () => {
-    if (!input.trim() || isStreaming) return;
+    if (!input.trim() || isStreaming || loadingHistory) return;
 
     const userContent = input.trim();
     setInput("");
@@ -137,6 +183,7 @@ export default function AgentChat() {
     setCurrentToolCalls([]);
     streamContentRef.current = "";
     toolCallsRef.current = [];
+    citationsRef.current = [];
     runIdRef.current = undefined;
     turnStatusRef.current = undefined;
     setRunId(undefined);
@@ -149,7 +196,16 @@ export default function AgentChat() {
       {
         onSession: (data) => {
           // 后端首次会新建会话并回传 id，记住它，后续追问才在同一个会话里
-          if (data?.session_id) setSessionId(data.session_id);
+          if (!data?.session_id) return;
+          setSessionId(data.session_id);
+          if (!sessionId) {
+            setSearchParams({ session_id: String(data.session_id) }, {
+              replace: true, state: { agentKey: conversationKey },
+            });
+          }
+        },
+        onRag: (data) => {
+          if (Array.isArray(data?.citations)) citationsRef.current = data.citations;
         },
         onRun: (data) => {
           runIdRef.current = data.run_id;
@@ -193,12 +249,14 @@ export default function AgentChat() {
         onDone: (data) => {
           // 从 ref 读最新值：闭包里的 streamContent / currentToolCalls 是连接建立那一刻的旧值
           const final = finishAgentTurn(streamContentRef.current, toolCallsRef.current, data?.status ?? turnStatusRef.current);
+          const citations = citationsRef.current;
           setMessages((prev) => [
             ...prev,
             {
               id: nextId(),
               role: "assistant",
               content: final.content,
+              citations,
               toolCalls: final.toolCalls.length > 0 ? final.toolCalls : undefined,
               runId: data?.run_id ?? runIdRef.current,
             },
@@ -257,271 +315,93 @@ export default function AgentChat() {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       handleSend();
     }
   };
 
   return (
-    <div className="agent-chat-page">
-      {/* 左侧工具信息 */}
-      <Card
-        className="agent-tools-card"
-        title="可用工具"
-        styles={{ body: { flex: 1, minHeight: 0, padding: 12, overflowY: "auto" } }}
-      >
-        {tools.map((tool) => (
-          <div
-            key={tool.id}
-            style={{
-              padding: "8px 12px",
-              marginBottom: 8,
-              borderRadius: 6,
-              background: "#f5f5f5",
-            }}
-          >
-            <Space>
-              {getToolIcon(tool.name)}
-              <Text strong>{tool.display_name}</Text>
-            </Space>
-            <div style={{ fontSize: 12, color: "#666", marginTop: 4 }}>
-              {tool.description}
+    <>
+      <header className="chat-topbar">
+        <h1>Agent 对话</h1>
+        <Button icon={<PlusOutlined />} onClick={newConversation} disabled={isStreaming}>
+          新建对话
+        </Button>
+      </header>
+      <div className="chat-scroll">
+        <div className="chat-thread">
+          {loadingHistory ? (
+            <div className="chat-welcome"><Spin /></div>
+          ) : messages.length === 0 && !isStreaming ? (
+            <div className="chat-welcome">
+              <img src="/brand.svg" alt="" />
+              <h2>交给 Agent 处理</h2>
+              <p>描述你的任务，Agent 会按需调用可用工具。</p>
             </div>
-          </div>
-        ))}
-        <div style={{ marginTop: 16 }}>
-          <Text type="secondary" style={{ fontSize: 12 }}>
-            Agent 会自动判断是否需要调用工具
-          </Text>
-        </div>
-      </Card>
-
-      {/* 右侧对话区 */}
-      <Card
-        className="agent-conversation-card"
-        styles={{ body: { flex: 1, minHeight: 0, display: "flex", flexDirection: "column", padding: 16 } }}
-      >
-        {/* 知识库选择 */}
-        <div style={{ marginBottom: 12 }}>
-          <Space>
-            <span style={{ fontSize: 13, color: "#666" }}>知识库：</span>
-            <Select
-              mode="multiple"
-              placeholder="选择知识库（可选）"
-              options={kbOptions}
-              value={selectedKbIds}
-              onChange={setSelectedKbIds}
-              style={{ minWidth: 200 }}
-              size="small"
-              allowClear
-            />
-          </Space>
-        </div>
-
-        {/* 消息列表 */}
-        <div style={{ flex: 1, minHeight: 0, overflow: "auto", marginBottom: 12 }}>
-          {messages.length === 0 && !isStreaming ? (
-            <div style={{ textAlign: "center", padding: 60, color: "#999" }}>
-              <RobotOutlined style={{ fontSize: 48, marginBottom: 16 }} />
-              <br />
-              <Text type="secondary">
-                Agent 可以调用工具来回答你的问题
-                <br />
-                试试：搜索今日新闻、计算 1024*768、查知识库中的资料
-              </Text>
+          ) : messages.map((msg) => msg.role === "user" ? (
+            <div className="chat-question" key={msg.id}>
+              <div className="chat-bubble">{msg.content}</div>
             </div>
           ) : (
-            messages.map((msg) => (
-              <div key={msg.id} style={{ marginBottom: 16 }}>
-                {msg.role === "user" ? (
-                  <div style={{ display: "flex", justifyContent: "flex-end" }}>
-                    <div
-                      style={{
-                        maxWidth: "70%",
-                        padding: "10px 14px",
-                        borderRadius: 12,
-                        background: "#1677ff",
-                        color: "#fff",
-                        whiteSpace: "pre-wrap",
-                        wordBreak: "break-word",
-                        fontSize: 14,
-                        lineHeight: 1.6,
-                      }}
-                    >
-                      <div style={{ fontWeight: 500, marginBottom: 4, fontSize: 12, opacity: 0.7 }}>你</div>
-                      {msg.content}
-                    </div>
-                  </div>
-                ) : (
-                  <div style={{ display: "flex", justifyContent: "flex-start" }}>
-                    <div style={{ maxWidth: "80%" }}>
-                      {msg.runId && <Text type="secondary" style={{ fontSize: 12 }}>运行 ID：{msg.runId}</Text>}
-                      {msg.toolCalls && msg.toolCalls.length > 0 && (
-                        <div style={{ marginBottom: 8 }}>
-                          <Collapse ghost size="small">
-                            <Panel
-                              header={
-                                <Space>
-                                  <RobotOutlined />
-                                  <Text style={{ fontSize: 13 }}>
-                                    调用了 {msg.toolCalls.length} 个工具
-                                  </Text>
-                                </Space>
-                              }
-                              key="tools"
-                            >
-                              {msg.toolCalls.map((tc, idx) => (
-                                <div
-                                  key={idx}
-                                  style={{
-                                    padding: "6px 10px",
-                                    marginBottom: 4,
-                                    background: tc.status === "done" ? "#f6ffed" : tc.status === "error" ? "#fff1f0" : "#fff7e6",
-                                    borderRadius: 6,
-                                    fontSize: 13,
-                                  }}
-                                >
-                                  <Space>
-                                    {getToolIcon(tc.name)}
-                                    <Text strong>{getToolName(tc.name)}</Text>
-                                    <AgentToolStatus status={tc.status} />
-                                  </Space>
-                                  {tc.result && (
-                                    <div
-                                      style={{
-                                        marginTop: 4,
-                                        padding: 8,
-                                        background: "#fff",
-                                        borderRadius: 4,
-                                        fontSize: 12,
-                                        color: "#666",
-                                        maxHeight: 100,
-                                        overflow: "auto",
-                                      }}
-                                    >
-                                      {tc.result.length > 200 ? tc.result.slice(0, 200) + "..." : tc.result}
-                                    </div>
-                                  )}
-                                </div>
-                              ))}
-                            </Panel>
-                          </Collapse>
-                        </div>
-                      )}
-                      <div
-                        style={{
-                          padding: "10px 14px",
-                          borderRadius: 12,
-                          background: "#f0f0f0",
-                          color: "#333",
-                          wordBreak: "break-word",
-                          fontSize: 14,
-                          lineHeight: 1.6,
-                        }}
-                      >
-                        <div style={{ fontWeight: 500, marginBottom: 4, fontSize: 12, opacity: 0.7 }}>AI</div>
-                        <MarkdownMessage content={msg.content} />
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))
+            <AgentReply key={msg.id} content={msg.content} runId={msg.runId} toolCalls={msg.toolCalls} citations={msg.citations} />
+          ))}
+          {isStreaming && (
+            <AgentReply content={streamContent} runId={runId} toolCalls={currentToolCalls} streaming />
           )}
-
-          {isStreaming && runId && <Text type="secondary" style={{ fontSize: 12 }}>运行 ID：{runId}</Text>}
-          {/* 正在执行中的工具调用 */}
-          {isStreaming && currentToolCalls.length > 0 && (
-            <div style={{ marginBottom: 16 }}>
-              <Collapse ghost size="small" defaultActiveKey={["tools"]}>
-                <Panel
-                  header={
-                    <Space>
-                      <LoadingOutlined />
-                      <Text style={{ fontSize: 13 }}>正在调用工具...</Text>
-                    </Space>
-                  }
-                  key="tools"
-                >
-                  {currentToolCalls.map((tc, idx) => (
-                    <div
-                      key={idx}
-                      style={{
-                        padding: "6px 10px",
-                        marginBottom: 4,
-                        background: tc.status === "done" ? "#f6ffed" : tc.status === "error" ? "#fff1f0" : "#fff7e6",
-                        borderRadius: 6,
-                        fontSize: 13,
-                      }}
-                    >
-                      <Space>
-                        {getToolIcon(tc.name)}
-                        <Text strong>{getToolName(tc.name)}</Text>
-                        <AgentToolStatus status={tc.status} />
-                      </Space>
-                    </div>
-                  ))}
-                </Panel>
-              </Collapse>
-            </div>
-          )}
-
-          {/* 流式输出中的内容 */}
-          {isStreaming && streamContent && (
-            <div style={{ display: "flex", justifyContent: "flex-start", marginBottom: 16 }}>
-              <div
-                style={{
-                  maxWidth: "80%",
-                  padding: "10px 14px",
-                  borderRadius: 12,
-                  background: "#f0f0f0",
-                  color: "#333",
-                  whiteSpace: "pre-wrap",
-                  wordBreak: "break-word",
-                  fontSize: 14,
-                  lineHeight: 1.6,
-                }}
-              >
-                <div style={{ fontWeight: 500, marginBottom: 4, fontSize: 12, opacity: 0.7 }}>AI</div>
-                <MarkdownMessage content={streamContent} />
-                <Spin size="small" style={{ marginLeft: 4 }} />
-              </div>
-            </div>
-          )}
-
           <div ref={messagesEndRef} />
         </div>
-
-        {/* 输入区 */}
-        <div>
-          <TextArea
+      </div>
+      <div className="chat-dock">
+        <div className="chat-composer">
+          <Input.TextArea
+            variant="borderless"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="输入消息，Enter 发送，Shift+Enter 换行"
-            rows={3}
-            disabled={isStreaming}
+            aria-label="输入消息"
+            placeholder={messages.length ? "继续向 Agent 提问…" : "输入消息，Enter 发送，Shift+Enter 换行"}
+            autoSize={{ minRows: 2, maxRows: 6 }}
+            disabled={isStreaming || loadingHistory}
           />
-          <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 8 }}>
+          <div className="chat-actions">
+            {libraries.failed ? (
+              <Button type="text" icon={<ReloadOutlined />} onClick={libraries.reload}>重新加载知识库</Button>
+            ) : (
+              <Select
+                className="chat-kb-select"
+                aria-label="选择知识库"
+                mode="multiple"
+                prefix={<BookOutlined />}
+                variant="filled"
+                placeholder="选择知识库（可选）"
+                loading={!libraries.data}
+                options={libraries.data}
+                value={selectedKbIds}
+                onChange={setSelectedKbIds}
+                maxTagCount="responsive"
+                popupMatchSelectWidth={260}
+                allowClear
+              />
+            )}
             {isStreaming ? (
-              // P2-10：生成中可停止，已收到的内容会保留
-              <Button danger icon={<StopOutlined />} onClick={stop}>
-                停止生成
-              </Button>
+              <Tooltip title="停止生成">
+                <Button type="primary" danger className="chat-send" icon={<StopOutlined />} aria-label="停止生成" onClick={stop} />
+              </Tooltip>
             ) : (
               <Button
                 type="primary"
-                icon={<SendOutlined />}
+                className="chat-send"
+                icon={<ArrowUpOutlined />}
+                aria-label="发送"
+                title="发送"
                 onClick={handleSend}
-                disabled={!input.trim()}
-              >
-                发送
-              </Button>
+                disabled={loadingHistory || !input.trim()}
+              />
             )}
           </div>
         </div>
-      </Card>
-    </div>
+      </div>
+    </>
   );
 }

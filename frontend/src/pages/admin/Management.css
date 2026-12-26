@@ -1,0 +1,12 @@
+.admin-table { padding: 12px; }
+.admin-table .ant-table-cell { overflow-wrap: anywhere; }
+.admin-table .ant-table-pagination { padding-inline: 12px; }
+.admin-table strong, .admin-table small { display: block; }
+.admin-table small { margin-top: 3px; color: var(--muted); }
+.admin-detail small { font-size: 12px; }
+.admin-detail p { color: var(--text); margin-block: 8px; }
+@media (max-width: 768px) {
+  .admin-table { padding: 5px; }
+  .admin-table .ant-table-cell { font-size: 13px; }
+  .admin-table .ant-table-pagination { padding-inline: 4px; }
+}

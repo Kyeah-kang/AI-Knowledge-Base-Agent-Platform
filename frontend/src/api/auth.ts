@@ -7,11 +7,7 @@ export interface LoginRequest {
   password: string;
 }
 
-export interface RegisterRequest {
-  username: string;
-  password: string;
-  email?: string;
-}
+export type RegisterRequest = LoginRequest;
 
 export interface TokenData {
   access_token: string;
@@ -20,7 +16,7 @@ export interface TokenData {
   user: {
     id: number;
     username: string;
-    email: string;
+    nickname?: string | null;
     is_admin: boolean;
   };
 }

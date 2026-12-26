@@ -1,64 +1,56 @@
-import { useEffect, useState } from "react";
-import { Card, Form, Input, Button, Typography, message, Descriptions, Tag, Avatar } from "antd";
-import { UserOutlined } from "@ant-design/icons";
+import { useState } from "react";
+import { Button, Form, Input, Tag, message } from "antd";
+import { isAxiosError } from "axios";
 import { updateProfile } from "../api/user";
 import { useAuthStore } from "../store/authStore";
-
-const { Title } = Typography;
+import "./Profile.css";
 
 export default function Profile() {
   const { user, setUser } = useAuthStore();
   const [loading, setLoading] = useState(false);
-  const [form] = Form.useForm();
+  const [notice, holder] = message.useMessage();
+  const [form] = Form.useForm<{ nickname: string }>();
 
-  useEffect(() => {
-    form.setFieldsValue({ username: user?.username, email: user?.email || "" });
-  }, [user]);
-
-  const handleSave = async (values: { username: string; email?: string }) => {
+  const save = async ({ nickname }: { nickname: string }) => {
     setLoading(true);
     try {
-      const res = await updateProfile(values);
+      const res = await updateProfile({ nickname: nickname.trim() });
       setUser(res.data.data);
-      message.success("更新成功");
-    } catch (err: any) {
-      message.error(err.response?.data?.message || "更新失败");
+      form.setFieldsValue({ nickname: res.data.data.nickname || "" });
+      notice.success("资料已更新");
+    } catch (error) {
+      notice.error((isAxiosError(error) && error.response?.data?.message) || "更新失败，请重试");
     } finally {
       setLoading(false);
     }
   };
 
   if (!user) return null;
-
+  const name = user.nickname || user.username;
   return (
-    <div style={{ maxWidth: 600, margin: "0 auto" }}>
-      <Title level={4}>个人中心</Title>
-      <Card style={{ marginBottom: 16 }}>
-        <div style={{ textAlign: "center", marginBottom: 24 }}>
-          <Avatar size={80} icon={<UserOutlined />} />
-          <div style={{ marginTop: 8 }}>
-            <Tag color={user.is_admin ? "red" : "blue"}>
-              {user.is_admin ? "管理员" : "普通用户"}
-            </Tag>
-          </div>
-        </div>
-        <Descriptions column={1} bordered size="small">
-          <Descriptions.Item label="用户 ID">{(user as any).id}</Descriptions.Item>
-          <Descriptions.Item label="用户名">{user.username}</Descriptions.Item>
-          <Descriptions.Item label="邮箱">{user.email || "未设置"}</Descriptions.Item>
-        </Descriptions>
-      </Card>
-      <Card title="编辑资料">
-        <Form form={form} layout="vertical" onFinish={handleSave}>
-          <Form.Item name="username" label="用户名"><Input /></Form.Item>
-          <Form.Item name="email" label="邮箱" rules={[{ type: "email", message: "邮箱格式不正确" }]}>
-            <Input />
-          </Form.Item>
-          <Form.Item>
-            <Button type="primary" htmlType="submit" loading={loading}>保存</Button>
-          </Form.Item>
-        </Form>
-      </Card>
+    <div className="workspace-page profile-page">
+      {holder}
+      <div className="page-heading"><h1>个人中心</h1></div>
+      <div className="profile-grid">
+        <section className="panel profile-card">
+          <span className="user-monogram">{Array.from(name)[0]?.toUpperCase()}</span>
+          <h2>{name}</h2>
+          <Tag color="blue">{user.is_admin ? "管理员" : "普通用户"}</Tag>
+          <dl>
+            <dt>用户名</dt><dd>{user.username}</dd>
+            <dt>用户 ID</dt><dd>{user.id}</dd>
+          </dl>
+        </section>
+        <section className="panel profile-edit">
+          <h2>编辑资料</h2>
+          <Form form={form} layout="vertical" size="large" onFinish={save} initialValues={{ nickname: user.nickname || "" }}>
+            <Form.Item name="nickname" label="昵称" extra="昵称会显示在工作台和账户菜单中，留空时显示用户名。">
+              <Input placeholder={user.username} maxLength={50} disabled={loading} allowClear />
+            </Form.Item>
+            <Button type="primary" htmlType="submit" loading={loading}>保存修改</Button>
+          </Form>
+        </section>
+      </div>
     </div>
   );
 }

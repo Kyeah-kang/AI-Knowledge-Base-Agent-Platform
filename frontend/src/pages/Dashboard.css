@@ -1,0 +1,124 @@
+.dashboard {
+  container-type: inline-size;
+  background: linear-gradient(0deg, var(--canvas) 2%, transparent 35%) 0 0 / 100% 418px no-repeat,
+    radial-gradient(ellipse at 96% 19%, #e5dcff, transparent 42%) 0 0 / 100% 418px no-repeat,
+    radial-gradient(ellipse at 58% 32%, #d5f3ff, transparent 48%) 0 0 / 100% 418px no-repeat,
+    linear-gradient(115deg, #f3f8ff, #dee7ff) 0 0 / 100% 418px no-repeat;
+}
+.workspace-page.dashboard-inner {
+  padding-block: 0 50px;
+  background: url('/glass.svg') no-repeat right 2% top 1px / min(60%, 720px) auto;
+}
+.dashboard-welcome {
+  height: clamp(245px, 25cqw, 296px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+  padding-bottom: 5px;
+}
+.dashboard-welcome h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 55%;
+  font-size: clamp(28px, 3.5cqw, 39px);
+  line-height: 1.34;
+  letter-spacing: -.04em;
+}
+.dashboard-welcome h1 svg { width: .85em; flex: none; }
+.dashboard-welcome p { color: var(--text); font-size: 16px; max-width: 54%; }
+.dashboard-actions { display: flex; gap: 13px; margin-top: 14px; }
+.dashboard-actions a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 11px;
+  color: #fff;
+  background: var(--primary);
+  font-weight: 550;
+  box-shadow: 0 6px 16px #365ff02b;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.dashboard-actions a:hover { background: #274fdd; }
+.dashboard-actions a + a { background: #ffffffde; color: var(--ink); border: 1px solid #d8e1f7; box-shadow: var(--shadow); }
+.dashboard-actions a + a:hover { color: var(--primary); border-color: currentColor; }
+.dashboard-actions .anticon { font-size: 17px; }
+.dashboard-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-block: 27px; }
+.dashboard-metric { display: flex; align-items: center; position: relative; padding-inline: 12% 3%; gap: 17px; color: var(--ink); }
+.dashboard-metric + .dashboard-metric::before {
+  content: "";
+  position: absolute;
+  inset: 6px auto 6px 0;
+  width: 1px;
+  background: var(--line);
+}
+.dashboard-metric > div { min-width: 0; color: var(--text); font-size: 14px; overflow-wrap: anywhere; }
+.dashboard-metric strong { display: block; color: var(--ink); font-size: clamp(22px, 2.6cqw, 31px); line-height: 1.18; font-weight: 640; letter-spacing: -.035em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.dashboard-metric:hover strong, .recent-session:hover { color: var(--primary); }
+.dashboard-metric small { color: #c23c54; font-size: 12px; }
+.dashboard-metric .ant-skeleton-element { display: block; margin-block: 6px 4px; }
+.dashboard-metric .ant-skeleton-input { min-width: 48px; width: 48px; }
+.dashboard-icon { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 14px; font-size: 22px; background: color-mix(in srgb, currentColor 10%, white); }
+.dashboard-icon.blue { color: #4269ee; }
+.dashboard-icon.violet { color: #835ae3; }
+.dashboard-icon.orange { color: #e27b29; }
+.dashboard-icon.jade { color: #079a87; }
+.dashboard-icon.rose { color: #da628a; }
+.dashboard-recent { margin-top: 25px; padding: 0 30px 12px; }
+.dashboard-recent header { display: flex; align-items: center; justify-content: space-between; height: 81px; }
+.dashboard-recent h2 { font-size: 21px; letter-spacing: -.024em; }
+.dashboard-recent header a { font-size: 14px; }
+.dashboard-recent header a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.recent-session {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17% 15% 14px;
+  align-items: center;
+  gap: 24px;
+  min-height: 63px;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  transition: color .16s;
+}
+.recent-name { display: flex; align-items: center; gap: 14px; font-weight: 510; min-width: 0; }
+.recent-session .dashboard-icon { width: 35px; height: 35px; border-radius: 10px; font-size: 16px; }
+.recent-count, .recent-session time, .recent-session > .anticon { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.recent-session > .anticon { font-size: 13px; }
+.dashboard-feedback { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 15px; color: var(--text); grid-column: 1 / -1; min-height: 62px; }
+.dashboard-recent .dashboard-feedback { min-height: 165px; border-top: 1px solid var(--line); }
+@container (max-width: 960px) {
+  .workspace-page.dashboard-inner { background-position: right -20px top 18px; }
+  .dashboard-metric { gap: 10px; padding-left: 8%; }
+  .dashboard-icon { width: 38px; height: 38px; font-size: 18px; border-radius: 11px; }
+  .recent-session { grid-template-columns: minmax(0, 1fr) auto 108px 14px; gap: 18px; }
+  .dashboard-welcome p { font-size: 14px; }
+}
+@container (max-width: 720px) {
+  .workspace-page.dashboard-inner { padding-bottom: 24px; background-size: min(92%, 375px) auto; background-position: right -50px top 4px; }
+  .dashboard-welcome { height: 211px; gap: 8px; }
+  .dashboard-welcome h1 { font-size: 24px; max-width: 57%; gap: 5px; }
+  .dashboard-welcome p { font-size: 12px; line-height: 1.7; max-width: 42%; }
+  .dashboard-actions { margin-top: 9px; gap: 10px; }
+  .dashboard-actions a { height: 37px; padding: 0 13px; gap: 6px; font-size: 13px; }
+  .dashboard-stats { grid-template-columns: 1fr 1fr; padding: 16px 0; row-gap: 17px; }
+  .dashboard-metric { padding-left: 12%; }
+  .dashboard-metric > div { font-size: 12px; }
+  .dashboard-metric:nth-child(odd)::before { display: none; }
+  .dashboard-recent { margin-top: 18px; padding: 0 15px 8px; }
+  .dashboard-recent h2 { font-size: 17px; }
+  .dashboard-recent header { height: 62px; }
+  .dashboard-recent header a { font-size: 13px; }
+  .recent-session { grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+  .recent-name { gap: 9px; font-size: 14px; }
+  .recent-session .dashboard-icon { width: 30px; height: 30px; }
+  .recent-session time { font-size: 11px; }
+  .recent-count, .recent-session > .anticon { display: none; }
+}
+@container (max-width: 365px) {
+  .dashboard-welcome h1 { font-size: 21px; }
+  .dashboard-welcome p { max-width: 49%; }
+  .dashboard-metric { padding-left: 8%; gap: 7px; }
+}

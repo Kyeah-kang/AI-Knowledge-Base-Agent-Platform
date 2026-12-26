@@ -10,14 +10,9 @@ import {
   clearAuth,
   getUserInfo,
 } from "../utils/token";
-import { logout as logoutRequest } from "../api/auth";
+import { logout as logoutRequest, type TokenData } from "../api/auth";
 
-interface User {
-  id: number;
-  username: string;
-  email: string;
-  is_admin: boolean;
-}
+type User = TokenData["user"];
 
 interface AuthState {
   user: User | null;
@@ -30,13 +25,16 @@ interface AuthState {
   }) => void;
   setUser: (user: User) => void;
   logout: () => void;
-  init: () => void;
 }
 
+// 首次渲染路由守卫前同步恢复身份，避免刷新管理页时先按普通用户重定向。
+const hasToken = !!getAccessToken();
+const cachedUser: User | null = hasToken ? getUserInfo() : null;
+
 export const useAuthStore = create<AuthState>((set) => ({
-  user: null,
-  isAuthenticated: !!getAccessToken(),
-  isAdmin: false,
+  user: cachedUser,
+  isAuthenticated: hasToken,
+  isAdmin: cachedUser?.is_admin === true,
 
   login: (tokenData) => {
     setAccessToken(tokenData.access_token);
@@ -65,12 +63,5 @@ export const useAuthStore = create<AuthState>((set) => ({
     }
     clearAuth();
     set({ user: null, isAuthenticated: false, isAdmin: false });
-  },
-
-  init: () => {
-    const user = getUserInfo();
-    if (user) {
-      set({ user, isAuthenticated: true, isAdmin: user.is_admin });
-    }
   },
 }));

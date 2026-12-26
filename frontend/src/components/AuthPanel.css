@@ -1,0 +1,46 @@
+.auth-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  background: radial-gradient(ellipse at 0 10%, #e4efff, transparent 65%),
+    radial-gradient(ellipse at 98% 90%, #e5e5ff, transparent 60%), var(--canvas);
+}
+.auth-panel {
+  width: min(100%, 960px);
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  border: 1px solid white;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 22px 80px #203c8812, 0 2px 12px #203c8808;
+  overflow: hidden;
+}
+.auth-art {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px;
+  background: url('/glass.svg') center 44% / 136% auto no-repeat,
+    radial-gradient(ellipse at 94% 25%, #dfd8ff, transparent 68%),
+    linear-gradient(145deg, #f3f8ff, #d8f0ff 53%, #ebefff);
+}
+.auth-art h2 { font-size: 28px; letter-spacing: -.04em; margin-bottom: 6px; }
+.auth-art p, .auth-form > p { color: var(--text); font-size: 14px; }
+.auth-form { padding: 72px clamp(32px, 4.4vw, 56px); }
+.auth-form h1 { font-size: 30px; letter-spacing: -.04em; margin-bottom: 30px; }
+.auth-form .ant-form-item-label label { font-weight: 550; }
+.auth-form .ant-input-prefix { color: var(--muted); margin-inline-end: 10px; }
+.auth-form .ant-btn { margin-top: 8px; }
+.auth-form > p { margin-top: 23px; text-align: center; }
+.auth-form a:hover { text-decoration: underline; }
+@media (max-width: 800px) {
+  .auth-page { padding: 18px; }
+  .auth-panel { display: block; max-width: 445px; border-radius: 21px; }
+  .auth-art { padding: 22px 24px; height: 138px; background-position: right -55px bottom -12px, center, center; background-size: 78% auto, cover, cover; }
+  .auth-art h2 { font-size: 21px; margin: 0; }
+  .auth-art p { display: none; }
+  .auth-form { padding: 26px 24px; }
+  .auth-form h1 { font-size: 24px; margin-bottom: 20px; }
+}
