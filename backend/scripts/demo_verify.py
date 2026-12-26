@@ -52,9 +52,9 @@ def main() -> None:
             shot(page, "f01-dashboard.png")
 
             # 2. 知识库 → 文档
-            page.get_by_text("知识库管理", exact=True).first.click()
+            page.get_by_role("link", name="知识库", exact=True).click()
             page.wait_for_url("**/knowledge-bases", timeout=10000)
-            page.locator("tbody tr").first.get_by_text("文档", exact=True).first.click()
+            page.locator(".library-card").first.get_by_role("link").click()
             page.wait_for_url("**/documents", timeout=10000)
             page.wait_for_timeout(1000)
             shot(page, "f02-doc-page.png")
@@ -68,15 +68,15 @@ def main() -> None:
             try:
                 page.get_by_text("智能对话", exact=True).first.click()
                 page.wait_for_url("**/chat", timeout=10000)
-                page.get_by_text("新对话", exact=True).first.click()
+                page.locator(".chat-topbar").get_by_text("新建对话", exact=True).click()
                 page.wait_for_timeout(800)
-                page.get_by_text("选择知识库（可选）", exact=True).first.click()
+                page.locator(".chat-kb-select").click()
                 page.wait_for_timeout(600)
-                page.get_by_text("验证测试库", exact=True).first.click()
+                page.locator(".ant-select-dropdown").get_by_text("验证测试库", exact=True).click()
                 page.keyboard.press("Escape")
                 page.wait_for_timeout(300)
                 page.fill("textarea", "公司年假有几天？")
-                page.get_by_text("发送", exact=True).first.click()
+                page.get_by_role("button", name="发送", exact=True).click()
                 page.wait_for_timeout(15000)
                 shot(page, "f04-chat.png")
             except Exception as exc:  # noqa: BLE001
@@ -88,7 +88,7 @@ def main() -> None:
                 page.wait_for_url("**/agent", timeout=10000)
                 page.wait_for_timeout(800)
                 page.locator("textarea").first.fill("计算 1024*768")
-                page.get_by_text("发送", exact=True).first.click()
+                page.get_by_role("button", name="发送", exact=True).click()
                 page.wait_for_timeout(12000)
                 shot(page, "f05-agent.png")
             except Exception as exc:  # noqa: BLE001

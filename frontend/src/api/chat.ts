@@ -12,18 +12,19 @@ export interface ChatSession {
   updated_at: string;
 }
 
-/** 引用卡片数据（P2-10）：来自 SSE 的 `event: rag` */
+/** 普通对话和 Agent 共用的引用，来自 SSE 的 `event: rag` 或历史消息。 */
 export interface Citation {
   citation_id?: number;
   document_id: number;
   document_name: string;
-  chunk_index: number;
-  similarity: number;
+  // Agent 只返回切片 ID，不提供段号和相似度。
+  chunk_index?: number | null;
+  similarity?: number | null;
   snippet: string;
-  page_no?: number;
-  section_path?: string;
-  chunk_id?: number;
-  parent_chunk_id?: number;
+  page_no?: number | null;
+  section_path?: string | null;
+  chunk_id?: number | null;
+  parent_chunk_id?: number | null;
   chunk_type?: string;
   rerank_score?: number;
 }
@@ -37,14 +38,17 @@ export interface ChatMessage {
   /** 该条回答引用了哪些资料（仅 assistant 且有 RAG 时有值） */
   citations?: Citation[];
   extra_meta?: {
+    citations?: Citation[];
     run_id?: string | null;
     agent_status?: string;
     tool_calls?: unknown;
   } | null;
 }
 
-export interface SessionDetail extends ChatSession {
+export interface SessionDetail extends Omit<ChatSession, "message_count"> {
   messages: ChatMessage[];
+  /** 详情返回的总条数可能大于被截断的 messages 长度。 */
+  message_total?: number;
 }
 
 export interface ModelOptions {

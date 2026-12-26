@@ -1,38 +1,58 @@
 // 智能对话页面 — SSE 流式输出 + 知识库选择
 
 import { useCallback, useEffect, useState, useRef } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
-  Input, Button, Card, List, Select, Space, Typography, message, Spin, Tooltip, Modal,
+  App, Input, Button, Dropdown, Select, Space, Spin, Tooltip, Modal,
 } from "antd";
 import {
-  SendOutlined, PlusOutlined, DeleteOutlined, EditOutlined, StopOutlined, ReloadOutlined,
+  ApiOutlined, ArrowUpOutlined, BookOutlined, CopyOutlined, DeleteOutlined, EditOutlined,
+  EllipsisOutlined, MessageOutlined, PlusOutlined, ReloadOutlined, StopOutlined,
 } from "@ant-design/icons";
 import MarkdownMessage from "../components/MarkdownMessage";
-import CitationList from "../components/CitationList";
-import type { ChatMessage, Citation } from "../api/chat";
+import { AgentToolCalls } from "../components/AgentToolStatus";
+import { restoreToolCalls } from "../lib/agentStreamState";
+import { SidebarSlot, useCloseSidebar } from "../components/SidebarSlot";
+import type { ChatMessage, Citation, ChatSession } from "../api/chat";
 import {
   getSessions, createSession, getSessionDetail, updateSession, deleteSession, deleteMessage,
   editMessageStreamUrl, getModels,
 } from "../api/chat";
 import { getKnowledgeBases } from "../api/knowledgeBase";
 import { API_BASE } from "../api/client";
-import type { ChatSession } from "../api/chat";
 import { useChatStore } from "../store/chatStore";
 import { useSSE } from "../hooks/useSSE";
 import { getChatSessionTitle } from "../lib/chatSessionTitle";
+import { reconcileChatTurn } from "../lib/chatTurn";
+import { copyAnswer } from "../lib/copyAnswer";
 import "./Chat.css";
+import "./AgentChat.css";
 
 const { TextArea } = Input;
-const { Text } = Typography;
+
+function AnswerHeader({ item }: { item: ChatMessage }) {
+  const tools = restoreToolCalls(item.extra_meta?.tool_calls);
+  const agent = item.extra_meta?.agent_status || item.extra_meta?.run_id || tools?.length;
+  return (
+    <>
+      <div className="chat-author"><img src="/brand.svg" alt="" />{agent ? "Agent 助手" : "知识助手"}</div>
+      {tools && <AgentToolCalls calls={tools} />}
+    </>
+  );
+}
 
 export default function Chat() {
-  const [searchParams] = useSearchParams();
+  const { message, modal } = App.useApp();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const setSessionUrl = useCallback((id: number | null) => {
+    setSearchParams(id ? { session_id: String(id) } : {}, { replace: true });
+  }, [setSearchParams]);
+  const closeSidebar = useCloseSidebar();
 
   const {
     sessions, currentSessionId, messages, isStreaming,
     setSessions, setCurrentSession, setMessages, addMessage,
-    setIsStreaming, appendToLastMessage, patchLastMessage, removeLastMessage, reset,
+    setIsStreaming, appendToLastMessage, patchLastMessage, reset,
   } = useChatStore();
 
   const [input, setInput] = useState("");
@@ -45,13 +65,16 @@ export default function Chat() {
   const [isRenamingSession, setIsRenamingSession] = useState(false);
   const [editingMessageId, setEditingMessageId] = useState<number | null>(null);
   const [messageDraft, setMessageDraft] = useState("");
-  const [sessionsLoading, setSessionsLoading] = useState(false);
+  const [sessionsLoading, setSessionsLoading] = useState(true);
   // P2-4：模型选择（不选就用后端默认；选项来自 /chat/models 白名单）
   const [models, setModels] = useState<string[]>([]);
   const [modelName, setModelName] = useState<string | undefined>(undefined);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const mounted = useRef(false);
   const { connect, stop } = useSSE();
+  // 本地消息用负数 ID。只有确认已落库的用户消息才能编辑或删除。
+  const pendingId = useRef(0);
   // 本轮 RAG 引用：放 ref 里，因为 onDone 是连接建立那一刻的闭包（读 state 会拿到旧值）
   const citationsRef = useRef<Citation[]>([]);
   // 上一轮发的内容，用于"重试"
@@ -59,23 +82,18 @@ export default function Chat() {
     content: string;
     kbIds: number[];
     editMessageId?: number;
+    completed: boolean;
   } | null>(null);
 
-  const loadSession = useCallback(async (sessionId: number) => {
-    setLoading(true);
-    try {
-      const res = await getSessionDetail(sessionId);
-      setCurrentSession(sessionId);
-      setMessages(res.data.data.messages);
-    } catch {
-      message.error("加载会话失败");
-    } finally {
-      setLoading(false);
-    }
-  }, [setCurrentSession, setMessages]);
+  const clearTurn = useCallback(() => {
+    lastSentRef.current = null;
+    setEditingMessageId(null);
+    setMessageDraft("");
+  }, []);
 
   // 加载会话列表 + 知识库列表
   useEffect(() => {
+    mounted.current = true;
     const init = async () => {
       setSessionsLoading(true);
       try {
@@ -84,6 +102,7 @@ export default function Chat() {
           getKnowledgeBases(1, 50),
           getModels(),
         ]);
+        if (!mounted.current) return;
         setSessions(sessionRes.data.data.items);
         setModels(modelRes.data.data.models);
         setModelName(modelRes.data.data.default);
@@ -94,55 +113,104 @@ export default function Chat() {
           }))
         );
       } catch {
-        message.error("加载数据失败");
+        if (mounted.current) message.error("加载数据失败");
       } finally {
-        setSessionsLoading(false);
+        if (mounted.current) setSessionsLoading(false);
       }
     };
-    init();
     reset();
-  }, [reset, setSessions]);
+    setSessions([]);
+    void init();
+    return () => { mounted.current = false; };
+  }, [message, reset, setSessions]);
 
-  // URL 参数指定 session_id 时自动加载
+  // 由地址栏驱动历史会话切换。刚创建的会话已在内存中，不能用空历史覆盖流式回答。
   useEffect(() => {
-    const sid = searchParams.get("session_id");
-    if (sid) {
-      loadSession(Number(sid));
+    const sid = Number(searchParams.get("session_id"));
+    const current = useChatStore.getState();
+    if (current.currentSessionId === sid) {
+      setLoading(false);
+      return;
     }
-  }, [loadSession, searchParams]);
+    if (current.isStreaming) {
+      if (current.currentSessionId) setSessionUrl(current.currentSessionId);
+      return;
+    }
+    if (!Number.isSafeInteger(sid) || sid <= 0) {
+      clearTurn();
+      reset();
+      setLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setLoading(true);
+    getSessionDetail(sid).then(
+      ({ data }) => {
+        if (cancelled) return;
+        clearTurn();
+        setCurrentSession(sid);
+        setMessages(data.data.messages);
+        setLoading(false);
+      },
+      () => {
+        if (cancelled) return;
+        message.error("加载会话失败");
+        setSessionUrl(current.currentSessionId);
+        setLoading(false);
+      },
+    );
+    return () => { cancelled = true; };
+  }, [searchParams, clearTurn, message, reset, setCurrentSession, setMessages, setSessionUrl]);
 
   // 自动滚动到底部
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messagesEndRef.current?.scrollIntoView({ block: "end" });
   }, [messages]);
 
   const handleNewSession = async () => {
+    closeSidebar();
+    setIsPreparingSession(true);
     try {
       const res = await createSession("新对话");
+      if (!mounted.current) return;
+      clearTurn();
       setSessions([res.data.data, ...sessions]);
       setCurrentSession(res.data.data.id);
+      setSessionUrl(res.data.data.id);
       setMessages([]);
     } catch {
       message.error("创建会话失败");
+    } finally {
+      setIsPreparingSession(false);
     }
   };
 
-  const handleDeleteSession = async (sessionId: number, e: React.MouseEvent) => {
-    e.stopPropagation();
-    try {
-      await deleteSession(sessionId);
-      setSessions(sessions.filter((s) => s.id !== sessionId));
-      if (currentSessionId === sessionId) {
-        setCurrentSession(0);
-        setMessages([]);
-      }
-    } catch {
-      message.error("删除失败");
-    }
+  const handleDeleteSession = (session: ChatSession) => {
+    modal.confirm({
+      title: "删除这条会话？",
+      content: `将永久删除「${session.title}」及其全部消息。`,
+      okText: "删除会话",
+      okType: "danger",
+      cancelText: "取消",
+      onOk: async () => {
+        try {
+          await deleteSession(session.id);
+          if (!mounted.current) return;
+          const current = useChatStore.getState();
+          setSessions(current.sessions.filter((s) => s.id !== session.id));
+          if (current.currentSessionId === session.id) {
+            clearTurn();
+            reset();
+            setSessionUrl(null);
+          }
+        } catch {
+          message.error("删除失败");
+        }
+      },
+    });
   };
 
-  const handleStartRename = (session: ChatSession, e: React.MouseEvent) => {
-    e.stopPropagation();
+  const handleStartRename = (session: ChatSession) => {
     setEditingSession(session);
     setSessionTitleDraft(session.title);
   };
@@ -181,7 +249,7 @@ export default function Chat() {
   const handleDeleteMessage = (messageId: number) => {
     if (!currentSessionId || isStreaming) return;
     const sessionId = currentSessionId;
-    Modal.confirm({
+    modal.confirm({
       title: "删除这条消息及之后的对话？",
       content: "该消息之后的所有问题和回答也会一并删除，此操作无法撤销。",
       okText: "删除消息",
@@ -190,7 +258,11 @@ export default function Chat() {
       onOk: async () => {
         try {
           await deleteMessage(sessionId, messageId);
-          setMessages(useChatStore.getState().messages.filter((item) => item.id < messageId));
+          const current = useChatStore.getState();
+          if (!mounted.current || current.currentSessionId !== sessionId) return;
+          clearTurn();
+          const index = current.messages.findIndex((item) => item.id === messageId);
+          if (index >= 0) setMessages(current.messages.slice(0, index));
           refreshSessions();
           message.success("消息及后续对话已删除");
         } catch {
@@ -200,32 +272,19 @@ export default function Chat() {
     });
   };
 
-  /** 真正发送一轮（重试也走这里） */
   const refreshSessions = () =>
     getSessions(1, 50)
-      .then((res) => setSessions(res.data.data.items))
+      .then((res) => { if (mounted.current) setSessions(res.data.data.items); })
       .catch(() => undefined);
 
-  const refreshConversation = async (sessionId: number, transientAssistantText?: string) => {
+  const refreshConversation = async (sessionId: number) => {
+    const completedTurn = lastSentRef.current;
     try {
       const res = await getSessionDetail(sessionId);
-      if (useChatStore.getState().currentSessionId === sessionId) {
-        const refreshedMessages = [...res.data.data.messages];
-        if (transientAssistantText) {
-          const lastMessage = refreshedMessages[refreshedMessages.length - 1];
-          if (lastMessage?.role === "assistant") {
-            lastMessage.content += transientAssistantText;
-          } else {
-            refreshedMessages.push({
-              id: Date.now(),
-              session_id: sessionId,
-              role: "assistant",
-              content: transientAssistantText.trim(),
-              created_at: new Date().toISOString(),
-            });
-          }
-        }
-        setMessages(refreshedMessages);
+      if (!mounted.current) return;
+      const current = useChatStore.getState();
+      if (current.currentSessionId === sessionId && lastSentRef.current === completedTurn) {
+        setMessages(reconcileChatTurn(current.messages, res.data.data));
       }
     } catch {
       // Keep the streamed UI if refresh fails; the user can retry or reopen the session.
@@ -239,7 +298,7 @@ export default function Chat() {
     kbIds: number[],
     editMessageId?: number,
   ) => {
-    lastSentRef.current = { content: userContent, kbIds, editMessageId };
+    lastSentRef.current = { content: userContent, kbIds, editMessageId, completed: false };
     citationsRef.current = [];
     setIsStreaming(true);
 
@@ -256,22 +315,28 @@ export default function Chat() {
         onRag: (data) => {
           citationsRef.current = data?.citations ?? [];
         },
+        onRefusal: (data) => {
+          // 拒答只有 refusal 和 done 两帧，不会再收到 token。
+          appendToLastMessage(data?.message || "资料不足，无法基于所选知识库回答。");
+        },
         onError: (msg) => {
           // 错误不能只弹个 toast 就消失：写进当前气泡，用户回头还能看到"这轮失败了"
           const failureText = `\n\n（回答失败：${msg}）`;
           appendToLastMessage(failureText);
           message.error(msg);
           setIsStreaming(false);
-          void refreshConversation(sessionId, failureText);
+          // 本轮可能已回滚，覆盖消息会丢失部分回答，甚至把错误提示挂到上一轮。
+          void refreshSessions();
         },
         onAborted: () => {
           // 用户主动停止：保留已收到的内容，明确标注，不当成失败
           const stoppedText = "\n\n（已停止生成）";
           appendToLastMessage(stoppedText);
           setIsStreaming(false);
-          void refreshConversation(sessionId, stoppedText);
+          void refreshSessions();
         },
         onDone: () => {
+          if (lastSentRef.current) lastSentRef.current.completed = true;
           // 把本轮引用挂到最后一条回答上，渲染成引用卡片
           if (citationsRef.current.length > 0) {
             patchLastMessage({ citations: [...citationsRef.current] });
@@ -296,14 +361,14 @@ export default function Chat() {
   const sendMessage = (sessionId: number, userContent: string, kbIds: number[]) => {
     const createdAt = new Date().toISOString();
     addMessage({
-      id: Date.now(),
+      id: --pendingId.current,
       session_id: sessionId,
       role: "user",
       content: userContent,
       created_at: createdAt,
     });
     addMessage({
-      id: Date.now() + 1,
+      id: --pendingId.current,
       session_id: sessionId,
       role: "assistant",
       content: "",
@@ -321,8 +386,10 @@ export default function Chat() {
         setIsPreparingSession(true);
         try {
           const created = (await createSession(getChatSessionTitle(userContent))).data.data;
+          if (!mounted.current) return;
           sessionId = created.id;
           setCurrentSession(sessionId);
+          setSessionUrl(sessionId);
           const currentSessions = useChatStore.getState().sessions;
           setSessions([
             created,
@@ -339,10 +406,12 @@ export default function Chat() {
           (session) => session.id === sessionId,
         );
         if (currentSession?.title === "新对话" && currentSession.message_count === 0) {
+          setIsPreparingSession(true);
           try {
             const updated = (
               await updateSession(sessionId, getChatSessionTitle(userContent))
             ).data.data;
+            if (!mounted.current) return;
             setSessions(
               useChatStore.getState().sessions.map((session) =>
                 session.id === sessionId
@@ -352,10 +421,12 @@ export default function Chat() {
             );
           } catch {
             message.error("自动命名失败，可以稍后手动修改标题");
+          } finally {
+            setIsPreparingSession(false);
           }
         }
       }
-      if (!sessionId) return;
+      if (!mounted.current || !sessionId) return;
 
       setInput("");
       sendMessage(sessionId, userContent, selectedKbIds);
@@ -363,20 +434,19 @@ export default function Chat() {
     void start();
   };
 
-  /** 重试上一轮：先去掉失败/停止的那条回答，再原样重发 */
+  /** 重试只替换本地未完成的回答。已保存的普通问答保留在历史中。 */
   const handleRetry = () => {
     const last = lastSentRef.current;
-    if (!last || isStreaming) return;
-    if (last.editMessageId && currentSessionId) {
-      const currentMessages = useChatStore.getState().messages;
-      const targetIndex = currentMessages.findIndex(
-        (item) => item.id === last.editMessageId,
-      );
-      if (targetIndex < 0) return;
+    if (!last || isStreaming || !currentSessionId) return;
+    const currentMessages = useChatStore.getState().messages;
+    const question = currentMessages.at(-2);
+    const answer = currentMessages.at(-1);
+    if (question?.role !== "user" || question.content !== last.content || answer?.role !== "assistant") return;
+    if (!last.completed || last.editMessageId) {
       setMessages([
-        ...currentMessages.slice(0, targetIndex + 1),
+        ...currentMessages.slice(0, -1),
         {
-          id: Date.now(),
+          id: --pendingId.current,
           session_id: currentSessionId,
           role: "assistant",
           content: "",
@@ -386,9 +456,7 @@ export default function Chat() {
       streamMessage(currentSessionId, last.content, last.kbIds, last.editMessageId);
       return;
     }
-    removeLastMessage(); // 失败的回答
-    removeLastMessage(); // 对应的提问（sendMessage 会重新加回来）
-    if (currentSessionId) sendMessage(currentSessionId, last.content, last.kbIds);
+    sendMessage(currentSessionId, last.content, last.kbIds);
   };
 
   const handleStartEditMessage = (chatMessage: ChatMessage) => {
@@ -405,7 +473,7 @@ export default function Chat() {
       return;
     }
     const targetMessageId = editingMessageId;
-    Modal.confirm({
+    modal.confirm({
       title: "编辑并重新生成回答？",
       content: "该消息之后的所有问题和回答也会一并删除，然后从这条消息重新生成。",
       okText: "编辑并重答",
@@ -425,7 +493,7 @@ export default function Chat() {
           ...currentMessages.slice(0, targetIndex),
           updatedMessage,
           {
-            id: Date.now(),
+            id: --pendingId.current,
             session_id: currentSessionId,
             role: "assistant",
             content: "",
@@ -440,349 +508,208 @@ export default function Chat() {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       handleSend();
     }
   };
 
+  const busy = isStreaming || isPreparingSession || loading || sessionsLoading;
+  const active = sessions.find((item) => item.id === currentSessionId);
+  const title = active?.title || (currentSessionId ? `会话 #${currentSessionId}` : "智能对话");
+
+  const sessionMenu = (session: ChatSession) => (
+    <Dropdown
+      disabled={busy}
+      trigger={["click"]}
+      menu={{
+        items: [
+          { key: "rename", label: "重命名会话", icon: <EditOutlined />, onClick: () => handleStartRename(session) },
+          { key: "delete", label: "删除会话", icon: <DeleteOutlined />, danger: true, onClick: () => handleDeleteSession(session) },
+        ],
+      }}
+    >
+      <Button
+        type="text"
+        className="chat-options"
+        aria-label={`会话选项 ${session.title}`}
+        icon={<EllipsisOutlined />}
+        disabled={busy}
+      />
+    </Dropdown>
+  );
+
   return (
     <div className="chat-page">
-      {/* 左侧会话列表 */}
-      <Card
-        className="chat-session-card"
-        style={{
-          minHeight: 0,
-          overflow: "hidden",
-          display: "flex",
-          flexDirection: "column",
-          borderRadius: 12,
-          boxShadow: "0 2px 10px rgba(15, 38, 73, 0.04)",
-        }}
-        styles={{
-          body: {
-            flex: 1,
-            minHeight: 0,
-            minWidth: 0,
-            padding: 12,
-            overflowY: "auto",
-            overflowX: "hidden",
-          },
-        }}
-      >
-        <Button
-          type="primary"
-          block
-          icon={<PlusOutlined />}
-          onClick={handleNewSession}
-          style={{ marginBottom: 12 }}
-        >
-          新对话
-        </Button>
-        <Text
-          type="secondary"
-          style={{ display: "block", margin: "2px 4px 8px", fontSize: 12 }}
-        >
+      <SidebarSlot>
+        <div className="chat-history-heading">
           历史会话
-        </Text>
-        <List
-          size="small"
-          loading={sessionsLoading}
-          dataSource={sessions}
-          renderItem={(session: ChatSession) => (
-            <List.Item
-              onClick={() => loadSession(session.id)}
-              style={{
-                cursor: "pointer",
-                padding: "8px 4px",
-                borderRadius: 6,
-                background: currentSessionId === session.id ? "#e6f4ff" : "transparent",
-                marginBottom: 4,
-                minWidth: 0,
-              }}
-              actions={[
-                <Button
-                  key="rename"
-                  type="text"
-                  size="small"
-                  aria-label={`重命名 ${session.title}`}
-                  icon={<EditOutlined />}
-                  onClick={(e) => handleStartRename(session, e)}
-                  style={{ color: "#8c8c8c", height: 24, width: 24, padding: 0 }}
-                />,
-                <Button
-                  key="delete"
-                  type="text"
-                  size="small"
-                  aria-label={`删除会话 ${session.title}`}
-                  icon={<DeleteOutlined />}
-                  onClick={(e) => handleDeleteSession(session.id, e)}
-                  style={{ color: "#8c8c8c", height: 24, width: 24, padding: 0 }}
-                />,
-              ]}
-            >
-              <List.Item.Meta
-                style={{ flex: "1 1 0", minWidth: 0 }}
-                title={
-                  <Text ellipsis style={{ display: "block", maxWidth: "100%", minWidth: 0 }}>
-                    {session.title}
-                  </Text>
-                }
-                description={
-                  <Text type="secondary" style={{ fontSize: 12 }}>
-                    {session.message_count} 条消息
-                  </Text>
-                }
-              />
-            </List.Item>
-          )}
-          locale={{ emptyText: "暂无会话" }}
-        />
-      </Card>
-
-      {/* 右侧对话区 */}
-      <Card
-        className="chat-main-card"
-        style={{
-          minWidth: 0,
-          minHeight: 0,
-          overflow: "hidden",
-          display: "flex",
-          flexDirection: "column",
-          borderRadius: 12,
-          boxShadow: "0 2px 10px rgba(15, 38, 73, 0.04)",
-        }}
-        styles={{
-          body: {
-            flex: 1,
-            minHeight: 0,
-            display: "flex",
-            flexDirection: "column",
-            padding: 16,
-          },
-        }}
-      >
-        {/* 知识库选择 */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "auto minmax(0, 1fr)",
-            alignItems: "center",
-            gap: 8,
-            marginBottom: 12,
-          }}
-        >
-          <Text type="secondary" style={{ fontSize: 13, whiteSpace: "nowrap" }}>
-            知识库
-          </Text>
-          <Select
-            mode="multiple"
-            placeholder="选择知识库（可选）"
-            options={kbOptions}
-            value={selectedKbIds}
-            onChange={setSelectedKbIds}
-            style={{ width: "100%", minWidth: 0 }}
-            size="small"
-            allowClear
+          <Button
+            type="text"
+            icon={<PlusOutlined />}
+            aria-label="新建会话"
+            disabled={busy}
+            onClick={handleNewSession}
           />
         </div>
-
-        {/* 消息列表 */}
-        <div
-          style={{
-            flex: 1,
-            minHeight: 0,
-            overflow: "auto",
-            marginBottom: 12,
-            padding: "0 4px",
-          }}
-        >
-          {loading ? (
-            <div style={{ textAlign: "center", padding: 40 }}>
-              <Spin />
+        <div className="chat-history">
+          {sessionsLoading ? <Spin size="small" /> : sessions.length === 0 ? (
+            <p>暂无会话</p>
+          ) : sessions.map((session) => (
+            <div key={session.id} className={`chat-history-row${currentSessionId === session.id ? " active" : ""}`}>
+              <button
+                type="button"
+                className="chat-history-link"
+                aria-current={currentSessionId === session.id ? "page" : undefined}
+                title={`${session.title} · ${session.message_count} 条消息`}
+                disabled={busy}
+                onClick={() => { closeSidebar(); setSessionUrl(session.id); }}
+              >
+                <MessageOutlined />
+                <span className="ellipsis">{session.title || "新对话"}</span>
+              </button>
+              {sessionMenu(session)}
             </div>
+          ))}
+        </div>
+      </SidebarSlot>
+
+      <header className="chat-topbar">
+        <h1 className="ellipsis" title={title}>{title}</h1>
+        {active && sessionMenu(active)}
+        <Button icon={<PlusOutlined />} aria-label="新建对话" disabled={busy} onClick={handleNewSession}>
+          新建对话
+        </Button>
+      </header>
+
+      <div className="chat-scroll">
+        <div className="chat-thread">
+          {loading ? (
+            <div className="chat-welcome"><Spin /></div>
           ) : messages.length === 0 ? (
-            <div style={{ textAlign: "center", padding: 60, color: "#999" }}>
-              <Text type="secondary">输入消息即可开始新对话，也可以从左侧继续历史会话</Text>
+            <div className="chat-welcome">
+              <img src="/brand.svg" alt="" />
+              <h2>从一个问题开始</h2>
+              <p>直接提问，或选择知识库，从你的资料中查找答案。</p>
+            </div>
+          ) : messages.map((msg) => msg.role === "user" ? (
+            <div className="chat-question" key={msg.id}>
+              {editingMessageId === msg.id ? (
+                <div className="chat-edit">
+                  <TextArea
+                    value={messageDraft}
+                    onChange={(event) => setMessageDraft(event.target.value)}
+                    autoSize={{ minRows: 2, maxRows: 8 }}
+                    aria-label="编辑消息内容"
+                  />
+                  <Space>
+                    <Button size="small" onClick={() => setEditingMessageId(null)}>取消编辑</Button>
+                    <Button size="small" type="primary" onClick={handleConfirmEditMessage} disabled={busy || !messageDraft.trim()}>
+                      编辑并重答
+                    </Button>
+                  </Space>
+                </div>
+              ) : (
+                <>
+                  {!busy && msg.id > 0 && (
+                    <div className="chat-message-tools">
+                      <Tooltip title="编辑并重新生成回答">
+                        <Button type="text" icon={<EditOutlined />} aria-label="编辑此消息" onClick={() => handleStartEditMessage(msg)} />
+                      </Tooltip>
+                      <Tooltip title="删除此消息及之后的对话">
+                        <Button type="text" danger icon={<DeleteOutlined />} aria-label="删除此消息及之后的对话" onClick={() => handleDeleteMessage(msg.id)} />
+                      </Tooltip>
+                    </div>
+                  )}
+                  <div className="chat-bubble">{msg.content}</div>
+                </>
+              )}
             </div>
           ) : (
-            messages.map((msg) => (
-              <div
-                key={msg.id}
-                style={{
-                  display: "flex",
-                  justifyContent: msg.role === "user" ? "flex-end" : "flex-start",
-                  marginBottom: 16,
-                }}
-              >
-                <div
-                  style={{
-                    maxWidth: msg.role === "user" ? "70%" : "80%",
-                    padding: "10px 14px",
-                    borderRadius: 12,
-                    background: msg.role === "user" ? "#1677ff" : "#f0f0f0",
-                    color: msg.role === "user" ? "#fff" : "#333",
-                    whiteSpace: msg.role === "user" ? "pre-wrap" : "normal",
-                    wordBreak: "break-word",
-                    fontSize: 14,
-                    lineHeight: 1.6,
-                    boxShadow:
-                      msg.role === "user"
-                        ? "0 2px 8px rgba(22, 119, 255, 0.16)"
-                        : "0 1px 3px rgba(15, 38, 73, 0.06)",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      fontWeight: 500,
-                      marginBottom: 4,
-                      fontSize: 12,
-                      opacity: 0.7,
-                    }}
-                  >
-                    <span>{msg.role === "user" ? "你" : "AI"}</span>
-                    {msg.role === "user" && !isStreaming && editingMessageId !== msg.id && (
-                      <Space size={2}>
-                        <Tooltip title="编辑并重新生成回答">
-                          <Button
-                            type="text"
-                            size="small"
-                            icon={<EditOutlined />}
-                            aria-label="编辑此消息"
-                            onClick={() => handleStartEditMessage(msg)}
-                            style={{ color: "inherit", height: 22, width: 24, padding: 0 }}
-                          />
-                        </Tooltip>
-                        <Tooltip title="删除此消息及之后的对话">
-                          <Button
-                            type="text"
-                            size="small"
-                            icon={<DeleteOutlined />}
-                            aria-label="删除此消息及之后的对话"
-                            onClick={() => handleDeleteMessage(msg.id)}
-                            style={{ color: "inherit", height: 22, width: 24, padding: 0 }}
-                          />
-                        </Tooltip>
-                      </Space>
-                    )}
-                  </div>
-                  {msg.role === "user" && editingMessageId === msg.id ? (
-                    <>
-                      <TextArea
-                        value={messageDraft}
-                        onChange={(event) => setMessageDraft(event.target.value)}
-                        autoSize={{ minRows: 2, maxRows: 8 }}
-                        aria-label="编辑消息内容"
-                      />
-                      <Space style={{ marginTop: 8 }}>
-                        <Button size="small" onClick={() => setEditingMessageId(null)}>
-                          取消编辑
-                        </Button>
-                        <Button
-                          size="small"
-                          type="primary"
-                          onClick={handleConfirmEditMessage}
-                          disabled={!messageDraft.trim()}
-                        >
-                          编辑并重答
-                        </Button>
-                      </Space>
-                    </>
-                  ) : msg.role === "user" ? (
-                    msg.content
-                  ) : msg.content ? (
-                    // P2-10：回答按 Markdown 渲染（列表/表格/代码块）
-                    <MarkdownMessage content={msg.content} />
-                  ) : isStreaming ? (
-                    <Spin size="small" />
-                  ) : null}
-                  {/* P2-10：引用卡片（来自 SSE 的 event: rag） */}
-                  {msg.role === "assistant" && (
-                    <CitationList citations={msg.citations ?? []} />
+            <div className="chat-answer" key={msg.id}>
+              <AnswerHeader item={msg} />
+              {msg.content ? <MarkdownMessage content={msg.content} sources={msg} /> : isStreaming && <Spin size="small" />}
+              {!busy && (
+                <div className="chat-message-tools">
+                  {msg.content && (
+                    <Tooltip title="复制回答">
+                      <Button type="text" icon={<CopyOutlined />} aria-label="复制回答" onClick={() => copyAnswer(msg.content, message)} />
+                    </Tooltip>
+                  )}
+                  {lastSentRef.current && msg === messages.at(-1) && (
+                    <Tooltip title="重新发送上一轮问题">
+                      <Button type="text" icon={<ReloadOutlined />} aria-label="重试" onClick={handleRetry} />
+                    </Tooltip>
+                  )}
+                  {msg === messages.at(-1) && (msg.extra_meta?.agent_status || msg.extra_meta?.run_id) && (
+                    <Link className="continue-agent" to={"/agent?session_id=" + msg.session_id}>在 Agent 中继续</Link>
                   )}
                 </div>
-              </div>
-            ))
-          )}
+              )}
+            </div>
+          ))}
           <div ref={messagesEndRef} />
         </div>
+      </div>
 
-        {/* 输入区 */}
-        <div style={{ borderTop: "1px solid #f0f0f0", paddingTop: 12 }}>
-          <div
-            style={{
-              marginBottom: 8,
-              display: "grid",
-              gridTemplateColumns: "auto minmax(0, 1fr)",
-              alignItems: "center",
-              gap: 8,
-            }}
-          >
-            <Text type="secondary" style={{ fontSize: 12, whiteSpace: "nowrap" }}>
-              模型
-            </Text>
+      <div className="chat-dock">
+        <div className="chat-composer">
+          <TextArea
+            variant="borderless"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={handleKeyDown}
+            aria-label="输入消息"
+            placeholder={messages.length ? "继续追问…" : "输入消息，Enter 发送，Shift+Enter 换行"}
+            autoSize={{ minRows: 2, maxRows: 6 }}
+            disabled={isStreaming || isPreparingSession}
+          />
+          <div className="chat-actions">
             <Select
-              size="small"
-              style={{ width: "100%", minWidth: 0, maxWidth: 220 }}
+              className="chat-kb-select"
+              aria-label="选择知识库"
+              mode="multiple"
+              prefix={<BookOutlined />}
+              variant="filled"
+              placeholder="选择知识库（可选）"
+              options={kbOptions}
+              value={selectedKbIds}
+              onChange={setSelectedKbIds}
+              maxTagCount="responsive"
+              popupMatchSelectWidth={260}
+              allowClear
+            />
+            <Select
+              className="chat-model-select"
+              aria-label="选择模型"
+              prefix={<ApiOutlined />}
+              variant="filled"
               value={modelName}
               onChange={setModelName}
               options={models.map((m) => ({ label: m, value: m }))}
               placeholder="默认模型"
+              popupMatchSelectWidth={230}
               disabled={isStreaming}
             />
-          </div>
-          <TextArea
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder="输入消息，Enter 发送，Shift+Enter 换行"
-            rows={3}
-            disabled={isStreaming || isPreparingSession}
-          />
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: 8,
-              marginTop: 8,
-            }}
-          >
-            <Text type="secondary" style={{ fontSize: 12, whiteSpace: "nowrap" }}>
-              {currentSessionId ? `会话 #${currentSessionId}` : "发送后自动创建会话"}
-            </Text>
-            <Space style={{ marginLeft: "auto", flexWrap: "wrap", justifyContent: "flex-end" }}>
-              {lastSentRef.current && !isStreaming && (
-                <Tooltip title="重新发送上一轮问题">
-                  <Button icon={<ReloadOutlined />} onClick={handleRetry}>
-                    重试
-                  </Button>
-                </Tooltip>
-              )}
-              {isStreaming ? (
-                // P2-10：生成中可停止，已收到的内容会保留
-                <Button danger icon={<StopOutlined />} onClick={stop}>
-                  停止生成
-                </Button>
-              ) : (
-                <Button
-                  type="primary"
-                  icon={<SendOutlined />}
-                  onClick={handleSend}
-                  loading={isPreparingSession}
-                  disabled={sessionsLoading || loading || !input.trim()}
-                >
-                  发送
-                </Button>
-              )}
-            </Space>
+            {isStreaming ? (
+              <Tooltip title="停止生成">
+                <Button type="primary" danger className="chat-send" icon={<StopOutlined />} aria-label="停止生成" onClick={stop} />
+              </Tooltip>
+            ) : (
+              <Button
+                type="primary"
+                className="chat-send"
+                icon={<ArrowUpOutlined />}
+                aria-label="发送"
+                title="发送"
+                onClick={handleSend}
+                loading={isPreparingSession}
+                disabled={busy || !input.trim()}
+              />
+            )}
           </div>
         </div>
-      </Card>
+      </div>
       <Modal
         title="重命名会话"
         open={editingSession !== null}

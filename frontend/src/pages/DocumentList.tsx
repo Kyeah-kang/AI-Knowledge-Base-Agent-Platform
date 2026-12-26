@@ -1,159 +1,230 @@
-import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import {
-  Table, Button, Upload, Card, Typography, Space, Popconfirm, message, Tag, Modal, List, Tooltip,
+  Alert, Button, Empty, Modal, Pagination, Popconfirm, Spin, Tag, Tooltip, Upload, message,
 } from "antd";
-import { UploadOutlined, DeleteOutlined, EyeOutlined, ArrowLeftOutlined } from "@ant-design/icons";
-import { getDocuments, uploadDocument, deleteDocument, getDocumentDetail } from "../api/document";
-import { getKnowledgeBase } from "../api/knowledgeBase";
-import type { Document, DocumentChunk } from "../api/document";
-import { DEFAULT_PAGE_SIZE, ALLOWED_EXTENSIONS } from "../utils/constants";
+import {
+  ArrowLeftOutlined, DeleteOutlined, EyeOutlined, FileMarkdownOutlined, FilePdfOutlined,
+  FileTextOutlined, FileWordOutlined, GlobalOutlined, UploadOutlined,
+} from "@ant-design/icons";
+import { isAxiosError } from "axios";
+import {
+  getDocuments, uploadDocument, deleteDocument, getDocumentDetail,
+  type Document, type DocumentDetail,
+} from "../api/document";
+import { getKnowledgeBase, type PaginatedData } from "../api/knowledgeBase";
+import { ALLOWED_EXTENSIONS, DEFAULT_PAGE_SIZE } from "../utils/constants";
+import { localTime } from "../lib/apiTime";
+import "./Library.css";
 
-const { Title } = Typography;
+const statusLabels: Record<string, string> = {
+  completed: "已完成",
+  processing: "处理中",
+  pending: "等待中",
+  failed: "处理失败",
+};
+const failureHint = "文档尚不可检索。请查看上传提示，修正文件后重新上传。";
+const fileIcons: Record<string, typeof FileTextOutlined> = {
+  pdf: FilePdfOutlined, docx: FileWordOutlined, md: FileMarkdownOutlined, html: GlobalOutlined,
+};
 
-export default function DocumentList() {
-  const { kbId } = useParams<{ kbId: string }>();
-  const navigate = useNavigate();
-  const [data, setData] = useState<Document[]>([]);
-  const [total, setTotal] = useState(0);
-  const [page, setPage] = useState(1);
-  const [loading, setLoading] = useState(false);
+function formatSize(bytes: number) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function DocumentPreview({ doc, close }: { doc: Document; close: () => void }) {
+  const [detail, setDetail] = useState<DocumentDetail>();
+  const [failed, setFailed] = useState(false);
+  const [attempt, retry] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    setFailed(false);
+    getDocumentDetail(doc.id).then(
+      ({ data }) => { if (active) setDetail(data.data); },
+      () => { if (active) setFailed(true); },
+    );
+    return () => { active = false; };
+  }, [doc.id, attempt]);
+
+  return (
+    <Modal title={<span className="doc-title">{doc.filename}</span>} open onCancel={close} footer={null} width={800}>
+      <div className="doc-preview">
+        {failed ? (
+          <Alert
+            type="error" showIcon title="加载文档详情失败"
+            action={<Button onClick={() => retry(attempt + 1)}>重试</Button>}
+          />
+        ) : !detail ? (
+          <div className="library-placeholder"><Spin aria-label="正在加载文档详情" /></div>
+        ) : !detail.chunks?.length ? (
+          <Empty description={detail.status === "failed" ? failureHint : "暂无切片内容，文档可能正在处理中"} />
+        ) : detail.chunks.map((chunk) => (
+          <article key={chunk.id}>
+            <Tag color="blue">切片 #{chunk.chunk_index}</Tag>
+            <p>{chunk.content}</p>
+          </article>
+        ))}
+      </div>
+    </Modal>
+  );
+}
+
+function LibraryDocuments({ kbId }: { kbId: number }) {
+  const [notice, holder] = message.useMessage();
+  const heading = useRef<HTMLDivElement>(null);
+  const [request, load] = useState({ page: 1 });
+  const [data, setData] = useState<PaginatedData<Document>>();
+  const [failed, setFailed] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [kbName, setKbName] = useState("");
-  const [previewOpen, setPreviewOpen] = useState(false);
-  const [previewDoc, setPreviewDoc] = useState<any>(null);
-  const [previewChunks, setPreviewChunks] = useState<DocumentChunk[]>([]);
+  const [preview, setPreview] = useState<Document>();
 
-  const fetchData = async (p = 1) => {
-    if (!kbId) return;
-    setLoading(true);
-    try {
-      const [kbRes, docRes] = await Promise.all([
-        getKnowledgeBase(Number(kbId)),
-        getDocuments(Number(kbId), p, DEFAULT_PAGE_SIZE),
-      ]);
-      setKbName(kbRes.data.data.name);
-      setData(docRes.data.data.items);
-      setTotal(docRes.data.data.total);
-      setPage(p);
-    } catch { message.error("加载文档失败"); }
-    finally { setLoading(false); }
-  };
-
-  useEffect(() => { fetchData(); }, [kbId]);
-
-  // 上传后由后台 Worker 处理：列表里若还有 pending/processing，每 3s 刷新直到全部完成
   useEffect(() => {
-    const hasProcessing = data.some(
-      (d) => d.status === "pending" || d.status === "processing"
-    );
-    if (!hasProcessing) return;
-    const timer = setInterval(() => fetchData(page), 3000);
-    return () => clearInterval(timer);
-  }, [data, page]);
+    let active = true;
+    let timer: number | undefined;
+    setData(undefined);
+    setFailed(false);
 
-  const handleUpload = async (file: File) => {
+    // 完成一次请求后再安排下一次，切页或换库时丢弃原请求的迟到结果。
+    const refresh = async (initial: boolean) => {
+      try {
+        const [kb, docs] = await Promise.all([
+          initial ? getKnowledgeBase(kbId) : undefined,
+          getDocuments(kbId, request.page, DEFAULT_PAGE_SIZE),
+        ]);
+        if (!active) return;
+        if (kb) setKbName(kb.data.data.name);
+        const result = docs.data.data;
+        setData(result);
+        if (result.items.some(({ status }) => status === "pending" || status === "processing")) {
+          timer = window.setTimeout(() => refresh(false), 3000);
+        }
+      } catch {
+        if (active) setFailed(true);
+      }
+    };
+    void refresh(true);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [kbId, request]);
+
+  const upload = async (file: File) => {
     setUploading(true);
     try {
-      const res = await uploadDocument(Number(kbId), file);
+      const res = await uploadDocument(kbId, file);
       const result = res.data.data;
-      // 后端在"上传成功但处理失败"时返回 status=failed + 具体原因，
-      // 这里必须用 warning 而不是 success —— 否则用户会以为文档已经可以检索了。
-      if (result?.document?.status === "failed") {
-        message.warning(result.message || "文档已上传，但处理失败");
+      if (result.document.status === "failed") {
+        notice.warning(result.message || "文档已上传，但处理失败");
       } else {
-        message.success(result?.message || "上传成功");
+        notice.success(result.message || "上传成功");
       }
-      fetchData(page);
-    } catch (err: any) { message.error(err.response?.data?.message || "上传失败"); }
-    finally { setUploading(false); }
+      load({ page: 1 });
+    } catch (error) {
+      notice.error((isAxiosError(error) && error.response?.data?.message) || "上传失败");
+    } finally {
+      setUploading(false);
+    }
     return false;
   };
 
-  const handleDelete = async (docId: number) => {
-    try { await deleteDocument(docId); message.success("删除成功"); fetchData(page); }
-    catch { message.error("删除失败"); }
-  };
-
-  const handlePreview = async (docId: number) => {
+  const remove = async (id: number) => {
     try {
-      const res = await getDocumentDetail(docId);
-      setPreviewDoc(res.data.data);
-      setPreviewChunks(res.data.data.chunks || []);
-      setPreviewOpen(true);
-    } catch { message.error("加载文档详情失败"); }
+      await deleteDocument(id);
+      notice.success("删除成功");
+      const page = data?.items.length === 1 ? Math.max(1, request.page - 1) : request.page;
+      load({ page });
+    } catch {
+      notice.error("删除文档失败");
+    }
   };
-
-  const formatSize = (bytes: number) => {
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-  };
-
-  const statusColor: Record<string, string> = { completed: "green", processing: "blue", pending: "orange", failed: "red" };
-
-  const columns = [
-    { title: "文件名", dataIndex: "filename", key: "filename", ellipsis: true },
-    { title: "类型", dataIndex: "file_type", key: "file_type", width: 80, render: (t: string) => <Tag>{t.toUpperCase()}</Tag> },
-    { title: "大小", dataIndex: "file_size", key: "file_size", width: 100, render: (s: number) => formatSize(s) },
-    { title: "状态", dataIndex: "status", key: "status", width: 120, render: (s: string) => (
-      s === "failed" ? (
-        <Tooltip title="处理失败：该文档没有生成向量，检索不到。请查看上传时的提示或后端日志后重新上传。">
-          <Tag color="red">failed</Tag>
-        </Tooltip>
-      ) : <Tag color={statusColor[s] || "default"}>{s}</Tag>
-    ) },
-    { title: "切片数", dataIndex: "chunk_count", key: "chunk_count", width: 80, render: (c: number) => c || "-" },
-    { title: "上传时间", dataIndex: "created_at", key: "created_at", width: 170, render: (t: string) => new Date(t).toLocaleString("zh-CN") },
-    {
-      title: "操作", key: "action", width: 160,
-      render: (_: any, record: Document) => (
-        <Space>
-          <Button type="link" icon={<EyeOutlined />} onClick={() => handlePreview(record.id)}>预览</Button>
-          <Popconfirm title="确定删除？" onConfirm={() => handleDelete(record.id)}>
-            <Button type="link" danger icon={<DeleteOutlined />}>删除</Button>
-          </Popconfirm>
-        </Space>
-      ),
-    },
-  ];
 
   return (
-    <div>
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 16, alignItems: "center" }}>
-        <Space>
-          <Button icon={<ArrowLeftOutlined />} onClick={() => navigate("/knowledge-bases")} />
-          <Title level={4} style={{ margin: 0 }}>{kbName} - 文档管理</Title>
-        </Space>
-        <Upload beforeUpload={handleUpload} showUploadList={false} accept={ALLOWED_EXTENSIONS.join(",")} disabled={uploading}>
-          <Button type="primary" icon={<UploadOutlined />} loading={uploading}>上传文档</Button>
+    <div className="workspace-page library-page">
+      {holder}
+      <Link to="/knowledge-bases" className="doc-back"><ArrowLeftOutlined /> 我的知识库</Link>
+      <div className="page-heading" ref={heading}>
+        <div>
+          <h1>{kbName || "文档管理"}</h1>
+          {data && <p>{data.total} 份文档</p>}
+        </div>
+        <Upload beforeUpload={upload} showUploadList={false} accept={ALLOWED_EXTENSIONS.join(",")} disabled={uploading || !kbName}>
+          <Button size="large" type="primary" icon={<UploadOutlined />} disabled={!kbName} loading={uploading}>
+            上传文档
+          </Button>
         </Upload>
       </div>
-      <Card>
-        <Table
-          dataSource={data} columns={columns} rowKey="id" loading={loading}
-          pagination={{ current: page, total, pageSize: DEFAULT_PAGE_SIZE, onChange: fetchData, showTotal: (t) => `共 ${t} 个文档` }}
+      {failed && (
+        <Alert
+          className="doc-error" type="error" showIcon title={data ? "更新处理状态失败" : "加载文档失败"}
+          action={<Button onClick={() => load({ ...request })}>重试</Button>}
         />
-      </Card>
-      <Modal title={previewDoc?.filename || "文档预览"} open={previewOpen} onCancel={() => setPreviewOpen(false)} footer={null} width={800}>
-        {previewChunks.length === 0 ? (
-          <div style={{ textAlign: "center", padding: 40, color: "#999" }}>暂无切片内容（文档可能正在处理中）</div>
-        ) : (
-          <List
-            dataSource={previewChunks}
-            renderItem={(chunk: DocumentChunk) => (
-              <List.Item>
-                <div style={{ width: "100%" }}>
-                  <Tag color="blue">切片 #{chunk.chunk_index}</Tag>
-                  <div style={{ marginTop: 8, padding: 12, background: "#f5f5f5", borderRadius: 6, whiteSpace: "pre-wrap", fontSize: 13, maxHeight: 200, overflow: "auto" }}>
-                    {chunk.content}
+      )}
+      {!data ? (
+        !failed && <div className="library-placeholder"><Spin aria-label="正在加载文档" /></div>
+      ) : !data.items.length ? (
+        <div className="panel library-placeholder">
+          <Empty description="暂无文档，支持上传 PDF、DOCX、Markdown、TXT 和 HTML 文件" />
+        </div>
+      ) : (
+        <div className="panel doc-list">
+          <div className="doc-row doc-labels" aria-hidden="true">
+            <span>文件名</span><span>状态</span><span>切片数</span><span>上传时间</span><span>操作</span>
+          </div>
+          {data.items.map((doc) => {
+            const label = Object.hasOwn(statusLabels, doc.status) ? statusLabels[doc.status] : doc.status;
+            const Icon = Object.hasOwn(fileIcons, doc.file_type) ? fileIcons[doc.file_type] : FileTextOutlined;
+            return (
+              <article key={doc.id} className="doc-row">
+                <div className="doc-file">
+                  <span className="doc-icon" data-type={doc.file_type}><Icon /></span>
+                  <div className="ellipsis">
+                    <button type="button" className="ellipsis" title={doc.filename} onClick={() => setPreview(doc)}>
+                      {doc.filename}
+                    </button>
+                    <small>{doc.file_type.toUpperCase()} · {formatSize(doc.file_size)}</small>
                   </div>
                 </div>
-              </List.Item>
-            )}
-          />
-        )}
-      </Modal>
+                <Tooltip title={doc.status === "failed" && failureHint}>
+                  <span className="doc-status" data-status={doc.status}>{label}</span>
+                </Tooltip>
+                <span className="doc-count">{doc.chunk_count ?? 0}<span> 个切片</span></span>
+                <time dateTime={doc.created_at}>{localTime(doc.created_at)}</time>
+                <div className="library-actions">
+                  <Button type="text" title="预览" aria-label={`预览${doc.filename}`} icon={<EyeOutlined />} onClick={() => setPreview(doc)} />
+                  <Popconfirm
+                    title="确定删除这个文档？" description="上传的原文件将被删除，相关切片将停止参与检索。"
+                    okText="删除" cancelText="取消" okButtonProps={{ danger: true }} onConfirm={() => remove(doc.id)}
+                  >
+                    <Button type="text" title="删除" aria-label={`删除${doc.filename}`} icon={<DeleteOutlined />} />
+                  </Popconfirm>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+      {data && (
+        <Pagination
+          className="library-pagination" align="end" responsive hideOnSinglePage showSizeChanger={false}
+          total={data.total} current={request.page} pageSize={DEFAULT_PAGE_SIZE}
+          onChange={(page) => {
+            load({ page });
+            heading.current?.scrollIntoView({ block: "nearest" });
+          }}
+        />
+      )}
+      {preview && <DocumentPreview doc={preview} close={() => setPreview(undefined)} />}
     </div>
   );
+}
+
+export default function DocumentList() {
+  const { kbId } = useParams<{ kbId: string }>();
+  // 直接从侧栏切换知识库时，重置列表、分页、预览与上传状态。
+  return <LibraryDocuments key={kbId} kbId={Number(kbId)} />;
 }

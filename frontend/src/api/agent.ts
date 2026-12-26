@@ -6,11 +6,20 @@ import type { Citation } from "./chat";
 export interface AgentTool {
   id: number;
   name: string;
+  executor_name?: string | null;
   display_name: string;
   description: string;
   params_schema: Record<string, any>;
   enabled: boolean;
+  disabled_at?: string | null;
   created_at: string;
+}
+
+// 只用于展示已实现的工具。具体调用仍受服务端角色、作用域与审批策略约束。
+const knownExecutors = new Set(["web_search", "calculator", "knowledge_retrieval"]);
+
+export function hasKnownExecutor(tool: Pick<AgentTool, "name" | "executor_name">) {
+  return knownExecutors.has(tool.executor_name || tool.name);
 }
 
 export const agentChat = (data: {
